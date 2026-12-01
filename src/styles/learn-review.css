@@ -149,3 +149,74 @@
 @media (hover: hover) { .rv-toast-btn kbd { display: inline-block; } }
 @keyframes rv-toast-in { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .rv-toast-in { animation: none; } .rv-bar-fill { transition: none; } }
+
+/* ---- Flashcard: elevated paper card, flip, swipe (right = Nhớ, left = Quên) ---- */
+.rv-dialog .rv-body:not(.rv-summary) { justify-content: center; overflow-x: clip; padding-inline: var(--space-4); perspective: 1200px; }
+.rv-card {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  width: 100%; max-width: 440px; min-height: min(360px, 100%); margin-block: auto; padding: var(--space-8, 40px) var(--space-4) var(--space-5);
+  background: var(--surface-2); border-radius: 24px;
+  box-shadow: 0 1px 2px rgba(60, 40, 20, 0.06), 0 6px 14px -4px rgba(60, 40, 20, 0.12), 0 22px 44px -18px rgba(60, 40, 20, 0.28);
+  touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: pointer;
+  transition: translate var(--dur-3) var(--ease-out), rotate var(--dur-3) var(--ease-out), opacity var(--dur-3) var(--ease-out);
+}
+.rv-card.rv-card-back { cursor: grab; }
+.rv-card.is-dragging { transition: none; cursor: grabbing; }
+.rv-card.is-flying { transition: translate var(--dur-3) var(--ease-in), rotate var(--dur-3) var(--ease-in), opacity var(--dur-3) var(--ease-in); opacity: 0; pointer-events: none; }
+html.dark .rv-card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 0 1px rgba(241, 235, 223, 0.06), 0 22px 44px -16px rgba(0, 0, 0, 0.75); }
+.rv-card .rv-han { margin-top: 0; }
+/* Drag tint + label, driven by --rv-p (0..1). */
+.rv-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: calc(var(--rv-p, 0) * 0.16); transition: opacity var(--dur-1) var(--ease); }
+.rv-card.rv-side-right::after { background: #2f8f5b; }
+.rv-card.rv-side-left::after { background: var(--seal); }
+.rv-stamp {
+  position: absolute; top: var(--space-4); padding: 2px 14px; border-radius: var(--radius-pill); border: 2px solid currentColor;
+  font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); letter-spacing: 0.04em;
+  opacity: 0; pointer-events: none; background: var(--surface-2);
+}
+.rv-stamp-yes { left: var(--space-4); color: #1f7a48; rotate: -8deg; }
+.rv-stamp-no { right: var(--space-4); color: var(--seal); rotate: 8deg; }
+.rv-card.rv-side-right .rv-stamp-yes, .rv-card.rv-side-left .rv-stamp-no { opacity: var(--rv-p, 0); }
+html.dark .rv-stamp-yes { color: #6fd09a; }
+@media (prefers-reduced-motion: reduce) {
+  .rv-card, .rv-card.is-flying { transition: opacity var(--dur-2) linear; }
+  .rv-flip { transition: none; transform: none !important; }
+  .rv-face { transition: opacity var(--dur-2) linear; }
+  .rv-back { transform: none; opacity: 0; }
+  .rv-card-back .rv-back { opacity: 1; }
+  .rv-card-back .rv-front { opacity: 0; }
+}
+@media (max-width: 767px) { .rv-dialog .rv-body:not(.rv-summary) { padding-inline: var(--space-3); } .rv-card { min-height: min(420px, 100%); } }
+
+/* Two faces in one grid cell; the inner .rv-flip turns 180deg on Y. The card itself keeps translate/rotate for swiping. */
+.rv-card { perspective: 1200px; }
+.rv-flip {
+  display: grid; width: 100%; transform-style: preserve-3d;
+  transition: transform var(--dur-4, 520ms) var(--m-spring);
+}
+.rv-card-back .rv-flip { transform: rotateY(180deg); }
+.rv-face {
+  grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-width: 0;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: inherit;
+}
+.rv-back { transform: rotateY(180deg); }
+/* Invisible copy of the answer on the front face: reserves the same height so the glyph (and card) never shift on flip. */
+.rv-ghost { visibility: hidden; pointer-events: none; }
+.rv-card .rv-han { margin-top: 0; }
+/* "Nhắc lại": a known character resurfacing as a reminder. */
+.rv-remind {
+  position: absolute; top: var(--space-3); left: 50%; translate: -50% 0; padding: 2px 12px; border-radius: var(--radius-pill);
+  background: var(--seal-soft); color: var(--ink-2); font-size: var(--text-xs, 12px); font-weight: 600; letter-spacing: 0.04em; pointer-events: none;
+}
+/* Short landscape: the back face puts the character left and the answer right so the card fits without scrolling. */
+@media (max-height: 520px) and (min-width: 600px) {
+  .rv-card { min-height: 0; padding: var(--space-4) var(--space-4) var(--space-3); max-width: 560px; }
+  .rv-card .rv-han { font-size: 88px; }
+  .rv-card .rv-han-word { font-size: 56px; }
+  .rv-card .rv-han-long { font-size: 40px; }
+  .rv-back, .rv-front { flex-direction: row; gap: var(--space-5); }
+  .rv-back .rv-answer { width: auto; flex: 1 1 0; margin-top: 0; gap: var(--space-1); }
+  .rv-back .rv-hv { font-size: 36px; }
+  .rv-back .rv-hv.rv-hv-word { font-size: 24px; }
+  .rv-remind { top: var(--space-2); left: var(--space-3); translate: none; }
+}

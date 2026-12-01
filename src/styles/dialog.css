@@ -22,7 +22,7 @@
   overscroll-behavior: contain;
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: var(--z-dialog);
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -41,9 +41,9 @@
   max-height: calc(100dvh - var(--dlg-top) - var(--space-4));
   background: var(--sheet);
   color: var(--ink);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-float);
+  border: 0;
+  border-radius: var(--dlg-radius, var(--radius-lg));
+  box-shadow: var(--e3);
   overflow: hidden;
   animation: pmRise var(--dur-2) var(--ease);
 }
@@ -170,44 +170,45 @@
   align-items: center;
   justify-content: center;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-round);
   background: transparent;
   color: var(--ink-3);
   cursor: pointer;
-  transition: background-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+  transition: background-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease), transform var(--dur-1) var(--spring);
 }
 .pm-icon-btn:hover { background: var(--hover); color: var(--ink); }
-.pm-icon-btn:active { background: var(--press); }
+.pm-icon-btn:active { background: var(--press); transform: scale(var(--press-scale)); }
 .pm-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   height: var(--control-h-sm);
   padding: 0 var(--space-3);
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-md);
-  background: var(--sheet);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-1);
+  box-shadow: var(--e1);
   color: var(--ink);
   font: inherit;
   font-size: var(--text-sm);
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--dur-1) var(--ease);
+  transition: background-color var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease), transform var(--dur-1) var(--spring);
 }
 .pm-btn:hover:not(:disabled) { background: var(--hover); }
-.pm-btn:active:not(:disabled) { background: var(--press); }
+.pm-btn:active:not(:disabled) { background: var(--press); transform: scale(var(--press-scale)); }
 .pm-btn:disabled { color: var(--ink-4); cursor: not-allowed; }
-.pm-btn-ghost { border-color: transparent; background: transparent; color: var(--ink-2); }
+.pm-btn-ghost { background: transparent; box-shadow: none; color: var(--ink-2); }
 /* The ONE primary action of a view. */
-.pm-btn-primary { background: var(--seal); border-color: var(--seal); color: var(--seal-ink); }
+.pm-btn-primary { background: var(--seal); box-shadow: var(--e-seal); color: var(--seal-ink); }
 .pm-btn-primary:hover:not(:disabled) { background: var(--seal); filter: brightness(1.08); }
 .pm-btn-primary:active:not(:disabled) { background: var(--seal); filter: brightness(0.95); }
-.pm-btn-primary:disabled { background: var(--hover); border-color: var(--rule-strong); color: var(--ink-4); }
+.pm-btn-primary:disabled { background: var(--hover); box-shadow: none; color: var(--ink-4); }
 /* Secondary-but-important (several per view allowed): seal outline. */
-.pm-btn-accent { border-color: var(--seal-line); color: var(--seal); }
+.pm-btn-accent { box-shadow: inset 0 0 0 1px var(--seal-line), var(--e1); color: var(--seal); }
 .pm-btn-accent:hover:not(:disabled) { background: var(--seal-soft); }
-.pm-btn-danger { background: var(--seal); border-color: var(--seal); color: var(--seal-ink); }
+.pm-btn-danger { background: var(--seal); box-shadow: var(--e-seal); color: var(--seal-ink); }
 .pm-btn-danger:hover:not(:disabled) { background: var(--seal); filter: brightness(1.08); }
 .pm-btn .kbd, .pm-btn kbd { opacity: 0.75; }
 .pm-tag {
@@ -215,7 +216,7 @@
   align-items: center;
   height: 18px;
   padding: 0 6px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   background: var(--hover);
   color: var(--ink-2);
   font-size: var(--text-xs);
@@ -224,26 +225,28 @@
 }
 
 /* Segmented control (single choice among 2–6 short options). */
-.pm-seg { display: flex; border: 1px solid var(--rule-strong); border-radius: var(--radius-md); overflow: hidden; }
+.pm-seg { display: flex; gap: 2px; padding: 3px; border-radius: var(--radius-pill); background: var(--surface-sunken); }
 .pm-seg-btn {
   flex: 1 1 0;
   min-width: 0;
-  height: var(--control-h);
+  height: calc(var(--control-h) - 6px);
   padding: 0 var(--space-2);
   border: 0;
-  background: var(--sheet);
-  color: var(--ink);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-2);
   font: inherit;
   font-size: var(--text-md);
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
+  transition: background-color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease), color var(--dur-2) var(--ease), transform var(--dur-1) var(--spring);
 }
-.pm-seg-btn + .pm-seg-btn { border-left: 1px solid var(--rule-strong); }
+.pm-seg-btn:active:not(:disabled) { transform: scale(var(--press-scale)); }
 .pm-seg-btn:hover:not(:disabled):not(.active):not([aria-checked='true']):not([aria-pressed='true']) { background: var(--hover); }
 .pm-seg-btn.active,
 .pm-seg-btn[aria-checked='true'],
-.pm-seg-btn[aria-pressed='true'] { background: var(--ink); color: var(--sheet); }
+.pm-seg-btn[aria-pressed='true'] { background: var(--surface-1); box-shadow: var(--e1); color: var(--ink); }
 .pm-seg-btn:disabled { color: var(--ink-4); cursor: not-allowed; }
 
 /* Chip (filter / pick / recent item). */
@@ -255,25 +258,29 @@
   gap: 4px;
   height: var(--control-h-sm);
   padding: 0 var(--space-2);
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-sm);
-  background: var(--sheet);
+  position: relative;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
   color: var(--ink);
   font: inherit;
   font-size: var(--text-sm);
   white-space: nowrap;
   cursor: pointer;
+  transition: background-color var(--dur-1) var(--ease), transform var(--dur-1) var(--spring);
 }
-.pm-chip:hover:not(:disabled) { border-color: var(--seal); }
+.pm-chip:hover:not(:disabled) { background: var(--hover); }
+.pm-chip:active:not(:disabled) { transform: scale(var(--press-scale)); }
 .pm-chip.active,
-.pm-chip[aria-pressed='true'] { border-color: var(--seal); background: var(--seal-soft); color: var(--seal); }
+.pm-chip[aria-pressed='true'] { background: var(--seal-soft); color: var(--seal); box-shadow: inset 0 0 0 1px var(--seal-line); }
 
 .pm-icon-btn:focus-visible, .pm-btn:focus-visible, .pm-seg-btn:focus-visible, .pm-chip:focus-visible { outline-offset: -2px; }
 
 /* ---------- touch: every pm-* control is >= 44px on a coarse pointer, at ANY width ---------- */
 @media (pointer: coarse) {
   .pm-icon-btn { width: var(--touch); height: var(--touch); }
-  .pm-btn, .pm-foot .pm-btn, .pm-seg-btn, .pm-chip { height: var(--touch); min-height: var(--touch); }
+  .pm-btn, .pm-foot .pm-btn, .pm-chip { height: var(--touch); min-height: var(--touch); }
+  .pm-seg-btn { height: var(--touch); min-height: var(--touch); }
   .pm-tab { height: calc(var(--touch) + 1px); min-height: calc(var(--touch) + 1px); }
 }
 
@@ -299,8 +306,22 @@
   .pm-backdrop .pm-dialog.pm-sheet {
     height: auto;
     max-height: calc(100dvh - var(--space-5));
-    border-top: 1px solid var(--rule-strong);
-    box-shadow: var(--shadow-float);
+    border-top: 0;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    box-shadow: var(--e3);
+  }
+  .pm-backdrop .pm-dialog.pm-sheet::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    margin-left: -18px;
+    border-radius: var(--radius-pill);
+    background: var(--rule-strong);
+    pointer-events: none;
+    z-index: 1;
   }
 }
 /* Short landscape (phones on their side, small laptop windows): keep the chrome tight, never clip. */

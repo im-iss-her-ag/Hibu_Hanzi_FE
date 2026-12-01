@@ -352,7 +352,7 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
   const view: Phase = error ? 'practice' : phase
   const retryMic = () => (phase === 'intro' ? enable() : start())
   const canRetry = error !== 'insecure-context' && error !== 'unsupported'
-  const toneVar = (t: number) => ({ ['--tt-tone' as string]: `var(--tone-${t})` }) as React.CSSProperties
+  const toneVar = (t: number) => ({ ['--tt-tone' as string]: `var(--tone-${t})`, ['--tt-soft' as string]: `var(--tone-${t}-soft)` }) as React.CSSProperties
 
   return (
     <div className="pm-backdrop tt-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>

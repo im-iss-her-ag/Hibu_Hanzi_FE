@@ -1,5 +1,5 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import type { KeyboardEvent, PointerEvent as RPointerEvent } from 'react'
+import type { PointerEvent as RPointerEvent } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import type { BundleCharacter } from '../core'
 import { primaryReading } from '../core/lookup'
@@ -82,8 +82,6 @@ function niceMax(v: number) {
 function ReviewsChart({ series }: { series: ReturnType<typeof activitySeries> }) {
   const [boxRef, W] = useWidth<HTMLDivElement>(320)
   const { wrapRef, tip, show, hide } = useTip()
-  const [focusIdx, setFocusIdx] = useState(series.length - 1)
-  const barRefs = useRef<(SVGGElement | null)[]>([])
 
   const H = 168
   const m = { l: 30, r: 4, t: 8, b: 22 }
@@ -98,20 +96,6 @@ function ReviewsChart({ series }: { series: ReturnType<typeof activitySeries> })
   const empty = total + totalNew === 0
   const step = W < 460 ? 7 : 5
   const ticks = [0, max / 2, max].filter((t, i, a) => Number.isInteger(t) && a.indexOf(t) === i)
-  const label = (d: (typeof series)[number]) => `${fmtDay(d.day)}: ${d.reviews} lượt ôn, ${d.learned} chữ mới`
-
-  const onKey = (e: KeyboardEvent, i: number) => {
-    let n = i
-    if (e.key === 'ArrowRight') n = Math.min(series.length - 1, i + 1)
-    else if (e.key === 'ArrowLeft') n = Math.max(0, i - 1)
-    else if (e.key === 'Home') n = 0
-    else if (e.key === 'End') n = series.length - 1
-    else return
-    e.preventDefault()
-    setFocusIdx(n)
-    barRefs.current[n]?.focus()
-  }
-
   return (
     <div className="sv-chartwrap" ref={wrapRef}>
       <div className="sv-legend" aria-hidden="true">
@@ -125,12 +109,12 @@ function ReviewsChart({ series }: { series: ReturnType<typeof activitySeries> })
           width={W}
           height={H}
           viewBox={`0 0 ${W} ${H}`}
-          role="group"
+          role="img"
           aria-labelledby="sv-rev-title sv-rev-desc"
           onPointerLeave={hide}
         >
           <title id="sv-rev-title">Lượt ôn mỗi ngày trong 30 ngày qua</title>
-          <desc id="sv-rev-desc">{`Tổng ${total} lượt ôn và ${totalNew} chữ mới. Dùng phím mũi tên để xem từng ngày.`}</desc>
+          <desc id="sv-rev-desc">{`Tổng ${total} lượt ôn và ${totalNew} chữ mới. Xem số liệu từng ngày ở bảng bên dưới.`}</desc>
           {ticks.map((t) => (
             <g key={t}>
               <line className="sv-grid" x1={m.l} x2={W - m.r} y1={y(t)} y2={y(t)} />
@@ -146,19 +130,7 @@ function ReviewsChart({ series }: { series: ReturnType<typeof activitySeries> })
             return (
               <g
                 key={d.day}
-                ref={(el) => {
-                  barRefs.current[i] = el
-                }}
                 className="sv-col"
-                tabIndex={i === focusIdx ? 0 : -1}
-                role="img"
-                aria-label={label(d)}
-                onFocus={(e) => {
-                  setFocusIdx(i)
-                  show(e.currentTarget.querySelector('.sv-hit')!, fmtDay(d.day), `${d.reviews} lượt ôn · ${d.learned} chữ mới`)
-                }}
-                onBlur={hide}
-                onKeyDown={(e) => onKey(e, i)}
                 onPointerEnter={(e: RPointerEvent<SVGGElement>) =>
                   show(e.currentTarget.querySelector('.sv-hit')!, fmtDay(d.day), `${d.reviews} lượt ôn · ${d.learned} chữ mới`)
                 }

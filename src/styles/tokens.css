@@ -24,7 +24,7 @@
   --seal-soft: rgba(184, 50, 42, 0.09);
   --seal-line: rgba(184, 50, 42, 0.35);
 
-  /* Tone colours: used ONLY to colour pinyin syllables (and tone dots). Muted, readable on paper. */
+  /* Tone colours: pinyin syllables, tone dots, and soft accent surfaces (see --tone-N-soft). */
   --tone-1: #2f6db5;  /* ā  high level  — blue   */
   --tone-2: #237a4b;  /* á  rising      — green  */
   --tone-3: #94600c;  /* ǎ  dip         — amber  */
@@ -61,31 +61,68 @@
   --space-7: 48px;
   --space-8: 64px;
 
-  /* Shape: sharp. 0 for structure (panels, sheet, tianzige), 3px for controls. No pills. */
+  /* Shape: soft. The shape tells the role: sheet (lg/xl) = content, card (md) = tappable item,
+     pill = action/filter/segmented control, circle = a single object (sound, component, icon button). */
   --radius-0: 0;
-  --radius-sm: 2px;
-  --radius-md: 3px;
-  --radius-lg: 4px;
-  --radius-full: 3px;      /* legacy alias: pills are banned */
-  --radius-round: 50%;     /* only true dots */
+  --radius-xs: 6px;        /* kbd, tiny tags, tianzige inner */
+  --radius-sm: 10px;       /* inputs inside cards, small tiles */
+  --radius-md: 16px;       /* cards, list rows, menus */
+  --radius-lg: 24px;       /* sheets, dialogs */
+  --radius-xl: 28px;       /* hero sheet, bottom-sheet top corners */
+  --radius-pill: 999px;    /* buttons, chips, segmented, tab bar */
+  --radius-full: 999px;    /* legacy alias = pill */
+  --radius-round: 50%;     /* circles */
 
   --control-h: 36px;
   --control-h-sm: 30px;
   --touch: 44px;           /* minimum touch target on coarse pointers */
 
-  /* Depth: paper sits flat. Only floating things (popover, modal, drawer) cast a shadow. */
-  --shadow-float: 0 1px 0 rgba(29, 26, 22, 0.04), 0 12px 32px -8px rgba(29, 26, 22, 0.22);
-  --shadow-sheet: 0 1px 0 rgba(29, 26, 22, 0.05), 0 1px 3px rgba(29, 26, 22, 0.06);
+  /* Surfaces: separate with depth, not borders. 0 = page, 1 = card/sheet, 2 = raised (menus, floating bar), 3 = sunken well */
+  --surface-0: var(--paper);
+  --surface-1: var(--sheet);
+  --surface-2: #fffefa;
+  --surface-sunken: var(--paper-2);
+  --surface-glass: color-mix(in srgb, var(--sheet) 86%, transparent);
+  --hairline: rgba(29, 26, 22, 0.07);   /* only where depth alone can't separate (dark, dense lists) */
+
+  /* Elevation: warm-tinted soft shadows */
+  --e0: none;
+  --e1: 0 1px 1px rgba(60, 40, 20, 0.05), 0 2px 6px -2px rgba(60, 40, 20, 0.10);
+  --e2: 0 1px 2px rgba(60, 40, 20, 0.06), 0 10px 24px -10px rgba(60, 40, 20, 0.25);
+  --e3: 0 2px 4px rgba(60, 40, 20, 0.08), 0 24px 48px -16px rgba(60, 40, 20, 0.35);
+  --e-seal: 0 10px 24px -10px rgba(184, 50, 42, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --glow-seal: radial-gradient(closest-side, rgba(184, 50, 42, 0.08), transparent);
+  --shadow-float: var(--e3);
+  --shadow-sheet: var(--e1);
   --scrim: rgba(29, 26, 22, 0.38);
 
-  --ease: cubic-bezier(0.2, 0, 0, 1);
-  --dur-1: 120ms;
-  --dur-2: 200ms;
-  --dur-3: 320ms;
+  /* Tone soft fills (accent surfaces: tone-tinted speaker button, chips). Text on them uses --tone-N (≥4.5:1). */
+  --tone-1-soft: #e3ecf7;
+  --tone-2-soft: #e0efe6;
+  --tone-3-soft: #f4ead6;
+  --tone-4-soft: #efe5f7;
+  --tone-5-soft: #ebe6dc;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0, 0, 1);          /* standard */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);   /* enter / settle */
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);       /* exit */
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* press-release, thumbs, tabs (small overshoot) */
+  --dur-1: 120ms;   /* press, hover */
+  --dur-2: 200ms;   /* small state changes */
+  --dur-3: 320ms;   /* thumbs, sheets */
+  --dur-4: 450ms;   /* page/char transitions (max) */
+  --press-scale: 0.96;
 
   /* Layout */
   --header-h: 56px;
   --rail-w: 300px;
+  /* z-index scale (one place): content < tabbar < banner < header (+ its menu) < scrim/drawer < toast < sheets < dialogs */
+  --z-sticky: 30; --z-tabbar: 35; --z-banner: 36; --z-header: 40; --z-popover: 50;
+  --z-scrim: 60; --z-drawer: 61; --z-toast: 70; --z-sheet: 90; --z-dialog: 100; --z-skip: 1000;
+  --tabbar-h: 64px;                                     /* phone floating bottom tab bar */
+  --tabbar-gap: 12px;                                   /* distance from screen bottom */
+  --tabbar-space: calc(var(--tabbar-h) + var(--tabbar-gap) * 2 + env(safe-area-inset-bottom, 0px)); /* content padding below */
   --content-max: 980px;
   --nav-h: 64px;
 
@@ -96,7 +133,8 @@
   --dlg-w-xl: 1180px;
   --dlg-head-h: 52px;
   --dlg-tab-h: 40px;
-  --dlg-btn-h: 40px;
+  --dlg-btn-h: 44px;
+  --dlg-radius: var(--radius-lg);
   --dlg-pad: var(--space-4);
   --dlg-top: max(var(--space-4), 8vh);
 
@@ -105,12 +143,12 @@
 
 html.dark {
   /* Ink stone (dark) — warm, not blue-black */
-  --paper: #14120f;
-  --paper-2: #0f0d0b;
-  --sheet: #1c1915;
+  --paper: #0e0c0a;          /* deep ink */
+  --paper-2: #0a0907;
+  --sheet: #1a1713;
   --ink: #f1ebdf;
   --ink-2: #c9c0b0;
-  --ink-3: #8f8676;
+  --ink-3: #9a907f;
   --ink-4: #5d564b;
   --rule: #2c2822;
   --rule-strong: #3d372f;
@@ -131,8 +169,21 @@ html.dark {
   --etymology: #6ea8ec;
   --mnemonic: #e0aa52;
 
-  --shadow-float: 0 1px 0 rgba(0, 0, 0, 0.3), 0 16px 40px -8px rgba(0, 0, 0, 0.7);
-  --shadow-sheet: 0 1px 0 rgba(0, 0, 0, 0.3);
+  --surface-2: #221e19;
+  --hairline: rgba(241, 235, 223, 0.07);
+  --tone-1-soft: #1d2a3a;
+  --tone-2-soft: #1a2e23;
+  --tone-3-soft: #33281a;
+  --tone-4-soft: #2c2238;
+  --tone-5-soft: #26221d;
+  /* Dark: no heavy shadows; a faint top highlight + hairline ring does the lifting */
+  --e1: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 0 0 1px rgba(241, 235, 223, 0.05);
+  --e2: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 1px rgba(241, 235, 223, 0.06), 0 12px 28px -12px rgba(0, 0, 0, 0.7);
+  --e3: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 0 1px rgba(241, 235, 223, 0.08), 0 24px 48px -16px rgba(0, 0, 0, 0.8);
+  --e-seal: 0 8px 28px -8px rgba(234, 106, 95, 0.45);
+  --glow-seal: radial-gradient(closest-side, rgba(234, 106, 95, 0.14), transparent);
+  --shadow-float: var(--e3);
+  --shadow-sheet: var(--e1);
   --scrim: rgba(0, 0, 0, 0.6);
   color-scheme: dark;
 }
@@ -154,7 +205,7 @@ html.dark {
   --accent-gold: var(--mnemonic);
   --accent-blue: var(--tone-1);
   --accent-jade: var(--tone-2);
-  --shadow-sm: none;
+  --shadow-sm: var(--e1);
   --shadow-md: var(--shadow-float);
   --shadow-lg: var(--shadow-float);
 }
@@ -188,6 +239,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  :root { --press-scale: 1; }
   *,
   *::before,
   *::after {
@@ -222,7 +274,7 @@ kbd,
   padding: 3px 5px;
   border: 1px solid var(--rule-strong);
   border-bottom-width: 2px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-xs);
   color: var(--ink-3);
   background: var(--sheet);
 }

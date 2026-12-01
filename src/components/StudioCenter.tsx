@@ -8,6 +8,7 @@ import { speakChinese, prefetchChinese } from '../utils/speech'
 import { pinyinSyllables } from '../utils/tone'
 import { HomophonePanel } from './HomophonePanel'
 import { findHomophones } from '../utils/homophones'
+import { useSwipe, prefersReducedMotion } from '../hooks/useSwipe'
 
 function TurtleIcon({ size = 20 }: { size?: number }) {
   return (
@@ -84,6 +85,8 @@ export function StudioCenter({
   isFavorite,
   displayMode,
   onToggleFavorite,
+  onNext,
+  onPrev,
   previousEntry,
   recentTrail,
   onGoBack,
@@ -155,6 +158,9 @@ export function StudioCenter({
   const traditionalForm = detail?.character?.traditional ?? character.traditional
   const showTraditional = !!traditionalForm && traditionalForm !== character.hanzi
 
+  // Tone of the first syllable tints the speaker button (tone-N on tone-N-soft).
+  const tone = primary?.pinyin ? pinyinSyllables(primary.pinyin)[0]?.tone : undefined
+  const toneStyle = { ['--tc' as string]: `var(--tone-${tone && tone >= 1 && tone <= 5 ? tone : 5})`, ['--tc-soft' as string]: `var(--tone-${tone && tone >= 1 && tone <= 5 ? tone : 5}-soft)` } as React.CSSProperties
   const canSpeak = !!primary?.pinyin
   const speakText = primary?.pinyin || character.hanzi
   // Warm the recordings for this character's readings so the speak buttons answer instantly.
@@ -170,6 +176,17 @@ export function StudioCenter({
       .slice(0, 30)
       .map((w) => w.word)
   }, [allWords, character.hanzi])
+
+  // Swipe the hero: left = next, right = previous. Off while the writer is animating / in write mode.
+  const [writerBusy, setWriterBusy] = useState(false)
+  const swipe = useSwipe({
+    axis: 'x',
+    enabled: !writerBusy && !!(onNext || onPrev),
+    onSwipe: (d) => { if (d === 'left') onNext?.(); else if (d === 'right') onPrev?.() },
+  })
+  const dragStyle = swipe.dragging && !prefersReducedMotion()
+    ? { transform: `translateX(${swipe.offset * 0.4}px)`, opacity: 1 - Math.min(Math.abs(swipe.offset) / 600, 0.25), transition: 'none' }
+    : { transition: prefersReducedMotion() ? 'none' : 'transform .35s cubic-bezier(.2,.9,.3,1.2), opacity .25s' }
 
   return (
     <section className="st" aria-label="Chi tiết chữ">
@@ -272,8 +289,8 @@ export function StudioCenter({
         </div>
       </div>
 
-      <div className="st-hero">
-        <HanziWriterCanvas hanzi={character.hanzi} displayMode={displayMode} defaultMode="display" />
+      <div className="st-hero" {...swipe.bind} style={{ touchAction: 'pan-y' }}>
+        <HanziWriterCanvas hanzi={character.hanzi} displayMode={displayMode} defaultMode="display" onBusyChange={setWriterBusy} dragStyle={dragStyle} />
 
         <div className="st-info" key={character.hanzi}>
           {/* Hán Việt leads: it is what sets this app apart, so it is the first thing read after the glyph. */}
@@ -313,8 +330,8 @@ export function StudioCenter({
             <span className="st-pinyin">
               {primary?.pinyin ? <Pinyin text={primary.pinyin} /> : <span className="st-muted">{strokeCount ? `${strokeCount} nét` : '—'}</span>}
             </span>
-            <span className="st-audio">
-              <button type="button" className="st-sq" disabled={!canSpeak} onClick={() => speakChinese(speakText, 1.0)} title={canSpeak ? 'Phát âm' : 'Chưa có phiên âm'} aria-label="Phát âm">
+            <span className="st-audio" style={toneStyle}>
+              <button type="button" className="st-sq st-sq-tone" disabled={!canSpeak} onClick={() => speakChinese(speakText, 1.0)} title={canSpeak ? 'Phát âm' : 'Chưa có phiên âm'} aria-label="Phát âm">
                 <Volume2 size={18} />
               </button>
               <button type="button" className="st-sq st-sq-wide" disabled={!canSpeak} onClick={() => speakChinese(speakText, 0.65)} title={canSpeak ? 'Đọc chậm' : 'Chưa có phiên âm'} aria-label="Đọc chậm">
@@ -322,8 +339,9 @@ export function StudioCenter({
                 <span aria-hidden="true">Chậm</span>
               </button>
               {onOpenToneTrainer && (
-                <button type="button" className="st-sq" disabled={!canSpeak} onClick={onOpenToneTrainer} title={canSpeak ? 'Nói thử: luyện thanh điệu (V)' : 'Chưa có phiên âm'} aria-label="Nói thử thanh điệu">
+                <button type="button" className="st-sq st-sq-wide" disabled={!canSpeak} onClick={onOpenToneTrainer} title={canSpeak ? 'Nói thử: luyện thanh điệu (V)' : 'Chưa có phiên âm'} aria-label="Nói thử thanh điệu">
                   <Mic size={18} />
+                  <span aria-hidden="true">Nói thử</span>
                 </button>
               )}
             </span>

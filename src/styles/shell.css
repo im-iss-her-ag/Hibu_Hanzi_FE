@@ -30,7 +30,7 @@
   position: absolute;
   top: 8px;
   left: 8px;
-  z-index: 1000;
+  z-index: var(--z-skip);
   padding: 8px 14px;
   border-radius: 8px;
   background: var(--ink);
@@ -53,7 +53,14 @@
   font-family: var(--font-ui);
   cursor: pointer;
   transition: background-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease),
-    border-color var(--dur-1) var(--ease);
+    border-color var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease),
+    transform var(--dur-1) var(--spring);
+}
+.sh-icon-btn:active:not(:disabled),
+.sh-list-btn:active:not(:disabled),
+.sh-btn:active:not(:disabled),
+.sn-btn:active:not(:disabled) {
+  transform: scale(var(--press-scale));
 }
 
 .sh-icon-btn {
@@ -62,11 +69,11 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  width: var(--control-h);
-  height: var(--control-h);
+  width: var(--touch);
+  height: var(--touch);
   padding: 0;
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-round);
   background: transparent;
   color: var(--ink-2);
 }
@@ -92,23 +99,32 @@
   justify-content: center;
   gap: var(--space-2);
   height: var(--control-h);
-  padding: 0 var(--space-4);
-  border-radius: var(--radius-md);
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-pill);
   font-size: var(--text-md);
   font-weight: 600;
 }
 .sh-btn-primary {
-  border: 1px solid var(--seal);
   background: var(--seal);
   color: var(--seal-ink);
+  box-shadow: var(--e-seal);
+}
+.sh-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.07);
 }
 .sh-btn-secondary {
-  border: 1px solid var(--rule-strong);
-  background: var(--sheet);
+  background: var(--surface-1);
   color: var(--ink);
+  box-shadow: var(--e1);
 }
-.sh-btn-secondary:hover {
-  background: var(--hover);
+.sh-btn-secondary:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+.sh-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+  box-shadow: none;
 }
 
 /* ==========================================================================
@@ -116,7 +132,7 @@
    ========================================================================== */
 .sh-header {
   position: relative;
-  z-index: 40;
+  z-index: var(--z-header);
   flex: none;
   height: var(--header-h);
   display: grid;
@@ -124,8 +140,8 @@
   align-items: center;
   gap: var(--space-4);
   padding: 0 var(--space-5);
-  background: var(--paper);
-  border-bottom: 1px solid var(--rule);
+  background: var(--surface-0);
+  border-bottom: 0;
 }
 
 .sh-left {
@@ -196,16 +212,17 @@
   gap: var(--space-2);
   flex: none;
   height: var(--control-h);
-  padding: 0 var(--space-3);
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-md);
-  background: var(--sheet);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-1);
+  box-shadow: var(--e1);
   color: var(--ink);
   font-size: var(--text-md);
   font-weight: 500;
 }
 .sh-list-btn:hover {
-  background: var(--hover);
+  background: var(--surface-2);
 }
 
 .sh-search {
@@ -215,20 +232,28 @@
   gap: var(--space-2);
   width: 100%;
   max-width: 520px;
-  height: var(--control-h);
-  padding: 0 var(--space-3);
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-md);
-  background: var(--sheet);
+  height: var(--touch);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
   color: var(--ink-3);
   font-family: var(--font-ui);
   font-size: var(--text-md);
   text-align: left;
   cursor: text;
-  transition: border-color var(--dur-1) var(--ease);
+  transition: background-color var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease),
+    transform var(--dur-1) var(--spring);
 }
 .sh-search:hover {
-  border-color: var(--ink-4);
+  background: color-mix(in srgb, var(--surface-sunken) 82%, var(--ink) 6%);
+  color: var(--ink-2);
+}
+.sh-search:active {
+  transform: scale(var(--press-scale));
+}
+html.dark .sh-search {
+  box-shadow: inset 0 0 0 1px var(--hairline);
 }
 .sh-search svg {
   flex: none;
@@ -263,6 +288,20 @@
   display: none;
 }
 
+/* Hôm nay / Ôn tập / Sổ tay: soft pills (labelled) that collapse to round icon buttons (learn.css). */
+.sh-header .sh-icon-btn.rv-entry {
+  min-width: var(--touch);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+}
+@media (max-width: 1199px) {
+  .sh-header .sh-icon-btn.rv-entry { padding: 0; }
+}
+@media (max-width: 767px) {
+  .sh-header .sh-icon-btn.rv-entry.sh-today { padding: 0 var(--space-3); }
+}
+
 /* ---- Overflow menu ---- */
 .sh-menu {
   position: relative;
@@ -271,15 +310,22 @@
   position: absolute;
   top: calc(100% + var(--space-2));
   right: 0;
-  z-index: 50;
+  z-index: var(--z-popover);
   width: 288px;
   max-height: calc(100dvh - var(--header-h) - var(--space-4));
   overflow-y: auto;
   padding: 0;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-lg);
-  background: var(--sheet);
-  box-shadow: var(--shadow-float);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  box-shadow: var(--e3);
+}
+.sh-popover:not([hidden]) {
+  animation: sh-pop var(--dur-2) var(--ease-out);
+  transform-origin: top right;
+}
+@keyframes sh-pop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
 }
 .sh-popover[hidden] {
   display: none;
@@ -294,7 +340,7 @@
   gap: var(--space-2);                     /* label · control · hint */
 }
 .sh-menu-section + .sh-menu-section {
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--hairline);
 }
 .sh-menu-label {
   padding: 0 var(--space-2);
@@ -311,9 +357,9 @@
   gap: var(--space-3);
   width: 100%;
   min-height: var(--control-h);
-  padding: 0 var(--space-2);
+  padding: 0 var(--space-3);
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--ink);
   font-family: var(--font-ui);
@@ -347,43 +393,57 @@
   transform: rotate(180deg);
 }
 
-/* Segmented control (display mode) */
+/* Segmented control (display mode): pill track + a sliding thumb (CSS only, driven by which button is .active). */
 .sh-segmented {
+  --seg-n: 3;
+  --seg-i: 0;
+  --seg-pad: 3px;
   display: flex;
-  height: var(--control-h);
+  height: calc(var(--control-h) + var(--seg-pad) * 2);
   margin: 0 var(--space-2);
+  padding: var(--seg-pad);
   position: relative;
-  border-radius: var(--radius-md);
-  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
 }
-.sh-segmented::after {                     /* border drawn on top so the buttons keep the full 36 / 44 touch height */
+.sh-segmented:has(button:nth-child(2).active) { --seg-i: 1; }
+.sh-segmented:has(button:nth-child(3).active) { --seg-i: 2; }
+.sh-segmented:has(button:nth-child(4).active) { --seg-i: 3; }
+.sh-segmented:not(:has(button:nth-child(3))) { --seg-n: 2; }
+.sh-segmented:has(button:nth-child(4)) { --seg-n: 4; }
+.sh-segmented::before {                    /* the thumb */
   content: '';
   position: absolute;
-  inset: 0;
-  border: 1px solid var(--rule-strong);
-  border-radius: inherit;
+  top: var(--seg-pad);
+  bottom: var(--seg-pad);
+  left: var(--seg-pad);
+  width: calc((100% - var(--seg-pad) * 2) / var(--seg-n));
+  border-radius: var(--radius-pill);
+  background: var(--surface-1);
+  box-shadow: var(--e1);
+  transform: translateX(calc(var(--seg-i) * 100%));
+  transition: transform var(--dur-3) var(--spring);
   pointer-events: none;
 }
 .sh-segmented button {
+  position: relative;
   flex: 1;
   border: 0;
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--ink-2);
   font-family: var(--font-ui);
   font-size: var(--text-sm);
   font-weight: 500;
   cursor: pointer;
-  transition: background-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
-}
-.sh-segmented button + button {
-  border-left: 1px solid var(--rule-strong);
+  transition: color var(--dur-1) var(--ease);
 }
 .sh-segmented button:hover:not(.active) {
-  background: var(--hover);
+  color: var(--ink);
 }
 .sh-segmented button.active {
-  background: var(--ink);
-  color: var(--sheet);
+  color: var(--ink);
+  font-weight: 600;
 }
 .sh-segmented button:focus-visible,
 .sh-menu-item:focus-visible {
@@ -444,7 +504,7 @@
   gap: var(--space-2);
   margin-top: var(--space-1);
   padding: var(--space-2) var(--space-2) var(--space-1);
-  border-top: 1px solid var(--rule);       /* flat group under its item: no box inside the popover */
+  border-top: 1px solid var(--hairline);   /* flat group under its item: no box inside the popover */
 }
 .pip-settings-head {
   display: flex;
@@ -461,7 +521,7 @@
   height: var(--control-h);
   margin-right: calc(-1 * var(--space-2));
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-round);
   background: transparent;
   color: var(--ink-3);
   cursor: pointer;
@@ -485,9 +545,9 @@
 .pip-chip {
   height: var(--control-h-sm);             /* 30 desktop · 36 coarse (same as .pm-chip) */
   padding: 0 var(--space-3);
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-md);
-  background: var(--sheet);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
   color: var(--ink);
   font: 500 var(--text-sm) var(--font-ui);
   cursor: pointer;
@@ -499,9 +559,9 @@
   .pip-chip { height: var(--touch); min-width: var(--touch); }
 }
 .pip-chip.active {
-  border-color: var(--seal);
   background: var(--seal-soft);
   color: var(--seal);
+  box-shadow: inset 0 0 0 1.5px var(--seal);
 }
 
 /* ==========================================================================
@@ -528,7 +588,7 @@
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  background: var(--paper-2);
+  background: var(--surface-0);
 }
 .rail-inner {
   display: flex;
@@ -536,7 +596,11 @@
   width: var(--rail-w);
   height: 100%;
   min-height: 0;
-  border-right: 1px solid var(--rule);
+  margin: 0 0 var(--space-3) var(--space-3);
+  width: calc(var(--rail-w) - var(--space-3));
+  border-radius: var(--radius-lg);
+  background: var(--surface-sunken);
+  overflow: hidden;
 }
 .rail-head {
   flex: none;
@@ -545,7 +609,6 @@
   justify-content: space-between;
   height: calc(var(--control-h) + var(--space-2));
   padding: 0 var(--space-3);
-  border-bottom: 1px solid var(--rule);
 }
 .rail-body {
   flex: 1;
@@ -567,7 +630,7 @@
 .scrim {
   position: fixed;
   inset: 0;
-  z-index: 60;
+  z-index: var(--z-scrim);
   background: var(--scrim);
   opacity: 0;
   visibility: hidden;
@@ -585,9 +648,11 @@
   top: 0;
   bottom: 0;
   left: 0;
-  z-index: 61;
+  z-index: var(--z-drawer);
   width: min(360px, 90vw);
-  box-shadow: var(--shadow-float);
+  background: var(--surface-0);
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  box-shadow: var(--e3);
   transform: translateX(-104%);
   visibility: hidden;
   transition: transform var(--dur-3) var(--ease), visibility 0s linear var(--dur-3);
@@ -599,7 +664,9 @@
 }
 .rail[data-mode='drawer'] .rail-inner {
   width: 100%;
-  border-right: 1px solid var(--rule);
+  margin: 0;
+  border-radius: inherit;
+  background: var(--surface-1);
 }
 
 /* ---- Bottom sheet (< 768) ---- */
@@ -608,12 +675,12 @@
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 61;
+  z-index: var(--z-drawer);
   height: 90vh;
   height: 90dvh;
-  border-top: 1px solid var(--rule);
-  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-  box-shadow: var(--shadow-float);
+  background: var(--surface-1);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  box-shadow: var(--e3);
   transform: translateY(104%);
   visibility: hidden;
   transition: transform var(--dur-3) var(--ease), visibility 0s linear var(--dur-3);
@@ -628,7 +695,9 @@
 }
 .rail[data-mode='sheet'] .rail-inner {
   width: 100%;
-  border-right: 0;
+  margin: 0;
+  border-radius: 0;
+  background: transparent;
   padding-bottom: env(safe-area-inset-bottom);
 }
 .rail[data-mode='sheet'] .rail-grab {
@@ -641,9 +710,10 @@
 }
 .rail[data-mode='sheet'] .rail-grab span {
   width: 40px;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--rule-strong);
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--ink-4);
+  opacity: 0.5;
 }
 .rail[data-mode='sheet'] .rail-head {
   height: calc(var(--touch) + var(--space-1));
@@ -657,7 +727,7 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  background: var(--paper);
+  background: var(--surface-0);
 }
 .main-scroll {
   flex: 1;
@@ -679,9 +749,10 @@
   max-width: var(--content-max);
   margin: 0 auto;
   padding: var(--space-6);
-  background: var(--sheet);
-  border: 1px solid var(--rule);
-  box-shadow: var(--shadow-sheet);
+  background: var(--surface-1);
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--e1);
 }
 .sheet > * {
   min-width: 0;
@@ -694,8 +765,8 @@
   flex: none;
   height: var(--nav-h);
   padding: 0 var(--space-5);
-  background: var(--paper);
-  border-top: 1px solid var(--rule);
+  background: var(--surface-0);
+  border-top: 0;
   /* Reserve the same scrollbar gutter as .main-scroll above, so the nav stays centred on the sheet. */
   overflow: hidden;
   scrollbar-gutter: stable;
@@ -746,9 +817,9 @@
   justify-content: center;
   gap: var(--space-2);
   height: var(--control-h);
-  padding: 0 var(--space-4);
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--ink-2);
   font-size: var(--text-md);
@@ -763,19 +834,24 @@
   background: var(--press);
 }
 .sn-btn:disabled {
+  opacity: 0.6;
   color: var(--ink-3);
   cursor: default;
 }
 .sn-btn.sn-random {
-  border-color: var(--rule-strong);
+  background: var(--surface-1);
+  box-shadow: var(--e1);
+}
+.sn-btn.sn-random:hover:not(:disabled) {
+  background: var(--surface-2);
 }
 /* "Tiếp" (in learning order) is the main path; "Ngẫu nhiên" is the secondary one. */
 .sn-btn.sn-next {
   min-width: 132px;
-  border-color: var(--seal);
   background: var(--seal);
   color: var(--seal-ink);
   font-weight: 600;
+  box-shadow: var(--e-seal);
 }
 .sn-btn.sn-next:hover:not(:disabled) {
   background: var(--seal);
@@ -830,11 +906,10 @@
   position: relative;
   width: var(--box);
   aspect-ratio: 1;
-  border: 1px solid var(--rule-strong);
-  background:
-    linear-gradient(to right, transparent calc(50% - 0.5px), var(--grid) calc(50% - 0.5px), var(--grid) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
-    linear-gradient(to bottom, transparent calc(50% - 0.5px), var(--grid) calc(50% - 0.5px), var(--grid) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
-    var(--sheet);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-sunken);
+  box-shadow: var(--e1);
   box-sizing: border-box;
   opacity: 0.8;
   animation: sk-pulse 1.6s var(--ease) infinite;
@@ -868,8 +943,8 @@
 .sk-box {
   display: block;
   max-width: 100%;
-  background: var(--rule);
-  border-radius: var(--radius-sm);
+  background: var(--surface-sunken);
+  border-radius: var(--radius-pill);
   animation: sk-pulse 1.6s var(--ease) infinite;
 }
 .sk-section {
@@ -883,7 +958,7 @@
   gap: var(--space-3);
 }
 .sk-head .sk-label { width: 96px; height: 11px; }
-.sk-rule { flex: 1; height: 1px; background: var(--rule); }
+.sk-rule { flex: 1; height: 2px; border-radius: var(--radius-pill); background: var(--surface-sunken); }
 .sk-row {
   display: flex;
   gap: var(--space-4);
@@ -891,19 +966,20 @@
 .sk-box {
   width: 80px;
   height: 80px;
-  border-radius: 0;
+  border-radius: var(--radius-md);
 }
 
 .rail-skeleton {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   align-content: start;
-  gap: 1px;
+  gap: var(--space-2);
   padding: var(--space-3) var(--space-3);
 }
 .rail-skeleton span {
   aspect-ratio: 1;
-  background: var(--rule);
+  border-radius: var(--radius-md);
+  background: var(--surface-sunken);
   opacity: 0.6;
   animation: sk-pulse 1.6s var(--ease) infinite;
 }
@@ -1031,8 +1107,9 @@
     max-width: none;
     padding: var(--space-4);
     gap: var(--space-5);
-    background: var(--paper);
+    background: var(--surface-0);
     border: 0;
+    border-radius: 0;
     box-shadow: none;
   }
 
@@ -1130,7 +1207,7 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--seal-line);
+  border: 0;
   background: var(--seal-soft);
   color: var(--ink-2);
   font-size: var(--text-sm);
@@ -1143,9 +1220,10 @@
   font-family: var(--font-ui);
   font-size: var(--text-sm);
   cursor: pointer;
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-md);
-  background: var(--sheet);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-1);
+  box-shadow: var(--e1);
   color: var(--ink);
   font-weight: 600;
 }
@@ -1229,3 +1307,21 @@
 
 /* Keyboard hint only for devices with a fine pointer (touch users have no "G" key). */
 @media not (pointer: fine) { .fm-kbd-hint { display: none; } }
+
+/* Focus rings for the restyled pills / round buttons (keeps seal colour; offset so the ring never clips). */
+.sh-icon-btn:focus-visible,
+.sh-list-btn:focus-visible,
+.sh-btn:focus-visible,
+.sn-btn:focus-visible,
+.sh-search:focus-visible {
+  outline: 2px solid var(--seal);
+  outline-offset: 2px;
+}
+html.dark .sheet { box-shadow: var(--e1); }
+@media (pointer: coarse) {
+  .sh-btn, .sh-list-btn { min-height: var(--touch); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-segmented::before { transition-duration: 0.01ms; }
+  .sh-popover:not([hidden]) { animation: none; }
+}

@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, useCallback } from 'react'
 import { ReviewEntry } from './ReviewEntry'
 import { TodayEntry } from '../today/TodayEntry'
 import type { BundleCharacter } from '../core'
-import { BarChart3, BookMarked, Compass, DatabaseBackup, Moon, Sun, Search, MoreHorizontal, Keyboard, ChevronDown, LayoutGrid } from 'lucide-react'
+import { BarChart3, BookMarked,DatabaseBackup, Moon, Sun, Search, MoreHorizontal, Keyboard, ChevronDown, LayoutGrid } from 'lucide-react'
 
 interface NavbarProps {
   displayMode: 'modern' | 'components'
@@ -22,13 +22,14 @@ interface NavbarProps {
   todayActive?: boolean
   onOpenToday?: () => void
   onOpenStats?: () => void
-  onOpenOnboarding?: () => void
   // "Danh sách" button: shown while the character list is not permanently visible (drawer / collapsed rail).
   showListButton?: boolean
   listOpen?: boolean
   onOpenList?: () => void
   // Widget launcher (PipWidget); rendered inside the overflow menu. It stays mounted while the menu is closed.
   widget?: React.ReactNode
+  // Phones: the bottom tab bar carries Hôm nay / Ôn tập / Kho chữ, so the header keeps only logo, search and "…".
+  phoneTabs?: boolean
 }
 
 const SHORTCUTS: { keys: string[]; desc: string }[] = [
@@ -68,11 +69,11 @@ export function Navbar({
   todayActive = false,
   onOpenToday,
   onOpenStats,
-  onOpenOnboarding,
   showListButton = false,
   listOpen = false,
   onOpenList,
   widget,
+  phoneTabs = false,
 }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [showShortcuts, setShowShortcuts] = useState(false)
@@ -184,11 +185,11 @@ export function Navbar({
           <Search size={18} aria-hidden="true" />
         </button>
 
-        {onOpenToday && characters && <TodayEntry characters={characters} active={todayActive} onOpen={onOpenToday} />}
+        {!phoneTabs && onOpenToday && characters && <TodayEntry characters={characters} active={todayActive} onOpen={onOpenToday} />}
 
-        {onOpenReview && <ReviewEntry onOpen={onOpenReview} />}
+        {!phoneTabs && onOpenReview && <ReviewEntry onOpen={onOpenReview} />}
 
-        <button
+        {!phoneTabs && <button
           type="button"
           className="sh-icon-btn rv-entry"
           onClick={onOpenFavorites}
@@ -199,7 +200,7 @@ export function Navbar({
           <BookMarked size={18} aria-hidden="true" />
           <span className="rv-entry-label" aria-hidden="true">Sổ tay</span>
           {favoritesCount > 0 && <span className="rv-entry-count" aria-hidden="true">{favoritesCount > 99 ? '99+' : favoritesCount}</span>}
-        </button>
+        </button>}
 
         <div className="sh-menu" ref={menuRef} onKeyDown={onMenuKeyDown}>
           <button
@@ -273,6 +274,15 @@ export function Navbar({
               </div>
             )}
 
+            {phoneTabs && (
+              <div className="sh-menu-section">
+                <button type="button" className="sh-menu-item" data-menu-close onClick={onOpenFavorites}>
+                  <BookMarked size={16} aria-hidden="true" />
+                  <span>Sổ tay chữ đã lưu{favoritesCount > 0 ? ` (${favoritesCount})` : ''}</span>
+                </button>
+              </div>
+            )}
+
             <div className="sh-menu-section">
               <button type="button" className="sh-menu-item" data-menu-close onClick={onOpenPinyinChart}>
                 <span className="sh-glyph" lang="zh" aria-hidden="true">拼</span>
@@ -284,20 +294,12 @@ export function Navbar({
               </button>
             </div>
 
-            {(onOpenStats || onOpenOnboarding) && (
+            {onOpenStats && (
               <div className="sh-menu-section">
-                {onOpenStats && (
-                  <button type="button" className="sh-menu-item" data-menu-close data-testid="menu-stats" onClick={onOpenStats}>
-                    <BarChart3 size={16} aria-hidden="true" />
-                    <span>Thống kê học tập</span>
-                  </button>
-                )}
-                {onOpenOnboarding && (
-                  <button type="button" className="sh-menu-item" data-menu-close data-testid="menu-onboarding" onClick={onOpenOnboarding}>
-                    <Compass size={16} aria-hidden="true" />
-                    <span>Đặt lại mục tiêu học</span>
-                  </button>
-                )}
+                <button type="button" className="sh-menu-item" data-menu-close data-testid="menu-stats" onClick={onOpenStats}>
+                  <BarChart3 size={16} aria-hidden="true" />
+                  <span>Thống kê học tập</span>
+                </button>
               </div>
             )}
 

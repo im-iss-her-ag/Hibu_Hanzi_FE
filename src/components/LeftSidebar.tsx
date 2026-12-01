@@ -5,6 +5,7 @@ import { searchCharacters, searchRadicals } from '../core'
 import { orderRadicalFamilies } from '../utils/radicalOrder'
 import { isKnown, restoreSnapshot, setKnown, snapshotFor, useLearnSelector } from '../learn/srs'
 import { KnownBulkBar } from './KnownBulkBar'
+import { TonePinyin } from './TonePinyin'
 
 interface LeftSidebarProps {
   characters: BundleCharacter[]
@@ -26,12 +27,15 @@ interface LeftSidebarProps {
   onListChange?: (list: BundleCharacter[] | null) => void
   /** Opens the global search prefilled with the typed text (shown when the filter finds little in this level). */
   onSearchAll?: (query: string) => void
+  /** 'panel' = rail / drawer list; 'page' = the phone's full "Kho chữ" view (big title, chips, roomier cells, page scrolls). */
+  variant?: 'panel' | 'page'
 }
 
 const familyName = (f: RadicalFamily) => f.info.nameVi ?? `Bộ ${f.info.hanViet ?? f.key}`
 
 /** Minimum cell width in px; columns = floor(width / MIN_CELL), so cells land between 68 and ~85px (wide enough for NGUYÊN, PHƯƠNG, THƯỜNG). */
 const MIN_CELL = 68
+const MIN_CELL_PAGE = 84
 const LEVELS = [1, 2, 3, 4, 5, 6] as const
 const LONG_PRESS_MS = 450
 const LONG_PRESS_SLOP = 10
@@ -69,7 +73,9 @@ export function LeftSidebar({
   onGridChange,
   onListChange,
   onSearchAll,
+  variant = 'panel',
 }: LeftSidebarProps) {
+  const page = variant === 'page'
   const [query, setQuery] = useState('')
   const [savedOnly, setSavedOnly] = useState(false)
   const [knownFilter, setKnownFilter] = useState<KnownFilter>('all')
@@ -224,7 +230,8 @@ export function LeftSidebar({
     if (!el) return
     const measure = () => {
       const w = el.clientWidth
-      const c = Math.max(2, Math.floor(w / MIN_CELL))
+      if (w === 0) return // hidden (phone library view while another view is showing): keep the last grid
+      const c = Math.max(2, Math.floor(w / (page ? MIN_CELL_PAGE : MIN_CELL)))
       const cell = w / c
       const rows = Math.max(1, Math.floor(el.clientHeight / cell))
       setCols((prev) => (prev === c ? prev : c))
@@ -235,7 +242,7 @@ export function LeftSidebar({
     const ro = new ResizeObserver(measure)
     ro.observe(el)
     return () => ro.disconnect()
-  }, [onGridChange])
+  }, [onGridChange, page])
 
   // Keep the selected cell visible inside the list's own scroller (never scrolls the page).
   const lastListRef = useRef<unknown>(null)
@@ -296,9 +303,10 @@ export function LeftSidebar({
   }
 
   return (
-    <div className={`lib${selectMode && !query ? ' lib-selecting' : ''}${selectMode && knownFilter === 'all' ? ' lib-sel-all' : ''}`}>
+    <div className={`lib${page ? ' lib-pagev' : ''}${selectMode && !query ? ' lib-selecting' : ''}${selectMode && knownFilter === 'all' ? ' lib-sel-all' : ''}`}>
       <div className="lib-head">
-        <div className="lib-levels">
+        {page && <h1 className="lib-title">Kho chữ</h1>}
+        {!page && <div className="lib-levels">
           <span className="label">HSK</span>
           <div className="lib-seg" role="group" aria-label="Cấp độ HSK 3.0">
             {LEVELS.map((lvl) => (
@@ -324,7 +332,7 @@ export function LeftSidebar({
               Bộ thủ
             </button>
           </div>
-        </div>
+        </div>}
 
         <div className="lib-filter">
           <Search size={16} className="lib-filter-icon" aria-hidden />
@@ -345,6 +353,36 @@ export function LeftSidebar({
           )}
         </div>
 
+        {page && (
+          <div className="lib-chips" role="group" aria-label="Cấp độ HSK 3.0 và bộ lọc">
+            {LEVELS.map((lvl) => (
+              <button
+                key={lvl}
+                type="button"
+                className={`lib-pill ${selectedLevel === lvl ? 'active' : ''}`}
+                onClick={() => onLevelChange(lvl)}
+                aria-label={`HSK 3.0 cấp ${lvl}`}
+                aria-pressed={selectedLevel === lvl}
+              >
+                HSK {lvl}
+              </button>
+            ))}
+            <button
+              type="button"
+              className={`lib-pill ${selectedLevel === 'radicals' ? 'active' : ''}`}
+              onClick={() => onLevelChange('radicals')}
+              aria-pressed={selectedLevel === 'radicals'}
+            >
+              Bộ thủ
+            </button>
+            {!listingRadicals && (
+              <button type="button" className={`lib-pill lib-pill-saved ${savedOnly ? 'active' : ''}`} onClick={() => setSavedOnly((v) => !v)} aria-pressed={savedOnly}>
+                <Star size={14} fill={savedOnly ? 'currentColor' : 'none'} aria-hidden /> Đã lưu
+              </button>
+            )}
+          </div>
+        )}
+
         <div className="lib-bar">
           <span className="lib-count" aria-live="polite">{countLabel}</span>
           {typeof selectedLevel === 'number' && levelHanzi.length > 0 && (
@@ -352,7 +390,7 @@ export function LeftSidebar({
           )}
           {!listingRadicals && (
             <div className="lib-tools">
-              <button
+              {!page && <button
                 type="button"
                 className={`lib-tool ${savedOnly ? 'on' : ''}`}
                 onClick={() => setSavedOnly((v) => !v)}
@@ -361,7 +399,7 @@ export function LeftSidebar({
               >
                 <Star size={14} fill={savedOnly ? 'currentColor' : 'none'} />
                 <span>Sổ tay</span>
-              </button>
+              </button>}
               <button
                 type="button"
                 className={`lib-tool lib-tool-select ${selectMode ? 'on' : ''}`}
@@ -605,6 +643,7 @@ export function LeftSidebar({
                   {favSet.has(item.hanzi) && <span className="lib-saved" aria-label="Đã lưu" />}
                   {isKnown(item.hanzi, learn) && <span className="kn-mark" role="img" aria-label="Đã thuộc" />}
                   <span className="lib-glyph" lang="zh">{item.hanzi}</span>
+                  {page && primary?.pinyin && <TonePinyin pinyin={primary.pinyin} className="lib-py" />}
                   <span className="lib-hv">{primary?.hanViet ?? '—'}</span>
                   {sortOrder.startsWith('stroke') && item.strokeCount ? <span className="lib-badge">{item.strokeCount}</span> : null}
                 </button>

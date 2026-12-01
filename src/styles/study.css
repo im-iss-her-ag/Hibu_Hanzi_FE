@@ -28,6 +28,7 @@
   align-items: center;
   gap: var(--space-2) var(--space-3);
   margin-bottom: var(--space-4);
+  position: relative; z-index: 2; /* the 44px touch hit areas of the action pills stay above the glyph box below */
 }
 .st-meta-line {
   grid-column: 1;
@@ -45,7 +46,7 @@
 .st-dot { color: var(--ink-3); }
 .st-zh { font-family: var(--font-han); font-size: var(--text-md); color: var(--ink-2); }
 .st-trail { grid-column: 2; justify-self: end; display: flex; align-items: center; gap: var(--space-1); }
-.st-actions { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--space-1); }
+.st-actions { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--space-2); }
 .st-actions .la-btn { flex: 1 1 0; min-width: 0; }
 @container st (min-width: 560px) and (max-width: 799px) {
   .st-actions { margin-left: calc(var(--space-2) * -1); }
@@ -71,18 +72,28 @@
 }
 .st-icon-btn:hover { background: var(--hover); color: var(--ink); }
 .st-icon-btn:active, .st-chip:active, .st-sq:active, .st-tiny:active, .st-ctl:active { background: var(--press); }
-.st-star.saved { color: var(--seal); }
+.st-star.saved { color: var(--seal); background: var(--seal-soft); }
+/* Action row: quiet pills on a sunken wash, no outlines. */
+.st-actions .la-btn {
+  height: var(--h-sm); border-radius: var(--radius-pill);
+  background: var(--surface-sunken); color: var(--ink-2);
+}
+.st-actions .la-btn:hover { background: var(--hover); color: var(--ink); }
+.st-actions .la-btn:active { transform: scale(var(--press-scale)); }
+.st-actions .la-btn.on { background: var(--seal-soft); }
+.st-actions .la-btn.kn-toggle.on { background: var(--tone-2-soft); }
+.st-actions .la-btn.rv-add.on { background: var(--tone-1-soft); }
 
 /* History trail: back arrow + chips are one small bordered group. */
 .st-chip, .st-trail .st-icon-btn {
   position: relative;
   display: inline-grid; place-items: center;
   width: var(--h-sm); height: var(--h-sm); padding: 0;
-  border: 1px solid var(--rule); background: transparent; color: var(--ink-2);
-  border-radius: var(--radius-md);
+  border: 0; background: var(--surface-sunken); color: var(--ink-2);
+  border-radius: var(--radius-pill);
 }
 .st-chip { font-family: var(--font-han); font-size: var(--text-lg); line-height: 1; }
-.st-chip:hover, .st-trail .st-icon-btn:hover { background: var(--hover); border-color: var(--rule-strong); color: var(--ink); }
+.st-chip:hover, .st-trail .st-icon-btn:hover { background: var(--hover); color: var(--ink); }
 .st-icon-btn:focus-visible, .st-chip:focus-visible, .st-sq:focus-visible, .st-tiny:focus-visible,
 .st-ctl:focus-visible, .st-segmented button:focus-visible, .st-glyph:focus-visible {
   outline: 2px solid var(--seal); outline-offset: 2px;
@@ -90,36 +101,42 @@
 
 /* ---------- Hero spread ---------- */
 .st-hero {
-  --box: min(72cqw, 300px, 46vh);
+  --box: min(88cqw, 340px, 44vh);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
-  gap: var(--space-5);
+  gap: var(--space-4);
   text-align: center;
 }
 
 /* Stage: tianzige + switch + controls, all exactly --box wide */
 .st-stage { position: relative; width: var(--box); display: flex; flex-direction: column; gap: var(--space-2); }
 
+/* Book-page hero: no frame. Hairline guides on bare paper, a soft seal-red glow behind the glyph (visible in dark). */
 .st-tianzige {
   position: relative;
   width: var(--box);
   aspect-ratio: 1;
-  background: var(--sheet);
-  border: 1px solid var(--rule-strong);
-  border-radius: 0;
-  overflow: hidden;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-0);
   box-sizing: border-box;
+  isolation: isolate;
+}
+.st-tianzige::before {
+  content: ''; position: absolute; inset: -18%; z-index: -1; pointer-events: none;
+  background: var(--glow-seal);
 }
 .st-tianzige-grid { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.st-tianzige-grid line { stroke: var(--grid); stroke-width: 1; stroke-dasharray: 4 4; opacity: 0.85; }
+.st-tianzige-grid line { stroke: var(--grid); stroke-width: 1; stroke-dasharray: 2 5; opacity: 0.5; }
+.st-drag { position: absolute; inset: 0; will-change: auto; }
 .st-glyph, .st-writer { position: absolute; inset: 0; }
 .st-glyph[hidden], .st-writer[hidden] { display: none; }
 .st-glyph {
   display: grid; place-items: center;
   font-family: var(--font-han);
   font-weight: 400;
-  font-size: calc(var(--box) * 0.78 * var(--fit, 1));
+  font-size: calc(var(--box) * 0.86 * var(--fit, 1));
   line-height: 1;
   color: var(--ink);
   cursor: pointer;
@@ -131,29 +148,32 @@
 .st-writer svg { display: block; width: 100%; height: 100%; touch-action: none; }
 
 /* Segmented switch: Chữ | Nét | Viết, same width as the box */
+/* Segmented switch: T1 pill track, raised thumb on the active mode. */
 .st-segmented {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  height: var(--h);
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: var(--sheet);
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  box-sizing: border-box;
+  width: min(100%, 280px); align-self: center;
+  height: calc(var(--h) + 8px); padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
 }
 .st-segmented button {
   border: 0; background: transparent; color: var(--ink-2);
+  border-radius: var(--radius-pill);
   font-size: var(--text-md); font-weight: 500;
+  transition: background var(--dur-2) var(--ease), color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease), transform var(--dur-1) var(--spring);
 }
-.st-segmented button + button { border-left: 1px solid var(--rule-strong); }
-.st-segmented button:hover { background: var(--hover); }
-.st-segmented button.active { background: var(--ink); color: var(--sheet); }
+.st-segmented button:hover:not(.active):not(:disabled) { color: var(--ink); }
+.st-segmented button:active:not(:disabled) { transform: scale(var(--press-scale)); }
+.st-segmented button.active { background: var(--surface-1); color: var(--ink); font-weight: 700; box-shadow: var(--e1); }
 
 /* Controls row: fixed height so modes never shift layout */
 .st-controls {
   /* Overlays the bottom strip of the tianzige (the bar lives outside it so touch layouts can pull it below). */
-  position: absolute; left: 1px; right: 1px; top: calc(var(--box) - var(--space-6) - 1px); z-index: 1;
+  position: absolute; left: var(--space-2); right: var(--space-2); top: calc(var(--box) - var(--space-6) - var(--space-2)); z-index: 1;
   display: flex; align-items: center; gap: var(--space-1); padding: 0 var(--space-1);
   height: var(--space-6);
-  background: var(--sheet); border-top: 1px solid var(--rule);
+  background: var(--surface-glass, var(--sheet)); border-top: 0; border-radius: var(--radius-pill);
   visibility: hidden;
   min-width: 0;
   font-size: var(--text-sm); color: var(--ink-3);
@@ -164,7 +184,7 @@
   display: inline-grid; place-items: center;
   min-width: 28px; height: 28px; padding: 0;
   border: 0; background: transparent; color: var(--ink-2);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
 }
 .st-ctl:hover { background: var(--hover); color: var(--ink); }
 .st-ctl-text { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; font-size: var(--text-sm); font-weight: 600; padding: 0 var(--space-1); }
@@ -189,7 +209,7 @@
 
 .st-pinyin-row { display: flex; align-items: center; justify-content: center; gap: var(--space-3); flex-wrap: wrap; }
 .st-pinyin {
-  font-size: 26px; font-weight: 500; line-height: 1.15; letter-spacing: 0.01em;
+  font-size: 32px; font-weight: 500; line-height: 1.15; letter-spacing: 0.01em;
   overflow-wrap: anywhere;
 }
 .st-audio { display: inline-flex; align-items: center; gap: var(--space-2); }
@@ -197,23 +217,28 @@
   position: relative;
   display: inline-grid; place-items: center;
   width: var(--h); height: var(--h); padding: 0;
-  border: 1px solid var(--rule-strong); background: var(--sheet); color: var(--ink-2);
-  border-radius: var(--radius-md);
+  border: 0; background: var(--surface-sunken); color: var(--ink-2);
+  border-radius: var(--radius-round);
+  transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease), transform var(--dur-1) var(--spring);
 }
 .st-sq:hover { background: var(--hover); color: var(--ink); }
+.st-sq:active:not(:disabled) { transform: scale(var(--press-scale)); }
+/* Speaker: tinted with the syllable's tone (--tc / --tc-soft set inline on .st-audio). */
+.st-sq.st-sq-tone { background: var(--tc-soft, var(--surface-sunken)); color: var(--tc, var(--ink-2)); }
+.st-sq.st-sq-tone:hover { background: var(--tc-soft, var(--hover)); filter: brightness(.96); color: var(--tc, var(--ink)); }
 /* Slow playback: a lone turtle glyph read as a glitch, so it carries a word. */
-.st-sq.st-sq-wide { display: inline-flex; align-items: center; gap: var(--space-1); width: auto; padding: 0 var(--space-3); font-size: var(--text-sm); font-weight: 500; }
+.st-sq.st-sq-wide { display: inline-flex; align-items: center; gap: var(--space-1); width: auto; padding: 0 var(--space-4); font-size: var(--text-sm); font-weight: 500; border-radius: var(--radius-pill); }
 
 .st-hv-block { display: flex; flex-direction: column; align-items: inherit; gap: var(--space-1); }
 .st-hv-block > .label { line-height: 1; }
 /* Value + the Đồng âm trigger share one line, so the trigger is a companion of the word, not a stray box. */
 .st-hv-line { display: flex; align-items: center; justify-content: inherit; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
-.st-hv-line .hp-trigger { height: var(--h-sm); }
+.st-hv-line .hp-trigger { height: var(--h-sm); background: var(--seal-soft); color: var(--seal); border: 0; border-radius: var(--radius-pill); font-weight: 600; }
 /* The signature line: Hán Việt is what this app has that others don't, so it outranks pinyin. */
 .st-hv {
   min-width: 0;
   font-family: var(--font-display); font-weight: 700;
-  font-size: clamp(40px, 13cqw, 56px);
+  font-size: clamp(48px, 16cqw, 68px);
   line-height: 1.12; letter-spacing: 0.04em; color: var(--seal);
   padding-top: var(--space-1); /* room for stacked marks on capitals (Ễ, Ẫ) */
   overflow-wrap: anywhere;
@@ -249,7 +274,7 @@
    The info column is top-aligned with the tianzige's top edge (deterministic for every character). */
 @container st (min-width: 720px) {
   .st-hero {
-    --box: clamp(220px, min(40cqw, 46vh), 360px);
+    --box: clamp(220px, min(44cqw, 50vh), 420px);
     grid-template-columns: var(--box) minmax(0, 1fr);
     justify-items: stretch;
     align-items: start;
@@ -258,8 +283,8 @@
   }
   .st-info { max-width: none; align-items: flex-start; align-self: start; }
   .st-pinyin-row { justify-content: flex-start; }
-  .st-pinyin { font-size: 28px; }
-  .st-hv { font-size: clamp(48px, 7cqw, 64px); }
+  .st-pinyin { font-size: 34px; }
+  .st-hv { font-size: clamp(56px, 8cqw, 80px); }
   .st-hv-block { align-items: flex-start; }
   .st-o-mean { flex: 0 1 auto; }
   .st-meaning { min-height: 0; text-wrap: pretty; }
@@ -281,11 +306,12 @@
     position: static; height: auto; padding: var(--space-1) 0 0;
     flex-wrap: wrap; justify-content: center; gap: 0; /* 5 x 44 = 220 = the smallest landscape box */
     background: transparent; border-top: 0;
-    display: none;
+    /* Always reserves its space (status row 20 + 44 buttons + top pad) so switching Chữ / Nét / Viết never moves what is below. */
+    display: flex; align-content: flex-start; min-height: calc(var(--space-1) + 24px + 44px);
+    pointer-events: none;
   }
-  /* Row is always present (hint / status in display mode) so Chữ|Nét|Viết never shifts the layout below. */
-  .st-controls, .st-controls.on { display: flex; visibility: visible; align-content: flex-start; min-height: 68px; }
-  .st-segmented { height: 46px; } /* 44 inside the 1px borders */
+  .st-controls.on { visibility: visible; pointer-events: auto; }
+  .st-segmented { height: 52px; } /* 44 buttons inside 4px padding */
   .st-ctl { min-width: 44px; height: 44px; }
   .st-ctl-text { padding: 0 var(--space-2); }
   .st-controls .st-stroke-status {
@@ -295,8 +321,13 @@
   }
 }
 
+@media (max-width: 767px) {
+  /* Clear the floating prev/next row + tab bar at the end of the scroll so the last line is never clipped under it. */
+  .st { padding-bottom: var(--space-5); }
+}
 @media (prefers-reduced-motion: reduce) {
   .st-glyph, .st-info { animation: none; }
+  .st-drag { transition: none !important; }
 }
 
 /* ---------- Word context banner ---------- */

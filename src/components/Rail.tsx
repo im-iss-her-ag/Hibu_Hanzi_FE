@@ -77,7 +77,7 @@ export function Rail({ mode, open, collapsed, onClose, onCollapse, children, hea
             </div>
           )}
           <div className="rail-head">
-            <span className="label" id={titleId}>Danh sách chữ</span>
+            <span className="label" id={titleId}>Kho chữ</span>
             {headExtra}
             {overlay ? (
               <button type="button" className="sh-icon-btn rail-close" onClick={onClose} aria-label="Đóng danh sách (Esc)" title="Đóng (Esc)">

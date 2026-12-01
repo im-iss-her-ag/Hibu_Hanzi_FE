@@ -1,7 +1,8 @@
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { ChevronDown, Volume2 } from 'lucide-react'
 import type { BundleCharacter, CharacterDetail, PartInfo, RadicalFamily, Word } from '../core'
 import { charactersWithRadical, findFamily, partPinyin } from '../core'
+import { parseChietTuRoles, type ComponentRole } from '../lib/chietTuRoles'
 import { speakChinese } from '../utils/speech'
 import { pinyinSyllables } from '../utils/tone'
 
@@ -47,12 +48,21 @@ function Prose({ text }: { text: string }) {
   )
 }
 
-function TileText({ hanViet, pinyin, meaning }: { hanViet: string | null; pinyin: string | null; meaning: string | null }) {
+// Labels under a component glyph: Hán Việt (serif), pinyin, meaning, role chip. Absent data renders nothing.
+const ROLE_LABEL: Record<ComponentRole, string> = { semantic: 'gợi nghĩa', phonetic: 'gợi âm' }
+
+function CompLabels({ hanViet, pinyin, meaning, radical, role }: { hanViet: string | null; pinyin: string | null; meaning: string | null; radical?: boolean; role?: ComponentRole | null }) {
   return (
-    <span className="anat-tile-text">
-      <span className="anat-hv">{hanViet ?? '—'}</span>
-      {pinyin ? <Py text={pinyin} /> : <span className="anat-py" />}
-      <span className="anat-mean" title={meaning ?? undefined}>{meaning ?? ''}</span>
+    <span className="anat-c-text">
+      {hanViet && <span className="anat-c-hv">{hanViet}</span>}
+      {pinyin && <Py text={pinyin} />}
+      {meaning && <span className="anat-c-mean">{meaning}</span>}
+      {(radical || role) && (
+        <span className="anat-c-roles">
+          {radical && <span className="anat-c-role is-radical">Bộ thủ</span>}
+          {role && <span className={`anat-c-role is-${role}`}>{ROLE_LABEL[role]}</span>}
+        </span>
+      )}
     </span>
   )
 }
@@ -140,16 +150,17 @@ export function RightBreakdown({
   const pinyinOf = (p: PartInfo) => p.pinyin ?? partPinyin(p.part, characters)
   const primary = character.readings.find((r) => r.isPrimary) ?? character.readings[0]
   const decomposed = parts.length > 0
+  // chietTuType says what the chietTu text is: a real origin, or a folk memory aid.
+  const chietTuIsMnemonic = character.chietTuType === 'mnemonic'
   // An undecomposed character still shows which radical it is filed under.
   const shownParts = decomposed ? parts : radical && radical.part !== character.hanzi ? [radical] : []
   const many = parts.length >= 4
+  const roles = chietTuIsMnemonic ? new Map<string, ComponentRole>() : parseChietTuRoles(character.chietTu, shownParts.map((p) => p.part))
   const browsable = shownParts
     .filter((p) => p.kind === 'radical')
     .map((p) => findFamily(families, p.part))
     .filter((f, i, all): f is RadicalFamily => f !== null && f.count > 1 && all.findIndex((g) => g?.key === f.key) === i)
 
-  // chietTuType says what the chietTu text is: a real origin, or a folk memory aid.
-  const chietTuIsMnemonic = character.chietTuType === 'mnemonic'
   const origin = chietTuIsMnemonic ? null : character.chietTu
   const mnemonics = [character.mnemonicVi, chietTuIsMnemonic ? character.chietTu : null].filter(
     (t, i, all): t is string => !!t && all.indexOf(t) === i,
@@ -167,32 +178,28 @@ export function RightBreakdown({
             <h2 id="anat-h-parts" className="label">Chiết tự</h2>
           </div>
           {!decomposed && <p className="anat-note">Chữ độc thể, không tách nhỏ hơn. Thuộc bộ:</p>}
-          <div className={`anat-eq${many ? ' many' : ''}${parts.length >= 5 ? ' dense' : ''}`}>
+          <div className={`anat-eq${many ? ' many' : ''}`} role="group" aria-label={`Các thành phần của ${character.hanzi}`}>
             {shownParts.map((p, i) => (
-              <span key={i} className="anat-step">
+              <span key={i} className="anat-step" style={{ '--i': i } as CSSProperties}>
                 {decomposed && i > 0 && <span className="anat-op" aria-hidden="true">+</span>}
                 <button
                   type="button"
                   className={`anat-item anat-part kind-${p.kind}`}
                   onClick={() => onSelectHanzi(p.part)}
                   title={`Tra "${p.part}"`}
+                  aria-label={`Tra ${p.part}${p.hanViet ? `, ${p.hanViet}` : ''}${p.meaningVi ? `, ${p.meaningVi}` : ''}${p.kind === 'radical' ? ', bộ thủ' : ''}${roles.has(p.part) ? `, ${ROLE_LABEL[roles.get(p.part)!]}` : ''}`}
                 >
-                  <span className="anat-tile">
-                    <span className={`anat-glyph ${glyphFont}`} lang="zh">{p.part}</span>
-                    {p.kind === 'radical' && <span className="anat-tag">Bộ</span>}
-                  </span>
-                  <TileText hanViet={p.hanViet} pinyin={pinyinOf(p)} meaning={p.meaningVi} />
+                  <span className={`anat-glyph ${glyphFont}`} lang="zh" aria-hidden="true">{p.part}</span>
+                  <CompLabels hanViet={p.hanViet} pinyin={pinyinOf(p)} meaning={p.meaningVi} radical={p.kind === 'radical'} role={roles.get(p.part) ?? null} />
                 </button>
               </span>
             ))}
             {decomposed && (
-              <span className="anat-step">
+              <span className="anat-step" style={{ '--i': shownParts.length } as CSSProperties}>
                 <span className="anat-op" aria-hidden="true">=</span>
-                <span className="anat-item anat-result" aria-label={`Kết quả ${character.hanzi}`}>
-                  <span className="anat-tile">
-                    <span className={`anat-glyph ${glyphFont}`} lang="zh">{character.hanzi}</span>
-                  </span>
-                  <TileText hanViet={primary?.hanViet ?? null} pinyin={primary?.pinyin ?? null} meaning={primary?.meaningVi ?? null} />
+                <span className="anat-item anat-result" role="group" aria-label={`Kết quả ${character.hanzi}`}>
+                  <span className={`anat-glyph ${glyphFont}`} lang="zh">{character.hanzi}</span>
+                  <CompLabels hanViet={primary?.hanViet ?? null} pinyin={primary?.pinyin ?? null} meaning={primary?.meaningVi ?? null} />
                 </span>
               </span>
             )}
@@ -239,17 +246,17 @@ export function RightBreakdown({
       {(origin || mnemonics.length > 0) && (
         <div className="anat-cols">
           {origin && (
-            <section className="anat-col" aria-labelledby="anat-h-origin">
+            <section className="anat-col is-origin" aria-labelledby="anat-h-origin">
               <div className="sec-head">
-                <h2 id="anat-h-origin" className="label"><i className="anat-dot" style={{ background: 'var(--etymology)' }} />Nguồn gốc</h2>
+                <h2 id="anat-h-origin" className="label">Nguồn gốc</h2>
               </div>
               <p className="anat-text"><Prose text={origin} /></p>
             </section>
           )}
           {mnemonics.length > 0 && (
-            <section className="anat-col" aria-labelledby="anat-h-mnemonic">
+            <section className="anat-col is-mnemonic" aria-labelledby="anat-h-mnemonic">
               <div className="sec-head">
-                <h2 id="anat-h-mnemonic" className="label"><i className="anat-dot" style={{ background: 'var(--mnemonic)' }} />Mẹo nhớ</h2>
+                <h2 id="anat-h-mnemonic" className="label">Mẹo nhớ</h2>
               </div>
               {mnemonics.map((t, i) => (
                 <p key={i} className="anat-text"><Prose text={t} /></p>

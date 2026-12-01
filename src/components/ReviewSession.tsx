@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { X, Volume2 } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
 import type { BundleCharacter, Word } from '../core'
@@ -6,8 +6,9 @@ import { api } from '../api'
 import { primaryReading } from '../core/lookup'
 import { useModalDialog } from '../utils/useModalA11y'
 import { speakChinese, prefetchChinese } from '../utils/speech'
-import { buildQueue, dayKey, grade, undoGrade, type GradeUndo, getLearnData, isLeech, isWordKey, NEW_PER_DAY, nextDueAt, SESSION_SIZE, useLearnSelector } from '../learn/srs'
+import { buildQueue, dayKey, grade, isKnown, undoGrade, type GradeUndo, getLearnData, isLeech, isWordKey, NEW_PER_DAY, nextDueAt, SESSION_SIZE, useLearnSelector } from '../learn/srs'
 import { TonePinyin } from './TonePinyin'
+import { prefersReducedMotion, useSwipe, type SwipeDir } from '../hooks/useSwipe'
 
 interface ReviewSessionProps {
   characters: BundleCharacter[]
@@ -120,6 +121,8 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
   useEffect(() => { prefetchChinese(reading?.pinyin) }, [reading?.pinyin])
   const card = useLearnSelector((d) => (hanzi ? d.cards[hanzi] : undefined))
   const leech = isLeech(card)
+  // Already marked known: it comes back only as a gentle reminder, not a test.
+  const knownCard = useLearnSelector((d) => (hanzi ? isKnown(hanzi, d) : false))
   // Mnemonic / etymology live in the detail endpoint; fetch only for leeches.
   const leechDetail = useQuery({
     queryKey: ['detail', hanzi],
@@ -220,6 +223,73 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
   const stateRef = useRef({ done, revealed, reveal, answer, undo: !!undo, doUndo })
   stateRef.current = { done, revealed, reveal, answer, undo: !!undo, doUndo }
 
+  // Swipe: right = Nhớ, left = Quên (only once the answer is shown); on the front a swipe or tap flips the card.
+  const [fly, setFly] = useState<'left' | 'right' | null>(null)
+  const swipedAt = useRef(0)
+  const flyTimer = useRef(0)
+  useEffect(() => () => window.clearTimeout(flyTimer.current), [])
+  const onSwipe = (dir: SwipeDir) => {
+swipedAt.current = Date.now()
+    if (done || fly) return
+    if (!revealed) { reveal(); return }
+    if (Date.now() - revealedAt.current < 350) return
+    const side = dir === 'left' ? 'left' : 'right'
+    const at = indexRef.current
+    setFly(side)
+    flyTimer.current = window.setTimeout(() => {
+      setFly(null)
+      if (indexRef.current === at) answer(side === 'right' ? 2 : 1)
+    }, prefersReducedMotion() ? 120 : 200)
+  }
+  const swipe = useSwipe({ axis: 'x', threshold: 80, enabled: !done && !fly, onSwipe })
+  const dragX = revealed && swipe.dragging ? swipe.offset : 0
+  const dragP = Math.min(1, Math.abs(dragX) / 80)
+  const cardStyle: CSSProperties = fly
+    ? ({ '--rv-p': 1, translate: `${fly === 'right' ? 130 : -130}vw 0`, rotate: `${fly === 'right' ? 14 : -14}deg` } as CSSProperties)
+    : ({ '--rv-p': dragP, translate: dragX ? `${dragX}px 0` : undefined, rotate: dragX ? `${Math.max(-12, Math.min(12, dragX / 16))}deg` : undefined } as CSSProperties)
+  const han = (
+    <div className={`rv-han${isWord ? ` rv-han-word${Array.from(hanzi ?? '').length > 3 ? ' rv-han-long' : ''}` : ''}`} lang="zh">
+      {hanzi}
+    </div>
+  )
+  const renderAnswer = (ghost: boolean) => (
+    <div className={`rv-answer${ghost ? ' rv-ghost' : ''}`} aria-live={ghost ? undefined : 'polite'} aria-hidden={ghost || undefined}>
+      {reading?.hanViet && <div className={`rv-hv${isWord ? ' rv-hv-word' : ''}`}>{reading.hanViet.toUpperCase()}</div>}
+      {reading?.pinyin && (
+        <div className="rv-py">
+          <TonePinyin pinyin={reading.pinyin} />
+          <button
+            type="button"
+            className="pm-icon-btn press"
+            aria-label="Nghe phát âm"
+            onClick={() => speakChinese(hanzi!, 1, reading.pinyin)}
+          >
+            <Volume2 size={18} />
+          </button>
+        </div>
+      )}
+      {reading?.meaningVi && <div className="rv-mean">{reading.meaningVi}</div>}
+      {!reading && (
+        <div className="rv-mean">
+          {isWord && wordFallback.isFetching ? 'Đang tải…' : isWord ? 'Chưa có dữ liệu cho từ này.' : 'Chưa có dữ liệu cho chữ này.'}
+        </div>
+      )}
+      {leech && (
+        <div className="rv-leech">
+          <span className="label">{isWord ? 'Từ hay quên' : 'Chữ hay quên'}</span>
+          {leechChar?.mnemonicVi && <p>{leechChar.mnemonicVi}</p>}
+          {leechChar?.chietTu && <p>{leechChar.chietTu}</p>}
+        </div>
+      )}
+      {(isWord ? onOpenWord : onOpenCharacter) && (
+        <button type="button" className="rv-link" onClick={() => (isWord ? onOpenWord!(hanzi!) : onOpenCharacter!(hanzi!))}>
+          Xem chi tiết
+        </button>
+      )}
+    </div>
+  )
+  const side = fly ?? (dragX > 0 ? 'right' : dragX < 0 ? 'left' : null)
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null
@@ -318,7 +388,7 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
                   <p className="rv-lead">Chưa có chữ hay từ nào để ôn</p>
                   <p className="rv-note">
                     Khi học một chữ hay một từ, bấm nút “Ôn tập” (biểu tượng lịch) cạnh đó để thêm vào đây. Ứng dụng sẽ nhắc bạn
-                    ôn lại đúng lúc sắp quên. Chữ đã biết thì bấm “Đã thuộc” để chỉ kiểm tra lại sau 30 ngày.
+                    ôn lại đúng lúc sắp quên. Chữ đã biết thì bấm “Đã thuộc”: thỉnh thoảng bạn sẽ được “Nhắc lại” xen vào lúc ôn, không có bài kiểm tra.
                   </p>
                 </>
               )
@@ -387,60 +457,41 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
         ) : (
           <>
             <div className="pm-body rv-body">
-              <div className={`rv-han${isWord ? ` rv-han-word${Array.from(hanzi!).length > 3 ? ' rv-han-long' : ''}` : ''}`} lang="zh">
-                {hanzi}
-              </div>
-
-              {revealed && (
-                <div className="rv-answer" aria-live="polite">
-                  {reading?.hanViet && <div className={`rv-hv${isWord ? ' rv-hv-word' : ''}`}>{reading.hanViet.toUpperCase()}</div>}
-                  {reading?.pinyin && (
-                    <div className="rv-py">
-                      <TonePinyin pinyin={reading.pinyin} />
-                      <button
-                        type="button"
-                        className="pm-icon-btn"
-                        aria-label="Nghe phát âm"
-                        onClick={() => speakChinese(hanzi!, 1, reading.pinyin)}
-                      >
-                        <Volume2 size={18} />
-                      </button>
-                    </div>
-                  )}
-                  {reading?.meaningVi && <div className="rv-mean">{reading.meaningVi}</div>}
-                  {!reading && (
-                    <div className="rv-mean">
-                      {isWord && wordFallback.isFetching ? 'Đang tải…' : isWord ? 'Chưa có dữ liệu cho từ này.' : 'Chưa có dữ liệu cho chữ này.'}
-                    </div>
-                  )}
-                  {leech && (
-                    <div className="rv-leech">
-                      <span className="label">{isWord ? 'Từ hay quên' : 'Chữ hay quên'}</span>
-                      {leechChar?.mnemonicVi && <p>{leechChar.mnemonicVi}</p>}
-                      {leechChar?.chietTu && <p>{leechChar.chietTu}</p>}
-                    </div>
-                  )}
-                  {(isWord ? onOpenWord : onOpenCharacter) && (
-                    <button type="button" className="rv-link" onClick={() => (isWord ? onOpenWord!(hanzi!) : onOpenCharacter!(hanzi!))}>
-                      Xem chi tiết
-                    </button>
-                  )}
+              <div
+                key={index}
+                {...swipe.bind}
+                className={`rv-card m-enter${revealed ? ' rv-card-back' : ''}${swipe.dragging ? ' is-dragging' : ''}${fly ? ' is-flying' : ''}${side ? ` rv-side-${side}` : ''}`}
+                style={cardStyle}
+                onClick={() => { if (!revealed && Date.now() - swipedAt.current > 300) reveal() }}
+              >
+                <span className="rv-stamp rv-stamp-yes" aria-hidden="true">Nhớ</span>
+                <span className="rv-stamp rv-stamp-no" aria-hidden="true">Quên</span>
+                {knownCard && <span className="rv-remind">Nhắc lại</span>}
+                <div className="rv-flip">
+                  <div className="rv-face rv-front" aria-hidden={revealed || undefined}>
+                    {han}
+                    {renderAnswer(true)}
+                  </div>
+                  <div className="rv-face rv-back" aria-hidden={!revealed || undefined}>
+                    {han}
+                    {revealed && renderAnswer(false)}
+                  </div>
                 </div>
-              )}
+              </div>
             </div>
 
             <div className="pm-foot pm-foot-answers rv-actions">
               {revealed ? (
                 <>
-                  <button type="button" className="pm-btn pm-btn-accent rv-forget" onClick={() => tapAnswer(1)}>
+                  <button type="button" className="pm-btn pm-btn-accent rv-forget press" onClick={() => tapAnswer(1)}>
                     Quên <kbd>1</kbd>
                   </button>
-                  <button type="button" className="pm-btn pm-btn-primary" onClick={() => tapAnswer(2)}>
+                  <button type="button" className="pm-btn pm-btn-primary press" onClick={() => tapAnswer(2)}>
                     Nhớ <kbd>2</kbd>
                   </button>
                 </>
               ) : (
-                <button type="button" className="pm-btn pm-btn-primary" onClick={reveal} autoFocus>
+                <button type="button" className="pm-btn pm-btn-primary press" onClick={reveal} autoFocus>
                   Lật thẻ <kbd>Space</kbd>
                 </button>
               )}

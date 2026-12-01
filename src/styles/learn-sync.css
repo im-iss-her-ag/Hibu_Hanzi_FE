@@ -6,15 +6,15 @@
 @media (pointer: coarse) { .sy-join > label { display: flex; align-items: flex-end; min-height: var(--touch); } }
 .sy-input {
   width: 100%; box-sizing: border-box; height: var(--dlg-btn-h); padding: 0 var(--space-3);
-  border: 1px solid var(--rule-strong); border-radius: var(--radius-md); background: var(--sheet); color: var(--ink);
+  border: 0; border-radius: var(--radius-pill); background: var(--surface-1); box-shadow: var(--e1); color: var(--ink);
   font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: var(--text-md); letter-spacing: 0.04em;
 }
 .sy-input::placeholder { color: var(--ink-4); }
-.sy-input:focus-visible { outline: 2px solid var(--seal); outline-offset: -1px; }
+.sy-input:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
 .sy-coderow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
 .sy-code {
   flex: 1 1 260px; min-width: 0; display: flex; align-items: center; min-height: var(--dlg-btn-h); padding: var(--space-1) var(--space-3);
-  border: 1px dashed var(--rule-strong); border-radius: var(--radius-md); background: var(--sheet); color: var(--ink);
+  border-radius: var(--radius-md); background: var(--surface-1); box-shadow: var(--e1); color: var(--ink);
   font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: var(--text-md); letter-spacing: 0.06em; overflow-wrap: anywhere; user-select: all;
 }
 .sy-code-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
@@ -34,9 +34,9 @@
 /* Backup reminder (non-blocking, bottom-right, above the StudyNav; above the page, below dialogs). Not a dialog:
    only its buttons use the shared .pm-btn metrics (30 desktop / 44 coarse). */
 .sy-nudge {
-  position: fixed; right: var(--space-4); bottom: calc(var(--nav-h) + var(--space-4) + env(safe-area-inset-bottom, 0px)); z-index: 30; /* below the header (40) so the open "Thêm" menu is never covered */ max-width: min(420px, calc(100vw - 2 * var(--space-4)));
+  position: fixed; right: var(--space-4); bottom: calc(var(--nav-h, 0px) + var(--space-4) + env(safe-area-inset-bottom, 0px)); z-index: var(--z-banner); /* below the header so the open "Thêm" menu is never covered; above the tab bar */ max-width: min(420px, calc(100vw - 2 * var(--space-4)));
   display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3);
-  background: var(--sheet); color: var(--ink); border: 1px solid var(--rule-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow-float);
+  background: var(--surface-glass, var(--surface-1)); color: var(--ink); border: 0; border-radius: var(--radius-lg); box-shadow: var(--e3);
 }
 .sy-nudge-text { margin: 0; font-size: var(--text-md); line-height: var(--leading); color: var(--ink-2); }
 .sy-nudge-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
@@ -44,7 +44,7 @@
 @media (min-width: 768px) and (pointer: fine) { .sy-nudge-actions .pm-icon-btn { width: var(--control-h-sm); height: var(--control-h-sm); } }
 .sy-nudge-short { display: none; }
 @media (max-width: 600px) {
-  .sy-nudge { left: var(--space-4); right: var(--space-4); max-width: none; flex-direction: row; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3); }
+  .sy-nudge { left: var(--space-4); right: var(--space-4); max-width: none; flex-direction: row; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4); border-radius: var(--radius-pill); }
   .sy-nudge-text { flex: 1 1 0; min-width: 0; font-size: var(--text-sm, 0.875rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sy-nudge-long { display: none; }
   .sy-nudge-short { display: inline; }
@@ -54,7 +54,7 @@
 }
 
 /* Advanced (destructive-ish) actions: quiet text links, still 44px tall on touch. */
-.sy-adv { display: flex; flex-direction: column; gap: var(--space-1); width: 100%; padding-top: var(--space-3); border-top: 1px solid var(--rule); }
+.sy-adv { display: flex; flex-direction: column; gap: var(--space-1); width: 100%; padding-top: var(--space-2); }
 .sy-adv-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
 .sy-link {
   display: inline-flex; align-items: center; min-height: var(--dlg-btn-h); padding: 0; border: 0; background: none; cursor: pointer;
@@ -63,3 +63,4 @@
 .sy-link:hover:not(:disabled) { color: var(--ink); }
 .sy-link:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; border-radius: var(--radius-sm, 4px); }
 .sy-link:disabled { opacity: 0.5; cursor: default; }
+.has-tabbar .sy-nudge { bottom: calc(var(--tabbar-space) + var(--space-2)); }  /* sit above the floating tab bar */

@@ -4,15 +4,16 @@
 .sv-back { margin-bottom: var(--space-1); }
 
 /* Stat tiles: no card chrome, a rule above each (a KPI row, not four boxes). Figures use the ring's type (.sv-num in today.css). */
-.sv-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-5); }
-.sv-tile { display: flex; flex-direction: column; gap: var(--space-1); padding-top: var(--space-3); border-top: 2px solid var(--ink); }
+.sv-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.sv-num { font-size: var(--text-2xl); }
+.sv-tile { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface-1); box-shadow: var(--e1); }
 .sv-num small { font-family: var(--font-ui); font-size: var(--text-md); font-weight: 500; color: var(--ink-3); }
 .sv-sub { font-size: var(--text-sm); color: var(--ink-3); line-height: 1.4; }
 
 /* Legend + keys */
 .sv-legend { display: flex; gap: var(--space-4); font-size: var(--text-sm); color: var(--ink-2); flex-wrap: wrap; }
 .sv-legend span { display: inline-flex; align-items: center; gap: var(--space-2); }
-.sv-key { display: inline-block; width: 10px; height: 10px; }
+.sv-key { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
 .sv-key-rev { background: var(--seal); }
 .sv-key-new { background: var(--ink-2); }
 .sv-key-learning { background: var(--seal-line); }
@@ -36,7 +37,7 @@
   font-size: var(--text-sm); color: var(--ink-3); line-height: 1.5; pointer-events: none;
 }
 
-.sv-cell { fill: var(--rule); }
+.sv-cell { fill: var(--rule); rx: 3px; }
 .sv-cell.on { fill: var(--seal); }
 .sv-cell.today { stroke: var(--ink-2); stroke-width: 1.5; }
 .sv-cell:hover { stroke: var(--ink-3); stroke-width: 1.5; }
@@ -44,7 +45,7 @@
 
 .sv-tip {
   position: absolute; z-index: 5; transform: translate(-50%, calc(-100% - 6px)); pointer-events: none; white-space: nowrap;
-  padding: var(--space-2) var(--space-3); background: var(--sheet); border: 1px solid var(--rule-strong); border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3); background: var(--surface-2); border-radius: var(--radius-md);
   box-shadow: var(--shadow-float); display: flex; flex-direction: column; font-size: var(--text-sm); line-height: 1.35;
 }
 .sv-tip b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -59,7 +60,7 @@
   transition: transform var(--dur-1) var(--ease);
 }
 .sv-table[open] summary::before { transform: rotate(45deg); }
-.sv-table-scroll { max-height: 220px; overflow-y: auto; margin-top: var(--space-2); border: 1px solid var(--rule); }
+.sv-table-scroll { max-height: 220px; overflow-y: auto; margin-top: var(--space-2); border-radius: var(--radius-md); background: var(--surface-sunken); }
 .sv-table table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 .sv-table th, .sv-table td { padding: var(--space-1) var(--space-3); text-align: right; border-bottom: 1px solid var(--rule); color: var(--ink-2); }
 .sv-table th:first-child, .sv-table thead th { text-align: left; font-weight: 600; color: var(--ink); }
@@ -72,7 +73,7 @@
 .sv-level-name { font-size: var(--text-sm); font-weight: 600; color: var(--ink-2); }
 .sv-level-fig { text-align: right; font-size: var(--text-sm); color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sv-level-fig b { color: var(--ink); font-weight: 600; }
-.sv-meter { display: flex; height: var(--space-3); background: var(--rule); gap: var(--space-1); }
+.sv-meter { display: flex; height: var(--space-3); background: var(--rule); gap: 2px; border-radius: var(--radius-pill); overflow: hidden; }
 .sv-meter-fill { display: block; height: 100%; }
 .sv-meter-learned { background: var(--seal); }
 .sv-meter-learning { background: var(--seal-line); }
@@ -92,7 +93,7 @@
 .sv-hard-item:focus-visible { outline-offset: -2px; }
 .sv-hard-glyph {
   flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: var(--touch); height: var(--touch); padding: 0 var(--space-1);
-  border: 1px solid var(--rule-strong); background: var(--sheet); font-family: var(--font-han); font-size: 26px; line-height: 1;
+  border-radius: var(--radius-md); background: var(--surface-2); box-shadow: var(--e1); font-family: var(--font-han); font-size: 26px; line-height: 1;
 }
 .sv-hard-glyph.word { font-size: var(--text-xl); }
 .sv-hard-main { display: flex; flex-direction: column; gap: 0; flex: 1; }
@@ -100,14 +101,15 @@
 .sv-hv { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; color: var(--ink); }
 .sv-hard-meta { font-size: var(--text-sm); color: var(--ink-3); }
 .sv-muted { color: var(--ink-3); }
-.sv-leech { flex: none; background: var(--seal-soft); color: var(--seal); }
+.sv-leech { flex: none; background: var(--seal-soft); color: var(--seal); border-radius: var(--radius-pill); }
 
 @media (min-width: 640px) {
   .sv-hard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 768px) {
   .sv-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .sv-hard-item { border-radius: var(--radius-md); }
 }
 @media (max-width: 767px) {
-  .sv-table thead th { background: var(--paper); }
+  .sv-table thead th { background: var(--surface-sunken); }
 }

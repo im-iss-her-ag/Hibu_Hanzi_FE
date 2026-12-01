@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
+import { useState, useEffect, useLayoutEffect, useMemo, useCallback, useRef } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import type { BundleCharacter, HskLevel, LevelFilter } from './core'
 import {
@@ -15,9 +15,7 @@ import { api } from './api'
 import { Navbar } from './components/Navbar'
 import { TodayView } from './today/TodayView'
 import { StatsView } from './today/StatsView'
-import { OnboardingModal } from './today/OnboardingModal'
-import { getDaily, shouldOnboard } from './learn/daily'
-import { getLearnData } from './learn/srs'
+import { ensureDailyDefaults } from './learn/daily'
 import { LeftSidebar } from './components/LeftSidebar'
 import { StudioCenter } from './components/StudioCenter'
 import { RightBreakdown } from './components/RightBreakdown'
@@ -39,6 +37,8 @@ import { useAutoSync } from './learn/useAutoSync'
 import { toggleKnown } from './learn/srs'
 import { SETTINGS_RESTORED_EVENT } from './learn/backup'
 import { StudyNav } from './components/StudyNav'
+import { BottomTabBar } from './components/BottomTabBar'
+import './styles/tabbar.css'
 import { EmptyState, ErrorState, RailSkeleton, SheetSkeleton } from './components/ShellStates'
 import { useShellMode } from './components/useShellMode'
 import { orderRadicalFamilies } from './utils/radicalOrder'
@@ -60,20 +60,7 @@ function readLastHanzi(): Record<string, string> {
   }
 }
 
-/** After a dialog closes with no opener to return to (first-visit onboarding), park focus on the view heading, not <body>. */
-function focusMainHeading() {
-  window.setTimeout(() => {
-    const a = document.activeElement
-    if (a && a !== document.body && a.isConnected) return
-    const main = document.getElementById('main')
-    const t = main?.querySelector<HTMLElement>('h1') ?? main
-    if (!t) return
-    if (!t.hasAttribute('tabindex')) t.tabIndex = -1
-    t.focus({ preventScroll: true })
-  }, 60)
-}
-
-type AppView = 'studio' | 'today' | 'stats'
+type AppView = 'studio' | 'today' | 'stats' | 'library'
 
 /** A shared / bookmarked link into a specific character, word or the review dialog. */
 function hasDeepLink(): boolean {
@@ -84,17 +71,15 @@ function hasDeepLink(): boolean {
 function readViewParam(): AppView | null {
   if (typeof window === 'undefined') return null
   const v = new URLSearchParams(window.location.search).get('view')
-  return v === 'today' || v === 'stats' ? v : null
+  return v === 'today' || v === 'stats' || v === 'library' ? v : null
 }
-/** ?view= wins; a deep link means studio; otherwise returning learners land on "Học hôm nay". */
+/** ?view= wins; a deep link means studio; everyone else lands on "Học hôm nay" (first-timers get silent defaults). */
 function landingView(): AppView {
   const v = readViewParam()
   if (v) return v
   if (hasDeepLink()) return 'studio'
-  const d = getDaily()
-  const l = getLearnData()
-  const hasData = Object.keys(l.cards).length > 0 || Object.keys(l.known).length > 0
-  return d.track !== 'lookup' && (d.onboarded !== null || hasData) ? 'today' : 'studio'
+  ensureDailyDefaults()
+  return 'today'
 }
 
 export function App() {
@@ -185,7 +170,6 @@ export function App() {
     else url.searchParams.set('view', view)
     if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url)
   }, [view])
-  const [showOnboarding, setShowOnboarding] = useState<boolean>(() => !hasDeepLink() && shouldOnboard())
   const [learnOpen, setLearnOpen] = useState(false)
 
   // Filters & State (HSK 1-6 hoặc Tab 'radicals' Bộ thủ)
@@ -266,13 +250,21 @@ export function App() {
   // Crossing a breakpoint resets the overlay so it never lingers across layouts.
   useEffect(() => setListOpen(false), [shellMode])
   const closeList = useCallback(() => setListOpen(false), [])
+  // Phones (<768): "Kho chữ" is a full view in <main> (tab bar stays), not an overlay.
+  const phoneLibrary = shellMode === 'sheet'
   const openList = useCallback(() => {
     if (shellMode === 'rail') setRailCollapsed(false)
+    else if (shellMode === 'sheet') setView('library')
     else setListOpen(true)
-  }, [shellMode])
+  }, [shellMode, setView])
   const toggleList = useCallback(() => {
     if (shellMode === 'rail') setRailCollapsed((v) => !v)
+    else if (shellMode === 'sheet') setView(viewRef.current === 'library' ? 'studio' : 'library')
     else setListOpen((v) => !v)
+  }, [shellMode, setView])
+  // ?view=library only exists on phones; elsewhere it falls back to the study view.
+  useEffect(() => {
+    if (shellMode !== 'sheet' && viewRef.current === 'library') setViewState('studio')
   }, [shellMode])
   const mainRef = useRef<HTMLElement>(null)
 
@@ -459,7 +451,7 @@ export function App() {
   // Core navigation helper: keeps React state, URL query, and browser History in sync
   const navigateTo = useCallback(
     (hanzi: string, level: LevelFilter, historyMode: 'push' | 'replace' = 'push', word: string | null = null) => {
-      if (historyMode === 'push') setViewState('studio') // picking a character leaves Today / Stats
+      if (historyMode === 'push') setViewState('studio') // picking a character leaves Today / Stats / Kho chữ
       const currentUrlEntry = parseRouteFromUrl()
       const isSameAsState = currentHanzi === hanzi && selectedLevel === level && activeWord === word
       const isSameAsUrl =
@@ -518,6 +510,8 @@ export function App() {
     // Switching back to a level resumes where the learner left it.
     const last = lvl === 'radicals' ? undefined : readLastHanzi()[String(lvl)]
     const start = (last && nextPool.find((c) => c.hanzi === last)) || nextPool[0]
+    // In the phone library view the level chips only filter the list; the character page stays put.
+    if (viewRef.current === 'library') return
     if (start) {
       navigateTo(start.hanzi, lvl, 'push')
     }
@@ -528,6 +522,7 @@ export function App() {
       const family = form ? findFamily(families, form) : null
       setSelectedLevel('radicals')
       setRadicalKey(family?.key ?? null)
+      if (viewRef.current === 'library') return // browsing radicals inside the phone library view
       if (family) {
         const pool = charactersWithRadical(allCharacters, family, contained)
         if (pool[0]) {
@@ -840,7 +835,7 @@ export function App() {
   }, [pronounceTarget, allCharacters])
 
   const [quizScope, setQuizScope] = useState<QuizScope | null>(null)
-  const modalOpen = quizScope !== null || showSearch || showFavorites || showPinyinChart || pronounceTarget !== null || showReview || showBackup || toneTrainer !== null || showOnboarding || learnOpen
+  const modalOpen = quizScope !== null || showSearch || showFavorites || showPinyinChart || pronounceTarget !== null || showReview || showBackup || toneTrainer !== null || learnOpen
 
   useEffect(() => setHomophoneFor(null), [activeChar?.hanzi])
   // Back / Android Back closes the top-most overlay (one layer per press) instead of leaving the app.
@@ -854,7 +849,7 @@ export function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   const { consumePop, releaseTop } = useOverlayHistory([
-    { id: 'list', open: overlayList && listOpen, close: closeList },
+    { id: 'list', open: shellMode === 'drawer' && listOpen, close: closeList },
     { id: 'search', open: showSearch, close: () => setShowSearch(false) },
     { id: 'favorites', open: showFavorites, close: () => setShowFavorites(false) },
     { id: 'chart', open: showPinyinChart, close: () => setShowPinyinChart(false) },
@@ -942,7 +937,7 @@ export function App() {
 
       actions.t = () => setView('today')
       // Today / Stats cover the studio: only the global shortcuts act, never the hidden character.
-      if (view !== 'studio' && !['f', 'r', 'p', 'v', 't'].includes(key)) return
+      if (view !== 'studio' && !['f', 'r', 'p', 'v', 't', 'l'].includes(key)) return
 
       const action = actions[key]
       if (!action || (key === 'Tab' && e.shiftKey)) return
@@ -987,57 +982,48 @@ export function App() {
     mainRef.current?.scrollTo({ top: 0 })
   }, [view])
 
-  // Check if any modal or overlay is currently active
-  const isModalActive = Boolean(
-    modalOpen || (overlayList && listOpen),
-  )
-
-  // Mobile horizontal swipe gestures: restricted to the hero card
-  const touchStartXRef = useRef<number | null>(null)
-  const touchStartYRef = useRef<number | null>(null)
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    const target = e.target as HTMLElement | null
-    if (
-      isModalActive ||
-      !target?.closest('.sheet') ||
-      target?.closest('button, a, input, canvas, svg, [role="dialog"]')
-    ) {
-      touchStartXRef.current = null
-      touchStartYRef.current = null
-      return
-    }
-    touchStartXRef.current = e.touches[0].clientX
-    touchStartYRef.current = e.touches[0].clientY
-  }
-
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (isModalActive || touchStartXRef.current === null || touchStartYRef.current === null) {
-      touchStartXRef.current = null
-      touchStartYRef.current = null
-      return
-    }
-    const touchEndX = e.changedTouches[0].clientX
-    const touchEndY = e.changedTouches[0].clientY
-    const deltaX = touchEndX - touchStartXRef.current
-    const deltaY = touchEndY - touchStartYRef.current
-
-    if (Math.abs(deltaX) > 75 && Math.abs(deltaX) > Math.abs(deltaY) * 2.2) {
-      if (deltaX < 0) {
-        handleNext()
-      } else {
-        handlePrev()
-      }
-    }
-    touchStartXRef.current = null
-    touchStartYRef.current = null
-  }
-
   const selectFromList = (h: string) => {
+    // Picking the character already shown would not push a history entry: just leave the library (Back).
+    if (viewRef.current === 'library' && activeChar?.hanzi === h) {
+      setView('studio')
+      return
+    }
     handleSelectHanzi(h)
     if (overlayList) setListOpen(false)
   }
+
+  // The phone library stays mounted (filters / scroll survive a visit to a character); remember its scroll.
+  const libPageRef = useRef<HTMLElement>(null)
+  const libScrollRef = useRef(0)
+  const libVisible = phoneLibrary && view === 'library'
+  useLayoutEffect(() => {
+    const el = libPageRef.current
+    if (el && libVisible) el.scrollTop = libScrollRef.current
+  }, [libVisible])
   const loaded = !waitingForData && !bundle.isError
+  const libraryList = loaded ? (
+    <LeftSidebar
+      variant={phoneLibrary ? 'page' : 'panel'}
+      characters={allCharacters}
+      activeHanzi={activeChar?.hanzi ?? null}
+      onSelectHanzi={selectFromList}
+      selectedLevel={selectedLevel}
+      onLevelChange={changeLevel}
+      favorites={favorites}
+      families={families}
+      activeFamily={activeFamily}
+      radicalCharacters={activeFamily ? filteredCharacters : null}
+      onBrowseRadical={browseRadical}
+      onGridChange={handleGridChange}
+      onListChange={setSidebarList}
+      onSearchAll={(text) => {
+        setSearchSeed(text)
+        setShowSearch(true)
+      }}
+    />
+  ) : (
+    <RailSkeleton />
+  )
 
   return (
     <div className="app-shell">
@@ -1058,6 +1044,7 @@ export function App() {
         onToggleDisplayMode={toggleDisplayMode}
         favoritesCount={favorites.length}
         onOpenFavorites={() => setShowFavorites(true)}
+        phoneTabs={shellMode === 'sheet'}
         onOpenSearch={() => setShowSearch(true)}
         onOpenPinyinChart={() => setShowPinyinChart(true)}
         onOpenReview={() => setShowReview(true)}
@@ -1065,7 +1052,6 @@ export function App() {
         todayActive={view === 'today'}
         onOpenToday={() => setView('today')}
         onOpenStats={() => setView('stats')}
-        onOpenOnboarding={() => setShowOnboarding(true)}
         onOpenBackup={() => setShowBackup(true)}
         onOpenToneTrainer={() => setToneTrainer({ mode: 'free' })}
         onOpenQuiz={() => setQuizScope(typeof selectedLevel === 'number' ? { kind: 'level', level: selectedLevel } : { kind: 'learned', maxLevel: 6 })}
@@ -1080,45 +1066,39 @@ export function App() {
       />
 
       <div className="app-body" data-mode={shellMode} data-collapsed={shellMode === 'rail' && railCollapsed}>
-        <Rail
-          mode={shellMode}
-          open={listOpen}
-          collapsed={railCollapsed}
-          onClose={closeList}
-          onCollapse={() => setRailCollapsed(true)}
-        >
-          {loaded ? (
-            <LeftSidebar
-              characters={allCharacters}
-              activeHanzi={activeChar?.hanzi ?? null}
-              onSelectHanzi={selectFromList}
-              selectedLevel={selectedLevel}
-              onLevelChange={changeLevel}
-              favorites={favorites}
-              families={families}
-              activeFamily={activeFamily}
-              radicalCharacters={activeFamily ? filteredCharacters : null}
-              onBrowseRadical={browseRadical}
-              onGridChange={handleGridChange}
-              onListChange={setSidebarList}
-              onSearchAll={(text) => {
-                setSearchSeed(text)
-                setShowSearch(true)
-              }}
-            />
-          ) : (
-            <RailSkeleton />
-          )}
-        </Rail>
+        {!phoneLibrary && (
+          <Rail
+            mode={shellMode}
+            open={listOpen}
+            collapsed={railCollapsed}
+            onClose={closeList}
+            onCollapse={() => setRailCollapsed(true)}
+          >
+            {libraryList}
+          </Rail>
+        )}
 
         <div className="main-col">
+          {phoneLibrary && (
+            <section
+              className="lib-page"
+              ref={libPageRef}
+              hidden={!libVisible}
+              inert={!libVisible}
+              aria-label="Kho chữ"
+              onScroll={(e) => {
+                if (libVisible) libScrollRef.current = e.currentTarget.scrollTop
+              }}
+            >
+              {libraryList}
+            </section>
+          )}
           <main
             id="main"
             tabIndex={-1}
             className="main-scroll"
             ref={mainRef}
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
+            hidden={libVisible}
           >
             {bundle.isPlaceholderData && !waitingForData && (
               <div className="sample-notice" role="status">
@@ -1224,6 +1204,16 @@ export function App() {
         </div>
       </div>
 
+      {shellMode === 'sheet' && (
+        <BottomTabBar
+          active={showReview ? 'review' : view === 'library' ? 'library' : view === 'studio' ? 'studio' : 'today'}
+          onToday={() => setView('today')}
+          onStudio={() => setView('studio')}
+          onReview={() => setShowReview(true)}
+          onLibrary={() => setView('library')}
+        />
+      )}
+
       {/* Search Modal */}
       {showSearch && (
         <SearchModal
@@ -1319,20 +1309,6 @@ export function App() {
           onPractice={() => {
             setToneTrainer({ mode: 'char', hanzi: pronounceExample.hanzi, pinyin: pronounceExample.pinyin, hanViet: pronounceExample.hanViet })
             setPronounceTarget(null)
-          }}
-        />
-      )}
-
-      {showOnboarding && (
-        <OnboardingModal
-          onDone={(startLearning) => {
-            setShowOnboarding(false)
-            if (startLearning) setView('today')
-            focusMainHeading()
-          }}
-          onClose={() => {
-            setShowOnboarding(false)
-            focusMainHeading()
           }}
         />
       )}

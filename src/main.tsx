@@ -30,6 +30,7 @@ import './styles/learn-review.css'
 import './styles/learn-backup.css'
 import './styles/learn.css'
 import './styles/homophones.css'
+import './styles/motion.css'
 
 // Dictionary data changes rarely, so cached answers stay fresh for the whole session.
 const queryClient = new QueryClient({

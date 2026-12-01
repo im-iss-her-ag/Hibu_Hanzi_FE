@@ -14,6 +14,10 @@ export const LEECH_LAPSES = 5
 /** Marking a character known schedules a long check instead of never reviewing it again. */
 export const KNOWN_START_STEP = 4 // 30 days
 export const KNOWN_SPREAD_PER_DAY = 20
+/** Extra 0..N days of deterministic jitter on a known item's first "Nhắc lại" so they never all fall due together. */
+export const KNOWN_JITTER_DAYS = 14
+/** At most this many "Nhắc lại" (known-character reminders) are mixed into one day's reviews. */
+export const KNOWN_REMIND_PER_DAY = 3
 /** Cards per review session; the end screen offers the next chunk. */
 export const SESSION_SIZE = 20
 const DAY = 86_400_000
@@ -318,6 +322,13 @@ export function isKnown(h: string, d: { known: Record<string, number> } = data) 
   return Object.hasOwn(d.known, h)
 }
 
+/** Stable per-character 0..KNOWN_JITTER_DAYS offset (FNV-1a), so jitter is reproducible and needs no stored field. */
+function jitterDays(h: string): number {
+  let x = 2166136261
+  for (let i = 0; i < h.length; i++) x = Math.imul(x ^ h.charCodeAt(i), 16777619)
+  return (x >>> 0) % (KNOWN_JITTER_DAYS + 1)
+}
+
 export function setKnown(hanzi: string[], known: boolean) {
   const now = Date.now()
   const next: LearnData = { ...data, known: { ...data.known }, cards: { ...data.cards } }
@@ -335,7 +346,7 @@ export function setKnown(hanzi: string[], known: boolean) {
       const step = Math.max(KNOWN_START_STEP, c?.step ?? -1)
       const interval = LADDER_DAYS[step]
       if (!c || c.state === 'new' || c.interval < interval) {
-        const spread = Math.floor(scheduled++ / KNOWN_SPREAD_PER_DAY)
+        const spread = Math.floor(scheduled++ / KNOWN_SPREAD_PER_DAY) + jitterDays(h)
         next.cards[h] = {
           state: 'review',
           step,
@@ -527,34 +538,61 @@ export function undoGrade(u: GradeUndo): boolean {
 }
 
 /**
- * Today's queue: overdue/due review cards first (most overdue first), then up to
- * NEW_PER_DAY - introducedToday brand-new cards (oldest added first).
+ * Splits today's due cards into regular ones and "Nhắc lại" (known-character reminders: key is in
+ * `known`). Reminders are capped per day (KNOWN_REMIND_PER_DAY minus those already graded today),
+ * most overdue first, and only surface when there is at least one other card in the session, so a
+ * reminder is never the whole session. Uses no new stored fields: old data behaves the same way.
  */
-export function buildQueue(d = data, now = Date.now()): string[] {
+function splitDue(d: LearnData, now: number) {
   const cutoff = endOfToday(now)
   const due: [string, number][] = []
   const fresh: [string, number][] = []
+  const remind: [string, number][] = []
   for (const [h, c] of Object.entries(d.cards)) {
     if (c.state === 'new' && c.reps === 0) fresh.push([h, c.added])
-    else if (c.due <= cutoff) due.push([h, c.due])
+    else if (c.due <= cutoff) (Object.hasOwn(d.known, h) ? remind : due).push([h, c.due])
   }
   due.sort((a, b) => a[1] - b[1])
   fresh.sort((a, b) => a[1] - b[1])
-  const room = Math.max(0, NEW_PER_DAY - (d.newIntroduced[dayKey(now)] ?? 0))
-  return [...due.map((x) => x[0]), ...fresh.slice(0, room).map((x) => x[0])]
+  remind.sort((a, b) => a[1] - b[1])
+  const today = dayKey(now)
+  let doneToday = 0
+  for (let i = d.revlog.length - 1; i >= 0; i--) {
+    const r = d.revlog[i]
+    if (dayKey(r.t) !== today) {
+      if (r.t < now - 2 * DAY) break
+      continue
+    }
+    if (Object.hasOwn(d.known, r.h)) doneToday++
+  }
+  const room = Math.max(0, NEW_PER_DAY - (d.newIntroduced[today] ?? 0))
+  const freshKeys = fresh.slice(0, room).map((x) => x[0])
+  const regular = [...due.map((x) => x[0]), ...freshKeys]
+  const reminders = regular.length ? remind.slice(0, Math.max(0, KNOWN_REMIND_PER_DAY - doneToday)).map((x) => x[0]) : []
+  return { due: due.map((x) => x[0]), freshKeys, regular, reminders }
 }
 
-/** Size of today's queue (same cutoff as buildQueue, so the badge matches "1 / N" in the session). */
-export function dueCount(d = data, now = Date.now()) {
-  const cutoff = endOfToday(now)
-  let n = 0
-  let fresh = 0
-  for (const c of Object.values(d.cards)) {
-    if (c.state === 'new' && c.reps === 0) fresh++
-    else if (c.due <= cutoff) n++
+/**
+ * Today's queue: overdue/due review cards first (most overdue first), then up to
+ * NEW_PER_DAY - introducedToday brand-new cards (oldest added first). "Nhắc lại" cards are woven in
+ * evenly after the first card (never position 0).
+ */
+export function buildQueue(d = data, now = Date.now()): string[] {
+  const { regular, reminders } = splitDue(d, now)
+  if (!reminders.length) return regular
+  const out = [...regular]
+  // Insert from the back so earlier positions stay valid; slot i sits at ~(i+1)/(m+1) of the way through, min index 1.
+  for (let i = reminders.length - 1; i >= 0; i--) {
+    const at = Math.max(1, Math.round(((i + 1) * regular.length) / (reminders.length + 1)))
+    out.splice(at, 0, reminders[i])
   }
-  const room = Math.max(0, NEW_PER_DAY - (d.newIntroduced[dayKey(now)] ?? 0))
-  return n + Math.min(fresh, room)
+  return out
+}
+
+/** Size of today's queue incl. capped "Nhắc lại" (same as buildQueue().length, so the badge matches "1 / N"). */
+export function dueCount(d = data, now = Date.now()) {
+  const s = splitDue(d, now)
+  return s.regular.length + s.reminders.length
 }
 
 /** Next time something becomes due (for the empty state), or null. */

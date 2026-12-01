@@ -6,7 +6,11 @@
 .bk-meta:empty { display: none; }
 .bk-file { position: relative; cursor: pointer; }
 .bk-file-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
-.bk-file:focus-within { outline: 2px solid var(--seal); outline-offset: -2px; }
+.bk-file:focus-within { outline: 2px solid var(--seal); outline-offset: 2px; }
+/* sections read as soft wells, not ruled blocks */
+.bk-body > .pm-section { padding: var(--space-4); border: 0; background: var(--surface-sunken); border-radius: var(--radius-md); }
+.bk-body > .pm-section + .pm-section { padding-top: var(--space-4); border-top: 0; }
+.bk-body .pm-confirm { border: 0; border-radius: var(--radius-md); }
 .bk-preview { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); width: 100%; }
 .bk-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .bk-preview > :is(.bk-actions, .pm-confirm) { width: 100%; }  /* preview column is flex-start: stretch the action row so phone buttons go full width */
@@ -19,15 +23,15 @@
 }
 
 /* Sync disclosure: collapsed by default when sync is off, open when on. Summary is a full-width 40/44 tap row. */
-.bk-sync { border-top: 1px solid var(--rule); padding-top: var(--space-1); }
+.bk-sync { background: var(--surface-sunken); border-radius: var(--radius-md); padding: var(--space-1) var(--space-4) var(--space-3); }
 .bk-sync-sum {
   display: flex; align-items: center; gap: var(--space-2); min-height: var(--dlg-btn-h); cursor: pointer; list-style: none;
-  font-size: var(--text-md); font-weight: 600; color: var(--ink); border-radius: var(--radius-md);
+  font-size: var(--text-md); font-weight: 600; color: var(--ink); border-radius: var(--radius-pill);
 }
 .bk-sync-sum::-webkit-details-marker { display: none; }
 .bk-sync-sum:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
-.bk-sync-on { font-size: var(--text-xs); font-weight: 600; color: var(--ink-3); padding: 1px var(--space-2); border: 1px solid var(--rule-strong); border-radius: 999px; }
-.bk-sync-chev { margin-left: auto; color: var(--ink-3); transition: transform 0.15s; }
+.bk-sync-on { font-size: var(--text-xs); font-weight: 600; color: var(--ink-3); padding: 2px var(--space-2); background: var(--surface-1); box-shadow: var(--e1); border-radius: var(--radius-pill); }
+.bk-sync-chev { margin-left: auto; color: var(--ink-3); transition: transform var(--dur-2) var(--ease); }
 .bk-sync[open] .bk-sync-chev { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { .bk-sync-chev { transition: none; } }
 .bk-sync > .sy-section { padding-top: var(--space-2); }

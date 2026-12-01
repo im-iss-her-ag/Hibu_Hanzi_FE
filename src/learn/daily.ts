@@ -222,20 +222,23 @@ export function replaceDaily(raw: unknown) {
 }
 
 /**
- * First visit = nothing stored by any build yet (no onboarding answer, no SRS data, no favourites,
- * no saved level). Deep links (?c=, ?mode=) are excluded by the caller.
+ * No questionnaire any more: a first-time visitor silently gets defaults (HSK 1 by frequency, goal 10)
+ * and `onboarded` stamped, so Today opens straight onto the first character. `sm` is left unset so a
+ * synced copy from another device (with real settings) still wins in mergeDaily. Idempotent.
  */
-export function shouldOnboard(d = daily, learn = getLearnData()): boolean {
-  if (d.onboarded !== null) return false
-  if (Object.keys(learn.cards).length || Object.keys(learn.known).length || learn.revlog.length) return false
-  try {
-    const fav = localStorage.getItem('hibu_favorites')
-    if (fav && fav !== '[]') return false
-    if (localStorage.getItem('hibu_hsk_level') !== null) return false
-  } catch {
-    /* storage blocked: treat as first visit */
-  }
-  return true
+export function ensureDailyDefaults() {
+  if (daily.onboarded !== null) return
+  commitDaily({ ...daily, onboarded: Date.now() })
+}
+
+/** Change the plan inline (Today view): HSK level new characters come from and/or characters per day. */
+export function setPlan(plan: { level?: HskLevel; goal?: DailyGoal }) {
+  const patch: Partial<Pick<DailyData, 'goal' | 'level' | 'track'>> = {}
+  if (plan.level !== undefined) patch.level = plan.level
+  if (plan.goal !== undefined) patch.goal = plan.goal
+  // a legacy "lookup only" learner who picks a plan wants to study
+  if (daily.track === 'lookup') patch.track = 'hsk'
+  updateDaily({ ...patch, onboarded: daily.onboarded ?? Date.now() })
 }
 
 /** Learn one new character in the guided step and log it for today's activity. */

@@ -161,7 +161,7 @@ export function LearnStep({ queue, characters, onClose, onFinished, onOpenCharac
                 })}
               </ul>
             )}
-            {knownCount > 0 && learned.length > 0 && <p className="ls-note">Thêm {knownCount} chữ bạn đã thuộc từ trước.</p>}
+            {knownCount > 0 && learned.length > 0 && <p className="ls-note">Đã ghi nhận thêm {knownCount} chữ bạn biết rồi.</p>}
             <p className="ls-note">
               {dueNow > 0
                 ? 'Ôn ngay khi còn nhớ sẽ giúp chữ ở lại lâu hơn.'
@@ -197,8 +197,8 @@ export function LearnStep({ queue, characters, onClose, onFinished, onOpenCharac
                   )}
                   {reading?.meaningVi && <div className="ls-mean">{reading.meaningVi}</div>}
                   {!reading && <div className="ls-mean">Chưa có dữ liệu cho chữ này.</div>}
-                  <button type="button" className="pm-btn pm-btn-ghost ls-known" onClick={markKnown} data-testid="learn-known">
-                    Đã thuộc từ trước
+                  <button type="button" className="pm-btn pm-btn-ghost ls-known" onClick={markKnown} data-testid="learn-known" aria-label={`Biết rồi: bỏ qua chữ ${hanzi}, chỉ nhắc lại thỉnh thoảng`}>
+                    Biết rồi
                   </button>
                 </div>
               </div>

@@ -13,7 +13,9 @@ export function TodayEntry({ characters, active, onOpen }: { characters: BundleC
     useCallback(
       (learn) => {
         const p = buildTodayPlan(learn, daily, characters, now)
-        return p.newQueue.length + p.dueLeft
+        // no badge before the learner has studied anything (the Today page itself says what to do)
+        const started = Object.keys(learn.cards).length > 0 || Object.keys(daily.days).length > 0
+        return p.dueLeft + (started ? p.newQueue.length : 0)
       },
       [daily, characters, now],
     ),

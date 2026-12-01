@@ -1,32 +1,36 @@
-/* today.css — "Hôm nay" (td-*), the shared page frame (pg-*, also used by Thống kê) and the guided learn step (ls-*). Tokens only; Mực & Giấy. */
+/* today.css — "Hôm nay" (td-*), the shared page frame (pg-*, also used by Thống kê) and the guided learn step (ls-*).
+   Soft layered surfaces (cards on paper), pill controls, one seal-red primary action. Tokens only. */
 
-/* ---------- Page frame (shared by Hôm nay + Thống kê; same logic as the study .sheet) ----------
-   Desktop/tablet: one bordered sheet, 32px (24px <1200) padding. Phones: flat on paper with a 16px gutter,
-   because .main-scroll has no padding there. Blocks are .pg-sec, separated by one hairline and the same 24px
-   on each side, so there are never boxes inside the sheet. */
+/* ---------- Page frame (shared by Hôm nay + Thống kê) ----------
+   Paper background, content in cards (.td-card / .pg-sec): sheet surface, large radius, soft elevation. */
 .pg {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-4);
   width: 100%;
   max-width: 720px;
   margin: 0 auto;
-  padding: var(--space-6);
-  background: var(--sheet);
-  border: 1px solid var(--rule);
-  box-shadow: var(--shadow-sheet);
+  padding: var(--space-5) var(--space-4);
 }
+.td .pg { max-width: 980px; }
 .pg > * { min-width: 0; }
-.pg-head { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); }
+.pg-head { display: flex; flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-3); padding: 0 var(--space-1); }
 .pg-title { margin: 0; font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; line-height: 1.2; color: var(--ink); }
 .pg-sub { margin: 0; font-size: var(--text-md); color: var(--ink-3); }
 .td-date { text-transform: capitalize; }
-.pg-sec { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-5); border-top: 1px solid var(--rule); }
-.pg-head + .pg-sec, .pg-sec.pg-first { padding-top: 0; border-top: 0; }
-/* Section heading = the .label look; an optional <span> is the lighter qualifier ("30 ngày qua"). */
+.pg-sec, .td-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface-1);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--e1);
+}
+.pg-sec { padding: var(--space-5); }
 .pg-h { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
 .pg-h span { font-weight: 400; letter-spacing: 0; text-transform: none; font-size: var(--text-sm); }
-/* Ghost control: back link, footer links, "Xem dạng bảng", "Đã thuộc từ trước". Same height as every control. */
+/* Ghost control: back link, "Xem dạng bảng". */
 .pg-ghost {
   display: inline-flex;
   align-items: center;
@@ -36,196 +40,224 @@
   height: var(--control-h);
   padding: 0 var(--space-3);
   border: 0;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--ink-2);
   font: inherit;
   font-size: var(--text-md);
   font-weight: 500;
   cursor: pointer;
-  transition: background-color var(--dur-1) var(--ease);
+  transition: background-color var(--dur-1) var(--ease), transform var(--dur-1) var(--ease);
 }
 .pg-ghost:hover { background: var(--hover); color: var(--ink); }
-.pg-ghost:active { background: var(--press); }
+.pg-ghost:active { background: var(--press); transform: scale(var(--press-scale)); }
 .pg-ghost:focus-visible { outline-offset: -2px; }
-/* A ghost control that starts a block hangs 12px left so its label lines up with the text edge. */
 .pg-hang { margin-left: calc(var(--space-3) * -1); }
 
-.td-intro { margin: 0; font-size: var(--text-lg); line-height: 1.6; color: var(--ink-2); max-width: 52ch; }
-
-/* ---------- Ring + plan ---------- */
-.td-hero { display: flex; flex-direction: row; align-items: center; gap: var(--space-5); }
-.td-ring { --ring: 124px; position: relative; flex: none; width: var(--ring); height: var(--ring); }
-.td-ring svg { display: block; width: 100%; height: 100%; }
-.td-ring circle { fill: none; stroke-width: 9; }
-.td-ring-track { stroke: var(--rule); }
-.td-ring-bar { stroke: var(--ink); stroke-linecap: butt; transition: stroke-dashoffset var(--dur-3) var(--ease); }
-.td-ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--ink); }
-/* Big figures everywhere (ring, plan rows, streak, Thống kê tiles): display face, --text-2xl, bold, tabular. */
-.td-ring-n, .td-count b, .sv-num {
+/* Big figures everywhere (ring, big line, stats, Thống kê tiles): display face, bold, tabular. */
+.td-ring-n, .td-big b, .td-stat-n b, .sv-num {
   font-family: var(--font-display);
-  font-size: var(--text-2xl);
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
+.td-sub { margin: 0; font-size: var(--text-sm); color: var(--ink-3); line-height: 1.4; }
+.td-h { margin: 0 0 var(--space-2) var(--space-1); font-size: var(--text-xs); font-weight: 600; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink-3); }
+
+/* ---------- Hero: ring + "Còn N chữ" + the one primary action ---------- */
+.td-hero { gap: var(--space-4); padding: var(--space-5); box-shadow: var(--e2); }
+.td-hero-top { display: flex; align-items: center; gap: var(--space-4); }
+.td-ring { --ring: 112px; position: relative; flex: none; width: var(--ring); height: var(--ring); }
+.td-ring svg { display: block; width: 100%; height: 100%; }
+.td-ring circle { fill: none; stroke-width: 10; }
+.td-ring-track { stroke: var(--rule); }
+.td-ring-bar { stroke: var(--seal); stroke-linecap: round; transition: stroke-dashoffset var(--dur-4) var(--ease-out); }
+.td-ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--ink); }
+.td-ring-text svg { width: auto; height: auto; color: var(--seal); }
+.td-ring-n { font-size: var(--text-2xl); }
 .td-ring-of { margin-top: var(--space-1); font-size: var(--text-sm); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.td-hero-text { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.td-big { margin: 0; font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; line-height: 1.15; color: var(--ink); }
+.td-big b { font-size: var(--text-3xl); color: var(--seal); }
 
-/* Plan rows (also the streak row): label, big figure, muted line. Hairline between rows. */
-.td-plan { flex: 1 1 auto; margin: 0; display: flex; flex-direction: column; min-width: 0; }
-.td-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); padding: var(--space-3) 0; border-top: 1px solid var(--rule); }
-.td-row:first-child { border-top: 0; padding-top: 0; }
-.td-row:last-child { padding-bottom: 0; }
-.td-plan dt, .td-plan dd, .td-streak p { margin: 0; }
-.td-count { display: flex; align-items: baseline; gap: var(--space-2); font-size: var(--text-lg); color: var(--ink); }
-.td-sub { font-size: var(--text-sm); color: var(--ink-3); line-height: 1.4; }
-
-/* ---------- Streak: a row of the same family, not a box ---------- */
-.td-streak { gap: var(--space-1); }
-.td-streak-label { display: flex; align-items: center; gap: var(--space-2); }
-.td-streak-icon { flex: none; color: var(--seal); }
-.td-warn { margin-top: var(--space-1); padding: var(--space-1) var(--space-2); border-left: 3px solid var(--seal); background: var(--seal-soft); font-size: var(--text-md); font-weight: 600; color: var(--ink); }
-
-/* ---------- Exhausted note: a notice rule, not a box ---------- */
-.td-note { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-left: var(--space-4); border-left: 3px solid var(--seal-line); }
-.td-note-text { margin: 0; font-size: var(--text-md); color: var(--ink-2); }
-.td-note-text b { color: var(--ink); }
-
-/* ---------- Buttons: one CTA height (--space-7 = 48) for Hôm nay and the learn step ---------- */
+/* ---------- Buttons ---------- */
 .td-cta {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: var(--space-2);
   width: 100%;
-  min-height: var(--space-7);
+  min-height: 56px;
   padding: 0 var(--space-5);
-  border: 1px solid var(--seal);
-  border-radius: var(--radius-md);
+  border: 0;
+  border-radius: var(--radius-pill);
   background: var(--seal);
   color: var(--seal-ink);
   font: inherit;
   font-size: var(--text-lg);
   font-weight: 600;
+  box-shadow: var(--e-seal);
   cursor: pointer;
-  transition: filter var(--dur-1) var(--ease);
+  transition: transform var(--dur-1) var(--ease), filter var(--dur-1) var(--ease);
 }
-.td-cta:hover { filter: brightness(1.08); }
-.td-cta:active { filter: brightness(0.95); }
+.td-cta:hover { filter: brightness(1.06); }
+.td-cta:active { transform: scale(var(--press-scale)); filter: brightness(0.95); }
+.td-cta-han { font-family: var(--font-han); font-size: 24px; line-height: 1; }
+.td-cta-sm { width: auto; flex: none; min-height: var(--touch); padding: 0 var(--space-5); font-size: var(--text-md); }
+/* Secondary-weight variant, used when a review is due and takes the primary slot. */
+.td-cta-tonal { background: var(--seal-soft); color: color-mix(in srgb, var(--seal), var(--ink) 25%); box-shadow: none; }
 .td-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--space-2);
   flex: none;
-  height: var(--control-h);
+  min-height: var(--touch);
   padding: 0 var(--space-4);
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-md);
-  background: var(--sheet);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-1);
+  box-shadow: var(--e1);
   color: var(--ink);
   font: inherit;
   font-size: var(--text-md);
   font-weight: 600;
   cursor: pointer;
-  transition: background-color var(--dur-1) var(--ease);
+  transition: transform var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease);
 }
-.td-btn:hover { background: var(--hover); }
-.td-btn:active { background: var(--press); }
+.td-btn:hover { background: var(--surface-2); }
+.td-btn:active { transform: scale(var(--press-scale)); }
 
-/* ---------- Done (replaces the CTA) ---------- */
+.td-recap { align-self: center; min-height: var(--touch); }
 .td-done { display: flex; flex-direction: column; gap: var(--space-3); }
-.td-done-text { margin: 0; font-size: var(--text-lg); color: var(--ink-2); line-height: 1.5; }
+.td-done-text { margin: 0; font-size: var(--text-md); color: var(--ink-2); line-height: 1.5; }
 .td-done-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.td-note { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--seal-soft); }
+.td-note-text { margin: 0; font-size: var(--text-md); font-weight: 600; color: var(--ink); }
 
-/* ---------- Settings: segmented + select share height, radius and border ---------- */
-.td-settings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
-.td-field { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+/* ---------- Review card ---------- */
+.td-review { flex-direction: row; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-3); box-shadow: var(--e2); }
+.td-review-stack { flex: none; width: 56px; height: 56px; display: grid; place-items: center; border-radius: var(--radius-md); background: var(--surface-2); box-shadow: var(--e1); }
+.td-review-han { font-family: var(--font-han); font-size: 32px; line-height: 1; color: var(--ink); }
+.td-review-text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.td-review-title { margin: 0; font-size: var(--text-lg); color: var(--ink); }
+.td-review-title b { font-family: var(--font-display); font-size: var(--text-xl); font-variant-numeric: tabular-nums; }
+.td-review-text .td-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Upcoming characters strip ---------- */
+.td-strip { list-style: none; margin: 0; padding: 4px var(--space-1) var(--space-3); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+.td-chip {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  width: 100%; min-height: 92px; padding: var(--space-2) 0;
+  border: 0; border-radius: var(--radius-lg); background: var(--surface-1); box-shadow: var(--e1);
+  color: var(--ink); font: inherit; cursor: pointer;
+  transition: transform var(--dur-1) var(--ease);
+}
+.td-chip:active { transform: scale(var(--press-scale)); }
+.td-chip-han { font-family: var(--font-han); font-size: 38px; line-height: 1.1; }
+.td-chip-py { min-height: 1em; font-size: var(--text-sm); font-weight: 600; }
+@media (min-width: 768px) and (orientation: portrait), (min-width: 768px) and (min-height: 501px) { .td-strip { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@media (max-width: 767px) { .td-strip li:nth-child(n+5) { display: none; } }
+.td-iconbtn { margin-left: auto; align-self: center; display: inline-grid; place-items: center; width: var(--touch); height: var(--touch); border: 0; border-radius: var(--radius-round); background: var(--surface-1); box-shadow: var(--e1); color: var(--ink-2); cursor: pointer; transition: transform var(--dur-1) var(--ease); }
+.td-iconbtn:hover { color: var(--ink); }
+.td-iconbtn:active { transform: scale(var(--press-scale)); }
+.td-hero .td-cta-han { color: inherit; }
+
+/* ---------- Streak + learned: two small surfaces ---------- */
+.td-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.td-stat { gap: 2px; padding: var(--space-4); }
+.td-stat p { margin: 0; }
+.td-stat-icon { color: var(--seal); margin-bottom: var(--space-1); }
+.td-stat-icon.off { color: var(--ink-3); }
+.td-stat-leaf { color: var(--tone-2); }
+.td-stat-n { font-size: var(--text-md); color: var(--ink-2); }
+.td-stat-n b { font-size: var(--text-2xl); color: var(--ink); }
+.td-stat-off { font-size: var(--text-lg); font-weight: 600; color: var(--ink); line-height: 1.3; }
+
+/* ---------- Settings: pill segmented (goal) + pill select (level) ---------- */
+.td-settings { flex-direction: row; flex-wrap: wrap; gap: var(--space-3) var(--space-4); }
+.td-field { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; flex: 1 1 160px; }
+.td-field-label { font-size: var(--text-sm); font-weight: 600; color: var(--ink-2); }
 .td-seg {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  position: relative;
-  height: var(--control-h);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: var(--sheet);
+  gap: 2px;
+  padding: 3px;
+  height: calc(var(--touch) + 6px);
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
 }
-/* The frame is drawn over the radios so each radio is the full control height (same box as the select). */
-.td-seg::after { content: ''; position: absolute; inset: 0; border: 1px solid var(--rule-strong); border-radius: inherit; pointer-events: none; }
 .td-seg-btn {
   border: 0;
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--ink-2);
   font: inherit;
   font-size: var(--text-md);
-  font-weight: 500;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
+  transition: background-color var(--dur-2) var(--ease), color var(--dur-2) var(--ease), transform var(--dur-1) var(--ease);
 }
-.td-seg-btn + .td-seg-btn { box-shadow: inset 1px 0 0 var(--rule-strong); }
-.td-seg-btn:hover { background: var(--hover); }
-.td-seg-btn.on { background: var(--ink); color: var(--sheet); }
+.td-seg-btn:hover:not(.on) { background: var(--hover); }
+.td-seg-btn:active { transform: scale(var(--press-scale)); }
+.td-seg-btn.on { background: var(--surface-1); color: var(--ink); box-shadow: var(--e1); }
 .td-seg-btn:focus-visible { outline-offset: -2px; }
-/* The selected segment is a solid ink fill: a seal ring on it is ~2.5:1, so ring it in the sheet colour instead. */
-.td-seg-btn.on:focus-visible { outline-color: var(--sheet); outline-offset: -4px; }
+.td-select-wrap { position: relative; }
 .td-select {
-  height: var(--control-h);
-  min-width: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  height: calc(var(--touch) + 6px);
   width: 100%;
-  padding: 0 var(--space-2);
-  border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-md);
-  background: var(--sheet);
+  min-width: 0;
+  padding: 0 var(--space-6) 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
   color: var(--ink);
   font: inherit;
   font-size: var(--text-md);
-  text-overflow: ellipsis;
+  font-weight: 600;
+  cursor: pointer;
 }
-.td-select:hover { border-color: var(--ink-4); }
-.td-select:focus-visible { outline-offset: 1px; }
+.td-select:focus-visible { outline-offset: 2px; }
+.td-select-chev { position: absolute; right: var(--space-4); top: 50%; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; }
 
-/* ---------- Column layout ----------
-   Portrait/desktop: one column, the primary action (CTA / done) first, then progress, streak, settings, links.
-   Landscape phones: two columns, left = CTA + progress, right = streak + settings + links. */
-.td-cols { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
-.td-primary, .td-secondary { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
-.td-primary > :first-child.pg-sec { padding-top: 0; border-top: 0; }
+/* ---------- Column layout ---------- */
+.td-cols { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.td-primary, .td-secondary { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
 
-/* ---------- Links ---------- */
-.td-links { flex-direction: row; flex-wrap: wrap; gap: var(--space-2); }
-
-@media (max-width: 1199px) {
-  .pg { padding: var(--space-5); }
+@media (min-width: 900px) {
+  .pg { padding: var(--space-6) var(--space-5); }
+  .td-cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+  .td-settings { flex-direction: column; }
+  .td-field { flex: none; }
 }
 @media (max-width: 767px) {
-  .pg { max-width: none; padding: var(--space-4); background: var(--paper); border: 0; box-shadow: none; }
+  .pg { max-width: none; padding: var(--space-4); }
+  .pg-title { font-size: var(--text-xl); }
+}
+@media (max-width: 379px) {
   .td-ring { --ring: 96px; }
-  .td-hero { gap: var(--space-4); }
-  .td-row { padding: var(--space-2) 0; }
-  .td-seg, .td-select, .td-btn, .pg-ghost { height: var(--touch); }
-}
-@media (max-width: 479px) {
+  .td-big { font-size: var(--text-xl); }
+  .td-big b { font-size: var(--text-2xl); }
   .td-note { flex-direction: column; align-items: stretch; }
-  /* The source select ("Hán Việt, chữ hay gặp trước") clips in a half-width column: stack the two fields. */
-  .td-settings { grid-template-columns: minmax(0, 1fr); }
 }
-/* Landscape phone (short viewport): use the width, keep the CTA and progress in view without scrolling. */
+/* Landscape phone (short viewport): 2 columns, CTA + progress in view. */
 @media (orientation: landscape) and (max-height: 500px) {
   .pg { max-width: none; padding: var(--space-3) var(--space-4); gap: var(--space-3); }
-  .pg-head { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
-  .pg-title { font-size: var(--text-xl); }
-  .td-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-6); align-items: start; gap: var(--space-4) var(--space-6); }
-  .td-primary, .td-secondary { gap: var(--space-4); }
-  .td-secondary > :first-child.pg-sec { padding-top: 0; border-top: 0; }
-  .td-hero { gap: var(--space-4); }
-  .td-ring { --ring: 88px; }
-  .td-settings { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
-  .td-links { gap: var(--space-1); }
-}
-@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
-  .td-seg, .td-select, .td-btn, .pg-ghost { height: var(--touch); }
+  .td-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+  .td-primary, .td-secondary { gap: var(--space-3); }
+  .td-ring { --ring: 84px; }
+  .td-hero { padding: var(--space-4); gap: var(--space-3); }
+  .td-settings { flex-direction: column; padding: var(--space-3) var(--space-4); }
+  .td-field { flex: none; }
+  .td-cta { min-height: 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .td-ring-bar { transition: none; }
+  .td-ring-bar, .td-cta, .td-btn, .td-chip, .td-seg-btn, .pg-ghost { transition: none; }
+  .td-cta:active, .td-btn:active, .td-chip:active, .td-seg-btn:active, .pg-ghost:active { transform: none; }
 }
 
 /* ---------- Learn step ---------- */
@@ -275,7 +307,7 @@
 .ls-stroke { --h: var(--control-h); --h-sm: var(--control-h-sm); --box: 200px; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
 .ls-stroke-label { align-self: flex-start; }
 /* "Already known" sits with the card it skips (a quiet ghost button), not in the answer bar. */
-.ls-known { margin-left: calc(var(--space-3) * -1); color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px; }
+.ls-known { margin-left: calc(var(--space-3) * -1); font-size: var(--text-sm); min-width: var(--touch); color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px; }
 .ls-known:hover:not(:disabled) { color: var(--ink); }
 @media (pointer: coarse) { .ls-known { min-height: var(--touch); } }
 

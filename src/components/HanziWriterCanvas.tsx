@@ -13,6 +13,10 @@ interface HanziWriterCanvasProps {
   displayMode?: 'modern' | 'components'
   defaultMode?: Mode
   onCompleteQuiz?: (mistakes: number) => void
+  /** True while stroke animation or write (Viết) mode is active, so parents can disable swipe. */
+  onBusyChange?: (busy: boolean) => void
+  /** Transform/opacity applied to a wrapper around the glyph only (swipe drag feedback); grid and controls stay put. */
+  dragStyle?: React.CSSProperties
 }
 
 /** Re-renders when the <html class="dark"> flag flips so canvas colours follow the theme. */
@@ -38,6 +42,8 @@ export function HanziWriterCanvas({
   displayMode = 'modern',
   defaultMode = 'display',
   onCompleteQuiz,
+  onBusyChange,
+  dragStyle,
 }: HanziWriterCanvasProps) {
   const boxRef = useRef<HTMLDivElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
@@ -56,6 +62,12 @@ export function HanziWriterCanvas({
   const [strokeTypes, setStrokeTypes] = useState<Record<string, string> | null>(null)
 
   const dark = useDarkFlag()
+
+  const busy = mode !== 'display'
+  useEffect(() => {
+    onBusyChange?.(busy)
+    return () => onBusyChange?.(false)
+  }, [busy, onBusyChange])
 
   // Some characters (e.g. rare radicals) have no stroke data: probe once per character
   const [noData, setNoData] = useState(false)
@@ -279,6 +291,7 @@ export function HanziWriterCanvas({
           <line x1="0" y1="50" x2="100" y2="50" vectorEffect="non-scaling-stroke" />
         </svg>
 
+        <div className="st-drag" style={dragStyle}>
         <div
           key={hanzi}
           ref={glyphRef}
@@ -292,6 +305,7 @@ export function HanziWriterCanvas({
           {hanzi}
         </div>
         <div ref={containerRef} className={`st-writer${mode === 'animate' ? ' st-writer-align' : ''}`} hidden={showStatic} />
+        </div>
       </div>
 
       <div className="st-segmented" role="group" aria-label="Chế độ chữ Hán">
@@ -306,7 +320,7 @@ export function HanziWriterCanvas({
         </button>
       </div>
 
-      <div className={`st-controls${mode === 'display' && !noData ? '' : ' on'}`} aria-live="polite">
+      <div className={`st-controls${mode === 'display' && !noData ? '' : ' on'}`} aria-live="polite" aria-hidden={mode === 'display' && !noData ? true : undefined} {...(mode === 'display' && !noData ? { inert: true } : {})}>
         {noData && <span className="st-stroke-status st-nodata" title="Chưa có dữ liệu nét viết cho chữ này">Chưa có dữ liệu nét</span>}
         {!noData && mode === 'animate' && (
           <>

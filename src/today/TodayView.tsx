@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { BarChart3, Check, Flame, Library } from 'lucide-react'
+import { ArrowRight, BarChart3, Check, ChevronDown, Flame, Sprout } from 'lucide-react'
 import type { BundleCharacter, HskLevel } from '../core'
-import { nextDueAt, useLearnData } from '../learn/srs'
+import { primaryReading } from '../core/lookup'
+import { TonePinyin } from '../components/TonePinyin'
+import { isWordKey, nextDueAt, useLearnData } from '../learn/srs'
 import {
   GOAL_OPTIONS,
   buildTodayPlan,
@@ -19,13 +21,14 @@ export interface TodayViewProps {
   characters: BundleCharacter[]
   onStartReview: () => void
   onOpenStats: () => void
-  onOpenStudio: () => void
+  /** @deprecated no longer used by Hôm nay */
+  onOpenStudio?: () => void
   onOpenCharacter: (h: string) => void
   /** Optional: tells the app shell when the guided learn dialog is open (so global shortcuts stay quiet). */
   onLearnOpenChange?: (open: boolean) => void
 }
 
-const RING_R = 52
+const RING_R = 54
 const RING_C = 2 * Math.PI * RING_R
 const LEVELS: HskLevel[] = [1, 2, 3, 4, 5, 6]
 
@@ -39,7 +42,7 @@ function relDue(t: number, now: number): string {
   return d <= 1 ? 'ngày mai' : `sau ${d} ngày`
 }
 
-export function TodayView({ characters, onStartReview, onOpenStats, onOpenStudio, onOpenCharacter, onLearnOpenChange }: TodayViewProps) {
+export function TodayView({ characters, onStartReview, onOpenStats, onOpenCharacter, onLearnOpenChange }: TodayViewProps) {
   const learn = useLearnData()
   const daily = useDaily()
   const now = useNow()
@@ -67,24 +70,49 @@ export function TodayView({ characters, onStartReview, onOpenStats, onOpenStudio
   )
   const due = useMemo(() => nextDueAt(learn), [learn])
 
-  const doneN = Math.min(plan.newDone, plan.goal) + plan.reviewedToday
-  const total = doneN + plan.newQueue.length + plan.dueLeft
-  const pct = Math.round(plan.progress * 100)
-  const complete = plan.next === 'done' && doneN > 0
+  const byHanzi = useMemo(() => new Map(characters.map((c) => [c.hanzi, c])), [characters])
+  const learnedCount = useMemo(() => {
+    const set = new Set<string>()
+    for (const [h, c] of Object.entries(learn.cards)) if (!isWordKey(h) && c.reps > 0) set.add(h)
+    for (const h of Object.keys(learn.known)) if (!isWordKey(h)) set.add(h)
+    return set.size
+  }, [learn.cards, learn.known])
+
+  // Ring = new characters today (same measure as "Còn N chữ"); reviews live in the review card only.
+  const doneN = Math.min(plan.newDone, plan.goal)
+  const total = doneN + plan.newQueue.length
+  const ringProgress = total > 0 ? doneN / total : 0
+  const pct = Math.round(ringProgress * 100)
+  const complete = plan.newQueue.length === 0 && doneN > 0
+  const nextChar = plan.newQueue[0]
+  const hasDue = plan.dueLeft > 0
+  // Due cards that were all first learned today are a quick recap, not a backlog: keep "Học tiếp" primary.
+  const oldDue = useMemo(() => {
+    const start = new Date(now)
+    start.setHours(0, 0, 0, 0)
+    const inNew = new Set(plan.newQueue)
+    let n = 0
+    for (const [h, c] of Object.entries(learn.cards)) if (c.due <= now && !inNew.has(h) && c.added < start.getTime()) n++
+    return n
+  }, [learn.cards, now, plan.newQueue])
+  const reviewFirst = hasDue && (oldDue > 0 || plan.newQueue.length === 0)
+  const upcoming = plan.newQueue.slice(0, 6)
+  const dueTop = useMemo(() => {
+    const items: string[] = []
+    const inNew = new Set(plan.newQueue)
+    for (const [h, c] of Object.entries(learn.cards)) {
+      if (!isWordKey(h) && c.due <= now && !inNew.has(h)) items.push(h)
+      if (items.length >= 4) break
+    }
+    return items
+  }, [learn.cards, now, plan.newQueue])
 
   const doneSummary = [plan.newDone > 0 && `học ${plan.newDone} chữ mới`, plan.reviewedToday > 0 && `ôn ${plan.reviewedToday} thẻ`]
     .filter(Boolean)
     .join(' và ')
   const dateLabel = new Date(now).toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric' })
 
-  const runNext = () => {
-    if (plan.next === 'learn') setLearnQueue(plan.newQueue)
-    else if (plan.next === 'review') onStartReview()
-  }
-  const ctaLabel =
-    plan.next === 'learn'
-      ? `${fresh || doneN === 0 ? 'Bắt đầu học' : 'Học tiếp'} · ${plan.newQueue.length} chữ mới`
-      : `${doneN === 0 ? 'Bắt đầu ôn' : 'Học tiếp'} · ôn ${plan.dueLeft} thẻ`
+  const startLearn = () => setLearnQueue(plan.newQueue)
 
   const sourceValue = daily.track === 'hanviet' ? 'hanviet' : `hsk-${daily.level}`
   const onSource = (v: string) => {
@@ -108,22 +136,16 @@ export function TodayView({ characters, onStartReview, onOpenStats, onOpenStudio
   const exhaustedNote = (() => {
     if (!plan.exhausted) return null
     const left = plan.newQueue.length
-    const lead = (what: string) => (left > 0 ? `Chỉ còn ${left} chữ mới ${what}.` : `Bạn đã học hết chữ mới ${what}.`)
-    if (daily.track === 'hanviet')
-      return { text: lead('trong danh sách Hán Việt'), hint: 'Thử chọn một cấp HSK ở phần "Nguồn chữ mới".', prev: null as null | HskLevel }
-    if (daily.level > 1)
-      return {
-        text: lead(`từ HSK ${daily.level} trở lên`),
-        hint: `Thử lại HSK ${daily.level - 1} hoặc nguồn Hán Việt.`,
-        prev: (daily.level - 1) as HskLevel,
-      }
-    return { text: lead('ở các cấp HSK'), hint: 'Thử nguồn Hán Việt, hoặc xem lại chữ hay quên trong Thống kê.', prev: null as null | HskLevel }
+    const lead = (what: string) => (left > 0 ? `Chỉ còn ${left} chữ mới ${what}.` : `Đã học hết chữ mới ${what}.`)
+    if (daily.track === 'hanviet') return { text: lead('trong danh sách Hán Việt'), prev: null as null | HskLevel }
+    if (daily.level > 1) return { text: lead(`từ HSK ${daily.level} trở lên`), prev: (daily.level - 1) as HskLevel }
+    return { text: lead('ở các cấp HSK'), prev: null as null | HskLevel }
   })()
 
   const settings = (
-    <section className="td-settings pg-sec" aria-label="Cài đặt học hằng ngày">
+    <section className="td-card td-settings" aria-label="Cài đặt học hằng ngày">
       <div className="td-field">
-        <span className="label" id="td-goal-label">Chữ mới mỗi ngày</span>
+        <span className="td-field-label" id="td-goal-label">Chữ mới mỗi ngày</span>
         <div className="td-seg" role="radiogroup" aria-labelledby="td-goal-label" data-testid="today-goal">
           {GOAL_OPTIONS.map((g, i) => {
             const on = daily.goal === g
@@ -149,81 +171,61 @@ export function TodayView({ characters, onStartReview, onOpenStats, onOpenStudio
         </div>
       </div>
       <div className="td-field">
-        <label className="label" htmlFor="td-source">Nguồn chữ mới</label>
-        <select id="td-source" className="td-select" value={sourceValue} onChange={(e) => onSource(e.target.value)} data-testid="today-source">
-          {LEVELS.map((l) => (
-            <option key={l} value={`hsk-${l}`}>HSK {l}, theo tần suất</option>
-          ))}
-          <option value="hanviet">Hán Việt, chữ hay gặp trước</option>
-        </select>
+        <label className="td-field-label" htmlFor="td-source">Cấp độ</label>
+        <div className="td-select-wrap">
+          <select id="td-source" className="td-select" value={sourceValue} onChange={(e) => onSource(e.target.value)} data-testid="today-source">
+            {LEVELS.map((l) => (
+              <option key={l} value={`hsk-${l}`}>HSK {l}</option>
+            ))}
+            <option value="hanviet">Hán Việt</option>
+          </select>
+          <ChevronDown className="td-select-chev" size={16} aria-hidden="true" />
+        </div>
       </div>
     </section>
   )
 
-  const links = (
-    <nav className="td-links pg-sec" aria-label="Lối tắt">
-      <button type="button" className="pg-ghost pg-hang" onClick={onOpenStats}>
-        <BarChart3 size={16} aria-hidden="true" />
-        <span>Thống kê</span>
-      </button>
-      <button type="button" className="pg-ghost" onClick={onOpenStudio}>
-        <Library size={16} aria-hidden="true" />
-        <span>Tra chữ / Thư viện</span>
-      </button>
-    </nav>
+  const learnLabel = nextChar ? (fresh || doneN === 0 ? 'Bắt đầu' : 'Học tiếp') : ''
+  const learnBtnInner = (
+    <>
+      <span>{learnLabel}{fresh || doneN === 0 ? ':' : ''}</span>
+      <span className="td-cta-han" lang="zh-Hans">{nextChar}</span>
+      <ArrowRight size={18} aria-hidden="true" />
+    </>
   )
 
   return (
     <div className="td" data-testid="today-view">
       <div className="pg">
         <header className="pg-head">
-          <h1 className="pg-title">{fresh ? 'Bắt đầu học chữ Hán' : complete ? 'Hôm nay xong rồi' : 'Hôm nay'}</h1>
+          <h1 className="pg-title">{complete && !hasDue ? 'Hôm nay xong rồi' : 'Hôm nay'}</h1>
           <p className="pg-sub td-date">{dateLabel}</p>
+          <button type="button" className="td-iconbtn" onClick={onOpenStats} aria-label="Thống kê" title="Thống kê" data-testid="today-stats">
+            <BarChart3 size={20} aria-hidden="true" />
+          </button>
         </header>
 
         <div className="td-cols">
           <div className="td-primary">
-            {fresh && (
-              <p className="td-intro">
-                Mỗi ngày một ít: học {plan.goal} chữ mới, nghe âm, xem nét viết và âm Hán Việt. Ứng dụng nhắc bạn ôn đúng lúc sắp quên.
-              </p>
-            )}
-            {plan.next === 'done' ? (
-              <section className="td-done pg-sec" data-testid="today-done" aria-label="Đã xong hôm nay">
-                <p className="td-done-text">
-                  {doneSummary ? `Hôm nay bạn đã ${doneSummary}.` : plan.exhausted ? 'Hiện chưa có chữ nào để học hoặc ôn.' : 'Hôm nay không có chữ nào cần học hoặc ôn.'}
-                  {due !== null && ` Lượt ôn kế tiếp: ${relDue(due, now)}.`}
-                </p>
-                <div className="td-done-actions">
-                  {more.length > 0 && (
-                    <button type="button" className="td-btn" onClick={() => setLearnQueue(more)} data-testid="today-more">
-                      Học thêm {more.length} chữ
-                    </button>
-                  )}
-                  <button type="button" className="td-btn" onClick={onOpenStats}>
-                    Xem thống kê
-                  </button>
+            {reviewFirst && (
+              <section className="td-card td-review" aria-label="Thẻ cần ôn" data-testid="today-review">
+                <div className="td-review-stack" aria-hidden="true">
+                  {dueTop.slice(0, 1).map((h) => (
+                    <span key={h} className="td-review-han" lang="zh-Hans">{h}</span>
+                  ))}
                 </div>
+                <div className="td-review-text">
+                  <p className="td-review-title" data-testid="today-due-count"><b>{plan.dueLeft}</b> thẻ cần ôn</p>
+                  {dueTop.length > 0 && <p className="td-sub" lang="zh-Hans">{dueTop.join(' · ')}</p>}
+                </div>
+                <button type="button" className="td-cta td-cta-sm" onClick={onStartReview} data-testid="today-next">
+                  Ôn ngay
+                </button>
               </section>
-            ) : (
-              <button type="button" className="td-cta" onClick={runNext} data-testid="today-next">
-                {ctaLabel}
-              </button>
             )}
-            {exhaustedNote && (
-              <div className="td-note" role="status">
-                <p className="td-note-text">
-                  <b>{exhaustedNote.text}</b> {exhaustedNote.hint}
-                </p>
-                {exhaustedNote.prev && (
-                  <button type="button" className="td-btn" onClick={() => updateDaily({ track: 'hsk', level: exhaustedNote.prev! })}>
-                    Về HSK {exhaustedNote.prev}
-                  </button>
-                )}
-              </div>
-            )}
-            {!fresh && (
-              <section className="td-hero pg-sec" aria-label="Tiến độ hôm nay">
+
+            <section className="td-card td-hero" aria-label="Tiến độ hôm nay">
+              <div className="td-hero-top">
                 <div
                   className="td-ring"
                   role="progressbar"
@@ -231,7 +233,7 @@ export function TodayView({ characters, onStartReview, onOpenStats, onOpenStudio
                   aria-valuemin={0}
                   aria-valuemax={100}
                   aria-valuenow={pct}
-                  aria-valuetext={total > 0 ? `Đã xong ${doneN} trên ${total} việc` : 'Chưa có việc nào'}
+                  aria-valuetext={total > 0 ? `Đã học ${doneN} trên ${total} chữ mới` : 'Không còn chữ mới'}
                   data-testid="today-ring"
                 >
                   <svg viewBox="0 0 120 120" aria-hidden="true">
@@ -242,13 +244,13 @@ export function TodayView({ characters, onStartReview, onOpenStats, onOpenStudio
                       cy="60"
                       r={RING_R}
                       strokeDasharray={RING_C}
-                      strokeDashoffset={RING_C * (1 - plan.progress)}
+                      strokeDashoffset={RING_C * (1 - ringProgress)}
                       transform="rotate(-90 60 60)"
                     />
                   </svg>
                   <div className="td-ring-text" aria-hidden="true">
                     {complete ? (
-                      <Check size={32} strokeWidth={2.25} />
+                      <Check size={34} strokeWidth={2.25} />
                     ) : total === 0 ? (
                       <span className="td-ring-n">–</span>
                     ) : (
@@ -259,60 +261,114 @@ export function TodayView({ characters, onStartReview, onOpenStats, onOpenStudio
                     )}
                   </div>
                 </div>
+                <div className="td-hero-text">
+                  <p className="td-big" data-testid="today-new-count">
+                    {plan.newQueue.length > 0 ? (
+                      <>Còn <b>{plan.newQueue.length}</b> chữ</>
+                    ) : doneN > 0 ? (
+                      'Xong chữ mới'
+                    ) : (
+                      'Hết chữ mới'
+                    )}
+                  </p>
+                  <p className="td-sub">{plan.newDone > 0 ? `Đã học ${Math.min(plan.newDone, plan.goal)}/${plan.goal} chữ mới` : `Mục tiêu ${plan.goal} chữ mới`}</p>
+                </div>
+              </div>
 
-                <dl className="td-plan">
-                  <div className="td-row">
-                    <dt className="label">Chữ mới</dt>
-                    <dd className="td-count" data-testid="today-new-count">
-                      <b>{plan.newQueue.length}</b> chữ còn lại
-                    </dd>
-                    <dd className="td-sub">
-                      {plan.newDone > 0 ? `Đã học ${Math.min(plan.newDone, plan.goal)}/${plan.goal}` : `Mục tiêu ${plan.goal} chữ`}
-                    </dd>
+              {nextChar && (
+                <button
+                  type="button"
+                  className={`td-cta${reviewFirst ? ' td-cta-tonal' : ''}`}
+                  onClick={startLearn}
+                  data-testid={reviewFirst ? 'today-learn' : 'today-next'}
+                >
+                  {learnBtnInner}
+                </button>
+              )}
+              {hasDue && !reviewFirst && (
+                <button type="button" className="td-btn td-recap" onClick={onStartReview} data-testid="today-review-recent">
+                  Ôn {plan.dueLeft} chữ vừa học
+                </button>
+              )}
+              {plan.next === 'done' && (
+                <div className="td-done" data-testid="today-done">
+                  <p className="td-done-text">
+                    {doneSummary ? `Hôm nay: ${doneSummary}.` : plan.exhausted ? 'Chưa có chữ nào để học hoặc ôn.' : 'Không có chữ nào cần học hoặc ôn.'}
+                    {due !== null && ` Lượt ôn kế tiếp: ${relDue(due, now)}.`}
+                  </p>
+                  <div className="td-done-actions">
+                    {more.length > 0 && (
+                      <button type="button" className="td-cta td-cta-sm" onClick={() => setLearnQueue(more)} data-testid="today-more">
+                        Học thêm {more.length} chữ
+                      </button>
+                    )}
+                    <button type="button" className="td-btn" onClick={onOpenStats}>
+                      Xem thống kê
+                    </button>
                   </div>
-                  <div className="td-row">
-                    <dt className="label">Cần ôn</dt>
-                    <dd className="td-count" data-testid="today-due-count">
-                      <b>{plan.dueLeft}</b> thẻ
-                    </dd>
-                    <dd className="td-sub">{plan.reviewedToday > 0 ? `Đã ôn ${plan.reviewedToday} thẻ` : 'Đến hạn hôm nay'}</dd>
-                  </div>
-                </dl>
+                </div>
+              )}
+              {exhaustedNote && (
+                <div className="td-note" role="status">
+                  <p className="td-note-text">{exhaustedNote.text}</p>
+                  {exhaustedNote.prev && (
+                    <button type="button" className="td-btn" onClick={() => updateDaily({ track: 'hsk', level: exhaustedNote.prev! })}>
+                      Về HSK {exhaustedNote.prev}
+                    </button>
+                  )}
+                </div>
+              )}
+            </section>
+
+            {upcoming.length > 1 && (
+              <section className="td-upnext" aria-labelledby="td-up-h">
+                <h2 id="td-up-h" className="td-h">Sắp học</h2>
+                <ul className="td-strip">
+                  {upcoming.map((h) => {
+                    const c = byHanzi.get(h)
+                    const r = c ? primaryReading(c) : null
+                    return (
+                      <li key={h}>
+                        <button type="button" className="td-chip" onClick={() => onOpenCharacter(h)} aria-label={`Xem chữ ${h}`}>
+                          <span className="td-chip-han" lang="zh-Hans">{h}</span>
+                          {r?.pinyin ? <TonePinyin className="td-chip-py" pinyin={r.pinyin} /> : <span className="td-chip-py" />}
+                        </button>
+                      </li>
+                    )
+                  })}
+                </ul>
               </section>
             )}
           </div>
 
           <div className="td-secondary">
             {!fresh && (
-              <section className="td-streak pg-sec" data-testid="today-streak" aria-label="Chuỗi ngày học">
-                <div className="td-streak-label label">
-                  <Flame className="td-streak-icon" size={16} aria-hidden="true" />
-                  Chuỗi ngày
-                </div>
-                {streak.current > 0 ? (
-                  <p className="td-count">
-                    <span>
-                      <b>{streak.current}</b> ngày học liên tiếp
-                    </span>
-                    {streak.todayActive && <span className="td-sub"> · hôm nay đã tính</span>}
+              <div className="td-stats" data-testid="today-streak">
+                <section className="td-card td-stat" aria-label="Chuỗi ngày học">
+                  <Flame className={`td-stat-icon${streak.current > 0 ? '' : ' off'}`} size={20} aria-hidden="true" />
+                  {streak.current > 0 ? (
+                    <p className="td-stat-n"><b>{streak.current}</b> ngày</p>
+                  ) : (
+                    <p className="td-stat-n td-stat-off">Chuỗi đã dừng</p>
+                  )}
+                  <p className="td-sub">
+                    {streak.atRisk
+                      ? 'Học hôm nay để giữ chuỗi'
+                      : streak.current > 0
+                        ? streak.todayActive
+                          ? 'Hôm nay đã tính'
+                          : 'Chuỗi học liên tục'
+                        : 'Học hôm nay để bắt đầu lại'}
                   </p>
-                ) : (
-                  <p className="td-count">
-                    {streak.longest > 0
-                      ? `Chuỗi ${streak.longest} ngày đã dừng. Học hôm nay để bắt đầu chuỗi mới.`
-                      : 'Học hôm nay để bắt đầu chuỗi ngày học của bạn.'}
-                  </p>
-                )}
-                {streak.atRisk && (
-                  <p className="td-warn" role="status">
-                    Hôm qua bạn nghỉ — học hôm nay để giữ chuỗi.
-                  </p>
-                )}
-                <p className="td-sub">Nghỉ 1 ngày không sao — nghỉ 2 ngày liền thì chuỗi bắt đầu lại.</p>
-              </section>
+                </section>
+                <section className="td-card td-stat" aria-label="Số chữ đã học">
+                  <Sprout className="td-stat-icon td-stat-leaf" size={20} aria-hidden="true" />
+                  <p className="td-stat-n"><b>{learnedCount}</b> chữ</p>
+                  <p className="td-sub">Đã học</p>
+                </section>
+              </div>
             )}
             {settings}
-            {links}
           </div>
         </div>
       </div>
