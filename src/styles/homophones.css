@@ -39,7 +39,7 @@
 .hp-py { font-size: var(--text-sm); }
 .hp-rad { font-size: var(--text-xs); color: var(--ink-3); }
 .hp-rad-g { font-family: var(--font-han); font-size: 14px; color: var(--seal); }
-.hp-mean { font-size: var(--text-sm); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hp-mean { font-size: var(--text-sm); color: var(--ink-2); line-height: 1.35; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .hp-lvl { font-size: var(--text-xs); color: var(--ink-3); white-space: nowrap; }
 .hp-empty, .hp-more { padding: var(--space-3) var(--dlg-pad); font-size: var(--text-sm); color: var(--ink-3); }
 
@@ -102,3 +102,4 @@
   .hp-trigger, .st-hv-line .hp-trigger { height: var(--touch, 44px); min-height: var(--touch, 44px); }
   .hp-trigger::after { content: none; }
 }
+.hp-tabs .hp-tab-empty:not(.active) { color: var(--ink-4); }

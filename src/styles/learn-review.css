@@ -54,6 +54,8 @@
   color: var(--ink-2);
 }
 .rv-leech p { margin: var(--space-1) 0 0; }
+/* The undo toast floats over the bottom of the scroll area: keep the last mnemonic line readable. */
+.rv-answer:has(.rv-leech) { padding-bottom: calc(var(--touch) + var(--space-2)); }
 .rv-link {
   min-height: var(--control-h-sm);
   border: 0;

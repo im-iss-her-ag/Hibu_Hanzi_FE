@@ -7,7 +7,8 @@ import { filterAndSortCharacters, filterAndSortWords, normalizeFolded, scoreChar
 import { charsByHanViet } from '../utils/homophones'
 import { loadRecentSearches, pushRecentSearch, removeRecentSearch, saveRecentSearches, type RecentSearch } from '../utils/recentSearches'
 import { useModalDialog } from '../utils/useModalA11y'
-import { addToReview, isInReview, removeFromReview, useLearnData } from '../learn/srs'
+import { addToReview, isInReview, removeFromReview, sameKeys, useLearnSelector } from '../learn/srs'
+import type { SrsCard } from '../learn/srs'
 import { CharRowBody, TonePinyin, highlight } from './CharRowBody'
 
 interface SearchModalProps {
@@ -21,6 +22,8 @@ interface SearchModalProps {
   recent?: readonly string[]
   /** When given, picking a word result calls this instead of opening its first character. */
   onSelectWord?: (word: string) => void
+  /** Prefill the search box (e.g. text typed in the sidebar filter). */
+  initialQuery?: string
 }
 
 // What a beginner can type, each with a tappable example.
@@ -32,6 +35,8 @@ const SEARCH_EXAMPLES: { label: string; example: string }[] = [
   { label: 'Tên bộ thủ', example: 'bộ nữ' },
 ]
 
+const selCards = (d: { cards: Record<string, SrsCard> }) => d.cards
+
 export function SearchModal({
   characters,
   words,
@@ -41,14 +46,17 @@ export function SearchModal({
   onBrowseRadical,
   recent = [],
   onSelectWord,
+  initialQuery = '',
 }: SearchModalProps) {
   const { ref: dialogRef, titleId, dialogProps } = useModalDialog<HTMLDivElement>(onClose, { initialFocus: '#global-hanzi-search' })
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState(initialQuery)
   const [tab, setTab] = useState<'chars' | 'words'>('chars')
   const [cursor, setCursor] = useState(0)
   const [recentSearches, setRecentSearches] = useState<RecentSearch[]>(loadRecentSearches)
   const listRef = useRef<HTMLDivElement>(null)
-  const learn = useLearnData()
+  // Only membership in review matters (not each card's schedule).
+  const cardsKeyed = useLearnSelector(selCards, sameKeys)
+  const learn = useMemo(() => ({ cards: cardsKeyed }), [cardsKeyed])
   // Adding a word to review changes nothing visible in the row but the icon: say it too.
   const [note, setNote] = useState('')
   const noteTimer = useRef<number | undefined>(undefined)

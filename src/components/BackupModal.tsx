@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { X, Download, Upload, ChevronDown } from 'lucide-react'
 import { useModalDialog } from '../utils/useModalA11y'
 import { useLearnData } from '../learn/srs'
@@ -6,6 +6,7 @@ import { MAX_BACKUP_BYTES, applyBackup, downloadBackup, parseBackup, requestPers
 import type { BackupFile } from '../learn/backup'
 import { SyncSection } from './SyncSection'
 import { useSyncStatus } from '../learn/sync'
+import { getPrevSnapshot, restorePrevSnapshot } from '../learn/safety'
 
 interface BackupModalProps {
   favorites: string[]
@@ -20,8 +21,14 @@ export function BackupModal({ favorites, onFavoritesChange, onClose }: BackupMod
   const [persist, setPersist] = useState<boolean | null>(null)
   const [pending, setPending] = useState<BackupFile | null>(null)
   const [confirmOver, setConfirmOver] = useState(false)
+  const [reading, setReading] = useState(false)
   const [msg, setMsg] = useState<{ kind: 'ok' | 'err'; text: string; at: 'dl' | 'imp' } | null>(null)
   const [syncOpen, setSyncOpen] = useState(syncOn)
+  const [confirmRestore, setConfirmRestore] = useState(false)
+  const [restoreMsg, setRestoreMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null)
+  // Re-read when the learn data changes (an overwrite / sync merge saves a snapshot just before it).
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const prev = useMemo(() => getPrevSnapshot(), [d, msg])
 
   useEffect(() => {
     let alive = true
@@ -38,14 +45,20 @@ export function BackupModal({ favorites, onFavoritesChange, onClose }: BackupMod
     setPending(null)
     if (!f) return
     if (f.size > MAX_BACKUP_BYTES) {
-      setMsg({ kind: 'err', text: 'File sao lưu quá lớn.', at: 'imp' })
+      setMsg({ kind: 'err', text: 'File sao lưu quá lớn (tối đa 5 MB).', at: 'imp' })
       return
     }
+    setReading(true)
+    setMsg(null)
     try {
-      setPending(parseBackup(await f.text()))
-      setMsg(null)
+      const text = await f.text()
+      // Let the browser paint the "Đang đọc…" state before the synchronous parse/validation.
+      await new Promise<void>((r) => requestAnimationFrame(() => setTimeout(r, 0)))
+      setPending(parseBackup(text))
     } catch (err) {
       setMsg({ kind: 'err', text: err instanceof Error ? err.message : 'Không đọc được file.', at: 'imp' })
+    } finally {
+      setReading(false)
     }
   }
 
@@ -54,11 +67,20 @@ export function BackupModal({ favorites, onFavoritesChange, onClose }: BackupMod
     try {
       onFavoritesChange(applyBackup(pending, mode, favorites))
       setMsg({ kind: 'ok', at: 'imp', text: mode === 'merge' ? 'Đã gộp dữ liệu từ file sao lưu.' : 'Đã ghi đè bằng dữ liệu từ file sao lưu.' })
-    } catch {
-      setMsg({ kind: 'err', text: 'Không áp dụng được file sao lưu.', at: 'imp' })
+    } catch (err) {
+      setMsg({ kind: 'err', text: err instanceof Error && err.message.startsWith('Không lưu được bản dự phòng') ? err.message : 'Không áp dụng được file sao lưu.', at: 'imp' })
     }
     setPending(null)
     setConfirmOver(false)
+  }
+
+  const doRestore = () => {
+    const favs = restorePrevSnapshot(favorites)
+    setConfirmRestore(false)
+    if (favs) {
+      onFavoritesChange(favs)
+      setRestoreMsg({ kind: 'ok', text: 'Đã khôi phục bản trước. Bản vừa thay thế cũng được lưu lại, bạn có thể khôi phục ngược lại.' })
+    } else setRestoreMsg({ kind: 'err', text: 'Không khôi phục được (không còn bản trước hoặc bộ nhớ đầy).' })
   }
 
   const nKnown = Object.keys(d.known).length
@@ -113,9 +135,9 @@ export function BackupModal({ favorites, onFavoritesChange, onClose }: BackupMod
 
           <section className="pm-section" aria-label="Nhập từ file">
             <h3 className="pm-section-title">Nhập từ file</h3>
-            <label className="pm-btn bk-file">
-              <Upload size={14} /> Nhập file sao lưu
-              <input type="file" accept="application/json,.json" onChange={onFile} className="bk-file-input" />
+            <label className="pm-btn bk-file" aria-busy={reading}>
+              <Upload size={14} /> {reading ? 'Đang đọc…' : 'Nhập file sao lưu'}
+              <input type="file" accept="application/json,.json" onChange={onFile} disabled={reading} className="bk-file-input" />
             </label>
             {pending && (
               <div className="bk-preview">
@@ -136,7 +158,10 @@ export function BackupModal({ favorites, onFavoritesChange, onClose }: BackupMod
                       }
                     }}
                   >
-                    <span>Ghi đè sẽ thay toàn bộ dữ liệu hiện có trên máy này. Không hoàn tác được.</span>
+                    <span>
+                      Ghi đè sẽ thay toàn bộ dữ liệu hiện có trên máy này ({nKnown} đã thuộc, {nReview} trong ôn tập). Không hoàn tác được.
+                      {syncOn && ' Đồng bộ đang bật: phần bị ghi đè cũng sẽ bị xoá trên các thiết bị khác ở lần đồng bộ tới. Hãy dùng "Gộp" nếu không chắc.'}
+                    </span>
                     <span className="pm-confirm-actions">
                       <button type="button" className="pm-btn" autoFocus onClick={() => setConfirmOver(false)}>Hủy</button>
                       <button type="button" className="pm-btn pm-btn-danger" onClick={() => apply('overwrite')}>Ghi đè</button>
@@ -154,6 +179,47 @@ export function BackupModal({ favorites, onFavoritesChange, onClose }: BackupMod
               {msg?.at === 'imp' ? msg.text : ''}
             </div>
           </section>
+
+          {(prev || restoreMsg) && (
+            <section className="pm-section" aria-label="Khôi phục bản trước">
+              <h3 className="pm-section-title">Khôi phục bản trước</h3>
+              {prev && (
+                <>
+                  <p className="bk-meta">
+                    Bản lưu tự động {new Date(prev.t).toLocaleString('vi-VN')}, trước khi {prev.reason === 'sync' ? 'gộp đồng bộ' : prev.reason === 'restore' ? 'khôi phục' : 'ghi đè / nhập file'}. Giữ 7 ngày.
+                  </p>
+                  {stat(prev.known, prev.cards, prev.favorites)}
+                  {confirmRestore ? (
+                    <div
+                      className="pm-confirm"
+                      role="alertdialog"
+                      aria-label="Xác nhận khôi phục bản trước"
+                      onKeyDown={(e) => {
+                        if (e.key === 'Escape') {
+                          e.preventDefault()
+                          setConfirmRestore(false)
+                        }
+                      }}
+                    >
+                      <span>
+                        Thay dữ liệu hiện tại ({nKnown} đã thuộc, {nReview} trong ôn tập) bằng bản này ({prev.known} đã thuộc, {prev.cards} trong ôn tập). Dữ liệu hiện tại được lưu lại để khôi phục ngược nếu cần.
+                        {syncOn && ' Đồng bộ đang bật: kết quả sẽ được gộp với các thiết bị khác ở lần đồng bộ tới.'}
+                      </span>
+                      <span className="pm-confirm-actions">
+                        <button type="button" className="pm-btn" autoFocus onClick={() => setConfirmRestore(false)}>Hủy</button>
+                        <button type="button" className="pm-btn pm-btn-danger" onClick={doRestore}>Khôi phục</button>
+                      </span>
+                    </div>
+                  ) : (
+                    <button type="button" className="pm-btn" onClick={() => { setConfirmRestore(true); setRestoreMsg(null) }}>Khôi phục bản trước</button>
+                  )}
+                </>
+              )}
+              <div className={`bk-msg bk-msg-in${restoreMsg?.kind === 'err' ? ' bk-msg-err' : ''}`} role="status" aria-live="polite">
+                {restoreMsg?.text}
+              </div>
+            </section>
+          )}
 
           <details className="bk-sync" open={syncOpen} onToggle={(e) => setSyncOpen(e.currentTarget.open)}>
             <summary className="bk-sync-sum">

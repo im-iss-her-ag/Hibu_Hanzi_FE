@@ -2,11 +2,14 @@ import { useState } from 'react'
 import { Copy, Eye, EyeOff, RefreshCw } from 'lucide-react'
 import {
   createSync,
+  confirmPendingDrop,
   cryptoAvailable,
+  dismissPendingDrop,
   disableSync,
   eraseServerCopy,
   formatCode,
   getSyncCode,
+  getSyncStatus,
   joinSync,
   maskCode,
   reuploadAfterGone,
@@ -93,7 +96,10 @@ export function SyncSection() {
         setInput('')
         setJoining(false)
         setReveal(false)
-        setMsg({ kind: 'ok', text: 'Đã kết nối. Dữ liệu của hai thiết bị đã được gộp.' })
+        // joinSync resolves ok even when its first sync round failed (server down, bad data): do not claim a merge.
+        const after = getSyncStatus()
+        if (after.phase !== 'idle') setMsg({ kind: 'err', text: `Đã nhập mã nhưng lần đồng bộ đầu chưa xong, dữ liệu chưa được gộp. ${after.message ?? ''}`.trim() })
+        else setMsg({ kind: 'ok', text: 'Đã kết nối. Dữ liệu của hai thiết bị đã được gộp.' })
       } else setMsg({ kind: 'err', text: r.message })
     })
   }
@@ -108,6 +114,12 @@ export function SyncSection() {
     run(async () => {
       const out = await syncNow()
       if (out === 'ok') setMsg({ kind: 'ok', text: 'Đã đồng bộ.' })
+    })
+
+  const onConfirmDrop = () =>
+    run(async () => {
+      const out = await confirmPendingDrop()
+      if (out === 'ok') setMsg({ kind: 'ok', text: 'Đã gộp. Bản trước khi gộp được lưu trong mục "Khôi phục bản trước" (7 ngày).' })
     })
 
   const onOff = () => {
@@ -182,7 +194,7 @@ export function SyncSection() {
                   {busy ? 'Đang kết nối…' : 'Kết nối'}
                 </button>
                 <button type="button" className="pm-btn pm-btn-ghost" disabled={busy} onClick={() => { setJoining(false); setInput(''); setMsg(null) }}>
-                  Huỷ
+                  Hủy
                 </button>
               </span>
               <p className="bk-meta">Dữ liệu trên máy này sẽ được gộp với dữ liệu của thiết bị kia, không bên nào bị mất.</p>
@@ -209,12 +221,27 @@ export function SyncSection() {
             <p className="bk-meta">Ai có mã này đều xem và sửa được dữ liệu học của bạn, đừng chia sẻ. Mất mã thì không khôi phục được.</p>
           </div>
 
-          <p className={`sy-status${st.phase === 'error' || st.phase === 'gone' ? ' sy-status-err' : ''}`} role="status" aria-live="polite">
+          <p className={`sy-status${st.phase === 'error' || st.phase === 'gone' || st.phase === 'confirm' ? ' sy-status-err' : ''}`} role="status" aria-live="polite">
             {statusText}
             {st.message && st.phase !== 'syncing' && <span className="sy-status-msg"> {st.message}</span>}
           </p>
 
-          {confirm === null && (
+          {st.pendingDrop && (
+            <div className="pm-confirm" role="alertdialog" aria-label="Xác nhận gộp dữ liệu đồng bộ">
+              <span>
+                Lần đồng bộ này sẽ xoá bớt dữ liệu trên máy này
+                {st.pendingDrop.cardsBefore > st.pendingDrop.cardsAfter && ` (thẻ ôn tập: ${st.pendingDrop.cardsBefore} còn ${st.pendingDrop.cardsAfter})`}
+                {st.pendingDrop.knownBefore > st.pendingDrop.knownAfter && ` (chữ đã thuộc: ${st.pendingDrop.knownBefore} còn ${st.pendingDrop.knownAfter})`}
+                , thường do thiết bị khác đã xoá. Chưa có gì bị thay đổi. Nếu tiếp tục, bản hiện tại được lưu lại 7 ngày để bạn khôi phục trong mục Sao lưu, "Khôi phục bản trước".
+              </span>
+              <span className="pm-confirm-actions">
+                <button type="button" className="pm-btn" autoFocus disabled={busy} onClick={dismissPendingDrop}>Không gộp, giữ dữ liệu máy này</button>
+                <button type="button" className="pm-btn pm-btn-danger" disabled={busy || st.phase === 'syncing'} onClick={onConfirmDrop}>{busy ? 'Đang gộp…' : 'Vẫn gộp'}</button>
+              </span>
+            </div>
+          )}
+
+          {confirm === null && !st.pendingDrop && (
             <span className="bk-actions">
               <button type="button" className="pm-btn" disabled={busy || st.phase === 'syncing'} onClick={onNow}>
                 <RefreshCw size={14} className={st.phase === 'syncing' ? 'sy-spin' : undefined} /> Đồng bộ ngay

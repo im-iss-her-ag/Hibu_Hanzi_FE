@@ -3,7 +3,7 @@ import { Search, X, ArrowLeft, ArrowUpDown, Star, Check, Eraser, ListChecks } fr
 import type { BundleCharacter, LevelFilter, RadicalFamily } from '../core'
 import { searchCharacters, searchRadicals } from '../core'
 import { orderRadicalFamilies } from '../utils/radicalOrder'
-import { isKnown, restoreSnapshot, setKnown, snapshotFor, useLearnData } from '../learn/srs'
+import { isKnown, restoreSnapshot, setKnown, snapshotFor, useLearnSelector } from '../learn/srs'
 import { KnownBulkBar } from './KnownBulkBar'
 
 interface LeftSidebarProps {
@@ -24,6 +24,8 @@ interface LeftSidebarProps {
   onGridChange?: (cols: number, perPage: number) => void
   /** The narrowed list (saved / known / text filter / sort) or null when the grid shows the plain pool. */
   onListChange?: (list: BundleCharacter[] | null) => void
+  /** Opens the global search prefilled with the typed text (shown when the filter finds little in this level). */
+  onSearchAll?: (query: string) => void
 }
 
 const familyName = (f: RadicalFamily) => f.info.nameVi ?? `Bộ ${f.info.hanViet ?? f.key}`
@@ -50,6 +52,8 @@ const SORT_OPTIONS: { id: SortOrder; label: string }[] = [
   { id: 'pinyinAsc', label: 'Pinyin: A → Z' },
 ]
 
+const selKnown = (d: { known: Record<string, number> }) => d.known
+
 export function LeftSidebar({
   characters,
   activeHanzi,
@@ -64,11 +68,14 @@ export function LeftSidebar({
   onBrowseRadical,
   onGridChange,
   onListChange,
+  onSearchAll,
 }: LeftSidebarProps) {
   const [query, setQuery] = useState('')
   const [savedOnly, setSavedOnly] = useState(false)
   const [knownFilter, setKnownFilter] = useState<KnownFilter>('all')
-  const learn = useLearnData()
+  // Only the known-set matters here: grading a review card must not re-render the whole library.
+  const knownSet = useLearnSelector(selKnown)
+  const learn = useMemo(() => ({ known: knownSet }), [knownSet])
   const [sortOrder, setSortOrder] = useState<SortOrder>('default')
   const [menuOpen, setMenuOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
@@ -301,6 +308,7 @@ export function LeftSidebar({
                 className={`lib-seg-btn ${selectedLevel === lvl ? 'active' : ''}`}
                 onClick={() => onLevelChange(lvl)}
                 title={`HSK 3.0 cấp ${lvl}`}
+                aria-label={`HSK 3.0 cấp ${lvl}`}
                 aria-pressed={selectedLevel === lvl}
               >
                 {lvl}
@@ -489,6 +497,12 @@ export function LeftSidebar({
       </div>
 
       <div className="lib-scroll" ref={scrollRef}>
+        {q && onSearchAll && itemCount <= 6 && (
+          <button type="button" className="lib-searchall" onClick={() => onSearchAll(q)}>
+            <Search size={14} aria-hidden />
+            <span>Tìm “{q}” trong toàn bộ dữ liệu</span>
+          </button>
+        )}
         {itemCount === 0 ? (
           <div className="lib-empty">
             {knownFilter !== 'all' && !q && !savedOnly ? (
@@ -526,7 +540,7 @@ export function LeftSidebar({
         ) : (
           <div
             className={`lib-grid ${selectMode ? 'is-selecting' : ''}`}
-            role={selectMode ? 'listbox' : 'list'}
+            role={selectMode ? 'listbox' : undefined}
             aria-multiselectable={selectMode || undefined}
             aria-label={selectMode ? 'Chọn nhiều chữ' : undefined}
             style={gridStyle}
@@ -539,7 +553,7 @@ export function LeftSidebar({
                 <button
                   type="button"
                   key={item.hanzi}
-                  role={selectMode ? 'option' : 'listitem'}
+                  role={selectMode ? 'option' : undefined}
                   aria-selected={selectMode ? checked : undefined}
                   aria-current={selected && !selectMode ? 'true' : undefined}
                   className={`lib-cell ${selected ? 'is-selected' : ''} ${checked ? 'is-checked' : ''}`}
@@ -624,7 +638,7 @@ export function LeftSidebar({
             <button type="button" className="lib-selbar-btn" disabled={picked.size === 0} onClick={() => applyKnown(false)}>
               Bỏ thuộc
             </button>
-            <button type="button" className="lib-selbar-btn" onClick={exitSelect}>Huỷ</button>
+            <button type="button" className="lib-selbar-btn" onClick={exitSelect}>Hủy</button>
           </div>
         </div>
       )}

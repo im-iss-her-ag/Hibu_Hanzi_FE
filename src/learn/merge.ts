@@ -1,5 +1,5 @@
 import type { LearnData, RevlogEntry, SrsCard } from './srs'
-import { normalize } from './srs'
+import { TOMB_TTL_MS, cardTomb, knownTomb, normalize } from './srs'
 import { mergeDaily, normalizeDaily } from './daily'
 import type { DailyData } from './daily'
 
@@ -15,7 +15,12 @@ import type { DailyData } from './daily'
  *   known          per key, earliest "marked known" time wins
  *   favorites      ordered set; local order first, then remote additions
  *   revlog         union by (h, t), sorted by time, capped like srs.ts
- *   newIntroduced  per day, max
+ *   newIntroduced  per day: max of the legacy totals, raised to the sum of the per-device counters `nd`
+ *                  (each device's own count is max-merged, devices are summed => the daily limit counts
+ *                  across devices; data without `nd` falls back to plain max)
+ *   del            tombstones "c:key" / "k:hanzi" -> deletion time (max per key, pruned after 180 days);
+ *                  an item survives only if its own time (card m / known time) is > its tombstone, so an
+ *                  older file or a stale device cannot resurrect it, while a later re-add still works
  *   daily          hibu_daily_v1 (daily.ts mergeDaily): activity per day max, newest settings win
  */
 
@@ -25,11 +30,15 @@ export interface SyncSnapshot {
   revlog: RevlogEntry[]
   newIntroduced: Record<string, number>
   favorites: string[]
+  /** Tombstones (see srs.ts LearnData.del); absent in older snapshots. */
+  del?: Record<string, number>
+  /** Per-device new-card counters (see srs.ts LearnData.nd); absent in older snapshots. */
+  nd?: Record<string, Record<string, number>>
   /** "Học hôm nay" store; absent in snapshots written before it existed. */
   daily?: DailyData
 }
 
-const REVLOG_MAX = 2000
+const REVLOG_MAX = 5000
 
 export const cardTime = (c: SrsCard) => c.m ?? c.lastReview ?? c.added
 
@@ -72,17 +81,57 @@ function mergeMap<V>(
   return out
 }
 
+function mergeDel(a?: Record<string, number>, b?: Record<string, number>): Record<string, number> | undefined {
+  const out: Record<string, number> = {}
+  const cutoff = Date.now() - TOMB_TTL_MS
+  for (const src of [a, b])
+    for (const [k, t] of Object.entries(src ?? {})) if (t >= cutoff && k !== '__proto__') out[k] = Math.max(out[k] ?? 0, t)
+  return Object.keys(out).length ? out : undefined
+}
+
+/** Per device and day max (a device's own counter only grows); old days dropped. */
+function mergeNd(a?: SyncSnapshot['nd'], b?: SyncSnapshot['nd']): SyncSnapshot['nd'] {
+  const out: Record<string, Record<string, number>> = {}
+  const minDay = dayKeyOf(Date.now() - 30 * 86_400_000)
+  for (const src of [a, b])
+    for (const [dev, days] of Object.entries(src ?? {}))
+      for (const [d, n] of Object.entries(days)) if (d >= minDay && dev !== '__proto__') (out[dev] ??= {})[d] = Math.max(out[dev]?.[d] ?? 0, n)
+  return Object.keys(out).length ? out : undefined
+}
+function dayKeyOf(t: number): string {
+  const d = new Date(t)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
+/** Drop items whose own time is not newer than their tombstone. */
+function alive<V>(m: Record<string, V>, del: Record<string, number> | undefined, tomb: (k: string) => string, timeOf: (v: V) => number): Record<string, V> {
+  if (!del) return m
+  const out: Record<string, V> = {}
+  for (const [k, v] of Object.entries(m)) {
+    const t = del[tomb(k)]
+    if (t === undefined || timeOf(v) > t) out[k] = v
+  }
+  return out
+}
+
 export function mergeSnapshots(local: SyncSnapshot, remote: SyncSnapshot, base: SyncSnapshot | null): SyncSnapshot {
+  const del = mergeDel(local.del, remote.del)
+  // Filter each side BEFORE picking, so a re-added item (newer than the tombstone) is not masked by a
+  // stale copy on the other side (known keeps the earliest time, which would otherwise lose to the tombstone).
+  const lCards = alive(local.cards, del, cardTomb, cardTime)
+  const rCards = alive(remote.cards, del, cardTomb, cardTime)
+  const lKnown = alive(local.known, del, knownTomb, (t) => t)
+  const rKnown = alive(remote.known, del, knownTomb, (t) => t)
   const cards = mergeMap(
-    local.cards,
-    remote.cards,
+    lCards,
+    rCards,
     base?.cards ?? null,
     (l, r) => (newer(r, l) ? r : l),
     (v, b) => !same(v, b),
   )
   const known = mergeMap(
-    local.known,
-    remote.known,
+    lKnown,
+    rKnown,
     base?.known ?? null,
     (l, r) => Math.min(l, r),
     (v, b) => v !== b,
@@ -110,8 +159,16 @@ export function mergeSnapshots(local: SyncSnapshot, remote: SyncSnapshot, base: 
 
   const newIntroduced: Record<string, number> = { ...local.newIntroduced }
   for (const [d, n] of Object.entries(remote.newIntroduced)) newIntroduced[d] = Math.max(newIntroduced[d] ?? 0, n)
+  const nd = mergeNd(local.nd, remote.nd)
+  if (nd) {
+    const sums: Record<string, number> = {}
+    for (const days of Object.values(nd)) for (const [d, n] of Object.entries(days)) sums[d] = (sums[d] ?? 0) + n
+    for (const [d, n] of Object.entries(sums)) newIntroduced[d] = Math.max(newIntroduced[d] ?? 0, n)
+  }
 
   const out: SyncSnapshot = { cards, known, revlog: revlog.slice(-REVLOG_MAX), newIntroduced, favorites }
+  if (del) out.del = del
+  if (nd) out.nd = nd
   const daily = local.daily && remote.daily ? mergeDaily(local.daily, remote.daily) : (local.daily ?? remote.daily)
   if (daily) out.daily = daily
   return out
@@ -120,17 +177,21 @@ export function mergeSnapshots(local: SyncSnapshot, remote: SyncSnapshot, base: 
 /** Sanitize an untrusted snapshot (decrypted sync blob, backup file) through srs.normalize. */
 export function sanitizeSnapshot(raw: unknown): SyncSnapshot {
   const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>
-  const d = normalize({ version: 1, cards: r.cards, known: r.known, revlog: r.revlog, newIntroduced: r.newIntroduced })
+  const d = normalize({ version: 1, cards: r.cards, known: r.known, revlog: r.revlog, newIntroduced: r.newIntroduced, del: r.del, nd: r.nd })
   const favorites = Array.isArray(r.favorites)
     ? [...new Set(r.favorites.filter((x): x is string => typeof x === 'string' && x !== '' && x.length <= 64))]
     : []
   const out: SyncSnapshot = { cards: d.cards, known: d.known, revlog: d.revlog, newIntroduced: d.newIntroduced, favorites }
+  if (d.del) out.del = d.del
+  if (d.nd) out.nd = d.nd
   if (r.daily && typeof r.daily === 'object' && !Array.isArray(r.daily)) out.daily = normalizeDaily(r.daily)
   return out
 }
 
 export function snapshotOf(d: LearnData, favorites: string[], daily?: DailyData): SyncSnapshot {
   const out: SyncSnapshot = { cards: d.cards, known: d.known, revlog: d.revlog, newIntroduced: d.newIntroduced, favorites: [...favorites] }
+  if (d.del) out.del = d.del
+  if (d.nd) out.nd = d.nd
   if (daily) out.daily = daily
   return out
 }

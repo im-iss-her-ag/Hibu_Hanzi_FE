@@ -339,7 +339,13 @@
 /* ---------- tone contour ---------- */
 .rf-tone-chip.t1, .rf-curve.t1, .rf-tone-card.t1, .rf-tile.t1 { --c: var(--tone-1); }
 .rf-tone-chip.t2, .rf-curve.t2, .rf-tone-card.t2, .rf-tile.t2 { --c: var(--tone-2); }
-.rf-tone-card.t5 { --c: var(--tone-5); }
+.rf-tone-chip.t3, .rf-curve.t3, .rf-tone-card.t3, .rf-tile.t3 { --c: var(--tone-3); }
+.rf-tone-chip.t4, .rf-curve.t4, .rf-tone-card.t4, .rf-tile.t4 { --c: var(--tone-4); }
+.rf-tone-card.t5, .rf-curve.t5, .rf-tile.t5 { --c: var(--tone-5); }
+.rf-curve.half3 .rf-curve-line { stroke-dasharray: 5 5; }
+.rf-curve.half3.on .rf-curve-line { stroke-dasharray: 7 5; animation: none; }
+.rf-curve.neutral .rf-curve-line { stroke-width: 3; }
+.rf-tile-half .rf-tile-py { text-decoration: underline dashed 1px; text-underline-offset: 6px; }
 
 .rf-tone { display: flex; flex-direction: column; gap: var(--space-5); }
 .rf-tone-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); align-items: stretch; }

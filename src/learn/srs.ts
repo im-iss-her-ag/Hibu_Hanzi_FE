@@ -1,4 +1,5 @@
-import { useSyncExternalStore } from 'react'
+import { useRef, useSyncExternalStore } from 'react'
+import { DEVICE_ID_RE, deviceId } from './device'
 
 /**
  * Local-only learning state: "đã thuộc" set + a tiny fixed-ladder SRS.
@@ -8,7 +9,8 @@ import { useSyncExternalStore } from 'react'
 export const SRS_KEY = 'hibu_srs_v1'
 export const LADDER_DAYS = [1, 3, 7, 14, 30, 90, 180] as const
 export const NEW_PER_DAY = 10
-export const LEECH_LAPSES = 8
+/** 5 lapses: after ~5 forgets on a 1d/3d/7d ladder a card has cost >10 reviews; Anki's default is 8 but with lax relearning steps. Surfacing the mnemonic earlier helps sooner. */
+export const LEECH_LAPSES = 5
 /** Marking a character known schedules a long check instead of never reviewing it again. */
 export const KNOWN_START_STEP = 4 // 30 days
 export const KNOWN_SPREAD_PER_DAY = 20
@@ -56,9 +58,25 @@ export interface LearnData {
   /** yyyy-mm-dd -> number of new cards introduced that day */
   newIntroduced: Record<string, number>
   lastBackup: number | null
+  /**
+   * Tombstones (optional, absent in data from older builds): "c:<key>" = card removed from review,
+   * "k:<hanzi>" = un-marked known, each -> epoch ms of the deletion. Merging keeps an item only if
+   * its own time (card `m` / known time) is greater than the tombstone. Pruned after TOMB_TTL_MS.
+   */
+  del?: Record<string, number>
+  /**
+   * Per-device new-card counters (optional): deviceId -> yyyy-mm-dd -> count. The daily limit counts
+   * across devices: merge sums the devices (legacy data without it falls back to max per day).
+   * `newIntroduced` stays the effective total that the rest of the app reads.
+   */
+  nd?: Record<string, Record<string, number>>
 }
 
-const REVLOG_MAX = 2000
+const REVLOG_MAX = 5000
+export const TOMB_TTL_MS = 180 * 86_400_000
+export const cardTomb = (k: string) => `c:${k}`
+export const knownTomb = (k: string) => `k:${k}`
+const TOMB_RE = /^[ck]:/
 
 function empty(): LearnData {
   return { version: 1, cards: {}, known: {}, revlog: [], newIntroduced: {}, lastBackup: null }
@@ -123,7 +141,43 @@ export function normalize(raw: unknown): LearnData {
     }
   }
   if (num(raw.lastBackup, 0, MAX_T) !== null) d.lastBackup = raw.lastBackup as number
+  const del = sanitizeDel(raw.del, now)
+  if (del) d.del = del
+  const nd = sanitizeNd(raw.nd)
+  if (nd) d.nd = nd
   return d
+}
+
+/** Tombstones: valid keys/times only, older than TOMB_TTL_MS dropped. undefined when empty. */
+export function sanitizeDel(raw: unknown, now = Date.now()): Record<string, number> | undefined {
+  if (!isRec(raw)) return undefined
+  const out: Record<string, number> = {}
+  let any = false
+  for (const [k, t] of Object.entries(raw)) {
+    const n = num(t, 0, MAX_T)
+    if (n === null || !TOMB_RE.test(k) || k.length > 80 || n < now - TOMB_TTL_MS) continue
+    out[k] = n
+    any = true
+  }
+  return any ? out : undefined
+}
+
+/** Per-device day counters; undefined when empty. */
+export function sanitizeNd(raw: unknown): Record<string, Record<string, number>> | undefined {
+  if (!isRec(raw)) return undefined
+  const out: Record<string, Record<string, number>> = {}
+  let any = false
+  for (const [dev, days] of Object.entries(raw)) {
+    if (!DEVICE_ID_RE.test(dev) || !isRec(days)) continue
+    for (const [k, n] of Object.entries(days)) {
+      const v = int(n, 0, 1e4)
+      if (/^\d{4}-\d{2}-\d{2}$/.test(k) && v !== null) {
+        ;(out[dev] ??= {})[k] = v
+        any = true
+      }
+    }
+  }
+  return any ? out : undefined
 }
 
 function load(): LearnData {
@@ -186,6 +240,34 @@ export function useLearnData(): LearnData {
   return useSyncExternalStore(subscribe, getLearnData, getLearnData)
 }
 
+/**
+ * Slice subscription: re-renders only when selector(data) changes (Object.is, or `isEqual`).
+ * grade() keeps unrelated sub-objects (known, newIntroduced...) by reference, so selecting such a
+ * slice costs nothing per grade. The snapshot is cached per data object, so it is stable between
+ * renders; when the selector result is "equal" the previous value is returned (no re-render).
+ */
+export function useLearnSelector<T>(selector: (d: LearnData) => T, isEqual: (a: T, b: T) => boolean = Object.is): T {
+  const cache = useRef<{ d: LearnData; sel: (d: LearnData) => T; v: T } | null>(null)
+  const get = (): T => {
+    const c = cache.current
+    if (c && c.d === data && c.sel === selector) return c.v
+    const v = selector(data)
+    const nv = c && isEqual(c.v, v) ? c.v : v
+    cache.current = { d: data, sel: selector, v: nv }
+    return nv
+  }
+  return useSyncExternalStore(subscribe, get, get)
+}
+
+/** Equality for selectors that return a Record whose values may change but whose key set is what matters. */
+export function sameKeys(a: object, b: object): boolean {
+  if (a === b) return true
+  const ka = Object.keys(a)
+  if (ka.length !== Object.keys(b).length) return false
+  for (const k of ka) if (!Object.hasOwn(b, k)) return false
+  return true
+}
+
 export function dayKey(t = Date.now()): string {
   const d = new Date(t)
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
@@ -196,22 +278,58 @@ function endOfToday(now = Date.now()): number {
   return d.getTime()
 }
 
+// ---------- tombstones / per-device counters ----------
+
+/** Time for an item (re)created now: strictly after any tombstone for it, so it survives merges. */
+function liveTime(del: Record<string, number> | undefined, key: string, now: number): number {
+  const t = del?.[key]
+  return t !== undefined && t >= now ? t + 1 : now
+}
+function withTomb(d: LearnData, keys: string[], now: number): Record<string, number> | undefined {
+  if (!keys.length) return d.del
+  const del = { ...d.del }
+  for (const k of keys) del[k] = Math.max(del[k] ?? 0, now)
+  return del
+}
+/** Bump this device's counter for `day` (seeded from the legacy total so it is not lost). */
+function bumpOwn(d: LearnData, day: string): { nd: Record<string, Record<string, number>>; prevOwn: number | undefined } {
+  const dev = deviceId()
+  const prevOwn = d.nd?.[dev]?.[day]
+  let base = prevOwn
+  if (base === undefined) {
+    let others = 0
+    for (const [o, days] of Object.entries(d.nd ?? {})) if (o !== dev) others += days[day] ?? 0
+    base = Math.max(0, (d.newIntroduced[day] ?? 0) - others)
+  }
+  return { nd: { ...d.nd, [dev]: { ...d.nd?.[dev], [day]: base + 1 } }, prevOwn }
+}
+function pruneNd(nd: Record<string, Record<string, number>>, minDay: string) {
+  for (const dev of Object.keys(nd)) {
+    const days = { ...nd[dev] }
+    for (const k of Object.keys(days)) if (k < minDay) delete days[k]
+    if (Object.keys(days).length) nd[dev] = days
+    else delete nd[dev]
+  }
+}
+
 // ---------- known ----------
 
-export function isKnown(h: string, d = data) {
+export function isKnown(h: string, d: { known: Record<string, number> } = data) {
   return Object.hasOwn(d.known, h)
 }
 
 export function setKnown(hanzi: string[], known: boolean) {
   const now = Date.now()
   const next: LearnData = { ...data, known: { ...data.known }, cards: { ...data.cards } }
+  const tombs: string[] = []
   // Bulk marking (a whole HSK level) would make every check fall due on the same day 30 days later
   // ("1 / 300"). Spread them: at most KNOWN_SPREAD_PER_DAY checks land on any one day.
   let scheduled = 0
   for (const h of hanzi) {
     if (known) {
       if (Object.hasOwn(next.known, h)) continue
-      next.known[h] = now
+      const kt = liveTime(data.del, knownTomb(h), now)
+      next.known[h] = kt
       const c = next.cards[h]
       // Schedule a long-interval check; never shorten an already longer interval.
       const step = Math.max(KNOWN_START_STEP, c?.step ?? -1)
@@ -227,13 +345,16 @@ export function setKnown(hanzi: string[], known: boolean) {
           lapses: c?.lapses ?? 0,
           lastReview: c?.lastReview ?? null,
           added: c?.added ?? now,
-          m: now,
+          m: liveTime(data.del, cardTomb(h), kt),
         }
       }
     } else {
+      if (Object.hasOwn(next.known, h)) tombs.push(knownTomb(h))
       delete next.known[h]
     }
   }
+  const del = withTomb(data, tombs, now)
+  if (del) next.del = del
   commit(next)
 }
 
@@ -253,19 +374,32 @@ export function snapshotFor(hanzi: string[]) {
 }
 export function restoreSnapshot(s: ReturnType<typeof snapshotFor>) {
   const next: LearnData = { ...data, known: { ...data.known }, cards: { ...data.cards } }
+  const now = Date.now()
+  const tombs: string[] = []
   for (const h of Object.keys(s.known)) {
-    if (s.known[h] === undefined) delete next.known[h]
-    else next.known[h] = s.known[h]!
-    if (s.cards[h] === undefined) delete next.cards[h]
+    if (s.known[h] === undefined) {
+      if (Object.hasOwn(next.known, h)) tombs.push(knownTomb(h))
+      delete next.known[h]
+    } else {
+      const t = s.known[h]!
+      const tomb = data.del?.[knownTomb(h)]
+      next.known[h] = tomb !== undefined && t <= tomb ? liveTime(data.del, knownTomb(h), now) : t
+    }
+    if (s.cards[h] === undefined) {
+      if (Object.hasOwn(next.cards, h)) tombs.push(cardTomb(h))
+      delete next.cards[h]
+    }
     // Fresh m: the undo is the newest change, so sync must not let the pre-undo copy win.
-    else next.cards[h] = { ...s.cards[h]!, m: Date.now() }
+    else next.cards[h] = { ...s.cards[h]!, m: liveTime(data.del, cardTomb(h), now) }
   }
+  const del = withTomb(data, tombs, now)
+  if (del) next.del = del
   commit(next)
 }
 
 // ---------- srs ----------
 
-export function isInReview(h: string, d = data) {
+export function isInReview(h: string, d: { cards: Record<string, SrsCard> } = data) {
   return Object.hasOwn(d.cards, h)
 }
 
@@ -282,7 +416,9 @@ const newCard = (now: number): SrsCard => ({ state: 'new', due: now, interval: 0
 export function addToReview(h: string) {
   if (data.cards[h]) return
   const now = Date.now()
-  commit({ ...data, cards: { ...data.cards, [h]: newCard(now) } })
+  const c = newCard(now)
+  c.m = liveTime(data.del, cardTomb(h), now)
+  commit({ ...data, cards: { ...data.cards, [h]: c } })
 }
 
 /** Adds every key not already in review (one commit); returns how many were added. */
@@ -293,7 +429,9 @@ export function addManyToReview(keys: string[]): number {
   for (const k of keys) {
     if (!k || k === '__proto__' || Object.hasOwn(cards, k)) continue
     // Distinct `added` keeps the given order for the oldest-first new-card queue.
-    cards[k] = newCard(now + n++)
+    const c = newCard(now + n++)
+    c.m = liveTime(data.del, cardTomb(k), c.added)
+    cards[k] = c
   }
   if (n) commit({ ...data, cards })
   return n
@@ -303,7 +441,7 @@ export function removeFromReview(h: string) {
   if (!data.cards[h]) return
   const cards = { ...data.cards }
   delete cards[h]
-  commit({ ...data, cards })
+  commit({ ...data, cards, del: withTomb(data, [cardTomb(h)], Date.now()) })
 }
 
 export function isLeech(c: SrsCard | undefined) {
@@ -333,7 +471,7 @@ export interface GradeUndo {
   /** The revlog entry grade() appended (matched by h + t on undo). */
   entry: RevlogEntry
   /** Day counter touched by a first-ever review of a new card (undefined = untouched). */
-  day?: { key: string; prev: number | undefined }
+  day?: { key: string; prev: number | undefined; /** this device's own counter before (nd) */ own?: { dev: string; prev: number | undefined } }
 }
 
 export function grade(h: string, g: 1 | 2): GradeUndo | null {
@@ -345,11 +483,15 @@ export function grade(h: string, g: 1 | 2): GradeUndo | null {
   const today = dayKey(now)
   const newIntroduced = wasNew ? { ...data.newIntroduced, [today]: (data.newIntroduced[today] ?? 0) + 1 } : data.newIntroduced
   // Keep only recent day counters.
-  for (const k of Object.keys(newIntroduced)) if (k < dayKey(now - 7 * DAY)) delete newIntroduced[k]
+  const minDay = dayKey(now - 7 * DAY)
+  for (const k of Object.keys(newIntroduced)) if (k < minDay) delete newIntroduced[k]
+  const bump = wasNew ? bumpOwn(data, today) : null
+  if (bump) pruneNd(bump.nd, minDay)
   const entry: RevlogEntry = { h, t: now, g, i: next.interval }
-  const day = wasNew ? { key: today, prev: data.newIntroduced[today] } : undefined
+  const day = wasNew ? { key: today, prev: data.newIntroduced[today], own: { dev: deviceId(), prev: bump!.prevOwn } } : undefined
   commit({
     ...data,
+    ...(bump ? { nd: bump.nd } : {}),
     cards: { ...data.cards, [h]: next },
     newIntroduced,
     revlog: [...data.revlog, entry].slice(-REVLOG_MAX),
@@ -370,10 +512,17 @@ export function undoGrade(u: GradeUndo): boolean {
     if (u.day.prev === undefined) delete newIntroduced[u.day.key]
     else newIntroduced[u.day.key] = u.day.prev
   }
+  let nd = data.nd
+  if (u.day?.own && nd?.[u.day.own.dev]) {
+    const days = { ...nd[u.day.own.dev] }
+    if (u.day.own.prev === undefined) delete days[u.day.key]
+    else days[u.day.key] = u.day.own.prev
+    nd = { ...nd, [u.day.own.dev]: days }
+  }
   let at = -1
   for (let i = data.revlog.length - 1; i >= 0 && at < 0; i--) if (data.revlog[i].h === u.entry.h && data.revlog[i].t === u.entry.t) at = i
   const revlog = at < 0 ? data.revlog : data.revlog.filter((_, i) => i !== at)
-  commit({ ...data, cards: { ...data.cards, [u.h]: { ...u.prev, m: Math.max(Date.now(), u.entry.t + 1) } }, newIntroduced, revlog })
+  commit({ ...data, cards: { ...data.cards, [u.h]: { ...u.prev, m: Math.max(Date.now(), u.entry.t + 1) } }, newIntroduced, revlog, ...(nd ? { nd } : {}) })
   return true
 }
 
@@ -451,5 +600,7 @@ export function introduceCard(h: string, remembered: boolean) {
     : { state: 'new', step: -1, interval: 0, due: now, reps: 1, lapses: 0, lastReview: now, added: prev?.added ?? now, m: now }
   const today = dayKey(now)
   const newIntroduced = { ...data.newIntroduced, [today]: (data.newIntroduced[today] ?? 0) + 1 }
-  commit({ ...data, cards: { ...data.cards, [h]: card }, newIntroduced })
+  const { nd } = bumpOwn(data, today)
+  card.m = liveTime(data.del, cardTomb(h), now)
+  commit({ ...data, cards: { ...data.cards, [h]: card }, newIntroduced, nd })
 }

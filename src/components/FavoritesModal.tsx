@@ -122,7 +122,7 @@ export function FavoritesModal({
             <div className="pm-empty">
               <Star size={24} className="fm-empty-star" />
               <p className="pm-empty-title">Chưa có chữ nào trong sổ tay</p>
-              <p>Mở một chữ, bấm nút <Star size={13} aria-hidden="true" style={{ verticalAlign: '-2px' }} /> <strong>Lưu</strong> (hoặc nhấn phím <kbd>G</kbd>) để cất vào sổ tay và ôn sau.</p>
+              <p>Mở một chữ, bấm nút <Star size={13} aria-hidden="true" style={{ verticalAlign: '-2px' }} /> <strong>Lưu</strong><span className="fm-kbd-hint"> (hoặc nhấn phím <kbd>G</kbd>)</span> để cất vào sổ tay và ôn sau.</p>
             </div>
           ) : (
             <div className="fm-list" onKeyDown={onListKeyDown}>

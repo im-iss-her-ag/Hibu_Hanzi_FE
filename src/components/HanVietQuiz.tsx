@@ -33,6 +33,18 @@ function scopeKeyOf(s: QuizScope): ScopeKey {
   return s.kind
 }
 
+// Last scope the learner picked (level quizzes are not tied to the list's selected level).
+const SCOPE_STORE = 'hibu_quiz_scope_v1'
+type SavedScope = { key: 'level' | 'learned' | 'favorites'; level: number }
+function readSavedScope(): SavedScope | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(SCOPE_STORE) ?? 'null')
+    if (v && ['level', 'learned', 'favorites'].includes(v.key) && v.level >= 1 && v.level <= 6) return v
+  } catch { /* storage unavailable */ }
+  return null
+}
+const QUIZ_LEVELS = [1, 2, 3, 4, 5, 6]
+
 export function HanVietQuiz({
   words,
   characters,
@@ -43,11 +55,18 @@ export function HanVietQuiz({
   onClose,
 }: HanVietQuizProps) {
   const { ref: dialogRef, titleId, dialogProps } = useModalDialog<HTMLDivElement>(onClose)
+  const saved = useMemo(readSavedScope, [])
   const [scopeKey, setScopeKey] = useState<ScopeKey>(() => {
     const k = scopeKeyOf(initialScope)
-    if (k === 'level' && selectedLevel == null) return 'learned'
+    if (k === 'char') return k
+    if (saved && !(saved.key === 'favorites' && favorites.length === 0)) return saved.key
     return k
   })
+  const [quizLevel, setQuizLevel] = useState<number>(() => saved?.level ?? selectedLevel ?? 1)
+  useEffect(() => {
+    if (scopeKey === 'char') return
+    try { localStorage.setItem(SCOPE_STORE, JSON.stringify({ key: scopeKey, level: quizLevel })) } catch { /* ignore */ }
+  }, [scopeKey, quizLevel])
   const [session, setSession] = useState<QuizQuestion[] | null>(null)
   const [index, setIndex] = useState(0)
   const [picked, setPicked] = useState<number | null>(null)
@@ -68,13 +87,13 @@ export function HanVietQuiz({
       case 'char':
         return initialScope.kind === 'char' ? initialScope : null
       case 'level':
-        return selectedLevel != null ? { kind: 'level', level: selectedLevel } : null
+        return { kind: 'level', level: quizLevel }
       case 'learned':
         return knownList ? { kind: 'learned', maxLevel: selectedLevel ?? 1, known: knownList } : { kind: 'learned', maxLevel: selectedLevel ?? 1 }
       case 'favorites':
         return { kind: 'favorites', hanzi: favorites }
     }
-  }, [scopeKey, initialScope, selectedLevel, favorites, knownList])
+  }, [scopeKey, initialScope, selectedLevel, quizLevel, favorites, knownList])
 
   const count = useMemo(
     () => (scope ? eligibleWords(wordsForScope(words, scope)).length : 0),
@@ -202,8 +221,8 @@ export function HanVietQuiz({
 
   const scopes: { key: ScopeKey; label: string; disabled?: boolean }[] = []
   if (initialScope.kind === 'char') scopes.push({ key: 'char', label: `Chữ ${initialScope.hanzi}` })
-  if (selectedLevel != null) scopes.push({ key: 'level', label: `HSK ${selectedLevel}` })
-  scopes.push({ key: 'learned', label: knownList ? `Đã thuộc (${knownList.length} chữ)` : `Đã học (HSK 1–${selectedLevel ?? 1})` })
+  scopes.push({ key: 'level', label: 'Theo cấp HSK' })
+  scopes.push({ key: 'learned', label: knownList ? `Đã thuộc (${knownList.length} chữ)` : (selectedLevel ?? 1) > 1 ? `Đã học (HSK 1–${selectedLevel})` : 'Đã học (HSK 1)' })
   scopes.push({ key: 'favorites', label: favorites.length === 0 ? 'Sổ tay (trống)' : 'Sổ tay', disabled: favorites.length === 0 })
 
   const liveText =
@@ -259,6 +278,23 @@ export function HanVietQuiz({
                     </button>
                   ))}
                 </div>
+                {scopeKey === 'level' && (
+                  <div className="pm-seg hq-levels" role="radiogroup" aria-label="Cấp HSK">
+                    {QUIZ_LEVELS.map((lv) => (
+                      <button
+                        key={lv}
+                        type="button"
+                        role="radio"
+                        aria-checked={quizLevel === lv}
+                        aria-label={`HSK ${lv}`}
+                        className="pm-seg-btn"
+                        onClick={() => setQuizLevel(lv)}
+                      >
+                        {lv}
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <p className="pm-note hq-scope-count">
                   {count > 0 ? `${count} từ trong phạm vi này.` : 'Chưa có từ nào phù hợp trong phạm vi này. Hãy thử phạm vi khác.'}
                 </p>

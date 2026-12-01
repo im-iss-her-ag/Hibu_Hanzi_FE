@@ -664,3 +664,28 @@
   .rail[data-mode='drawer'] .lib-selecting .lib-head > .lib-bar { order: 3; grid-column: 2; justify-self: end; }
 }
 .lib-selecting .kn-bulk-btn { text-wrap: balance; }
+
+/* "Search everywhere" row: shown above a short / empty filtered list */
+.lib-searchall {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: calc(100% - var(--space-4));
+  min-height: 40px;
+  margin: var(--space-2) var(--space-2) 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.lib-searchall span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lib-searchall:hover { background: var(--hover); }
+@media (pointer: coarse), (max-width: 767px) {
+  .lib-searchall { min-height: 44px; }
+}

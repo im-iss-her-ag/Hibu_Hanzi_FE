@@ -1,97 +1,68 @@
-// Vietnamese & Chinese Stroke Name mapping for HanziWriter strokes
-// In Chinese calligraphy, strokes are categorized into primary forms (点, 横, 竖, 撇, 捺, 提, 折, 钩) and compound forms.
+// Canonical stroke types come from FE/public/data/stroke-types.json (built by data-tools/build-stroke-types.mts
+// from cnchar-order, MIT): char -> one letter per stroke, same order and count as the hanzi-writer strokes.
+// No geometric guessing: when the data is missing or the stroke count differs, no name is shown.
 
 export interface StrokeNameInfo {
   nameZh: string
   nameVi: string
-  direction: string
 }
 
-// Map median vectors or standard fallback stroke order names
-export function inferStrokeName(medianPoints: number[][]): StrokeNameInfo {
-  if (!medianPoints || medianPoints.length < 2) {
-    return { nameZh: '笔画', nameVi: 'Nét bút', direction: '' }
-  }
+// Letter -> Chinese + Vietnamese name. Lowercase letters are cnchar's; uppercase ones split cnchar letters that
+// cover two types (e 横撇|E 横钩, w 横折折折钩|W 横撇弯钩, y 斜钩|Y 卧钩, V 横折弯), d is folded into k at build time.
+export const STROKE_TYPES: Record<string, StrokeNameInfo> = {
+  k: { nameZh: '点', nameVi: 'Chấm' },
+  d: { nameZh: '点', nameVi: 'Chấm' },
+  j: { nameZh: '横', nameVi: 'Ngang' },
+  f: { nameZh: '竖', nameVi: 'Sổ' },
+  s: { nameZh: '撇', nameVi: 'Phẩy' },
+  l: { nameZh: '捺', nameVi: 'Mác' },
+  i: { nameZh: '提', nameVi: 'Hất' },
+  c: { nameZh: '横折', nameVi: 'Ngang gập' },
+  E: { nameZh: '横钩', nameVi: 'Ngang móc' },
+  g: { nameZh: '竖钩', nameVi: 'Sổ móc' },
+  e: { nameZh: '横撇', nameVi: 'Ngang phẩy' },
+  m: { nameZh: '撇点', nameVi: 'Phẩy chấm' },
+  h: { nameZh: '竖提', nameVi: 'Sổ hất' },
+  r: { nameZh: '横折钩', nameVi: 'Ngang gập móc' },
+  p: { nameZh: '横折提', nameVi: 'Ngang gập hất' },
+  t: { nameZh: '弯钩', nameVi: 'Cong móc' },
+  y: { nameZh: '斜钩', nameVi: 'Xiên móc' },
+  Y: { nameZh: '卧钩', nameVi: 'Nằm móc' },
+  u: { nameZh: '竖弯钩', nameVi: 'Sổ cong móc' },
+  a: { nameZh: '横折折撇', nameVi: 'Ngang gập gập phẩy' },
+  b: { nameZh: '竖弯', nameVi: 'Sổ cong' },
+  n: { nameZh: '撇折', nameVi: 'Phẩy gập' },
+  o: { nameZh: '横斜钩', nameVi: 'Ngang xiên móc' },
+  x: { nameZh: '竖折撇', nameVi: 'Sổ gập phẩy' },
+  z: { nameZh: '竖折折钩', nameVi: 'Sổ gập gập móc' },
+  w: { nameZh: '横折折折钩', nameVi: 'Ngang gập gập gập móc' },
+  W: { nameZh: '横撇弯钩', nameVi: 'Ngang phẩy cong móc' },
+  v: { nameZh: '横折折', nameVi: 'Ngang gập gập' },
+  V: { nameZh: '横折弯', nameVi: 'Ngang gập cong' },
+  q: { nameZh: '横折折折', nameVi: 'Ngang gập gập gập' },
+}
 
-  const pStart = medianPoints[0]
-  const pEnd = medianPoints[medianPoints.length - 1]
-  const dx = pEnd[0] - pStart[0]
-  const dy = pEnd[1] - pStart[1] // In SVG coordinate, y increases downwards
+type StrokeTypeMap = Record<string, string>
+let cache: StrokeTypeMap | null = null
+let pending: Promise<StrokeTypeMap | null> | null = null
 
-  // Calculate direction angles and inflection turns
-  const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI
-  const distance = Math.hypot(dx, dy)
+/** Fetches /data/stroke-types.json once (same origin); resolves null if it cannot be loaded. */
+export function loadStrokeTypes(): Promise<StrokeTypeMap | null> {
+  if (cache) return Promise.resolve(cache)
+  pending ??= fetch(`${import.meta.env.BASE_URL}data/stroke-types.json`)
+    .then((r) => (r.ok ? (r.json() as Promise<StrokeTypeMap>) : null))
+    .then((m) => (cache = m))
+    .catch(() => null)
+    .finally(() => { if (!cache) pending = null })
+  return pending
+}
 
-  // Detect turns / inflections along medians
-  let turns = 0
-  for (let i = 1; i < medianPoints.length - 1; i++) {
-    const v1x = medianPoints[i][0] - medianPoints[i - 1][0]
-    const v1y = medianPoints[i][1] - medianPoints[i - 1][1]
-    const v2x = medianPoints[i + 1][0] - medianPoints[i][0]
-    const v2y = medianPoints[i + 1][1] - medianPoints[i][1]
-    const dot = v1x * v2x + v1y * v2y
-    const mag1 = Math.hypot(v1x, v1y)
-    const mag2 = Math.hypot(v2x, v2y)
-    if (mag1 > 8 && mag2 > 8) {
-      const cosTheta = dot / (mag1 * mag2)
-      if (cosTheta < 0.6) turns++
-    }
-  }
-
-  // Hook or turn detection
-  if (turns >= 2) {
-    return { nameZh: '横折折/竖折折', nameVi: 'Hoành chiết chiết / Thụ chiết', direction: 'Gấp khúc nhiều đoạn' }
-  }
-
-  if (turns === 1) {
-    if (Math.abs(dx) > Math.abs(dy) && pStart[0] < pEnd[0] && dy > 0) {
-      return { nameZh: '横折 / 横钩', nameVi: 'Hoành chiết / Hoành câu', direction: 'Ngang gập xuống' }
-    }
-    if (dy > 0 && pEnd[0] < pStart[0]) {
-      return { nameZh: '竖钩 / 竖弯', nameVi: 'Thụ câu / Thụ loan', direction: 'Sổ móc / Sổ cong' }
-    }
-    if (dy > 0 && dx > 0) {
-      return { nameZh: '竖折 / 竖弯钩', nameVi: 'Thụ chiết / Thụ loan câu', direction: 'Sổ gập sang phải' }
-    }
-    return { nameZh: '折 / 钩', nameVi: 'Nét gập / Nét móc', direction: 'Đổi hướng' }
-  }
-
-  // Single straight/curved stroke classification by vector angle
-  // Horizontal (-25° to 25°)
-  if (Math.abs(angleDeg) <= 25) {
-    return { nameZh: '横 (héng)', nameVi: 'Hoành (Ngang)', direction: 'Trái sang phải' }
-  }
-
-  // Vertical (65° to 115°)
-  if (angleDeg >= 65 && angleDeg <= 115) {
-    return { nameZh: '竖 (shù)', nameVi: 'Thụ (Sổ dọc)', direction: 'Trên xuống dưới' }
-  }
-
-  // Slash left / Pie (115° to 170°)
-  if (angleDeg > 115 && angleDeg <= 170) {
-    if (distance < 120) {
-      return { nameZh: '短撇 (duǎn piě)', nameVi: 'Đoản phiệt (Phẩy ngắn)', direction: 'Phẩy chếch trái' }
-    }
-    return { nameZh: '撇 (piě)', nameVi: 'Phiệt (Phẩy nghiêng trái)', direction: 'Vuốt từ trên sang trái' }
-  }
-
-  // Fall right / Na (25° to 65°)
-  if (angleDeg > 25 && angleDeg < 65) {
-    if (distance < 110) {
-      return { nameZh: '点 (diǎn)', nameVi: 'Điểm (Chấm)', direction: 'Chấm nhẹ từ trên xuống phải' }
-    }
-    return { nameZh: '捺 (nà)', nameVi: 'Nại (Nét mác)', direction: 'Vuốt từ trên sang phải' }
-  }
-
-  // Rise / Ti (-60° to -15°)
-  if (angleDeg >= -60 && angleDeg < -15) {
-    return { nameZh: '提 (tí)', nameVi: 'Hất (Nét hất)', direction: 'Hất chéo từ dưới lên trên' }
-  }
-
-  // Dot (very short)
-  if (distance < 90) {
-    return { nameZh: '点 (diǎn)', nameVi: 'Điểm (Chấm)', direction: 'Chấm nét nhỏ' }
-  }
-
-  return { nameZh: '撇 (piě)', nameVi: 'Phiệt (Phẩy)', direction: 'Trên xuống trái' }
+/** Name of stroke `index` of `hanzi`, or null when the data does not cover it or its stroke count differs from `total`. */
+export function getStrokeName(types: StrokeTypeMap | null, hanzi: string, index: number, total: number): StrokeNameInfo | null {
+  const code = types?.[hanzi]
+  if (!code || code.length !== total) return null
+  // e/E (横撇|横钩) and w/W are split by a geometric heuristic at build time that misfires (子, 令 → 横钩).
+  // A wrong name is worse than none, so these strokes show only "Nét n/N".
+  if ('eEwWx'.includes(code[index])) return null
+  return STROKE_TYPES[code[index]] ?? null
 }

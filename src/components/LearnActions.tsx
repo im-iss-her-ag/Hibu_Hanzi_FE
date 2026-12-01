@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Check, CalendarPlus, CalendarCheck, ListPlus } from 'lucide-react'
-import { addManyToReview, addToReview, getLearnData, isInReview, isKnown, isWordKey, removeFromReview, toggleKnown, useLearnData } from '../learn/srs'
+import { addManyToReview, addToReview, getLearnData, isInReview, isKnown, isWordKey, removeFromReview, toggleKnown, useLearnSelector } from '../learn/srs'
 
 const DAY = 86_400_000
 
@@ -10,11 +10,11 @@ const DAY = 86_400_000
  * For a multi-character word key only the review toggle shows: "đã thuộc" stays character-level.
  * `hskWords` (character view only) adds a one-tap "add the HSK words containing this character".
  */
-export function LearnActions({ hanzi, hskWords }: { hanzi: string; hskWords?: readonly string[] }) {
+export function LearnActions({ hanzi, hskWords, noData = false }: { hanzi: string; hskWords?: readonly string[]; noData?: boolean }) {
   const isWord = isWordKey(hanzi)
-  const data = useLearnData()
-  const known = isKnown(hanzi, data)
-  const inReview = isInReview(hanzi, data)
+  const known = useLearnSelector((d) => isKnown(hanzi, d))
+  const inReview = useLearnSelector((d) => isInReview(hanzi, d))
+  const NO_DATA = 'Chưa có dữ liệu cho chữ này'
 
   // Both toggles change the review schedule silently, so say what just happened.
   const [toast, setToast] = useState<{ id: number; text: string } | null>(null)
@@ -55,7 +55,9 @@ export function LearnActions({ hanzi, hskWords }: { hanzi: string; hskWords?: re
         type="button"
         className={`st-icon-btn la-btn kn-toggle${known ? ' on' : ''}`}
         onClick={onKnown}
-        title={known ? 'Bỏ đánh dấu đã thuộc (K)' : 'Đánh dấu đã thuộc (K)'}
+        title={noData ? NO_DATA : known ? 'Bỏ đánh dấu đã thuộc (K)' : 'Đánh dấu đã thuộc (K)'}
+        aria-label={noData ? `Đã thuộc — ${NO_DATA}` : undefined}
+        disabled={noData}
         aria-pressed={known}
       >
         <Check size={16} aria-hidden="true" />
@@ -66,14 +68,15 @@ export function LearnActions({ hanzi, hskWords }: { hanzi: string; hskWords?: re
         type="button"
         className={`st-icon-btn la-btn rv-add${inReview ? ' on' : ''}`}
         onClick={onReview}
-        title={inReview ? 'Đang trong ôn tập — bấm để bỏ ra' : 'Thêm vào ôn tập'}
-        aria-label={inReview ? `Bỏ ${hanzi} khỏi ôn tập` : `Thêm ${hanzi} vào ôn tập`}
+        title={noData ? NO_DATA : inReview ? 'Đang trong ôn tập — bấm để bỏ ra' : 'Thêm vào ôn tập'}
+        aria-label={noData ? `Ôn tập — ${NO_DATA}` : inReview ? `Bỏ ${hanzi} khỏi ôn tập` : `Thêm ${hanzi} vào ôn tập`}
+        disabled={noData}
         aria-pressed={inReview}
       >
         {inReview ? <CalendarCheck size={16} aria-hidden="true" /> : <CalendarPlus size={16} aria-hidden="true" />}
         <span className="la-label" aria-hidden="true">Ôn tập</span>
       </button>
-      {!isWord && !!hskWords?.length && (
+      {!isWord && !noData && !!hskWords?.length && (
         <button
           type="button"
           className="st-icon-btn la-btn rv-add-words"

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, useCallback } from 'react'
 import HanziWriter from 'hanzi-writer'
 import { createWriter } from '../utils/hanziWriter'
 import { Play, Pause, RotateCcw, CheckCircle, ChevronLeft, ChevronRight } from 'lucide-react'
-import { inferStrokeName, type StrokeNameInfo } from '../utils/strokeNames'
+import { loadStrokeTypes, getStrokeName } from '../utils/strokeNames'
 
 type Mode = 'display' | 'animate' | 'quiz'
 
@@ -51,7 +51,9 @@ export function HanziWriterCanvas({
 
   const [charData, setCharData] = useState<{ strokes: string[]; medians: number[][][] } | null>(null)
   const [currentStrokeIndex, setCurrentStrokeIndex] = useState<number>(0)
-  const [strokeInfo, setStrokeInfo] = useState<StrokeNameInfo | null>(null)
+  // Which hanzi charData belongs to: stroke names are keyed by it so the previous character's name never flashes.
+  const [dataHanzi, setDataHanzi] = useState<string | null>(null)
+  const [strokeTypes, setStrokeTypes] = useState<Record<string, string> | null>(null)
 
   const dark = useDarkFlag()
 
@@ -125,12 +127,13 @@ export function HanziWriterCanvas({
   }, [hanzi, boxPx])
 
   useEffect(() => {
-    if (charData && charData.medians && charData.medians[currentStrokeIndex]) {
-      setStrokeInfo(inferStrokeName(charData.medians[currentStrokeIndex]))
-    } else {
-      setStrokeInfo(null)
-    }
-  }, [charData, currentStrokeIndex])
+    let alive = true
+    loadStrokeTypes().then((m) => { if (alive) setStrokeTypes(m) })
+    return () => { alive = false }
+  }, [])
+
+  // Canonical stroke type (null until the data is loaded, or when it does not cover this char / stroke count).
+  const strokeInfo = charData && dataHanzi === hanzi ? getStrokeName(strokeTypes, hanzi, currentStrokeIndex, charData.strokes.length) : null
 
   // Initialize or reload HanziWriter
   useEffect(() => {
@@ -172,7 +175,7 @@ export function HanziWriterCanvas({
       onLoadCharDataSuccess: (data: any) => {
         if (!isSubscribed) return
         setCharData(data)
-        if (data.medians && data.medians[0]) setStrokeInfo(inferStrokeName(data.medians[0]))
+        setDataHanzi(hanzi)
       },
     })
     writerRef.current = writer
@@ -303,13 +306,8 @@ export function HanziWriterCanvas({
         </button>
       </div>
 
-      <div className="st-controls on" aria-live="polite">
+      <div className={`st-controls${mode === 'display' && !noData ? '' : ' on'}`} aria-live="polite">
         {noData && <span className="st-stroke-status st-nodata" title="Chưa có dữ liệu nét viết cho chữ này">Chưa có dữ liệu nét</span>}
-        {!noData && mode === 'display' && (
-          <button type="button" className="st-ctl st-ctl-text st-practice" onClick={handleStartQuiz} title="Tập viết lên ô kẻ">
-            Tập viết
-          </button>
-        )}
         {!noData && mode === 'animate' && (
           <>
             <button type="button" className="st-ctl" onClick={handlePrevStroke} title="Nét trước" aria-label="Nét trước">
@@ -328,8 +326,8 @@ export function HanziWriterCanvas({
               <RotateCcw size={14} />
             </button>
             <span className="st-stroke-status">
-              {totalStrokes > 0 && <b>{currentStrokeIndex + 1}/{totalStrokes}</b>}
-              {strokeInfo && <> {strokeInfo.nameVi}</>}
+              {totalStrokes > 0 && <b>Nét {currentStrokeIndex + 1}/{totalStrokes}</b>}
+              {strokeInfo && <> · {strokeInfo.nameVi}</>}
             </span>
           </>
         )}

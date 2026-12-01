@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import type { BundleCharacter } from '../core'
@@ -22,7 +22,7 @@ export function HomophonePanel({ characters, character, onSelect, onClose }: Pro
   const [initial] = useState(() => {
     if (findHomophones(characters, character, 'hv').length) return { tab: 'hv' as const, loose: false }
     if (findHomophones(characters, character, 'py').length) return { tab: 'py' as const, loose: false }
-    return { tab: 'hv' as const, loose: true }
+    return { tab: findHomophones(characters, character, 'hvLoose').length || !findHomophones(characters, character, 'pyLoose').length ? ('hv' as const) : ('py' as const), loose: true }
   })
   const [tab, setTab] = useState<'hv' | 'py'>(initial.tab)
   const [loose, setLoose] = useState(initial.loose)
@@ -33,7 +33,6 @@ export function HomophonePanel({ characters, character, onSelect, onClose }: Pro
     lockScroll: isSheet,
     initialFocus: '[role="tab"][aria-selected="true"]',
   })
-  const mode: HomophoneMode = tab === 'hv' ? (loose ? 'hvLoose' : 'hv') : loose ? 'pyLoose' : 'py'
 
   const counts = useMemo(
     () => ({
@@ -42,6 +41,11 @@ export function HomophonePanel({ characters, character, onSelect, onClose }: Pro
     }),
     [characters, character, loose],
   )
+  // Toggling "other tones" can leave the open tab empty while the other has data: hop to the one with results.
+  const effTab: 'hv' | 'py' = counts[tab] === 0 && counts[tab === 'hv' ? 'py' : 'hv'] > 0 ? (tab === 'hv' ? 'py' : 'hv') : tab
+  const effRef = useRef(effTab)
+  effRef.current = effTab
+  const mode: HomophoneMode = effTab === 'hv' ? (loose ? 'hvLoose' : 'hv') : loose ? 'pyLoose' : 'py'
   // Grouped by the reading of this character they share (好: HẢO vs HIẾU), so readings never blur together.
   const groups = useMemo(() => {
     const seen = new Set<string>()
@@ -73,7 +77,7 @@ export function HomophonePanel({ characters, character, onSelect, onClose }: Pro
         rows[next].focus()
       } else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && active?.getAttribute('role') === 'tab') {
         e.preventDefault()
-        setTab((t) => (t === 'hv' ? 'py' : 'hv'))
+        setTab(() => (effRef.current === 'hv' ? 'py' : 'hv'))
       } else if (e.key === 'Home' || e.key === 'End') {
         if (rows.length) {
           e.preventDefault()
@@ -109,16 +113,16 @@ export function HomophonePanel({ characters, character, onSelect, onClose }: Pro
           </div>
         </div>
         <div className="pm-tabs hp-tabs" role="tablist">
-          <button type="button" role="tab" aria-selected={tab === 'hv'} className={`pm-tab${tab === 'hv' ? ' active' : ''}`} onClick={() => setTab('hv')}>
+          <button type="button" role="tab" aria-selected={effTab === 'hv'} className={`pm-tab${effTab === 'hv' ? ' active' : ''}${counts.hv ? '' : ' hp-tab-empty'}`} onClick={() => setTab('hv')}>
             Cùng âm Hán Việt <span className="hp-n">{counts.hv}</span>
           </button>
-          <button type="button" role="tab" aria-selected={tab === 'py'} className={`pm-tab${tab === 'py' ? ' active' : ''}`} onClick={() => setTab('py')}>
+          <button type="button" role="tab" aria-selected={effTab === 'py'} className={`pm-tab${effTab === 'py' ? ' active' : ''}${counts.py ? '' : ' hp-tab-empty'}`} onClick={() => setTab('py')}>
             Cùng pinyin <span className="hp-n">{counts.py}</span>
           </button>
         </div>
         <label className="hp-toggle">
           <input type="checkbox" checked={loose} onChange={(e) => setLoose(e.target.checked)} />
-          Cả thanh khác {tab === 'hv' ? '(bỏ dấu thanh tiếng Việt)' : '(cùng vần, khác thanh)'}
+          Cả thanh khác {effTab === 'hv' ? '(bỏ dấu thanh tiếng Việt)' : '(cùng âm, khác thanh)'}
         </label>
         {hits.length >= 1 && (
           <div className="hp-diff" aria-label="Phân biệt nhanh">

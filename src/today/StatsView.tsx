@@ -314,7 +314,19 @@ export function StatsView({ characters, onOpenCharacter, onBack }: StatsViewProp
   const levels = useMemo(() => levelProgress(learn, characters), [learn, characters])
   const hard = useMemo(() => hardest(learn, 10), [learn])
   const byHanzi = useMemo(() => new Map(characters.map((c) => [c.hanzi, c])), [characters])
-  const learnedTotal = levels.reduce((s, l) => s + l.learned, 0)
+  // Two disjoint groups of HSK 1-6 characters (a character is counted once): graded in a review at
+  // least once, vs. only marked "đã thuộc" with no review of its own.
+  const { reviewedChars, markedOnly } = useMemo(() => {
+    let reviewedChars = 0
+    let markedOnly = 0
+    for (const c of characters) {
+      if (!c.hsk3Level || c.hsk3Level < 1 || c.hsk3Level > 6) continue
+      const card = learn.cards[c.hanzi]
+      if (card && card.reps > 0 && card.step >= 0) reviewedChars++
+      else if (Object.hasOwn(learn.known, c.hanzi)) markedOnly++
+    }
+    return { reviewedChars, markedOnly }
+  }, [learn, characters])
   const retOk = ret.pct !== null && ret.total >= 10
 
   return (
@@ -345,9 +357,14 @@ export function StatsView({ characters, onOpenCharacter, onBack }: StatsViewProp
           </span>
         </div>
         <div className="sv-tile">
-          <span className="label">Tổng chữ đã học</span>
-          <span className="sv-num" data-testid="stats-learned">{learnedTotal}</span>
-          <span className="sv-sub">Chữ HSK 1–6</span>
+          <span className="label">Đã học qua ôn tập</span>
+          <span className="sv-num" data-testid="stats-learned-reviewed">{reviewedChars}</span>
+          <span className="sv-sub">Chữ HSK 1–6 đã ôn ít nhất 1 lần</span>
+        </div>
+        <div className="sv-tile">
+          <span className="label">Đánh dấu đã thuộc</span>
+          <span className="sv-num" data-testid="stats-learned-known">{markedOnly}</span>
+          <span className="sv-sub">Chữ HSK 1–6 chỉ đánh dấu, chưa ôn</span>
         </div>
       </div>
 

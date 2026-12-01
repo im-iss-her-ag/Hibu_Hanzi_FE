@@ -118,3 +118,6 @@
 @media (pointer: coarse) {
   .sec-head > .hq-entry.hq-entry, .hq-entry { height: var(--touch, 44px); min-height: var(--touch, 44px); }
 }
+.hq-levels { align-self: stretch; margin-top: var(--space-2); }
+.hq-levels .pm-seg-btn { flex: 1 1 0; min-width: 0; }
+@media (pointer: coarse) { .hq-levels .pm-seg-btn { min-height: var(--touch); } }

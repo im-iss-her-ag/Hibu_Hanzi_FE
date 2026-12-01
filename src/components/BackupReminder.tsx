@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { X } from 'lucide-react'
-import { useLearnData } from '../learn/srs'
+import { useLearnSelector, type LearnData } from '../learn/srs'
 import { useSyncStatus } from '../learn/sync'
 import '../styles/learn-sync.css'
 
@@ -30,8 +30,12 @@ interface Props {
   onOpenBackup: () => void
 }
 
+const selItems = (d: LearnData) => Object.keys(d.cards).length + Object.keys(d.known).length
+const selLastBackup = (d: LearnData) => d.lastBackup
+
 export function BackupReminder({ hidden, onOpenBackup }: Props) {
-  const d = useLearnData()
+  const items = useLearnSelector(selItems)
+  const lastBackup = useLearnSelector(selLastBackup)
   const sync = useSyncStatus()
   const [ready, setReady] = useState(false)
   const [dismissed, setDismissed] = useState(false)
@@ -41,8 +45,7 @@ export function BackupReminder({ hidden, onOpenBackup }: Props) {
     return () => clearTimeout(t)
   }, [])
 
-  const items = Object.keys(d.cards).length + Object.keys(d.known).length
-  const stale = d.lastBackup === null || Date.now() - d.lastBackup > STALE_AFTER
+  const stale = lastBackup === null || Date.now() - lastBackup > STALE_AFTER
   if (!ready || dismissed || hidden || sync.enabled || items < MIN_ITEMS || !stale || Date.now() < snoozedUntil()) return null
 
   const snooze = () => {
@@ -62,7 +65,7 @@ export function BackupReminder({ hidden, onOpenBackup }: Props) {
     <div className="sy-nudge" role="region" aria-label="Nhắc sao lưu">
       <p className="sy-nudge-text">
         <span className="sy-nudge-long">
-          {d.lastBackup === null ? 'Bạn chưa sao lưu tiến độ học.' : 'Đã hơn 2 tuần bạn chưa sao lưu tiến độ học.'} Dữ liệu chỉ nằm trên thiết bị này.
+          {lastBackup === null ? 'Bạn chưa sao lưu tiến độ học.' : 'Đã hơn 2 tuần bạn chưa sao lưu tiến độ học.'} Dữ liệu chỉ nằm trên thiết bị này.
         </span>
         <span className="sy-nudge-short">Chưa sao lưu tiến độ học</span>
       </p>

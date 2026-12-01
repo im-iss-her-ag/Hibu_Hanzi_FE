@@ -3,6 +3,8 @@ import { mergeSnapshots, sanitizeSnapshot, snapshotOf, snapshotsEqual } from './
 import type { SyncSnapshot } from './merge'
 import { getLearnData, replaceLearnData } from './srs'
 import { getDaily, replaceDaily } from './daily'
+import { isBigDrop, saveSnapshot } from './safety'
+import type { DropInfo } from './safety'
 import {
   DecryptError,
   cryptoAvailable,
@@ -76,7 +78,7 @@ function writeStored(s: StoredSync | null): boolean {
 
 // ---------- status store (for the UI) ----------
 
-export type SyncPhase = 'off' | 'idle' | 'syncing' | 'offline' | 'error' | 'gone'
+export type SyncPhase = 'off' | 'idle' | 'syncing' | 'offline' | 'error' | 'gone' | 'confirm'
 
 export interface SyncStatus {
   /** Sync is set up on this device. */
@@ -85,20 +87,23 @@ export interface SyncStatus {
   lastSyncAt: number | null
   /** Vietnamese message for the UI (offline / error / gone). */
   message: string | null
+  /** A merge that would remove >20% of cards / known entries is waiting for the user's confirmation (nothing applied yet). */
+  pendingDrop: DropInfo | null
 }
 
+let pendingDrop: DropInfo | null = null
 let stored: StoredSync | null = typeof window === 'undefined' ? null : readStored()
 let transient: { phase: SyncPhase; message: string | null } = { phase: 'idle', message: null }
 let status: SyncStatus = computeStatus()
 const listeners = new Set<() => void>()
 
 function computeStatus(): SyncStatus {
-  if (!stored) return { enabled: false, phase: 'off', lastSyncAt: null, message: null }
-  return { enabled: true, phase: transient.phase, lastSyncAt: stored.lastSyncAt, message: transient.message ?? stored.lastError }
+  if (!stored) return { enabled: false, phase: 'off', lastSyncAt: null, message: null, pendingDrop: null }
+  return { enabled: true, phase: transient.phase, lastSyncAt: stored.lastSyncAt, message: transient.message ?? stored.lastError, pendingDrop }
 }
 function publish() {
   const next = computeStatus()
-  if (next.enabled === status.enabled && next.phase === status.phase && next.lastSyncAt === status.lastSyncAt && next.message === status.message) return
+  if (next.enabled === status.enabled && next.phase === status.phase && next.lastSyncAt === status.lastSyncAt && next.message === status.message && next.pendingDrop === status.pendingDrop) return
   status = next
   listeners.forEach((l) => l())
 }
@@ -163,7 +168,16 @@ export function hasUnsyncedChanges(): boolean {
 /** Writes `snap` into the app. Returns the normalised result actually stored. */
 function applyLocal(snap: SyncSnapshot): SyncSnapshot {
   const cur = getLearnData()
-  replaceLearnData({ version: 1, cards: snap.cards, known: snap.known, revlog: snap.revlog, newIntroduced: snap.newIntroduced, lastBackup: cur.lastBackup })
+  replaceLearnData({
+    version: 1,
+    cards: snap.cards,
+    known: snap.known,
+    revlog: snap.revlog,
+    newIntroduced: snap.newIntroduced,
+    ...(snap.del ? { del: snap.del } : {}),
+    ...(snap.nd ? { nd: snap.nd } : {}),
+    lastBackup: cur.lastBackup,
+  })
   favorites?.set(snap.favorites)
   if (snap.daily && !snapshotsEqual({ ...snap, daily: getDaily() }, snap)) replaceDaily(snap.daily)
   return snapshotOf(getLearnData(), snap.favorites, getDaily())
@@ -207,6 +221,8 @@ export const MSG = {
   offline: 'Chưa kết nối được máy chủ. Sẽ thử lại sau.',
   busy: 'Máy chủ đang bận. Sẽ thử lại sau.',
   server: 'Máy chủ đang gặp sự cố. Sẽ thử lại sau.',
+  confirm: 'Lần gộp này sẽ xoá nhiều thẻ hoặc chữ đã thuộc trên máy. Chưa áp dụng gì, cần bạn xác nhận.',
+  snapFail: 'Không lưu được bản dự phòng (bộ nhớ đầy) nên chưa áp dụng lần gộp làm mất nhiều dữ liệu. Hãy tải file sao lưu rồi thử lại.',
   decrypt: 'Không giải mã được dữ liệu trên máy chủ. Mã có thể sai, hoặc dữ liệu bị hỏng.',
   gone: 'Bản đồng bộ trên máy chủ đã bị xoá (có thể từ thiết bị khác).',
   notFound: 'Không tìm thấy dữ liệu đồng bộ cho mã này. Kiểm tra lại mã, hoặc bật đồng bộ trên thiết bị gốc trước.',
@@ -226,8 +242,10 @@ const fail = (status: number): { phase: SyncPhase; message: string } =>
 
 // ---------- the sync itself ----------
 
-export type Outcome = 'ok' | 'offline' | 'error' | 'gone'
+export type Outcome = 'ok' | 'offline' | 'error' | 'gone' | 'confirm'
 let running: Promise<Outcome> | null = null
+/** Set only by confirmPendingDrop(); consumed by the one run it starts. */
+let allowDrop = false
 
 /** Runs one sync round (GET, merge, apply, PUT). Never runs twice at once, in this tab or across tabs. */
 export function syncNow(): Promise<Outcome> {
@@ -242,13 +260,31 @@ export function syncNow(): Promise<Outcome> {
       return outcome
     } finally {
       running = null
+      allowDrop = false
     }
   })()
   running = p
   return p
 }
 
+/** The user agreed to the merge that removes a lot of data: run it once, after saving a restorable snapshot. */
+export async function confirmPendingDrop(): Promise<Outcome> {
+  if (!pendingDrop) return syncNow()
+  if (running) await running.catch(() => {})
+  allowDrop = true
+  return syncNow()
+}
+
+/** The user declined: nothing was applied, local data stays as is. The next sync will ask again if the server still differs. */
+export function dismissPendingDrop() {
+  pendingDrop = null
+  if (transient.phase === 'confirm') transient = { phase: 'idle', message: null }
+  if (stored?.lastError === MSG.confirm) setStored({ ...stored, lastError: null })
+  publish()
+}
+
 function finish(outcome: Outcome, message: string | null, patch?: Partial<StoredSync>): Outcome {
+  if (outcome !== 'confirm') pendingDrop = null
   if (stored) {
     const next = { ...stored, ...patch, lastError: outcome === 'ok' ? null : message }
     stored = next
@@ -259,6 +295,8 @@ function finish(outcome: Outcome, message: string | null, patch?: Partial<Stored
 }
 
 async function runSync(): Promise<Outcome> {
+  const allow = allowDrop
+  allowDrop = false
   const s = stored
   if (!s) return 'ok'
   if (!cryptoAvailable()) return finish('error', MSG.secure)
@@ -285,7 +323,24 @@ async function runSync(): Promise<Outcome> {
       const cur = stored ?? s
       const local = localSnapshot()
       const merged = mergeSnapshots(local, remoteSnap, cur.base)
-      const applied = snapshotsEqual(merged, local) ? local : applyLocal(merged)
+      const unchanged = snapshotsEqual(merged, local)
+      if (!unchanged) {
+        const drop: DropInfo = {
+          cardsBefore: Object.keys(local.cards).length,
+          cardsAfter: Object.keys(merged.cards).length,
+          knownBefore: Object.keys(local.known).length,
+          knownAfter: Object.keys(merged.known).length,
+        }
+        if (isBigDrop(drop)) {
+          if (!allow) {
+            // Do not touch local data or the server: wait for the user (SyncSection).
+            pendingDrop = drop
+            return finish('confirm', MSG.confirm)
+          }
+          if (!saveSnapshot('sync', currentFavorites())) return finish('error', MSG.snapFail)
+        }
+      }
+      const applied = unchanged ? local : applyLocal(merged)
       if (snapshotsEqual(applied, remoteSnap)) return finish('ok', null, { version, base: applied, lastSyncAt: Date.now() })
       const out = await push(keys, applied, version)
       if (out.kind === 'saved') return finish('ok', null, { version: out.version, base: out.snap, lastSyncAt: Date.now() })

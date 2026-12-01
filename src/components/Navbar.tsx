@@ -144,10 +144,17 @@ export function Navbar({
             <span>Danh sách</span>
           </button>
         )}
-        <div className="sh-brand" title="Hibu Hanzi">
-          <span className="sh-logo" lang="zh" aria-hidden="true">漢</span>
-          <span className="sh-brand-name">Hibu Hanzi</span>
-        </div>
+        {onOpenToday ? (
+          <button type="button" className="sh-brand sh-brand-btn" title="Hibu Hanzi" aria-label="Về trang Hôm nay" onClick={onOpenToday}>
+            <span className="sh-logo" lang="zh" aria-hidden="true">漢</span>
+            <span className="sh-brand-name" aria-hidden="true">Hibu Hanzi</span>
+          </button>
+        ) : (
+          <div className="sh-brand" title="Hibu Hanzi">
+            <span className="sh-logo" lang="zh" aria-hidden="true">漢</span>
+            <span className="sh-brand-name">Hibu Hanzi</span>
+          </div>
+        )}
       </div>
 
       <button
@@ -202,7 +209,6 @@ export function Navbar({
             onClick={() => setMenuOpen((v) => !v)}
             title="Thêm"
             aria-label="Thêm"
-            aria-haspopup="menu"
             aria-expanded={menuOpen}
             aria-controls="sh-menu-popover"
           >
@@ -214,7 +220,7 @@ export function Navbar({
             id="sh-menu-popover"
             className="sh-popover"
             ref={popoverRef}
-            role="menu"
+            role="group"
             aria-label="Thêm"
             hidden={!menuOpen}
             onClick={(e) => {
@@ -254,12 +260,12 @@ export function Navbar({
 
             {onOpenQuiz && (
               <div className="sh-menu-section">
-                <button type="button" className="sh-menu-item" role="menuitem" data-menu-close onClick={onOpenQuiz}>
+                <button type="button" className="sh-menu-item" data-menu-close onClick={onOpenQuiz}>
                   <span className="sh-glyph" lang="zh" aria-hidden="true">漢</span>
                   <span>Đoán nghĩa qua Hán Việt</span>
                 </button>
                 {onOpenToneTrainer && (
-                  <button type="button" className="sh-menu-item" role="menuitem" data-menu-close onClick={onOpenToneTrainer}>
+                  <button type="button" className="sh-menu-item" data-menu-close onClick={onOpenToneTrainer}>
                     <span className="sh-glyph" lang="zh" aria-hidden="true">聲</span>
                     <span>Luyện thanh điệu (nói thử)</span>
                   </button>
@@ -268,11 +274,11 @@ export function Navbar({
             )}
 
             <div className="sh-menu-section">
-              <button type="button" className="sh-menu-item" role="menuitem" data-menu-close onClick={onOpenPinyinChart}>
+              <button type="button" className="sh-menu-item" data-menu-close onClick={onOpenPinyinChart}>
                 <span className="sh-glyph" lang="zh" aria-hidden="true">拼</span>
                 <span>Bảng Pinyin</span>
               </button>
-              <button type="button" className="sh-menu-item" role="menuitem" data-menu-close onClick={onToggleDarkMode}>
+              <button type="button" className="sh-menu-item" data-menu-close onClick={onToggleDarkMode}>
                 {isDarkMode ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
                 <span>{isDarkMode ? 'Giao diện sáng' : 'Giao diện tối'}</span>
               </button>
@@ -281,15 +287,15 @@ export function Navbar({
             {(onOpenStats || onOpenOnboarding) && (
               <div className="sh-menu-section">
                 {onOpenStats && (
-                  <button type="button" className="sh-menu-item" role="menuitem" data-menu-close data-testid="menu-stats" onClick={onOpenStats}>
+                  <button type="button" className="sh-menu-item" data-menu-close data-testid="menu-stats" onClick={onOpenStats}>
                     <BarChart3 size={16} aria-hidden="true" />
                     <span>Thống kê học tập</span>
                   </button>
                 )}
                 {onOpenOnboarding && (
-                  <button type="button" className="sh-menu-item" role="menuitem" data-menu-close data-testid="menu-onboarding" onClick={onOpenOnboarding}>
+                  <button type="button" className="sh-menu-item" data-menu-close data-testid="menu-onboarding" onClick={onOpenOnboarding}>
                     <Compass size={16} aria-hidden="true" />
-                    <span>Hướng dẫn bắt đầu</span>
+                    <span>Đặt lại mục tiêu học</span>
                   </button>
                 )}
               </div>
@@ -297,7 +303,7 @@ export function Navbar({
 
             {onOpenBackup && (
               <div className="sh-menu-section">
-                <button type="button" className="sh-menu-item" role="menuitem" data-menu-close onClick={onOpenBackup}>
+                <button type="button" className="sh-menu-item" data-menu-close onClick={onOpenBackup}>
                   <DatabaseBackup size={16} aria-hidden="true" />
                   <span>Sao lưu / khôi phục dữ liệu</span>
                 </button>
@@ -310,7 +316,7 @@ export function Navbar({
               <button
                 type="button"
                 className="sh-menu-item"
-                role="menuitem"
+               
                 aria-expanded={showShortcuts}
                 onClick={() => setShowShortcuts((v) => !v)}
               >

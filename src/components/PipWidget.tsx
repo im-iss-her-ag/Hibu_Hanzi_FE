@@ -283,13 +283,19 @@ export function PipWidget({ characters, favorites, onCharacterChange }: PipWidge
       await document.exitPictureInPicture()
       return
     }
-    if (!video.srcObject) video.srcObject = canvas.captureStream()
-    // A fresh stream has no frame until the canvas is painted again, and play() waits for one.
-    drawRef.current()
-    await video.play()
-    await video.requestPictureInPicture()
-    setPaused(false)
-    setActive(true)
+    try {
+      if (!video.srcObject) video.srcObject = canvas.captureStream()
+      // A fresh stream has no frame until the canvas is painted again, and play() waits for one.
+      drawRef.current()
+      await video.play()
+      await video.requestPictureInPicture()
+      setPaused(false)
+      setActive(true)
+    } catch {
+      // Browser refused PiP (permissions, another PiP window, no frame yet): keep the widget idle.
+      video.pause()
+      setActive(false)
+    }
   }
 
   useEffect(() => {
@@ -323,7 +329,7 @@ export function PipWidget({ characters, favorites, onCharacterChange }: PipWidge
       <div className="pip-launch-group">
         <a
           className="sh-menu-item"
-          role="menuitem"
+         
           data-menu-close
           href={desktopDownloadUrl()}
           title="Tải ứng dụng cho máy tính: cửa sổ chữ Hán không viền, luôn nổi trên màn hình"
@@ -334,7 +340,7 @@ export function PipWidget({ characters, favorites, onCharacterChange }: PipWidge
         <button
           type="button"
           className="sh-menu-item"
-          role="menuitem"
+         
           data-menu-close
           onClick={openPip}
           disabled={!supported}
@@ -346,7 +352,7 @@ export function PipWidget({ characters, favorites, onCharacterChange }: PipWidge
         <button
           type="button"
           className="sh-menu-item"
-          role="menuitem"
+         
           aria-expanded={showSettings}
           onClick={() => setShowSettings((v) => !v)}
         >

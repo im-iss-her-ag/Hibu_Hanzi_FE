@@ -226,7 +226,7 @@
 }
 
 /* Other readings: a section like Chiết tự (label + rule), rows always left-aligned. */
-.st-others { width: 100%; display: flex; flex-direction: column; gap: var(--space-2); text-align: left; }
+.st-others { width: 100%; display: flex; flex-direction: column; gap: var(--space-2); text-align: left; margin-top: var(--space-3); }
 .st-others ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .st-others li {
   display: flex; align-items: center; flex-wrap: wrap;
@@ -340,9 +340,6 @@
 .st-segmented button:disabled { color: var(--ink-4); cursor: not-allowed; background: transparent; }
 .st-sq:disabled { color: var(--ink-4); cursor: not-allowed; background: transparent; }
 .st-nodata { margin-left: 0; text-align: left; }
-.st-controls .st-practice { margin: 0 auto; padding: 0 var(--space-3); border: 1px solid var(--rule-strong); color: var(--ink); background: var(--sheet); }
-.st-controls .st-practice:hover { background: var(--hover); }
-.st-controls .st-practice:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
 
 /* Space hint on the random button: keep legible */
 .sn-btn.sn-random kbd { font-size: 11px; }
@@ -356,3 +353,5 @@
     transform: translate(-50%, -50%);
   }
 }
+
+.la-btn:disabled { opacity: .5; cursor: not-allowed; }

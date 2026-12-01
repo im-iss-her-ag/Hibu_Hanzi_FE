@@ -1,4 +1,5 @@
-import { getLearnData, markBackedUp, normalize, replaceLearnData } from './srs'
+import { getLearnData, markBackedUp, normalize, replaceLearnData, sanitizeDel, sanitizeNd } from './srs'
+import { isBigDrop, saveSnapshot } from './safety'
 import type { LearnData, RevlogEntry, SrsCard } from './srs'
 import { mergeSnapshots, snapshotOf } from './merge'
 import { getDaily, mergeDaily, normalizeDaily, replaceDaily } from './daily'
@@ -11,7 +12,14 @@ export interface BackupFile {
   app: 'hibu-hanzi'
   version: 1
   exportedAt: number
-  srs: { cards: Record<string, SrsCard>; revlog: RevlogEntry[]; newIntroduced: Record<string, number> }
+  srs: {
+    cards: Record<string, SrsCard>
+    revlog: RevlogEntry[]
+    newIntroduced: Record<string, number>
+    /** Optional (added later): tombstones and per-device new-card counters, see srs.ts LearnData. Older files lack them. */
+    del?: Record<string, number>
+    nd?: Record<string, Record<string, number>>
+  }
   known: Record<string, number>
   favorites: string[]
   settings: Record<string, string>
@@ -38,7 +46,7 @@ export function buildBackup(favorites: string[]): BackupFile {
     app: 'hibu-hanzi',
     version: 1,
     exportedAt: Date.now(),
-    srs: { cards: d.cards, revlog: d.revlog, newIntroduced: d.newIntroduced },
+    srs: { cards: d.cards, revlog: d.revlog, newIntroduced: d.newIntroduced, ...(d.del ? { del: d.del } : {}), ...(d.nd ? { nd: d.nd } : {}) },
     known: d.known,
     favorites: [...favorites],
     settings: readSettings(),
@@ -64,7 +72,8 @@ export function downloadBackup(favorites: string[]) {
 
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
 
-export const MAX_BACKUP_BYTES = 10 * 1024 * 1024
+export const MAX_BACKUP_BYTES = 5 * 1024 * 1024
+export const MAX_BACKUP_ITEMS = 20000
 const MAX_T = 1e13
 const okNum = (v: unknown, lo: number, hi: number) => typeof v === 'number' && Number.isFinite(v) && v >= lo && v <= hi
 const badKey = (o: Record<string, unknown>) => Object.keys(o).includes('__proto__')
@@ -75,7 +84,7 @@ const MAX_KEY_POINTS = 16
 const okCardKey = (k: string) => k !== '' && k !== '__proto__' && Array.from(k).length <= MAX_KEY_POINTS && !CONTROL.test(k)
 
 export function parseBackup(text: string): BackupFile {
-  if (typeof text !== 'string' || text.length > MAX_BACKUP_BYTES) throw new Error('File sao lưu quá lớn.')
+  if (typeof text !== 'string' || text.length > MAX_BACKUP_BYTES) throw new Error('File sao lưu quá lớn (tối đa 5 MB).')
   let raw: unknown
   try {
     raw = JSON.parse(text)
@@ -90,6 +99,8 @@ export function parseBackup(text: string): BackupFile {
   if (!isObj(raw.known)) throw new Error('Danh sách chữ đã thuộc trong file bị hỏng.')
   if (!Array.isArray(raw.favorites) || !raw.favorites.every((f) => typeof f === 'string'))
     throw new Error('Danh sách chữ đã lưu trong file bị hỏng.')
+  if (Object.keys(srs.cards).length > MAX_BACKUP_ITEMS || Object.keys(raw.known).length > MAX_BACKUP_ITEMS)
+    throw new Error('File sao lưu có quá nhiều thẻ (tối đa 20.000 thẻ ôn tập và 20.000 chữ đã thuộc).')
   if (badKey(srs.cards) || badKey(raw.known) || badKey(srs.newIntroduced)) throw new Error('File sao lưu chứa khóa không hợp lệ.')
   for (const [key, c] of Object.entries(srs.cards)) {
     if (
@@ -129,6 +140,9 @@ export function parseBackup(text: string): BackupFile {
       cards: srs.cards as Record<string, SrsCard>,
       revlog,
       newIntroduced: srs.newIntroduced as Record<string, number>,
+      // Optional extras: sanitized (bad entries dropped, never an error), absent in older files.
+      ...(sanitizeDel(srs.del) ? { del: sanitizeDel(srs.del) } : {}),
+      ...(sanitizeNd(srs.nd) ? { nd: sanitizeNd(srs.nd) } : {}),
     },
     known: raw.known as Record<string, number>,
     favorites: raw.favorites as string[],
@@ -142,16 +156,21 @@ export function applyBackup(file: BackupFile, mode: 'merge' | 'overwrite', curre
   const local = getLearnData()
   // Re-sanitize regardless of caller: only known fields, valid ranges, no __proto__.
   const keyed = Object.fromEntries(Object.entries(file.srs.cards ?? {}).filter(([k]) => okCardKey(k)))
-  const f = normalize({ cards: keyed, known: file.known, revlog: file.srs.revlog, newIntroduced: file.srs.newIntroduced })
-  file = { ...file, srs: { cards: f.cards, revlog: f.revlog, newIntroduced: f.newIntroduced }, known: f.known }
+  const f = normalize({ cards: keyed, known: file.known, revlog: file.srs.revlog, newIntroduced: file.srs.newIntroduced, del: file.srs.del, nd: file.srs.nd })
+  file = { ...file, srs: { cards: f.cards, revlog: f.revlog, newIntroduced: f.newIntroduced, del: f.del, nd: f.nd }, known: f.known }
   const favs = [...new Set((file.favorites ?? []).filter((x): x is string => typeof x === 'string'))]
   if (mode === 'overwrite') {
+    // Safety net: keep the replaced data restorable (BackupModal "Khôi phục bản trước"). If it cannot
+    // be saved (storage full), do not overwrite: the user can download a backup first.
+    if (!saveSnapshot('overwrite', currentFavorites)) throw new Error('Không lưu được bản dự phòng (bộ nhớ đầy). Hãy tải file sao lưu của dữ liệu hiện tại trước khi ghi đè.')
     const next: LearnData = normalize({
       version: 1,
       cards: file.srs.cards,
       known: file.known,
       revlog: file.srs.revlog,
       newIntroduced: file.srs.newIntroduced,
+      del: file.srs.del,
+      nd: file.srs.nd,
       lastBackup: local.lastBackup,
     })
     replaceLearnData(next)
@@ -174,15 +193,20 @@ export function applyBackup(file: BackupFile, mode: 'merge' | 'overwrite', curre
   // newer card (by `m`) wins, known keeps the earliest time, revlog is unioned by (h, t).
   const merged = mergeSnapshots(
     snapshotOf(local, currentFavorites),
-    { cards: file.srs.cards, known: file.known, revlog: file.srs.revlog, newIntroduced: file.srs.newIntroduced, favorites: favs },
+    { cards: file.srs.cards, known: file.known, revlog: file.srs.revlog, newIntroduced: file.srs.newIntroduced, del: file.srs.del, nd: file.srs.nd, favorites: favs },
     null,
   )
+  // A file with newer tombstones can remove entries here: keep a restorable copy if that is a lot.
+  if (isBigDrop({ cardsBefore: Object.keys(local.cards).length, cardsAfter: Object.keys(merged.cards).length, knownBefore: Object.keys(local.known).length, knownAfter: Object.keys(merged.known).length }))
+    saveSnapshot('overwrite', currentFavorites)
   replaceLearnData({
     version: 1,
     cards: merged.cards,
     known: merged.known,
     revlog: merged.revlog,
     newIntroduced: merged.newIntroduced,
+    ...(merged.del ? { del: merged.del } : {}),
+    ...(merged.nd ? { nd: merged.nd } : {}),
     lastBackup: local.lastBackup,
   })
   if (file.daily) replaceDaily(mergeDaily(getDaily(), normalizeDaily(file.daily)))

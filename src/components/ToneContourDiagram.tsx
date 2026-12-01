@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Volume2, Play } from 'lucide-react'
 import type { ToneData } from '../utils/pinyinData'
 import { TONES_DATA } from '../utils/pinyinData'
@@ -31,17 +32,39 @@ const CURVES: Record<1 | 2 | 3 | 4, { d: string; start: [number, number]; end: [
   4: { d: `M${X0} ${LEVEL_Y[5]} C 130 ${LEVEL_Y[5] + 8}, 250 ${LEVEL_Y[1] - 40}, ${X1} ${LEVEL_Y[1]}`, start: [X0, LEVEL_Y[5]], end: [X1, LEVEL_Y[1]], pitch: '51' },
 }
 
+// Two extra contours. Neutral: short, light, low-ish (real pitch follows the previous tone, so we show a
+// representative mid-low mark). Half-third: only the falling half of tone 3 (21), used before another syllable.
+const NEUTRAL_CURVE = { d: `M268 ${LEVEL_Y[2]} L${X1} ${LEVEL_Y[2]}`, start: [268, LEVEL_Y[2]] as [number, number], end: [X1, LEVEL_Y[2]] as [number, number], pitch: '·2' }
+const HALF3_CURVE = { d: `M${X0} ${LEVEL_Y[2]} C 90 ${LEVEL_Y[2] + 8}, 120 ${LEVEL_Y[1] - 2}, 150 ${LEVEL_Y[1]}`, start: [X0, LEVEL_Y[2]] as [number, number], end: [150, LEVEL_Y[1]] as [number, number], pitch: '21' }
+const HALF3_INFO = {
+  nameVi: 'Nửa thanh 3 (21)',
+  nameZh: '半三声 · Bán tam thanh',
+  descriptionVi: 'Khi thanh 3 đứng trước một âm tiết khác (thanh 1, 2, 4 hoặc đa số thanh nhẹ), chỉ đọc nửa đầu: hạ thấp xuống đáy (mức 2 xuống mức 1) rồi dừng, không vút lên lại.',
+  vietnameseToneCompare: 'Giống dấu Huyền trầm, thấp và ngắn, giữ giọng thấp rồi chuyển luôn sang âm sau.',
+  samples: [
+    { hanzi: '好吃', pinyin: 'hǎochī' },
+    { hanzi: '老师', pinyin: 'lǎoshī' },
+    { hanzi: '五块', pinyin: 'wǔkuài' },
+  ],
+}
+
 interface ToneContourDiagramProps {
   activeTone: 1 | 2 | 3 | 4 | 0
   toneVariants: {
     tone: 1 | 2 | 3 | 4
     pinyin: string
   }[]
-  onSelectTone?: (tone: 1 | 2 | 3 | 4) => void
+  onSelectTone?: (tone: 1 | 2 | 3 | 4 | 0) => void
 }
 
 export function ToneContourDiagram({ activeTone, toneVariants, onSelectTone }: ToneContourDiagramProps) {
+  const [half, setHalf] = useState(false)
+  const isHalf = half && activeTone === 3
   const info: ToneData = TONES_DATA[activeTone] || TONES_DATA[1]
+  const pick = (t: 1 | 2 | 3 | 4 | 0) => {
+    setHalf(false)
+    onSelectTone?.(t)
+  }
   const samples = info.sampleToneText.split(',').map((s) => s.trim()).filter(Boolean)
 
   return (
@@ -49,7 +72,7 @@ export function ToneContourDiagram({ activeTone, toneVariants, onSelectTone }: T
       <div className="rf-tone-top">
         <figure className="rf-tone-chart">
           <figcaption className="label">Cao độ 5 bậc</figcaption>
-          <svg viewBox="0 0 340 212" role="img" aria-label="Biểu đồ cao độ của bốn thanh điệu theo thang 5 bậc">
+          <svg viewBox="0 0 340 212" role="img" aria-label="Biểu đồ cao độ của bốn thanh điệu, thanh nhẹ và nửa thanh 3 theo thang 5 bậc">
             {[5, 4, 3, 2, 1].map((lvl) => (
               <g key={lvl}>
                 <line className={lvl === 1 ? 'rf-axis' : 'rf-grid'} x1={X0 - 8} x2={X1 + 12} y1={LEVEL_Y[lvl]} y2={LEVEL_Y[lvl]} />
@@ -64,9 +87,9 @@ export function ToneContourDiagram({ activeTone, toneVariants, onSelectTone }: T
             </text>
             {([1, 2, 3, 4] as const).map((t) => {
               const c = CURVES[t]
-              const on = activeTone === t
+              const on = activeTone === t && !isHalf
               return (
-                <g key={t} className={`rf-curve t${t}${on ? ' on' : ' off'}`} onClick={() => onSelectTone?.(t)}>
+                <g key={t} className={`rf-curve t${t}${on ? ' on' : ' off'}`} onClick={() => pick(t)}>
                   <path className="rf-curve-hit" d={c.d} />
                   <path key={on ? 'on' : 'off'} className="rf-curve-line" d={c.d} pathLength={1} />
                   {on && (
@@ -81,27 +104,40 @@ export function ToneContourDiagram({ activeTone, toneVariants, onSelectTone }: T
                 </g>
               )
             })}
+            {([['t5 neutral', NEUTRAL_CURVE, activeTone === 0, () => pick(0)], ['t3 half3', HALF3_CURVE, isHalf, () => { setHalf(true); onSelectTone?.(3) }]] as const).map(([cls, c, on, go]) => (
+              <g key={cls} className={`rf-curve ${cls}${on ? ' on' : ' off'}`} onClick={go}>
+                <path className="rf-curve-hit" d={c.d} />
+                <path key={on ? 'on' : 'off'} className="rf-curve-line" d={c.d} pathLength={1} />
+                {on && (
+                  <>
+                    <circle className="rf-curve-dot" cx={c.start[0]} cy={c.start[1]} r={3.5} />
+                    <circle className="rf-curve-dot" cx={c.end[0]} cy={c.end[1]} r={4} />
+                    <text className="rf-curve-label" x={c.end[0]} y={c.end[1] - 12} textAnchor="end">{c.pitch}</text>
+                  </>
+                )}
+              </g>
+            ))}
           </svg>
         </figure>
 
-        <div className={`rf-tone-card t${activeTone === 0 ? 5 : activeTone}`}>
+        <div className={`rf-tone-card t${activeTone === 0 ? 5 : activeTone}${isHalf ? ' half3' : ''}`}>
           <div className="rf-tone-card-head">
             <span className="rf-tone-mark" aria-hidden>
               {TONE_MARK[activeTone]}
             </span>
             <div>
-              <h4 className="rf-tone-name">{info.nameVi}</h4>
+              <h4 className="rf-tone-name">{isHalf ? HALF3_INFO.nameVi : info.nameVi}</h4>
               <span className="rf-tone-zh" lang="zh-Hans">
-                {info.nameZh}
+                {isHalf ? HALF3_INFO.nameZh : info.nameZh}
               </span>
             </div>
           </div>
           <dl className="rf-tone-dl">
             <dt className="label">Đặc trưng cao độ</dt>
-            <dd>{info.descriptionVi}</dd>
+            <dd>{isHalf ? HALF3_INFO.descriptionVi : info.descriptionVi}</dd>
             <dt className="label">So sánh với tiếng Việt</dt>
-            <dd>{info.vietnameseToneCompare}</dd>
-            {activeTone !== 0 && (
+            <dd>{isHalf ? HALF3_INFO.vietnameseToneCompare : info.vietnameseToneCompare}</dd>
+            {activeTone !== 0 && !isHalf && (
               <>
                 <dt className="label">Âm mẫu</dt>
                 <dd className="rf-tone-samples">
@@ -113,11 +149,11 @@ export function ToneContourDiagram({ activeTone, toneVariants, onSelectTone }: T
                 </dd>
               </>
             )}
-            {activeTone === 0 && (
+            {(activeTone === 0 || isHalf) && (
               <>
-                <dt className="label">Nghe trong từ (thanh nhẹ không đọc tách riêng)</dt>
+                <dt className="label">{isHalf ? 'Nghe trong từ' : 'Nghe trong từ (thanh nhẹ không đọc tách riêng)'}</dt>
                 <dd className="rf-tone-samples">
-                  {NEUTRAL_TONE_SAMPLES.map((s) => (
+                  {(isHalf ? HALF3_INFO.samples : NEUTRAL_TONE_SAMPLES).map((s) => (
                     <button key={s.hanzi} type="button" className="rf-sample" onClick={() => speakChinese(s.hanzi)}>
                       <Play size={11} aria-hidden />
                       <span className="rf-han" lang="zh-Hans">
@@ -142,10 +178,10 @@ export function ToneContourDiagram({ activeTone, toneVariants, onSelectTone }: T
               <button
                 key={v.tone}
                 type="button"
-                className={`rf-tile t${v.tone}${current ? ' active' : ''}`}
-                aria-pressed={current}
+                className={`rf-tile t${v.tone}${current && !isHalf ? ' active' : ''}`}
+                aria-pressed={current && !isHalf}
                 onClick={() => {
-                  onSelectTone?.(v.tone)
+                  pick(v.tone)
                   speakChinese(v.pinyin)
                 }}
                 title={`Nghe thanh ${v.tone}: ${v.pinyin}`}
@@ -161,6 +197,19 @@ export function ToneContourDiagram({ activeTone, toneVariants, onSelectTone }: T
               </button>
             )
           })}
+        </div>
+        <span className="label">Hai dạng đặc biệt</span>
+        <div className="rf-tone-tiles rf-tone-tiles-extra">
+          <button type="button" className={`rf-tile t5${activeTone === 0 ? ' active' : ''}`} aria-pressed={activeTone === 0} onClick={() => pick(0)}>
+            <span className="rf-tile-top"><span className="rf-tile-n">Thanh nhẹ</span></span>
+            <span className="rf-tile-py">ma</span>
+            <span className="rf-tile-name">Ngắn, nhẹ · theo thanh trước</span>
+          </button>
+          <button type="button" className={`rf-tile t3 rf-tile-half${isHalf ? ' active' : ''}`} aria-pressed={isHalf} onClick={() => { setHalf(true); onSelectTone?.(3) }}>
+            <span className="rf-tile-top"><span className="rf-tile-n">Nửa thanh 3</span></span>
+            <span className="rf-tile-py">mǎ</span>
+            <span className="rf-tile-name">Chỉ nửa đầu, hạ thấp · 21</span>
+          </button>
         </div>
       </div>
     </div>

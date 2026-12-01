@@ -106,7 +106,7 @@
   .sv-hard { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 768px) {
-  .sv-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sv-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 @media (max-width: 767px) {
   .sv-table thead th { background: var(--paper); }

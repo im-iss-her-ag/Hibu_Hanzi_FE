@@ -37,7 +37,7 @@ export function EditorFooter({ onCancel, onSave }: Props) {
           {saving ? 'Đang lưu…' : 'Lưu'}
         </button>
         <button type="button" className="adm-btn adm-btn-quiet" onClick={onCancel} disabled={saving}>
-          Huỷ
+          Hủy
         </button>
       </div>
     </div>

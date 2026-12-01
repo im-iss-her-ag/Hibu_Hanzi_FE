@@ -1,5 +1,5 @@
-import { Fragment, useEffect, useMemo, useState } from 'react'
-import { Volume2 } from 'lucide-react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { ChevronDown, Volume2 } from 'lucide-react'
 import type { BundleCharacter, CharacterDetail, PartInfo, RadicalFamily, Word } from '../core'
 import { charactersWithRadical, findFamily, partPinyin } from '../core'
 import { speakChinese } from '../utils/speech'
@@ -167,7 +167,7 @@ export function RightBreakdown({
             <h2 id="anat-h-parts" className="label">Chiết tự</h2>
           </div>
           {!decomposed && <p className="anat-note">Chữ độc thể, không tách nhỏ hơn. Thuộc bộ:</p>}
-          <div className={`anat-eq${many ? ' many' : ''}`}>
+          <div className={`anat-eq${many ? ' many' : ''}${parts.length >= 5 ? ' dense' : ''}`}>
             {shownParts.map((p, i) => (
               <span key={i} className="anat-step">
                 {decomposed && i > 0 && <span className="anat-op" aria-hidden="true">+</span>}
@@ -270,31 +270,7 @@ export function RightBreakdown({
           </div>
           <ul className="anat-words">
             {shownWords.map((w) => (
-              <li key={w.id} className={`anat-word${onSelectWord ? ' is-link' : ''}`} title={w.meaningVi} onClick={onSelectWord ? () => onSelectWord(w.word) : undefined}
-                tabIndex={onSelectWord ? 0 : undefined}
-                onKeyDown={onSelectWord ? (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onSelectWord(w.word) } } : undefined}>
-                <span className="anat-word-zh" lang="zh">
-                  {Array.from(w.word).map((ch, i) =>
-                    ch === character.hanzi ? (
-                      <span key={i} className="anat-wc is-current">{ch}</span>
-                    ) : (
-                      <button key={i} type="button" className="anat-wc" onClick={(e) => { e.stopPropagation(); onSelectHanzi(ch) }} aria-label={`Tra chữ ${ch}`}>
-                        {ch}
-                      </button>
-                    ),
-                  )}
-                </span>
-                <span className="anat-word-body">
-                  <span className="anat-word-head">
-                    <Py text={w.pinyin} />
-                    {w.hanViet && <span className="anat-hv">{w.hanViet}</span>}
-                  </span>
-                  <span className="anat-word-mean">{w.meaningVi}</span>
-                </span>
-                <button type="button" className="anat-speak" onClick={(e) => { e.stopPropagation(); speakChinese(w.word, 1, w.pinyin) }} title="Nghe phát âm" aria-label={`Phát âm ${w.word}`}>
-                  <Volume2 size={16} />
-                </button>
-              </li>
+              <WordRow key={w.id} w={w} current={character.hanzi} onSelectHanzi={onSelectHanzi} onSelectWord={onSelectWord} />
             ))}
           </ul>
           {words.length > WORDS_PREVIEW && (
@@ -305,5 +281,64 @@ export function RightBreakdown({
         </section>
       )}
     </div>
+  )
+}
+
+// One "Từ ghép" row. The meaning is clamped to 2 lines; a toggle appears only when it is truncated.
+function WordRow({ w, current, onSelectHanzi, onSelectWord }: {
+  w: Word
+  current: string
+  onSelectHanzi: (hanzi: string) => void
+  onSelectWord?: (word: string) => void
+}) {
+  const meanRef = useRef<HTMLSpanElement>(null)
+  const [expanded, setExpanded] = useState(false)
+  const [truncated, setTruncated] = useState(false)
+
+  useEffect(() => {
+    const el = meanRef.current
+    if (!el) return
+    const measure = () => { if (!el.classList.contains('is-open')) setTruncated(el.scrollHeight > el.clientHeight + 1) }
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [w.meaningVi])
+
+  const showToggle = truncated || expanded
+  return (
+    <li className={`anat-word${onSelectWord ? ' is-link' : ''}`} title={expanded ? undefined : w.meaningVi} onClick={onSelectWord ? () => onSelectWord(w.word) : undefined}
+      tabIndex={onSelectWord ? 0 : undefined}
+      onKeyDown={onSelectWord ? (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onSelectWord(w.word) } } : undefined}>
+      <span className="anat-word-zh" lang="zh">
+        {Array.from(w.word).map((ch, i) =>
+          ch === current ? (
+            <span key={i} className="anat-wc is-current">{ch}</span>
+          ) : (
+            <button key={i} type="button" className="anat-wc" onClick={(e) => { e.stopPropagation(); onSelectHanzi(ch) }} aria-label={`Tra chữ ${ch}`}>
+              {ch}
+            </button>
+          ),
+        )}
+      </span>
+      <span className="anat-word-body">
+        <span className="anat-word-head">
+          <Py text={w.pinyin} />
+          {w.hanViet && <span className="anat-hv">{w.hanViet}</span>}
+        </span>
+        <span ref={meanRef} className={`anat-word-mean${expanded ? ' is-open' : ''}`}>{w.meaningVi}</span>
+        {showToggle && (
+          <button type="button" className="anat-expand" aria-expanded={expanded}
+            onClick={(e) => { e.stopPropagation(); setExpanded((v) => !v) }}
+            onKeyDown={(e) => e.stopPropagation()}>
+            <span>{expanded ? 'Thu gọn nghĩa' : 'Xem đủ nghĩa'}</span>
+            <ChevronDown size={14} aria-hidden="true" />
+          </button>
+        )}
+      </span>
+      <button type="button" className="anat-speak" onClick={(e) => { e.stopPropagation(); speakChinese(w.word, 1, w.pinyin) }} title="Nghe phát âm" aria-label={`Phát âm ${w.word}`}>
+        <Volume2 size={16} />
+      </button>
+    </li>
   )
 }

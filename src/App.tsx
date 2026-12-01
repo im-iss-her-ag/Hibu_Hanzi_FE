@@ -31,6 +31,7 @@ import { ToneTrainer } from './components/ToneTrainer'
 import { getFinalSampleSyllable, parsePinyin } from './utils/pinyinData'
 import { PipWidget } from './components/PipWidget'
 import { Rail } from './components/Rail'
+import { useOverlayHistory, currentOverlayFields } from './hooks/useOverlayHistory'
 import { ReviewSession } from './components/ReviewSession'
 import { BackupModal } from './components/BackupModal'
 import { BackupReminder } from './components/BackupReminder'
@@ -159,7 +160,25 @@ export function App() {
 
   // "Học hôm nay" / "Thống kê" take the place of the study sheet inside <main>; mirrored in ?view=.
   const [view, setViewState] = useState<AppView>(landingView)
-  const setView = useCallback((v: AppView) => setViewState(v), [])
+  const viewRef = useRef(view)
+  viewRef.current = view
+  // Today / Stats are real history entries (URL ?view=), so Back returns to the previous view and the
+  // popstate handler below restores it. Leaving a view that was opened from the entry just below
+  // goes Back instead of pushing, so toggling does not grow history.
+  const setView = useCallback((v: AppView) => {
+    const cur = viewRef.current
+    if (v === cur) return
+    const st = window.history.state as { pv?: AppView; ovd?: number } | null
+    if (st && !st.ovd && st.pv === v) {
+      window.history.back()
+      return
+    }
+    const url = new URL(window.location.href)
+    if (v === 'studio') url.searchParams.delete('view')
+    else url.searchParams.set('view', v)
+    window.history.pushState({ ...(st ?? {}), pv: cur, ovd: undefined, ovt: undefined }, '', url)
+    setViewState(v)
+  }, [])
   useEffect(() => {
     const url = new URL(window.location.href)
     if (view === 'studio') url.searchParams.delete('view')
@@ -201,6 +220,10 @@ export function App() {
 
   // Modals
   const [showSearch, setShowSearch] = useState<boolean>(false)
+  const [searchSeed, setSearchSeed] = useState('')
+  useEffect(() => {
+    if (!showSearch) setSearchSeed('')
+  }, [showSearch])
   const [showFavorites, setShowFavorites] = useState<boolean>(false)
   const [showPinyinChart, setShowPinyinChart] = useState<boolean>(false)
   const [showReview, setShowReviewState] = useState<boolean>(
@@ -214,12 +237,13 @@ export function App() {
   // ?mode=review deep-links straight into a review session.
   const setShowReview = useCallback((open: boolean) => {
     setShowReviewState(open)
+    if (open) return // ?mode=review is added to the review's own history entry (effect below)
     const url = new URL(window.location.href)
-    if (open) url.searchParams.set('mode', 'review')
-    else url.searchParams.delete('mode')
+    url.searchParams.delete('mode')
     window.history.replaceState(window.history.state, '', url)
   }, [])
   const [pronounceTarget, setPronounceTarget] = useState<string | null>(null)
+  const [homophoneFor, setHomophoneFor] = useState<string | null>(null)
 
   // Character list: a permanent rail (>=1200, collapsible), a drawer (768-1199) or a bottom sheet (<768).
   const shellMode = useShellMode()
@@ -430,6 +454,8 @@ export function App() {
     return idx >= 0 ? idx : 0
   }, [filteredCharacters, activeChar, selectedLevel, activeFamily, radicalFamiliesOrdered])
 
+  const releaseOverlayTopRef = useRef<() => { ovd?: number; ovt?: string } | null>(() => null)
+
   // Core navigation helper: keeps React state, URL query, and browser History in sync
   const navigateTo = useCallback(
     (hanzi: string, level: LevelFilter, historyMode: 'push' | 'replace' = 'push', word: string | null = null) => {
@@ -458,7 +484,7 @@ export function App() {
         baseStack[idx] = { hanzi, level, word }
         setHistoryStack(baseStack)
         setHistoryIndex(idx)
-        window.history.replaceState({ idx, hanzi, level, word, rk: radicalKeyRef.current }, '', nextUrl)
+        window.history.replaceState({ idx, hanzi, level, word, rk: radicalKeyRef.current, ...currentOverlayFields() }, '', nextUrl)
         return
       }
 
@@ -472,6 +498,13 @@ export function App() {
       const nextIdx = nextStack.length - 1
       setHistoryStack(nextStack)
       setHistoryIndex(nextIdx)
+      // Picked from inside an overlay (search, favorites, list sheet...): the character takes over the
+      // overlay's own entry, so Back goes to the previous character with no dead press.
+      const owned = releaseOverlayTopRef.current()
+      if (owned) {
+        window.history.replaceState({ idx: nextIdx, hanzi, level, word, rk: radicalKeyRef.current, ...owned }, '', nextUrl)
+        return
+      }
       window.history.pushState({ idx: nextIdx, hanzi, level, word, rk: radicalKeyRef.current }, '', nextUrl)
     },
     [currentHanzi, selectedLevel, activeWord],
@@ -550,8 +583,11 @@ export function App() {
   }, [selectedLevel, currentHanzi])
 
   // Handle Browser Back / Forward (popstate)
+  const consumeOverlayPopRef = useRef<(e: PopStateEvent) => boolean>(() => false)
   useEffect(() => {
     const handlePopState = (e: PopStateEvent) => {
+      // Back that only closes an overlay (or our own controlled history.go) is not navigation.
+      if (consumeOverlayPopRef.current(e)) return
       setViewState(readViewParam() ?? 'studio')
       // ?mode=review mirrors whether the review dialog is open, not what the history entry had
       // when it was pushed: re-sync it so a reload after Back/Forward resumes the right thing.
@@ -610,18 +646,24 @@ export function App() {
     return () => window.removeEventListener('popstate', handlePopState)
   }, [allCharacters, resolveTarget, radicalPool, families, setRadicalKey])
 
-  // Sync document.title with active character so browser history dropdown shows character names
+  // Sync document.title (also shown in the history dropdown). Identifying info first, app name last:
+  // "这 zhè · Giá – Hibu Hanzi" | "谢谢 xièxie – Hibu Hanzi" | "Hôm nay – Hibu Hanzi"
   useEffect(() => {
-    if (!activeChar) {
-      document.title = 'Hibu Hanzi · Học Hán Tự & Chiết Tự'
-      return
+    const app = 'Hibu Hanzi'
+    const titleCase = (s: string) => s.charAt(0).toLocaleUpperCase('vi') + s.slice(1).toLocaleLowerCase('vi')
+    let head = ''
+    if (view === 'today') head = 'Hôm nay'
+    else if (view === 'stats') head = 'Thống kê'
+    else if (activeWord) {
+      const w = allWords.find((x) => x.word === activeWord || x.traditional === activeWord)
+      head = [activeWord, w?.pinyin].filter(Boolean).join(' ')
+    } else if (activeChar) {
+      const primary = activeChar.readings.find((r) => r.isPrimary) ?? activeChar.readings[0]
+      const reading = [activeChar.hanzi, primary?.pinyin].filter(Boolean).join(' ')
+      head = [reading, primary?.hanViet ? titleCase(primary.hanViet) : ''].filter(Boolean).join(' · ')
     }
-    const primary = activeChar.readings.find((r) => r.isPrimary) ?? activeChar.readings[0]
-    const parts = [activeChar.hanzi]
-    if (primary?.pinyin) parts.push(primary.pinyin)
-    if (primary?.hanViet) parts.push(primary.hanViet.toUpperCase())
-    document.title = `${parts.join(' · ')} — Hibu Hanzi`
-  }, [activeChar])
+    document.title = head ? `${head} – ${app}` : `${app} – Học chữ Hán`
+  }, [activeChar, activeWord, allWords, view])
 
   // Smart character navigation: automatically switch level if the character or radical belongs to another level
   const handleSelectHanzi = useCallback(
@@ -800,6 +842,41 @@ export function App() {
   const [quizScope, setQuizScope] = useState<QuizScope | null>(null)
   const modalOpen = quizScope !== null || showSearch || showFavorites || showPinyinChart || pronounceTarget !== null || showReview || showBackup || toneTrainer !== null || showOnboarding || learnOpen
 
+  useEffect(() => setHomophoneFor(null), [activeChar?.hanzi])
+  // Back / Android Back closes the top-most overlay (one layer per press) instead of leaving the app.
+  // A fresh ?mode=review load: keep the base entry clean, the review gets its own entry (with the param).
+  useEffect(() => {
+    const st = window.history.state as { ovt?: string } | null
+    if (!showReview || st?.ovt) return
+    const url = new URL(window.location.href)
+    url.searchParams.delete('mode')
+    window.history.replaceState(st, '', url)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const { consumePop, releaseTop } = useOverlayHistory([
+    { id: 'list', open: overlayList && listOpen, close: closeList },
+    { id: 'search', open: showSearch, close: () => setShowSearch(false) },
+    { id: 'favorites', open: showFavorites, close: () => setShowFavorites(false) },
+    { id: 'chart', open: showPinyinChart, close: () => setShowPinyinChart(false) },
+    { id: 'review', open: showReview, close: () => setShowReview(false) },
+    { id: 'backup', open: showBackup, close: () => setShowBackup(false) },
+    { id: 'learn', open: learnOpen, close: () => setLearnOpen(false) },
+    { id: 'quiz', open: quizScope !== null, close: () => setQuizScope(null) },
+    { id: 'tone', open: toneTrainer !== null, close: () => setToneTrainer(null) },
+    { id: 'homophone', open: homophoneFor !== null && homophoneFor === activeChar?.hanzi, close: () => setHomophoneFor(null) },
+    { id: 'pronounce', open: pronounceTarget !== null, close: () => setPronounceTarget(null) },
+  ])
+  consumeOverlayPopRef.current = consumePop
+  releaseOverlayTopRef.current = releaseTop
+  // Runs after the hook has pushed the review's entry, so only that entry carries ?mode=review.
+  useEffect(() => {
+    if (!showReview) return
+    const url = new URL(window.location.href)
+    if (url.searchParams.get('mode') === 'review') return
+    url.searchParams.set('mode', 'review')
+    window.history.replaceState(window.history.state, '', url)
+  }, [showReview])
+
   // Keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -854,7 +931,7 @@ export function App() {
         m: toggleDisplayMode,
         f: () => setShowSearch(true),
         g: handleToggleFavorite,
-        k: () => activeChar && toggleKnown(activeChar.hanzi),
+        k: () => activeChar && (activeChar.readings.length > 0 || activeChar.hsk2Level || activeChar.hsk3Level || activeChar.radical || activeChar.parts.length > 0) && toggleKnown(activeChar.hanzi),
         r: () => setShowReview(true),
         b: () => changeLevel('radicals'),
         p: () => setShowPinyinChart((prev) => !prev),
@@ -964,6 +1041,16 @@ export function App() {
 
   return (
     <div className="app-shell">
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault()
+          mainRef.current?.focus({ preventScroll: true })
+        }}
+      >
+        Bỏ qua, tới nội dung chính
+      </a>
       <Navbar
         isDarkMode={isDarkMode}
         onToggleDarkMode={toggleDarkMode}
@@ -1014,6 +1101,10 @@ export function App() {
               onBrowseRadical={browseRadical}
               onGridChange={handleGridChange}
               onListChange={setSidebarList}
+              onSearchAll={(text) => {
+                setSearchSeed(text)
+                setShowSearch(true)
+              }}
             />
           ) : (
             <RailSkeleton />
@@ -1023,6 +1114,7 @@ export function App() {
         <div className="main-col">
           <main
             id="main"
+            tabIndex={-1}
             className="main-scroll"
             ref={mainRef}
             onTouchStart={handleTouchStart}
@@ -1061,6 +1153,8 @@ export function App() {
             ) : activeChar ? (
               <div className="sheet">
                 <StudioCenter
+                  homophoneOpen={homophoneFor !== null && homophoneFor === activeChar.hanzi}
+                  onHomophoneOpenChange={(o) => setHomophoneFor(o ? activeChar.hanzi : null)}
                   character={activeChar}
                   detail={detailQuery.data ?? null}
                   currentIndex={usingSidebarList && navIndex >= 0 ? navIndex : currentIndex}
@@ -1124,7 +1218,7 @@ export function App() {
             onOpenList={openList}
             listOpen={overlayList ? listOpen : !railCollapsed}
             index={usingSidebarList && navIndex >= 0 ? navIndex : currentIndex}
-            total={loaded && activeChar ? (usingSidebarList && navIndex >= 0 ? navPool.length : filteredCharacters.length) : 0}
+            total={loaded && activeChar && !(activeChar.readings.length === 0 && !activeChar.hsk2Level && !activeChar.hsk3Level && !activeChar.radical && activeChar.parts.length === 0) ? (usingSidebarList && navIndex >= 0 ? navPool.length : filteredCharacters.length) : 0}
             disabled={!loaded || filteredCharacters.length === 0}
           />}
         </div>
@@ -1133,6 +1227,7 @@ export function App() {
       {/* Search Modal */}
       {showSearch && (
         <SearchModal
+          initialQuery={searchSeed}
           characters={allCharacters}
           words={allWords}
           recent={recentHanzi}

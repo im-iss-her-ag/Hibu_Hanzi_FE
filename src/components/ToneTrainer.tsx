@@ -1,9 +1,10 @@
+import { sandhiTone, type SandhiTone } from './toneSandhi'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { X, Mic, MicOff, Volume2, RotateCcw, ArrowRight, SlidersHorizontal, ShieldCheck } from 'lucide-react'
 import type { EngineError, EngineState, PitchEngine, PitchFrame, SpeakerRange, ToneResult } from '../voice/types'
 import type { PitchEngineExt } from '../voice/engine'
 import { useModalDialog } from '../utils/useModalA11y'
-import { pinyinSyllables } from '../utils/tone'
+import { pinyinSyllables, type Tone } from '../utils/tone'
 import { parsePinyin } from '../utils/pinyinData'
 import { speakChinese, prefetchChinese } from '../utils/speech'
 import { ToneTrainerCanvas, EXPECTED_MS, templateAt, type LiveTrace } from './ToneTrainerCanvas'
@@ -100,12 +101,21 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
   const freeVariants = useMemo(() => parsePinyin(freeBase).toneVariants, [freeBase])
   const target = useMemo(() => {
     if (mode === 'char' && syllables[sylIdx]) {
-      const s = syllables[Math.min(sylIdx, syllables.length - 1)]
-      return { text: s.text, tone: s.tone, hanzi: chars[sylIdx] ?? '' }
+      const i = Math.min(sylIdx, syllables.length - 1)
+      const s = syllables[i]
+      // Tone sandhi inside a word (see toneSandhi.ts); `alt` = also-accepted reading when uncertain.
+      const han = chars[i] ?? ''
+      const { tone, alt } = sandhiTone(chars, syllables.map((x) => x.tone as SandhiTone), i)
+      if (tone !== s.tone && tone !== 5) {
+        const spoken = parsePinyin(s.text).toneVariants[tone - 1]?.pinyin
+        if (spoken) return { text: spoken, tone, hanzi: han, written: s.text, alt: alt as Tone | null }
+      }
+      return { text: s.text, tone: s.tone, hanzi: han, written: null as string | null, alt: (alt && alt !== s.tone ? alt : null) as Tone | null }
     }
-    return { text: freeVariants[freeTone - 1]?.pinyin ?? freeBase, tone: freeTone as 1 | 2 | 3 | 4 | 5, hanzi: '' }
+    return { text: freeVariants[freeTone - 1]?.pinyin ?? freeBase, tone: freeTone as 1 | 2 | 3 | 4 | 5, hanzi: '', written: null as string | null, alt: null as Tone | null }
   }, [mode, syllables, sylIdx, chars, freeVariants, freeTone, freeBase])
   const tone4: T4 | null = target.tone === 5 ? null : (target.tone as T4)
+  const altTone4: T4 | null = target.alt && target.alt !== 5 ? (target.alt as T4) : null
   useEffect(() => { prefetchChinese(target.text) }, [target.text])
 
   const pre = useMemo(precheck, [])
@@ -123,9 +133,10 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
   const live = useRef<LiveTrace>({ points: [], lastChao: null, lastAt: 0, level: 0, onset: null })
   const vuRef = useRef<HTMLSpanElement>(null)
   const engineRef = useRef<PitchEngine | null>(null)
-  const ctx = useRef({ phase, tone4, range, resultShown: false, calibUtts: [] as PitchFrame[][], calibStep })
+  const ctx = useRef({ phase, tone4, alt4: null as T4 | null, range, resultShown: false, calibUtts: [] as PitchFrame[][], calibStep })
   ctx.current.phase = phase
   ctx.current.tone4 = tone4
+  ctx.current.alt4 = altTone4
   ctx.current.range = range
   ctx.current.resultShown = result !== null
   ctx.current.calibStep = calibStep
@@ -208,7 +219,8 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
         return
       }
       if (c.phase !== 'practice' || !c.tone4) return
-      const r = scoreTone(frames, c.tone4, c.range)
+      let r = scoreTone(frames, c.tone4, c.range)
+      if (c.alt4) { const r2 = scoreTone(frames, c.alt4, c.range); if (r2.score > r.score) r = r2 } // uncertain sandhi: either reading counts
       setRange(isMock ? observeUtterance(frames) : getRange()) // real engine feeds the adaptive range itself
       setResult(r)
     })
@@ -264,6 +276,12 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
     setResult(null)
     live.current.points = []; live.current.onset = null
   }, [target.text, target.tone])
+
+  // On phones the verdict card sits below the fold (chart + chips fill the screen): bring it into view when it arrives.
+  const resultRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (result) resultRef.current?.scrollIntoView({ block: 'nearest' })
+  }, [result])
 
   const hasNext = mode === 'char' ? sylIdx < syllables.length - 1 || !!onNextChar : true
   const next = () => {
@@ -451,6 +469,7 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
                   <div className="tt-goal">
                     <span className="tt-goal-py" lang="zh-Latn">{target.text}</span>
                     <span className="tt-goal-name">{TONE_NAME[target.tone]}</span>
+                    {target.written && <span className="tt-goal-sandhi" title="Viết một đằng, đọc một nẻo: biến điệu thanh trong từ">biến điệu: {target.written} → {target.text}</span>}
                     <button type="button" className="tt-sq" onClick={() => speakChinese(target.hanzi || target.text, 0.8, target.text)} title="Nghe mẫu" aria-label="Nghe mẫu">
                       <Volume2 size={18} />
                     </button>
@@ -513,7 +532,7 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
               )}
 
               {result && resultLine && (
-                <section className="tt-result" aria-live="polite" style={toneVar(result.target)}>
+                <section className="tt-result" ref={resultRef} aria-live="polite" style={toneVar(result.target)}>
                   <div className="tt-score">
                     <span className="tt-score-n">{result.score}</span>
                     <span className="tt-score-of">/100</span>

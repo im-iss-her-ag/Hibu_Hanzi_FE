@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
-import { isKnown, restoreSnapshot, setKnown, snapshotFor, useLearnData } from '../learn/srs'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { isKnown, restoreSnapshot, setKnown, snapshotFor, useLearnSelector } from '../learn/srs'
 
 interface Props {
   level: number
@@ -8,8 +8,11 @@ interface Props {
   showIdle?: boolean
 }
 
+const selKnown = (d: { known: Record<string, number> }) => d.known
+
 export function KnownBulkBar({ level, hanzi, showIdle = true }: Props) {
-  const data = useLearnData()
+  const known = useLearnSelector(selKnown)
+  const data = useMemo(() => ({ known }), [known])
   const [confirming, setConfirming] = useState(false)
   const [done, setDone] = useState<{ n: number; snap: ReturnType<typeof snapshotFor> } | null>(null)
   const timer = useRef<number | undefined>(undefined)
@@ -52,7 +55,7 @@ export function KnownBulkBar({ level, hanzi, showIdle = true }: Props) {
         <span className="kn-bulk-q">Đánh dấu {pending.length} chữ HSK {level} là đã thuộc?</span>
         <div className="kn-bulk-row">
           <button type="button" className="kn-bulk-btn kn-bulk-ok" onClick={apply}>Xác nhận</button>
-          <button type="button" className="kn-bulk-btn" onClick={() => setConfirming(false)}>Huỷ</button>
+          <button type="button" className="kn-bulk-btn" onClick={() => setConfirming(false)}>Hủy</button>
         </div>
       </div>
     )

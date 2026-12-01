@@ -83,8 +83,8 @@ export function TodayView({ characters, onStartReview, onOpenStats, onOpenStudio
   }
   const ctaLabel =
     plan.next === 'learn'
-      ? `${fresh ? 'Bắt đầu học' : 'Học tiếp'} · ${plan.newQueue.length} chữ mới`
-      : `Học tiếp · ôn ${plan.dueLeft} thẻ`
+      ? `${fresh || doneN === 0 ? 'Bắt đầu học' : 'Học tiếp'} · ${plan.newQueue.length} chữ mới`
+      : `${doneN === 0 ? 'Bắt đầu ôn' : 'Học tiếp'} · ôn ${plan.dueLeft} thẻ`
 
   const sourceValue = daily.track === 'hanviet' ? 'hanviet' : `hsk-${daily.level}`
   const onSource = (v: string) => {
@@ -264,7 +264,7 @@ export function TodayView({ characters, onStartReview, onOpenStats, onOpenStudio
                   <div className="td-row">
                     <dt className="label">Chữ mới</dt>
                     <dd className="td-count" data-testid="today-new-count">
-                      <b>{plan.newQueue.length}</b> chữ mới
+                      <b>{plan.newQueue.length}</b> chữ còn lại
                     </dd>
                     <dd className="td-sub">
                       {plan.newDone > 0 ? `Đã học ${Math.min(plan.newDone, plan.goal)}/${plan.goal}` : `Mục tiêu ${plan.goal} chữ`}
@@ -273,7 +273,7 @@ export function TodayView({ characters, onStartReview, onOpenStats, onOpenStudio
                   <div className="td-row">
                     <dt className="label">Cần ôn</dt>
                     <dd className="td-count" data-testid="today-due-count">
-                      <b>{plan.dueLeft}</b> thẻ cần ôn
+                      <b>{plan.dueLeft}</b> thẻ
                     </dd>
                     <dd className="td-sub">{plan.reviewedToday > 0 ? `Đã ôn ${plan.reviewedToday} thẻ` : 'Đến hạn hôm nay'}</dd>
                   </div>
@@ -297,7 +297,11 @@ export function TodayView({ characters, onStartReview, onOpenStats, onOpenStudio
                     {streak.todayActive && <span className="td-sub"> · hôm nay đã tính</span>}
                   </p>
                 ) : (
-                  <p className="td-count">Học hôm nay để bắt đầu chuỗi ngày học của bạn.</p>
+                  <p className="td-count">
+                    {streak.longest > 0
+                      ? `Chuỗi ${streak.longest} ngày đã dừng. Học hôm nay để bắt đầu chuỗi mới.`
+                      : 'Học hôm nay để bắt đầu chuỗi ngày học của bạn.'}
+                  </p>
                 )}
                 {streak.atRisk && (
                   <p className="td-warn" role="status">

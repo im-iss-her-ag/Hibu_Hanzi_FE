@@ -6,7 +6,7 @@ import { api } from '../api'
 import { primaryReading } from '../core/lookup'
 import { useModalDialog } from '../utils/useModalA11y'
 import { speakChinese, prefetchChinese } from '../utils/speech'
-import { buildQueue, dayKey, grade, undoGrade, type GradeUndo, getLearnData, isLeech, isWordKey, NEW_PER_DAY, nextDueAt, SESSION_SIZE, useLearnData } from '../learn/srs'
+import { buildQueue, dayKey, grade, undoGrade, type GradeUndo, getLearnData, isLeech, isWordKey, NEW_PER_DAY, nextDueAt, SESSION_SIZE, useLearnSelector } from '../learn/srs'
 import { TonePinyin } from './TonePinyin'
 
 interface ReviewSessionProps {
@@ -44,12 +44,13 @@ interface UndoRec {
   token: GradeUndo | null
   addedForgotten: boolean
   addedRequeue: boolean
+  /** false for the practice-only re-show of a forgotten review card: it touched neither the schedule nor the good/bad counters. */
+  counted: boolean
 }
 let undoSeq = 0
 
 export function ReviewSession({ characters, onClose, onOpenCharacter, words, onOpenWord }: ReviewSessionProps) {
   const { ref: dialogRef, titleId, dialogProps } = useModalDialog<HTMLDivElement>(onClose)
-  const learn = useLearnData()
   // A long backlog is served in chunks of SESSION_SIZE; the end screen offers the next chunk.
   const [queue, setQueue] = useState<string[]>(() => buildQueue().slice(0, SESSION_SIZE))
   const [index, setIndex] = useState(0)
@@ -60,6 +61,10 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
   // "Ôn lại" replays this session's forgotten characters as practice: no grades, schedule untouched.
   const [practice, setPractice] = useState(false)
   const requeued = useRef(new Set<string>())
+  // Review cards forgotten this round: re-shown once at the end as a practice pass (the lapse is already scheduled).
+  const reviewRequeued = useRef(new Set<string>())
+  // Entries at index >= baseLen were appended by a requeue.
+  const baseLen = useRef(0)
   const forgottenRef = useRef<string[]>([])
   forgottenRef.current = forgotten
   const indexRef = useRef(0)
@@ -68,6 +73,8 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
   const [undo, setUndo] = useState<UndoRec | null>(null)
   const startRound = (next: string[], asPractice: boolean) => {
     requeued.current = new Set()
+    reviewRequeued.current = new Set()
+    baseLen.current = next.length
     setUndo(null)
     setQueue(next)
     setIndex(0)
@@ -81,6 +88,9 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
   const byHanzi = useMemo(() => new Map(characters.map((c) => [c.hanzi, c])), [characters])
   const done = index >= queue.length
   const hanzi = done ? null : queue[index]
+  if (baseLen.current === 0) baseLen.current = queue.length
+  // Only the summary screen needs the whole store; while cards are shown just the current card is subscribed.
+  const learn = useLearnSelector((d) => (done ? d : null))
   const isWord = !!hanzi && isWordKey(hanzi)
   const wordMap = useMemo(() => {
     const m = new Map<string, Word>()
@@ -108,7 +118,7 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
       ? primaryReading(char)
       : null
   useEffect(() => { prefetchChinese(reading?.pinyin) }, [reading?.pinyin])
-  const card = hanzi ? learn.cards[hanzi] : undefined
+  const card = useLearnSelector((d) => (hanzi ? d.cards[hanzi] : undefined))
   const leech = isLeech(card)
   // Mnemonic / etymology live in the detail endpoint; fetch only for leeches.
   const leechDetail = useQuery({
@@ -119,7 +129,9 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
   const leechChar = leechDetail.data?.character
 
   // Flipping the card also says the character or word: hearing it is half of remembering it.
+  const revealedAt = useRef(0)
   const reveal = useCallback(() => {
+    revealedAt.current = Date.now()
     setRevealed(true)
     if (hanzi && reading?.pinyin) speakChinese(hanzi, 1, reading.pinyin)
   }, [hanzi, reading?.pinyin])
@@ -128,8 +140,16 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
       if (!hanzi) return
       const addedForgotten = g === 1 && !forgottenRef.current.includes(hanzi)
       if (addedForgotten) setForgotten((f) => [...f, hanzi])
-      const rec = (token: GradeUndo | null, addedRequeue: boolean) =>
-        setUndo({ id: ++undoSeq, hanzi, g, index: indexRef.current, token, addedForgotten, addedRequeue })
+      const rec = (token: GradeUndo | null, addedRequeue: boolean, counted = true) =>
+        setUndo({ id: ++undoSeq, hanzi, g, index: indexRef.current, token, addedForgotten, addedRequeue, counted })
+      // The requeued re-show of a forgotten review card is practice only: grading it again would count a
+      // second review (and a "Nhớ" would advance a card that was just lapsed).
+      if (!practice && indexRef.current >= baseLen.current && reviewRequeued.current.has(hanzi)) {
+        rec(null, false, false)
+        setIndex((i) => i + 1)
+        setRevealed(false)
+        return
+      }
       if (practice) {
         rec(null, false)
         if (g === 2) setGood((n) => n + 1)
@@ -152,8 +172,10 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
       if (g === 2) setGood((n) => n + 1)
       else {
         setBad((n) => n + 1)
-        if (wasNew && !requeued.current.has(hanzi)) {
-          requeued.current.add(hanzi)
+        if (wasNew ? !requeued.current.has(hanzi) : !reviewRequeued.current.has(hanzi)) {
+          // New card: graded again on the second pass (existing behaviour). Review card: practice pass.
+          if (wasNew) requeued.current.add(hanzi)
+          else reviewRequeued.current.add(hanzi)
           addedRequeue = true
           setQueue((q) => [...q, hanzi])
         }
@@ -165,17 +187,25 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
     [hanzi, practice],
   )
 
+  // The answer buttons appear exactly where "Lật thẻ" was: a double-tap would grade the card unseen.
+  const tapAnswer = (g: 1 | 2) => {
+    if (Date.now() - revealedAt.current < 350) return
+    answer(g)
+  }
   const doUndo = useCallback(() => {
     const u = undo
     if (!u) return
     setUndo(null)
     // The card changed elsewhere meanwhile (sync, other tab): leave it alone, just drop the toast.
     if (u.token && !undoGrade(u.token)) return
-    if (u.g === 2) setGood((n) => Math.max(0, n - 1))
-    else setBad((n) => Math.max(0, n - 1))
+    if (u.counted) {
+      if (u.g === 2) setGood((n) => Math.max(0, n - 1))
+      else setBad((n) => Math.max(0, n - 1))
+    }
     if (u.addedForgotten) setForgotten((f) => f.filter((x) => x !== u.hanzi))
     if (u.addedRequeue) {
       requeued.current.delete(u.hanzi)
+      reviewRequeued.current.delete(u.hanzi)
       setQueue((q) => (q.length > u.index + 1 && q[q.length - 1] === u.hanzi ? q.slice(0, -1) : q))
     }
     setIndex(u.index)
@@ -228,12 +258,12 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
     return () => window.removeEventListener('keydown', onKey, { capture: true })
   }, [])
 
-  const next = done ? nextDueAt(learn) : null
-  const hasCards = Object.keys(learn.cards).length > 0
-  const remaining = done ? buildQueue(learn) : []
+  const next = learn ? nextDueAt(learn) : null
+  const hasCards = !!learn && Object.keys(learn.cards).length > 0
+  const remaining = learn ? buildQueue(learn) : []
   // New cards waiting behind today's limit (the queue is empty although cards exist).
-  const waitingNew = Object.values(learn.cards).filter((c) => c.state === 'new' && c.reps === 0).length
-  const newCapped = waitingNew > 0 && (learn.newIntroduced[dayKey()] ?? 0) >= NEW_PER_DAY
+  const waitingNew = learn ? Object.values(learn.cards).filter((c) => c.state === 'new' && c.reps === 0).length : 0
+  const newCapped = waitingNew > 0 && !!learn && (learn.newIntroduced[dayKey()] ?? 0) >= NEW_PER_DAY
 
   return (
     <div className="pm-backdrop">
@@ -402,10 +432,10 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
             <div className="pm-foot pm-foot-answers rv-actions">
               {revealed ? (
                 <>
-                  <button type="button" className="pm-btn pm-btn-accent rv-forget" onClick={() => answer(1)}>
+                  <button type="button" className="pm-btn pm-btn-accent rv-forget" onClick={() => tapAnswer(1)}>
                     Quên <kbd>1</kbd>
                   </button>
-                  <button type="button" className="pm-btn pm-btn-primary" onClick={() => answer(2)}>
+                  <button type="button" className="pm-btn pm-btn-primary" onClick={() => tapAnswer(2)}>
                     Nhớ <kbd>2</kbd>
                   </button>
                 </>

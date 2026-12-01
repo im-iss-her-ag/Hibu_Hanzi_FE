@@ -66,6 +66,9 @@ interface StudioCenterProps {
   /** Full character list + navigation, for the "Đồng âm" panel. */
   allCharacters?: BundleCharacter[]
   onSelectHomophone?: (hanzi: string) => void
+  /** Controlled "Đồng âm" panel (the app gives it a history entry so Back closes it). */
+  homophoneOpen?: boolean
+  onHomophoneOpenChange?: (open: boolean) => void
   /** Opens the tone trainer ("Nói thử") for the current character / word. */
   onOpenToneTrainer?: () => void
 }
@@ -91,16 +94,20 @@ export function StudioCenter({
   onDismissWord,
   allCharacters,
   onSelectHomophone,
+  homophoneOpen,
+  onHomophoneOpenChange,
   onOpenToneTrainer,
 }: StudioCenterProps) {
   const readings = character.readings || []
   const primary = readings.find((r) => r.isPrimary) ?? readings[0]
   // Keyed by hanzi so the panel closes when the character changes.
   const [homophoneFor, setHomophoneFor] = useState<string | null>(null)
-  const showHomophones = homophoneFor === character.hanzi
+  const controlled = onHomophoneOpenChange !== undefined
+  const showHomophones = controlled ? !!homophoneOpen : homophoneFor === character.hanzi
   const setShowHomophones = (f: boolean | ((v: boolean) => boolean)) => {
     const next = typeof f === 'function' ? f(showHomophones) : f
-    setHomophoneFor(next ? character.hanzi : null)
+    if (controlled) onHomophoneOpenChange(next)
+    else setHomophoneFor(next ? character.hanzi : null)
   }
   // True homophones (same Hán Việt, else same pinyin incl. tone) first; when there are none, offer the
   // near-homophones (other tones) under an honest "Gần âm" label instead of inflating "Đồng âm".
@@ -141,7 +148,9 @@ export function StudioCenter({
     return out
   }, [recentTrail, character.hanzi])
 
-  const levelLabel = selectedLevel === 'radicals' ? 'Bộ thủ' : `HSK ${selectedLevel}`
+  // A hanzi from a deep link / word that is not in the bundle arrives as an empty stub: say so instead of showing a fake HSK level and position.
+  const isStub = character.readings.length === 0 && !character.hsk2Level && !character.hsk3Level && !character.radical && character.parts.length === 0
+  const levelLabel = isStub ? 'Chưa có trong dữ liệu' : selectedLevel === 'radicals' ? 'Bộ thủ' : `HSK ${selectedLevel}`
   const strokeCount = detail?.character?.strokeCount
   const traditionalForm = detail?.character?.traditional ?? character.traditional
   const showTraditional = !!traditionalForm && traditionalForm !== character.hanzi
@@ -163,7 +172,22 @@ export function StudioCenter({
   }, [allWords, character.hanzi])
 
   return (
-    <section className="st">
+    <section className="st" aria-label="Chi tiết chữ">
+      {/* Screen readers: a page title for the character, and a polite announcement whenever it changes. */}
+      <h1 className="sr-only">
+        <span lang="zh">{character.hanzi}</span>
+        {primary?.pinyin ? `, ${primary.pinyin}` : ''}
+        {primary?.hanViet ? `, Hán Việt ${primary.hanViet}` : ''}
+      </h1>
+      <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        <span lang="zh">{character.hanzi}</span>
+        {primary?.pinyin ? `, ${primary.pinyin}` : ''}
+        {primary?.hanViet ? `, Hán Việt ${primary.hanViet}` : ''}
+        {meaning ? `, nghĩa: ${meaning}` : ''}
+      </div>
+      <div className="sr-only" role="status" aria-live="polite" aria-atomic="true" key={`fav-${character.hanzi}`}>
+        {isFavorite ? `Đã lưu ${character.hanzi} vào sổ tay` : ''}
+      </div>
       {wordInfo && (
         <div className="st-word">
           <div className="st-word-han" lang="zh">
@@ -201,7 +225,7 @@ export function StudioCenter({
       <div className="st-meta">
         <div className="st-meta-line">
           <span>{levelLabel}</span>
-          {totalCount > 0 && (
+          {totalCount > 0 && !isStub && (
             <>
               <span className="st-dot" aria-hidden="true">·</span>
               <span>{currentIndex + 1}/{totalCount}</span>
@@ -237,14 +261,14 @@ export function StudioCenter({
             type="button"
             className={`st-icon-btn la-btn st-star${isFavorite ? ' saved' : ''}`}
             onClick={onToggleFavorite}
-            title={isFavorite ? 'Bỏ lưu khỏi sổ tay (G)' : 'Lưu vào sổ tay (G)'}
-            aria-label={isFavorite ? 'Bỏ lưu khỏi sổ tay' : 'Lưu vào sổ tay'}
+            title={isFavorite ? `Bỏ lưu chữ ${character.hanzi} khỏi sổ tay (G)` : `Lưu chữ ${character.hanzi} vào sổ tay (G)`}
+            aria-label={`Lưu chữ ${character.hanzi} vào sổ tay`}
             aria-pressed={isFavorite}
           >
             <Star size={16} fill={isFavorite ? 'currentColor' : 'none'} aria-hidden="true" />
             <span className="la-label" aria-hidden="true">{isFavorite ? 'Đã lưu' : 'Lưu'}</span>
           </button>
-          <LearnActions hanzi={character.hanzi} hskWords={hskWords} />
+          <LearnActions hanzi={character.hanzi} hskWords={hskWords} noData={isStub} />
         </div>
       </div>
 
@@ -305,7 +329,7 @@ export function StudioCenter({
             </span>
           </div>
 
-          <p className="st-meaning">{meaning || <span className="st-muted">Chưa có nghĩa tiếng Việt.</span>}</p>
+          <p className="st-meaning">{meaning || <span className="st-muted">{isStub ? 'Chữ này chưa có Hán Việt và nghĩa trong dữ liệu.' : 'Chưa có nghĩa tiếng Việt.'}</span>}</p>
 
           {others.length > 0 && (
             <div className="st-others">

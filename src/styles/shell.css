@@ -26,6 +26,25 @@
   border: 0;
 }
 
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible {
+  transform: none;
+  outline: 2px solid var(--accent, #c2410c);
+  outline-offset: 2px;
+}
+.main-scroll:focus { outline: none; }
+
 /* Shared controls */
 .sh-icon-btn,
 .sh-list-btn,
@@ -122,6 +141,26 @@
   gap: var(--space-2);
   min-width: 0;
   user-select: none;
+}
+.sh-brand-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+@media (pointer: coarse) {
+  /* The 28px logo is the whole visible target on phones: give the button a 44px tap area */
+  .sh-brand-btn { flex: none; min-width: var(--touch); min-height: var(--touch); }
+}
+.sh-brand-btn:focus-visible {
+  outline: 2px solid var(--seal);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
 }
 .sh-logo {
   display: inline-flex;
@@ -1187,3 +1226,6 @@
 
 /* Programmatic focus target after onboarding closes: not a keyboard-operable control, so no ring. */
 #main:focus, #main h1[tabindex="-1"]:focus { outline: none; }
+
+/* Keyboard hint only for devices with a fine pointer (touch users have no "G" key). */
+@media not (pointer: fine) { .fm-kbd-hint { display: none; } }
