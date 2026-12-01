@@ -29,6 +29,9 @@
   color: var(--ink);
   margin: var(--space-2) 0;
 }
+.rv-han-word { font-size: clamp(64px, 20vw, 104px); max-width: 100%; overflow-wrap: anywhere; }
+.rv-han-word.rv-han-long { font-size: clamp(44px, 13vw, 72px); }
+.rv-hv.rv-hv-word { font-size: 32px; max-width: 100%; overflow-wrap: anywhere; line-height: 1.2; }
 .rv-answer { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); width: 100%; margin-top: var(--space-2); }
 .rv-hv {
   font-family: var(--font-display);
@@ -67,7 +70,10 @@
 @media (pointer: coarse) { .rv-link { min-height: var(--touch); } }
 
 /* Summary / nothing due */
-.rv-summary { justify-content: center; gap: var(--space-3); }
+.rv-summary { justify-content: flex-start; gap: var(--space-3); }
+/* auto margins centre short content but never clip the top when it overflows (justify-content:center would). */
+.rv-summary > :first-child { margin-top: auto; }
+.rv-summary > :last-child { margin-bottom: auto; }
 .rv-lead { margin: 0; font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; }
 .rv-note { margin: 0; color: var(--ink-2); max-width: 36ch; }
 .rv-counts { display: flex; gap: var(--space-6); }
@@ -80,9 +86,22 @@
   border: 1px solid var(--rule-strong); border-radius: var(--radius-sm); background: var(--sheet);
   font-family: var(--font-han); font-size: 24px; color: var(--ink); cursor: pointer;
 }
+.rv-forgot-chip-word { width: auto; min-width: var(--touch); padding: 0 var(--space-2); }
 .rv-forgot-chip:hover:not(:disabled) { border-color: var(--seal); background: var(--hover); }
 
 @media (max-width: 767px) {
   .rv-dialog { height: 100dvh; }
   .rv-hv { font-size: 44px; }
+  .rv-hv.rv-hv-word { font-size: 28px; }
+}
+/* Short landscape: the card goes side by side (character left, answer right) so nothing needs scrolling. */
+@media (max-height: 520px) and (min-width: 600px) {
+  .rv-body:not(.rv-summary) { flex-direction: row; justify-content: center; align-items: flex-start; gap: var(--space-6); padding-block: var(--space-2); }
+  .rv-body:not(.rv-summary) > * { margin-block: auto; }   /* centre when short, scroll (never clip the top) when the leech note is long */
+  .rv-body:not(.rv-summary) > .rv-han { font-size: 96px; flex: none; }
+  .rv-body:not(.rv-summary) > .rv-han-word { font-size: 64px; }
+  .rv-body:not(.rv-summary) > .rv-han-long { font-size: 44px; }
+  .rv-body:not(.rv-summary) > .rv-answer { width: auto; flex: 1 1 0; min-width: 0; max-width: 340px; gap: var(--space-1); }
+  .rv-hv { font-size: 36px; }
+  .rv-hv.rv-hv-word { font-size: 24px; }
 }

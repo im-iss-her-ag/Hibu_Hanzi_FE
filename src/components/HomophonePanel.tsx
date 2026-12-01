@@ -27,7 +27,7 @@ export function HomophonePanel({ characters, character, onSelect, onClose }: Pro
   const [tab, setTab] = useState<'hv' | 'py'>(initial.tab)
   const [loose, setLoose] = useState(initial.loose)
   // Phones and short (landscape) screens get a bottom sheet; portal it out so transformed ancestors can't trap position: fixed.
-  const [isSheet] = useState(() => window.matchMedia('(max-width: 767px), (max-height: 500px)').matches)
+  const [isSheet] = useState(() => window.matchMedia('(max-width: 1023px), (max-height: 640px)').matches)
   // Modal behaviour (Esc once, Tab trap, focus return) in both layouts; the page only scroll-locks as a sheet.
   const { ref, titleId, dialogProps } = useModalDialog<HTMLDivElement>(onClose, {
     lockScroll: isSheet,

@@ -133,7 +133,21 @@ export function SyncSection() {
         : 'Chưa đồng bộ lần nào'
 
   return (
-    <section className="pm-section" aria-label="Đồng bộ giữa các thiết bị">
+    <section
+      className="pm-section"
+      aria-label="Đồng bộ giữa các thiết bị"
+      onKeyDown={(e) => {
+        // Esc backs out of an open confirmation / the code form first; the dialog closes on the next Esc.
+        if (e.key !== 'Escape' || e.defaultPrevented || (confirm === null && !joining)) return
+        e.preventDefault()
+        if (confirm !== null) setConfirm(null)
+        else {
+          setJoining(false)
+          setInput('')
+          setMsg(null)
+        }
+      }}
+    >
       <h3 className="pm-section-title">Đồng bộ giữa các thiết bị</h3>
 
       {!st.enabled && (
@@ -142,7 +156,7 @@ export function SyncSection() {
           {!secure && <p className="bk-meta sy-warn">Đồng bộ cần kết nối an toàn (https hoặc localhost). Hãy mở ứng dụng bằng địa chỉ https để dùng tính năng này.</p>}
           {!joining ? (
             <span className="bk-actions">
-              <button type="button" className="pm-btn pm-btn-accent" disabled={busy || !secure} onClick={onCreate}>
+              <button type="button" className="pm-btn" disabled={busy || !secure} onClick={onCreate}>
                 {busy ? 'Đang tạo…' : 'Tạo mã đồng bộ mới'}
               </button>
               <button type="button" className="pm-btn" disabled={busy || !secure} onClick={() => { setJoining(true); setMsg(null) }}>
@@ -166,7 +180,7 @@ export function SyncSection() {
                 aria-describedby="sy-msg"
               />
               <span className="bk-actions">
-                <button type="submit" className="pm-btn pm-btn-accent" disabled={busy || !input.trim()}>
+                <button type="submit" className="pm-btn" disabled={busy || !input.trim()}>
                   {busy ? 'Đang kết nối…' : 'Kết nối'}
                 </button>
                 <button type="button" className="pm-btn pm-btn-ghost" disabled={busy} onClick={() => { setJoining(false); setInput(''); setMsg(null) }}>
@@ -204,7 +218,7 @@ export function SyncSection() {
 
           {confirm === null && (
             <span className="bk-actions">
-              <button type="button" className="pm-btn pm-btn-accent" disabled={busy || st.phase === 'syncing'} onClick={onNow}>
+              <button type="button" className="pm-btn" disabled={busy || st.phase === 'syncing'} onClick={onNow}>
                 <RefreshCw size={14} className={st.phase === 'syncing' ? 'sy-spin' : undefined} /> Đồng bộ ngay
               </button>
               {st.phase === 'gone' && (

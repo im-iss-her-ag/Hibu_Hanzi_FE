@@ -162,7 +162,14 @@ export function HanVietQuiz({
   // Move focus to the explanation's "next" button once answered so SR/keyboard users land there.
   const nextRef = useRef<HTMLButtonElement>(null)
   useEffect(() => {
-    if (answered) nextRef.current?.focus({ preventScroll: false })
+    if (!answered) return
+    nextRef.current?.focus({ preventScroll: false })
+    // On phones the explanation sits below the fold: bring it into view so the learner sees why.
+    if (window.matchMedia('(max-height: 520px)').matches) return // landscape: options stay beside the explanation
+    const t = window.setTimeout(() => {
+      document.querySelector('.hq-reveal')?.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    }, 60)
+    return () => window.clearTimeout(t)
   }, [answered])
 
   const correctCount = results.filter(Boolean).length
@@ -380,7 +387,7 @@ export function HanVietQuiz({
         {q && (
           <div className="pm-foot">
             <button ref={nextRef} type="button" className="pm-btn pm-btn-primary" onClick={next} disabled={!answered}>
-              {index + 1 >= total ? 'Xem kết quả' : 'Tiếp'} <span className="kbd">Enter</span>
+              {!answered ? 'Chọn một đáp án' : index + 1 >= total ? 'Xem kết quả' : 'Tiếp'}{answered && <> <span className="kbd">Enter</span></>}
             </button>
           </div>
         )}

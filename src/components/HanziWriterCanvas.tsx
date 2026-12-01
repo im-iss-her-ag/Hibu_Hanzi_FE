@@ -90,6 +90,39 @@ export function HanziWriterCanvas({
     return () => ro.disconnect()
   }, [size])
 
+  // Dense glyphs (龘, 爨…) overflow the grid at the default size: measure the real ink box and shrink to fit.
+  const glyphRef = useRef<HTMLDivElement>(null)
+  const [fit, setFit] = useState<{ s: number; dx: number; dy: number } | null>(null)
+  useEffect(() => {
+    const el = glyphRef.current
+    if (!el || boxPx <= 0) return
+    const fontReady = document.fonts?.ready ?? Promise.resolve()
+    let alive = true
+    fontReady.then(() => {
+      if (!alive) return
+      const ctx = document.createElement('canvas').getContext('2d')
+      if (!ctx) return
+      ctx.font = `100px ${getComputedStyle(el).fontFamily}`
+      const m = ctx.measureText(hanzi)
+      const l = m.actualBoundingBoxLeft
+      const r = m.actualBoundingBoxRight
+      const asc = m.actualBoundingBoxAscent
+      const desc = m.actualBoundingBoxDescent
+      const ink = Math.max(l + r, asc + desc) / 100 // ink size in em
+      const inkPx = ink * boxPx * 0.78 // at the default font-size
+      const room = boxPx * 0.66
+      if (!(inkPx > room)) return setFit(null)
+      // Centre the ink box (not the line box) in the grid. All values in em of the 100px probe.
+      const fA = m.fontBoundingBoxAscent ?? 88
+      const fD = m.fontBoundingBoxDescent ?? 12
+      const baseline = (100 - (fA + fD)) / 2 + fA
+      setFit({ s: room / inkPx, dx: (m.width / 2 - (r - l) / 2) / 100, dy: (50 - (baseline + (desc - asc) / 2)) / 100 })
+    })
+    return () => {
+      alive = false
+    }
+  }, [hanzi, boxPx])
+
   useEffect(() => {
     if (charData && charData.medians && charData.medians[currentStrokeIndex]) {
       setStrokeInfo(inferStrokeName(charData.medians[currentStrokeIndex]))
@@ -125,7 +158,7 @@ export function HanziWriterCanvas({
       delayBetweenStrokes: 180,
       strokeColor: ink,
       radicalColor: displayMode === 'components' ? cssVar(host, '--etymology', ink) : ink,
-      outlineColor: cssVar(host, '--rule-strong', '#cfc3ad'),
+      outlineColor: dark ? cssVar(host, '--rule-strong', '#3d372f') : cssVar(host, '--ink-3', '#6e665a'),
       drawingColor: ink,
       highlightColor: cssVar(host, '--seal', '#b8322a'),
       showCharacter: mode === 'animate' || displayMode === 'components',
@@ -240,7 +273,9 @@ export function HanziWriterCanvas({
 
         <div
           key={hanzi}
+          ref={glyphRef}
           className="st-glyph"
+          style={fit ? ({ ['--fit' as string]: fit.s, ['--dx' as string]: fit.dx, ['--dy' as string]: fit.dy } as React.CSSProperties) : undefined}
           lang="zh"
           onClick={handleStartAnimate}
           title="Xem thứ tự nét"
@@ -249,59 +284,6 @@ export function HanziWriterCanvas({
           {hanzi}
         </div>
         <div ref={containerRef} className={`st-writer${mode === 'animate' ? ' st-writer-align' : ''}`} hidden={showStatic} />
-        <div className={`st-controls${mode !== 'display' || noData ? ' on' : ''}`} aria-live="polite">
-          {noData && <span className="st-stroke-status st-nodata" title="Chưa có dữ liệu nét viết cho chữ này">Chưa có dữ liệu nét viết cho chữ này</span>}
-          {!noData && mode === 'animate' && (
-            <>
-              <button type="button" className="st-ctl" onClick={handlePrevStroke} title="Nét trước" aria-label="Nét trước">
-                <ChevronLeft size={16} />
-              </button>
-              <button type="button" className="st-ctl" onClick={handleTogglePause} title={isPaused ? 'Tiếp tục' : 'Tạm dừng'} aria-label={isPaused ? 'Tiếp tục' : 'Tạm dừng'}>
-                {isPaused ? <Play size={14} fill="currentColor" /> : <Pause size={14} fill="currentColor" />}
-              </button>
-              <button type="button" className="st-ctl" onClick={handleNextStroke} title="Nét tiếp" aria-label="Nét tiếp">
-                <ChevronRight size={16} />
-              </button>
-              <button type="button" className="st-ctl st-ctl-text" onClick={toggleSpeed} title="Tốc độ nét bút" aria-label={`Tốc độ ${speed}x`}>
-                {speed}x
-              </button>
-              <button type="button" className="st-ctl" onClick={handleStartAnimate} title="Phát lại" aria-label="Phát lại">
-                <RotateCcw size={14} />
-              </button>
-              <span className="st-stroke-status">
-                {totalStrokes > 0 && <b>{currentStrokeIndex + 1}/{totalStrokes}</b>}
-                {strokeInfo && <> {strokeInfo.nameVi}</>}
-              </span>
-            </>
-          )}
-          {!noData && mode === 'quiz' && (
-            <>
-              {quizResult ? (
-                <>
-                  <span className="st-stroke-status st-done">
-                    <CheckCircle size={13} className="st-ok" /> Hoàn thành
-                    {quizResult.mistakes > 0 ? ` · sai ${quizResult.mistakes}` : ''}
-                  </span>
-                  <button type="button" className="st-ctl st-ctl-text" onClick={handleStartQuiz} title="Xóa và viết lại">
-                    <RotateCcw size={13} />&nbsp;Viết lại
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button type="button" className="st-ctl" onClick={handleStartQuiz} title="Xóa và viết lại" aria-label="Viết lại">
-                    <RotateCcw size={14} />
-                  </button>
-                  <button type="button" className="st-ctl st-ctl-text" onClick={() => writerRef.current?.highlightStroke(currentStrokeIndex)} title="Gợi ý nét tiếp theo">
-                    Gợi ý
-                  </button>
-                  <span className="st-stroke-status">
-                    {totalStrokes > 0 ? <><b>Nét {Math.min(currentStrokeIndex + 1, totalStrokes)}/{totalStrokes}</b></> : 'Vẽ từng nét'}
-                  </span>
-                </>
-              )}
-            </>
-          )}
-        </div>
       </div>
 
       <div className="st-segmented" role="group" aria-label="Chế độ chữ Hán">
@@ -314,6 +296,61 @@ export function HanziWriterCanvas({
         <button type="button" className={mode === 'quiz' ? 'active' : ''} aria-pressed={mode === 'quiz'} aria-disabled={noData || undefined} disabled={noData} onClick={() => (mode === 'quiz' ? setMode('quiz') : handleStartQuiz())} title={noData ? 'Chưa có dữ liệu nét viết cho chữ này' : 'Tập viết lên ô kẻ'}>
           Viết
         </button>
+      </div>
+
+      <div className={`st-controls${mode !== 'display' || noData ? ' on' : ''}`} aria-live="polite">
+        {noData && <span className="st-stroke-status st-nodata" title="Chưa có dữ liệu nét viết cho chữ này">Chưa có dữ liệu nét</span>}
+        {!noData && mode === 'display' && <span className="st-stroke-status st-hint">Chọn Nét hoặc Viết để luyện</span>}
+        {!noData && mode === 'animate' && (
+          <>
+            <button type="button" className="st-ctl" onClick={handlePrevStroke} title="Nét trước" aria-label="Nét trước">
+              <ChevronLeft size={16} />
+            </button>
+            <button type="button" className="st-ctl" onClick={handleTogglePause} title={isPaused ? 'Tiếp tục' : 'Tạm dừng'} aria-label={isPaused ? 'Tiếp tục' : 'Tạm dừng'}>
+              {isPaused ? <Play size={14} fill="currentColor" /> : <Pause size={14} fill="currentColor" />}
+            </button>
+            <button type="button" className="st-ctl" onClick={handleNextStroke} title="Nét tiếp" aria-label="Nét tiếp">
+              <ChevronRight size={16} />
+            </button>
+            <button type="button" className="st-ctl st-ctl-text" onClick={toggleSpeed} title="Tốc độ nét bút" aria-label={`Tốc độ ${speed}x`}>
+              {speed}x
+            </button>
+            <button type="button" className="st-ctl" onClick={handleStartAnimate} title="Phát lại" aria-label="Phát lại">
+              <RotateCcw size={14} />
+            </button>
+            <span className="st-stroke-status">
+              {totalStrokes > 0 && <b>{currentStrokeIndex + 1}/{totalStrokes}</b>}
+              {strokeInfo && <> {strokeInfo.nameVi}</>}
+            </span>
+          </>
+        )}
+        {!noData && mode === 'quiz' && (
+          <>
+            {quizResult ? (
+              <>
+                <span className="st-stroke-status st-done">
+                  <CheckCircle size={13} className="st-ok" /> Hoàn thành
+                  {quizResult.mistakes > 0 ? ` · sai ${quizResult.mistakes}` : ''}
+                </span>
+                <button type="button" className="st-ctl st-ctl-text" onClick={handleStartQuiz} title="Xóa và viết lại">
+                  <RotateCcw size={13} />&nbsp;Viết lại
+                </button>
+              </>
+            ) : (
+              <>
+                <button type="button" className="st-ctl" onClick={handleStartQuiz} title="Xóa và viết lại" aria-label="Viết lại">
+                  <RotateCcw size={14} />
+                </button>
+                <button type="button" className="st-ctl st-ctl-text" onClick={() => writerRef.current?.highlightStroke(currentStrokeIndex)} title="Gợi ý nét tiếp theo">
+                  Gợi ý
+                </button>
+                <span className="st-stroke-status">
+                  {totalStrokes > 0 ? <><b>Nét {Math.min(currentStrokeIndex + 1, totalStrokes)}/{totalStrokes}</b></> : 'Vẽ từng nét'}
+                </span>
+              </>
+            )}
+          </>
+        )}
       </div>
     </div>
   )

@@ -81,13 +81,18 @@
   border-bottom: 1px solid var(--rule);
   overflow-x: auto;
   scrollbar-width: none;
+  /* right-edge fade while more tabs are off-screen (local cover hides it at the end) */
+  background:
+    linear-gradient(to left, var(--sheet), var(--sheet)) right / 28px 100% no-repeat local,
+    linear-gradient(to left, color-mix(in srgb, var(--ink) 14%, transparent), transparent) right / 28px 100% no-repeat scroll;
 }
 .pm-tab {
   flex: none;
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  height: var(--dlg-tab-h);
+  /* +1px: the -1px margin below tucks the tab over the tablist rule, and the tablist clips that row, so the extra pixel keeps the full --dlg-tab-h hittable */
+  height: calc(var(--dlg-tab-h) + 1px);
   padding: 0;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -114,6 +119,10 @@
   padding: var(--dlg-pad);
   scrollbar-width: thin;
   scrollbar-color: var(--rule-strong) transparent;
+  /* "more below" hint: a scroll-attached shadow at the bottom edge, hidden by a local (content-attached) sheet-coloured cover once the end is reached */
+  background:
+    linear-gradient(var(--sheet), var(--sheet)) bottom / 100% 28px no-repeat local,
+    linear-gradient(to top, color-mix(in srgb, var(--ink) 14%, transparent), transparent) bottom / 100% 28px no-repeat scroll;
 }
 .pm-body-flush { padding: var(--space-1) 0; }   /* row lists: rows carry their own 16px inline padding */
 .pm-stack { display: flex; flex-direction: column; gap: var(--space-4); }
@@ -261,6 +270,13 @@
 
 .pm-icon-btn:focus-visible, .pm-btn:focus-visible, .pm-seg-btn:focus-visible, .pm-chip:focus-visible { outline-offset: -2px; }
 
+/* ---------- touch: every pm-* control is >= 44px on a coarse pointer, at ANY width ---------- */
+@media (pointer: coarse) {
+  .pm-icon-btn { width: var(--touch); height: var(--touch); }
+  .pm-btn, .pm-foot .pm-btn, .pm-seg-btn, .pm-chip { height: var(--touch); min-height: var(--touch); }
+  .pm-tab { height: calc(var(--touch) + 1px); min-height: calc(var(--touch) + 1px); }
+}
+
 /* ---------- touch / phone ---------- */
 @media (max-width: 767px) {
   .pm-backdrop { padding: 0; align-items: stretch; }
@@ -275,13 +291,8 @@
     padding-bottom: env(safe-area-inset-bottom, 0px);
     animation: none;
   }
-  .pm-icon-btn { width: var(--touch); height: var(--touch); }
-  .pm-btn { height: var(--touch); }
   .pm-tabs { gap: var(--space-4); }
-  .pm-tab { height: var(--touch); }
-  .pm-seg-btn { height: var(--touch); }
-  .pm-chip { height: 36px; }
-  .pm-foot .pm-btn { flex: 1 1 0; min-width: 0; height: var(--touch); }
+  .pm-foot .pm-btn { flex: 1 1 0; min-width: 0; }
   .pm-foot .pm-btn.pm-btn-ghost { flex: 0 0 auto; }
   /* Bottom sheet: small contextual panels keep the page visible above them. */
   .pm-backdrop:has(> .pm-sheet) { align-items: flex-end; }

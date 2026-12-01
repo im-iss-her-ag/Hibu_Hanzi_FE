@@ -46,9 +46,11 @@ export function KnownBulkBar({ level, hanzi }: Props) {
   if (confirming)
     return (
       <div className="kn-bulk" role="alertdialog" aria-label="Xác nhận đánh dấu đã thuộc">
-        <span>Đánh dấu {pending.length} chữ HSK {level} là đã thuộc?</span>
-        <button type="button" className="kn-bulk-btn kn-bulk-ok" onClick={apply}>Xác nhận</button>
-        <button type="button" className="kn-bulk-btn" onClick={() => setConfirming(false)}>Huỷ</button>
+        <span className="kn-bulk-q">Đánh dấu {pending.length} chữ HSK {level} là đã thuộc?</span>
+        <div className="kn-bulk-row">
+          <button type="button" className="kn-bulk-btn kn-bulk-ok" onClick={apply}>Xác nhận</button>
+          <button type="button" className="kn-bulk-btn" onClick={() => setConfirming(false)}>Huỷ</button>
+        </div>
       </div>
     )
   return (

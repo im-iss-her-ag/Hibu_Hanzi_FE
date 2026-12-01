@@ -38,6 +38,8 @@
 .tt-chip-py { font-weight: 600; color: var(--tt-c); }
 .tt-chip-base .tt-chip-py, .tt-chip-base { color: var(--ink); font-weight: 600; }
 .tt-chip-sub { font-size: var(--text-xs); color: var(--ink-3); }
+/* touch: a short syllable chip ("yi") is still a full-width tap target */
+@media (pointer: coarse) { .tt-chip { min-width: var(--touch); justify-content: center; } }
 .tt-hv { margin-left: auto; font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); color: var(--seal); text-transform: uppercase; letter-spacing: 0.04em; }
 
 .tt-goal { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-3); }
@@ -133,7 +135,7 @@
 .tt-recal { height: var(--control-h); white-space: nowrap; }  /* same height as the close button next to it */
 
 /* caption under the footer: privacy line · device check · keyboard hints */
-.tt-foot { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0 var(--dlg-pad) var(--space-3); font-size: var(--text-sm); color: var(--ink-3); }
+.tt-foot { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: var(--space-2) var(--dlg-pad) 0; padding: var(--space-2) 0 var(--space-3); border-top: 1px solid var(--rule); font-size: var(--text-sm); color: var(--ink-3); }
 .tt-foot .dc-open { margin-left: var(--space-2); }
 .tt-keys { margin-left: auto; white-space: nowrap; }
 @media (hover: none) { .tt-keys, .tt-dialog .pm-btn kbd { display: none; } }  /* touch: keyboard hints are noise */
@@ -156,7 +158,7 @@
   .tt-actions { gap: var(--space-2); }
   .tt-actions .pm-btn { padding: 0 var(--space-2); min-width: 0; }
   .tt-mic { height: var(--touch); width: 56px; }
-  .tt-foot { padding-bottom: var(--space-1); }
+  .tt-foot { padding-bottom: var(--space-1); margin-inline: var(--space-3); }
   /* narrow screens: score · verdict head · bars on the first row, feedback lines full width below */
   .tt-score-n { font-size: var(--text-2xl); }
   .tt-result { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--space-2); row-gap: var(--space-1); max-height: 104px; }
@@ -175,7 +177,7 @@
    here only the two-column body (controls left, chart right) and a fixed height so no state resizes the dialog ---------- */
 @media (max-height: 520px) and (min-width: 600px) {
   .pm-dialog.tt-dialog { max-width: min(960px, 100%); height: calc(100dvh - 2 * var(--space-2)); }
-  .tt-modes .pm-tab { height: 36px; }
+  @media (pointer: fine) { .tt-modes .pm-tab { height: 36px; } }   /* coarse pointers keep the 44px dialog.css tab */
   .tt-body:has(> .tt-stage), .tt-body:has(> .tt-note) {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-rows: minmax(0, 1fr) auto;
     column-gap: var(--space-4); row-gap: var(--space-2);
@@ -192,6 +194,7 @@
   .tt-free .tt-chips:first-child .tt-chip { flex: none; }
   .tt-free .tt-chips:last-child { display: grid; grid-template-columns: repeat(4, 1fr); }
   .tt-chip, .tt-sq { min-height: var(--control-h); }
+  .tt-chip-base { min-width: var(--touch); justify-content: center; }
   .tt-sq { width: var(--control-h); height: var(--control-h); }
   .tt-chip-tone { justify-content: center; padding: 0 var(--space-1); }
   .tt-chip-tone .tt-chip-sub { display: none; }

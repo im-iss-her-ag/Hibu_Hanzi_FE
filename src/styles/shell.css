@@ -204,6 +204,11 @@
 .sh-search kbd {
   flex: none;
 }
+.sh-search-short { display: none; }
+@media (max-width: 1023px) {
+  .sh-search-long { display: none; }
+  .sh-search-short { display: inline; }
+}
 
 .sh-actions {
   display: flex;
@@ -1103,3 +1108,68 @@
 
 /* kbd hints: at least 11px (tokens default is 10.5px) */
 .sh-kbd, .sh-search kbd, .sn-random kbd { font-size: 11px; }
+
+/* Notched phones in landscape (needs viewport-fit=cover; env() is 0 otherwise): keep header and nav off the cut-outs. */
+.sh-header {
+  padding-left: max(var(--space-5), env(safe-area-inset-left));
+  padding-right: max(var(--space-5), env(safe-area-inset-right));
+}
+.study-nav {
+  padding-left: max(var(--space-5), env(safe-area-inset-left));
+  padding-right: max(var(--space-5), env(safe-area-inset-right));
+}
+@media (max-width: 767px) {
+  .sh-header {
+    padding-left: max(var(--space-4), env(safe-area-inset-left));
+    padding-right: max(var(--space-3), env(safe-area-inset-right));
+  }
+  .study-nav {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* Safe areas (viewport-fit=cover; every env() is 0 on devices without cut-outs, so nothing shifts there). */
+.sh-header {
+  box-sizing: content-box;
+  height: var(--header-h);
+  padding-top: env(safe-area-inset-top);
+}
+@media (max-width: 767px) {
+  .sh-header { height: 52px; }
+  .sh-popover { top: calc(52px + env(safe-area-inset-top) + var(--space-1)); max-height: calc(100dvh - 52px - env(safe-area-inset-top) - var(--space-4)); }
+}
+@media (min-width: 768px) {
+  .study-nav {
+    height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Touch: every header / nav control keeps a 44px hit area (defensive against labelled variants). */
+@media (pointer: coarse) {
+  .sh-header .sh-icon-btn,
+  .sh-header .sh-list-btn,
+  .sh-header .sh-btn { min-width: var(--touch); min-height: var(--touch); }
+  .sn-btn { min-height: var(--touch); }
+}
+
+/* Landscape phones: short viewport, so compact the chrome; labels go, icons stay 44px. */
+@media (max-height: 500px) and (pointer: coarse) {
+  .sh-header { height: 48px; }
+  .sh-popover { top: calc(48px + env(safe-area-inset-top) + var(--space-1)); max-height: calc(100dvh - 48px - env(safe-area-inset-top) - var(--space-2)); }
+  .study-nav { height: calc(48px + env(safe-area-inset-bottom)); }
+  .sn-btn,
+  .sn-btn.sn-random,
+  .sn-btn.sn-next { flex-direction: row; min-height: var(--touch); }
+  .sn-btn .sn-label,
+  .sn-btn > span { display: none; }
+  .sn-btn { padding: 0 var(--space-3); min-width: var(--touch); }
+}
+
+/* Landscape phones: the 48px header clipped the corner count badge of the 44px buttons at the viewport
+   top. Pull it inside the button's top-right corner. */
+@media (max-height: 500px) and (pointer: coarse) {
+  .sh-header .rv-entry .rv-entry-count { top: 4px; right: 2px; }
+  .sh-header .rv-entry.sh-today .rv-entry-count { position: absolute; top: 4px; right: 2px; background: var(--seal); color: var(--seal-ink); }
+}

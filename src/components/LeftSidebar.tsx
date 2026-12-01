@@ -28,8 +28,8 @@ interface LeftSidebarProps {
 
 const familyName = (f: RadicalFamily) => f.info.nameVi ?? `Bộ ${f.info.hanViet ?? f.key}`
 
-/** Minimum cell width in px; columns = floor(width / MIN_CELL), so cells land between 56 and ~68px. */
-const MIN_CELL = 56
+/** Minimum cell width in px; columns = floor(width / MIN_CELL), so cells land between 68 and ~85px (wide enough for NGUYÊN, PHƯƠNG, THƯỜNG). */
+const MIN_CELL = 68
 const LEVELS = [1, 2, 3, 4, 5, 6] as const
 
 type KnownFilter = 'all' | 'unknown' | 'known'

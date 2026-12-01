@@ -118,10 +118,10 @@ html.dark {
   --hover: rgba(241, 235, 223, 0.06);
   --press: rgba(241, 235, 223, 0.1);
 
-  --seal: #e0574c;
+  --seal: #ea6a5f;
   --seal-ink: #1a0f0d;
-  --seal-soft: rgba(224, 87, 76, 0.13);
-  --seal-line: rgba(224, 87, 76, 0.45);
+  --seal-soft: rgba(234, 106, 95, 0.13);
+  --seal-line: rgba(234, 106, 95, 0.45);
 
   --tone-1: #6ea8ec;
   --tone-2: #5fc08a;

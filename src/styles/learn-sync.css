@@ -2,6 +2,8 @@
 .sy-points { margin: 0; padding-left: var(--space-4); display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-md); line-height: var(--leading); color: var(--ink-2); }
 .sy-warn { color: var(--seal); }
 .sy-join, .sy-codebox { display: flex; flex-direction: column; gap: var(--space-2); width: 100%; }
+/* the caption is the input's label: on touch give it a 44px tap box (text sits at its bottom, next to the field) */
+@media (pointer: coarse) { .sy-join > label { display: flex; align-items: flex-end; min-height: var(--touch); } }
 .sy-input {
   width: 100%; box-sizing: border-box; height: var(--dlg-btn-h); padding: 0 var(--space-3);
   border: 1px solid var(--rule-strong); border-radius: var(--radius-md); background: var(--sheet); color: var(--ink);
@@ -30,14 +32,23 @@
 }
 
 /* Backup reminder (non-blocking, bottom-right, above the StudyNav; above the page, below dialogs). Not a dialog:
-   only its buttons use the shared .pm-btn metrics (30 desktop / 36 coarse / 44 phone). */
+   only its buttons use the shared .pm-btn metrics (30 desktop / 44 coarse). */
 .sy-nudge {
-  position: fixed; right: var(--space-4); bottom: calc(var(--nav-h) + var(--space-4) + env(safe-area-inset-bottom, 0px)); z-index: 40; max-width: min(420px, calc(100vw - 2 * var(--space-4)));
+  position: fixed; right: var(--space-4); bottom: calc(var(--nav-h) + var(--space-4) + env(safe-area-inset-bottom, 0px)); z-index: 30; /* below the header (40) so the open "Thêm" menu is never covered */ max-width: min(420px, calc(100vw - 2 * var(--space-4)));
   display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3);
   background: var(--sheet); color: var(--ink); border: 1px solid var(--rule-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow-float);
 }
 .sy-nudge-text { margin: 0; font-size: var(--text-md); line-height: var(--leading); color: var(--ink-2); }
 .sy-nudge-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .sy-nudge-actions .pm-icon-btn { margin-left: auto; }
-@media (min-width: 768px) { .sy-nudge-actions .pm-icon-btn { width: var(--control-h-sm); height: var(--control-h-sm); } }
-@media (max-width: 600px) { .sy-nudge { left: var(--space-4); right: var(--space-4); max-width: none; } }
+@media (min-width: 768px) and (pointer: fine) { .sy-nudge-actions .pm-icon-btn { width: var(--control-h-sm); height: var(--control-h-sm); } }
+.sy-nudge-short { display: none; }
+@media (max-width: 600px) {
+  .sy-nudge { left: var(--space-4); right: var(--space-4); max-width: none; flex-direction: row; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3); }
+  .sy-nudge-text { flex: 1 1 0; min-width: 0; font-size: var(--text-sm, 0.875rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sy-nudge-long { display: none; }
+  .sy-nudge-short { display: inline; }
+  .sy-nudge-actions { flex-wrap: nowrap; flex: none; gap: var(--space-1); }
+  .sy-nudge-actions .pm-icon-btn { margin-left: 0; width: 44px; height: 44px; }
+  .sy-nudge-actions .pm-btn { height: 44px; white-space: nowrap; }
+}

@@ -505,6 +505,11 @@ export function App() {
       const resolved = resolveTarget(route.hanzi, route.level ?? undefined)
       hasInitializedUrlRef.current = true
       navigateTo(resolved.hanzi, resolved.level, 'replace', route.word)
+    } else if (route.word && /^\p{Script=Han}/u.test(route.word)) {
+      // A word-only link (?w=谢谢): open its first character with the word banner.
+      const resolved = resolveTarget([...route.word][0], route.level ?? undefined)
+      hasInitializedUrlRef.current = true
+      navigateTo(resolved.hanzi, resolved.level, 'replace', route.word)
     } else if (currentHanzi) {
       // The learner already moved while the sample was showing: keep their character.
       hasInitializedUrlRef.current = true

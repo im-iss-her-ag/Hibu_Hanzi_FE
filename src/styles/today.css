@@ -165,6 +165,8 @@
 .td-seg-btn:hover { background: var(--hover); }
 .td-seg-btn.on { background: var(--ink); color: var(--sheet); }
 .td-seg-btn:focus-visible { outline-offset: -2px; }
+/* The selected segment is a solid ink fill: a seal ring on it is ~2.5:1, so ring it in the sheet colour instead. */
+.td-seg-btn.on:focus-visible { outline-color: var(--sheet); outline-offset: -4px; }
 .td-select {
   height: var(--control-h);
   min-width: 0;
@@ -246,11 +248,13 @@
 .ls-py { display: flex; align-items: center; gap: var(--space-1); font-size: var(--text-xl); font-weight: 600; }
 .ls-speak { margin-left: calc(var(--space-1) * -1); }
 .ls-mean { font-size: var(--text-lg); color: var(--ink-2); line-height: 1.4; overflow-wrap: anywhere; }
-.ls-stroke { --box: 200px; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
+/* HanziWriterCanvas reads --h/--h-sm from the study sheet (.st); inside the dialog it must get them here. */
+.ls-stroke { --h: var(--control-h); --h-sm: var(--control-h-sm); --box: 200px; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
 .ls-stroke-label { align-self: flex-start; }
 /* "Already known" sits with the card it skips (a quiet ghost button), not in the answer bar. */
 .ls-known { margin-left: calc(var(--space-3) * -1); color: var(--ink-3); text-decoration: underline; text-underline-offset: 3px; }
 .ls-known:hover:not(:disabled) { color: var(--ink); }
+@media (pointer: coarse) { .ls-known { min-height: var(--touch); } }
 
 /* Two-line answer buttons (title + what happens next) inside .pm-foot-answers */
 .ls-answer { flex-direction: column; gap: 0; }
@@ -286,7 +290,7 @@
   .ls-glyph { width: 104px; font-size: 76px; }
   .ls-body.ls-summary { align-content: center; }
   .ls-hv { font-size: 32px; }
-  .ls-stroke { --box: min(240px, 62vw, 34dvh); }
+  .ls-stroke { --h: var(--touch); --h-sm: 36px; --box: min(240px, 62vw, 34dvh); }
   .ls-stroke-label { display: none; }
 }
 @media (min-width: 768px) and (max-width: 900px) {
@@ -300,7 +304,7 @@
 @media (max-width: 767px) {
   .sh-icon-btn.rv-entry.sh-today { width: auto; padding: 0 var(--space-2); }
   .rv-entry.sh-today .rv-entry-label { display: inline; }
-  .rv-entry.sh-today .rv-entry-count { position: static; background: var(--seal-soft); color: var(--seal); }
+  .rv-entry.sh-today .rv-entry-count { position: static; background: var(--seal-soft); color: color-mix(in srgb, var(--seal), var(--ink) 18%); }
 }
 /* Five header buttons: drop the wordmark (logo stays) before it truncates to "H…". */
 @media (max-width: 439px) {

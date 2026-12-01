@@ -4,6 +4,8 @@
 .kn-mark { position: absolute; left: 4px; bottom: 4px; width: 5px; height: 5px; border-radius: var(--radius-round); background: var(--tone-2); }
 .kn-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--ink-2); }
 .kn-bulk-done { color: var(--ink-3); min-height: var(--control-h-sm); display: flex; align-items: center; }
+.kn-bulk-q { flex: 1 1 100%; }
+.kn-bulk-row { display: flex; gap: var(--space-2); }
 .kn-bulk-btn { height: var(--control-h-sm); padding: 0 var(--space-2); font: inherit; font-size: var(--text-sm); color: var(--ink-2); background: var(--sheet); border: 1px solid var(--rule-strong); border-radius: var(--radius-md); cursor: pointer; }
 .kn-bulk-btn:hover { background: var(--hover); color: var(--ink); }
 .kn-bulk-ok { color: var(--seal-ink); background: var(--seal); border-color: var(--seal); }

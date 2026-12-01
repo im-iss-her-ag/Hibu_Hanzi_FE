@@ -82,6 +82,18 @@
   .pm-seg.hq-scope .pm-seg-btn + .pm-seg-btn { border-left: 0; border-top: 1px solid var(--rule-strong); }
   .hq-hint { height: var(--touch); }
 }
+/* Short landscape: word + hint on the left, options + explanation on the right, so the choices are visible without scrolling. */
+@media (max-height: 520px) and (min-width: 600px) {
+  .hq-question { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: var(--space-4); align-items: start; }
+  .hq-question > .hq-progress { grid-column: 1 / -1; margin-bottom: var(--space-2); }
+  .hq-question > .hq-word, .hq-question > .hq-hint { grid-column: 1; }
+  .hq-question > .hq-word { margin: 0 0 var(--space-2); gap: var(--space-3); }
+  .hq-question > .hq-hint { margin: 0 auto; }
+  .hq-question > .hq-options, .hq-question > .hq-reveal { grid-column: 2; }
+  .hq-question > .hq-options { grid-row: 2 / span 2; }
+  .hq-question > .hq-reveal { grid-row: 4; margin-top: var(--space-3); }
+  .hq-han { font-size: 48px; }
+}
 @media (hover: none) { .hq-dialog .kbd { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .hq-progress-fill { transition: none; }
@@ -97,4 +109,9 @@
 @media (pointer: coarse) {
   .hq-entry { position: relative; min-height: 32px; }
   .hq-entry::after { content: ''; position: absolute; inset: -6px 0; }
+}
+
+/* Touch: quiz entry is a real 44px control (overrides anatomy.css sec-head sizing). */
+@media (pointer: coarse) {
+  .sec-head > .hq-entry.hq-entry, .hq-entry { height: var(--touch, 44px); min-height: var(--touch, 44px); }
 }

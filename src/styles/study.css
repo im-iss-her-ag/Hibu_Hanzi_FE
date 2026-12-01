@@ -99,7 +99,7 @@
 }
 
 /* Stage: tianzige + switch + controls, all exactly --box wide */
-.st-stage { width: var(--box); display: flex; flex-direction: column; gap: var(--space-2); }
+.st-stage { position: relative; width: var(--box); display: flex; flex-direction: column; gap: var(--space-2); }
 
 .st-tianzige {
   position: relative;
@@ -119,11 +119,12 @@
   display: grid; place-items: center;
   font-family: var(--font-han);
   font-weight: 400;
-  font-size: calc(var(--box) * 0.78);
+  font-size: calc(var(--box) * 0.78 * var(--fit, 1));
   line-height: 1;
   color: var(--ink);
   cursor: pointer;
   user-select: none;
+  translate: calc(var(--dx, 0) * 1em) calc(var(--dy, 0) * 1em);
   animation: st-in var(--dur-2) var(--ease) both;
 }
 .st-writer-align svg { transform: translateY(5.5%) scale(1.06); } /* hanzi-writer ink sits higher/smaller than the font glyph; match it (animate only: quiz input needs an unscaled svg) */
@@ -148,7 +149,8 @@
 
 /* Controls row: fixed height so modes never shift layout */
 .st-controls {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1;
+  /* Overlays the bottom strip of the tianzige (the bar lives outside it so touch layouts can pull it below). */
+  position: absolute; left: 1px; right: 1px; top: calc(var(--box) - var(--space-6) - 1px); z-index: 1;
   display: flex; align-items: center; gap: var(--space-1); padding: 0 var(--space-1);
   height: var(--space-6);
   background: var(--sheet); border-top: 1px solid var(--rule);
@@ -270,8 +272,27 @@
 /* Touch / phones: visible size follows the tokens; small ghost targets grow an invisible hit area to 44. */
 @media (pointer: coarse), (max-width: 767px) {
   .st-chip::after, .st-trail .st-icon-btn::after, .st-tiny::after { content: ''; position: absolute; inset: -4px; }
-  .st-ctl { min-width: 32px; height: 32px; }
-  .st-controls { height: var(--h-sm); }
+}
+
+/* Touch / phones: the stroke controls leave the grid (so they never cover the writing area) and sit under the
+   Chữ|Nét|Viết switch as real 44px targets; the status line takes its own row above them and wraps. */
+@media (pointer: coarse), (max-width: 767px) {
+  .st-controls {
+    position: static; height: auto; padding: var(--space-1) 0 0;
+    flex-wrap: wrap; justify-content: center; gap: 0; /* 5 x 44 = 220 = the smallest landscape box */
+    background: transparent; border-top: 0;
+    display: none;
+  }
+  /* Row is always present (hint / status in display mode) so Chữ|Nét|Viết never shifts the layout below. */
+  .st-controls, .st-controls.on { display: flex; visibility: visible; align-content: flex-start; min-height: 68px; }
+  .st-segmented { height: 46px; } /* 44 inside the 1px borders */
+  .st-ctl { min-width: 44px; height: 44px; }
+  .st-ctl-text { padding: 0 var(--space-2); }
+  .st-controls .st-stroke-status {
+    order: -1; flex: 1 0 100%; margin: 0; padding: 0 0 var(--space-1);
+    white-space: normal; overflow: visible; text-overflow: clip;
+    text-align: center; line-height: 1.3;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -314,6 +335,17 @@
 .st-segmented button:disabled { color: var(--ink-4); cursor: not-allowed; background: transparent; }
 .st-sq:disabled { color: var(--ink-4); cursor: not-allowed; background: transparent; }
 .st-nodata { margin-left: 0; text-align: left; }
+.st-hint { text-align: center; }
 
 /* Space hint on the random button: keep legible */
 .sn-btn.sn-random kbd { font-size: 11px; }
+
+/* Touch: extend hit area of small controls to >=44px without changing visuals */
+@media (pointer: coarse) {
+  .st-tiny, .st-star, .la-btn { position: relative; }
+  .st-tiny::after, .st-star::after, .la-btn::after {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    width: max(100%, 44px); height: max(100%, 44px);
+    transform: translate(-50%, -50%);
+  }
+}

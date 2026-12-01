@@ -217,7 +217,7 @@ function MatrixTab({ onInspectPinyin }: { onInspectPinyin: (p: string) => void }
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Tìm âm tiết: hao, ni, zhong, xue"
+            placeholder="Tìm âm tiết: hao, xue"
             aria-label="Tìm âm tiết"
             spellCheck={false}
             autoCapitalize="none"

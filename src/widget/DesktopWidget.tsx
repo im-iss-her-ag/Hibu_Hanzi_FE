@@ -481,7 +481,7 @@ function WritingGlyph({
       showOutline: true,
       outlineColor: css('--rule-strong', dark ? '#3d372f' : '#cfc3ad'),
       strokeColor: css('--ink', dark ? '#f1ebdf' : '#1d1a16'),
-      radicalColor: css('--seal', dark ? '#e0574c' : '#b8322a'),
+      radicalColor: css('--seal', dark ? '#ea6a5f' : '#b8322a'),
       delayBetweenStrokes: 200,
       onLoadCharDataError: () => {
         if (!cancelled) timer = window.setTimeout(() => onDoneRef.current(), WRITE_HOLD_MS)

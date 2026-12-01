@@ -113,7 +113,7 @@ export function BackupModal({ favorites, onFavoritesChange, onClose }: BackupMod
                   ? 'Trình duyệt có thể xoá dữ liệu khi thiếu dung lượng'
                   : ''}
             </p>
-            <button type="button" className="pm-btn pm-btn-accent" onClick={() => { downloadBackup(favorites); setMsg({ kind: 'ok', text: 'Đã tạo file sao lưu.' }) }}>
+            <button type="button" className={`pm-btn${pending ? '' : ' pm-btn-accent'}`} onClick={() => { downloadBackup(favorites); setMsg({ kind: 'ok', text: 'Đã tạo file sao lưu.' }) }}>
               <Download size={14} /> Tải file sao lưu
             </button>
           </section>

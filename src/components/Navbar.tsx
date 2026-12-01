@@ -158,7 +158,10 @@ export function Navbar({
         aria-label="Tìm kiếm"
       >
         <Search size={18} aria-hidden="true" />
-        <span className="sh-search-text">Tìm chữ, pinyin, Hán Việt…</span>
+        <span className="sh-search-text">
+          <span className="sh-search-long">Tìm chữ, pinyin, Hán Việt…</span>
+          <span className="sh-search-short">Tìm chữ…</span>
+        </span>
         <kbd className="sh-kbd">Ctrl K</kbd>
       </button>
 
@@ -188,16 +191,6 @@ export function Navbar({
           <BookMarked size={18} aria-hidden="true" />
           <span className="rv-entry-label" aria-hidden="true">Sổ tay</span>
           {favoritesCount > 0 && <span className="rv-entry-count" aria-hidden="true">{favoritesCount > 99 ? '99+' : favoritesCount}</span>}
-        </button>
-
-        <button
-          type="button"
-          className="sh-icon-btn sh-pinyin-btn sh-hide-sm"
-          onClick={onOpenPinyinChart}
-          title={tip('Bảng Pinyin', 'P')}
-          aria-label="Bảng Pinyin"
-        >
-          <span className="sh-glyph" lang="zh" aria-hidden="true">拼</span>
         </button>
 
         <div className="sh-menu" ref={menuRef} onKeyDown={onMenuKeyDown}>
@@ -273,7 +266,7 @@ export function Navbar({
               </div>
             )}
 
-            <div className="sh-menu-section sh-only-sm">
+            <div className="sh-menu-section">
               <button type="button" className="sh-menu-item" role="menuitem" data-menu-close onClick={onOpenPinyinChart}>
                 <span className="sh-glyph" lang="zh" aria-hidden="true">拼</span>
                 <span>Bảng Pinyin</span>
@@ -341,16 +334,6 @@ export function Navbar({
             </div>
           </div>
         </div>
-
-        <button
-          type="button"
-          className="sh-icon-btn sh-hide-sm"
-          onClick={onToggleDarkMode}
-          title={isDarkMode ? 'Giao diện sáng' : 'Giao diện tối'}
-          aria-label="Đổi giao diện sáng/tối"
-        >
-          {isDarkMode ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
-        </button>
       </div>
     </header>
   )

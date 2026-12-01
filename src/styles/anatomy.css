@@ -19,12 +19,12 @@
 .sec-head .label { margin: 0; display: flex; align-items: center; gap: var(--space-2); line-height: 1; }
 .sec-head::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
 .sec-head > .hq-entry { order: 1; margin-left: 0; }
-.anat-count { font-size: var(--text-sm); font-weight: 600; line-height: 1; color: var(--ink-3); }
-/* "Đoán nghĩa" (quiz.css owns the base look): sized as a small secondary control on the shared scale. */
+/* "Đoán nghĩa" (quiz.css owns the base look + touch sizing): a small secondary control on the shared scale. */
 .sec-head > .hq-entry {
   height: var(--control-h-sm); padding: 0 var(--space-3);
   border-radius: var(--radius-md); background: var(--sheet); font-weight: 500;
 }
+.anat-count { font-size: var(--text-sm); font-weight: 600; line-height: 1; color: var(--ink-3); }
 .anat-note { margin: calc(var(--space-2) * -1) 0 0; font-size: var(--text-sm); color: var(--ink-3); }
 
 /* ---- Equation ---- */
@@ -275,5 +275,6 @@ button.anat-wc:hover { color: var(--seal); }
   .anat-wc::after { content: ''; position: absolute; inset: -9px 0; }
   .anat-link::after { content: ''; position: absolute; inset: -6px -4px; } /* 24px text link -> 36px hit area */
   .anat-more { min-height: var(--touch); }
-  .sec-head > .hq-entry { height: var(--control-h-sm); min-height: 0; }
 }
+
+@media (pointer: coarse) { .anat-link { min-height: var(--touch); display: inline-flex; align-items: center; } }

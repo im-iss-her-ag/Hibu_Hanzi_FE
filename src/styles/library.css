@@ -95,7 +95,8 @@
 
 /* Slim toolbar: count · saved · sort */
 .lib-bar { display: flex; align-items: center; gap: var(--space-2); min-height: var(--control-h-sm); }
-.lib-count { font-size: var(--text-sm); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.lib-count { font-size: var(--text-sm); color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; flex: none; }
+.lib-bar .kn-progress, .lib-bar .lib-tool { white-space: nowrap; flex: none; }
 .lib-tools { margin-left: auto; display: flex; align-items: center; gap: var(--space-1); }
 .lib-tool {
   height: var(--control-h-sm);
@@ -310,10 +311,12 @@
 .lib-empty-btn:hover { background: var(--hover); }
 
 @media (pointer: coarse), (max-width: 767px) {
-  .lib-seg { height: var(--touch); }
+  .lib-seg { height: calc(var(--touch) + 2px); } /* border-box: the segments inside get the full 44px */
   .lib-filter-input { height: var(--touch); font-size: 16px; }
   .lib-filter-clear { width: calc(var(--touch) - 2px); }
   .lib-tool { height: var(--touch); min-width: var(--touch); }
+  /* No min-width: 6 levels + "Bộ thủ" must fit a 360px sheet; adjacent segments share edges, height stays 44. */
+  .lib-seg-btn { min-width: 0; }
   .lib-menu-item { height: var(--touch); }
   .lib-back { height: var(--touch); }
   .sm-example { height: 36px; position: relative; }
@@ -448,6 +451,10 @@
   .sm-row-word > .sm-glyph { text-align: center; font-size: 20px; }
   .sm-speak { width: 36px; height: 36px; }
 }
+/* Touch: 44px hit target for the row's review / speak buttons. */
+@media (pointer: coarse) {
+  .sm-speak { width: var(--touch); height: var(--touch); margin-block: -4px; }
+}
 
 /* =====================================================================
    FAVORITES (fm-*)
@@ -476,4 +483,27 @@
     overscroll-behavior: contain;
     scrollbar-width: thin;
   }
+}
+
+/* Landscape phone drawer: the stacked head (~270px) ate the whole 390px panel. Widen the drawer and lay
+   the head out as two columns so every row (levels, filter, stats, known filter, bulk) stays visible and
+   the grid scrolls below it. */
+@media (max-height: 500px) and (pointer: coarse) {
+  .rail[data-mode='drawer'] { width: min(560px, 92vw); }
+  .rail[data-mode='drawer'] .lib-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    max-height: 60%;
+  }
+  .rail[data-mode='drawer'] .lib-head > * { min-width: 0; }
+  /* Row 1: HSK levels full width (segments stay ≥44px wide). Row 2: filter | known filter. Row 3: count+tools | bulk. */
+  .rail[data-mode='drawer'] .lib-head > .lib-levels { grid-column: 1 / -1; }
+  .rail[data-mode='drawer'] .lib-head > .lib-filter { order: 1; }
+  .rail[data-mode='drawer'] .lib-head > .kn-row { order: 2; }
+  .rail[data-mode='drawer'] .lib-head > .lib-bar { order: 3; }
+  .rail[data-mode='drawer'] .lib-head > :nth-child(n + 5) { order: 4; }
+  .rail[data-mode='drawer'] .lib-head .kn-row .lib-seg { width: 100%; }
 }

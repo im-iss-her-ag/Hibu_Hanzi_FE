@@ -168,6 +168,7 @@ export function PipWidget({ characters, favorites, onCharacterChange }: PipWidge
 
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
+  const settingsRef = useRef<HTMLDivElement>(null)
   const historyRef = useRef<BundleCharacter[]>([])
   const currentRef = useRef(current)
   currentRef.current = current
@@ -302,6 +303,11 @@ export function PipWidget({ characters, favorites, onCharacterChange }: PipWidge
     return () => video.removeEventListener('leavepictureinpicture', onLeave)
   }, [])
 
+  // The menu scrolls on short (landscape) screens: bring the freshly opened settings into view.
+  useEffect(() => {
+    if (showSettings) settingsRef.current?.scrollIntoView({ block: 'nearest' })
+  }, [showSettings])
+
   const toggleLevel = (lvl: HskLevel) => {
     setSettings((s) => {
       const levels = s.levels.includes(lvl) ? s.levels.filter((l) => l !== lvl) : [...s.levels, lvl]
@@ -349,7 +355,7 @@ export function PipWidget({ characters, favorites, onCharacterChange }: PipWidge
         </button>
       </div>
       {showSettings && (
-        <div className="pip-settings" role="group" aria-label="Cài đặt cửa sổ nổi">
+        <div className="pip-settings" ref={settingsRef} role="group" aria-label="Cài đặt cửa sổ nổi">
           <div className="pip-settings-head">
             <span>Cài đặt cửa sổ nổi</span>
             <button type="button" className="pip-icon-btn" onClick={() => setShowSettings(false)} aria-label="Đóng">

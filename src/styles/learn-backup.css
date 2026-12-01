@@ -9,6 +9,7 @@
 .bk-file:focus-within { outline: 2px solid var(--seal); outline-offset: -2px; }
 .bk-preview { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); width: 100%; }
 .bk-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.bk-preview > :is(.bk-actions, .pm-confirm) { width: 100%; }  /* preview column is flex-start: stretch the action row so phone buttons go full width */
 .bk-dialog :is(.pm-section > .pm-btn, .bk-actions .pm-btn, .sy-code-actions .pm-btn) { height: var(--dlg-btn-h); }  /* confirm buttons keep the shared .pm-btn size */
 .bk-msg { min-height: 1.5em; font-size: var(--text-md); color: var(--tone-2); }
 .bk-msg:empty { min-height: 0; margin-top: calc(-1 * var(--space-4)); }  /* live region stays in the DOM but adds no gap while empty */
