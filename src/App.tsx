@@ -59,6 +59,19 @@ function readLastHanzi(): Record<string, string> {
   }
 }
 
+/** After a dialog closes with no opener to return to (first-visit onboarding), park focus on the view heading, not <body>. */
+function focusMainHeading() {
+  window.setTimeout(() => {
+    const a = document.activeElement
+    if (a && a !== document.body && a.isConnected) return
+    const main = document.getElementById('main')
+    const t = main?.querySelector<HTMLElement>('h1') ?? main
+    if (!t) return
+    if (!t.hasAttribute('tabindex')) t.tabIndex = -1
+    t.focus({ preventScroll: true })
+  }, 60)
+}
+
 type AppView = 'studio' | 'today' | 'stats'
 
 /** A shared / bookmarked link into a specific character, word or the review dialog. */
@@ -1220,8 +1233,12 @@ export function App() {
           onDone={(startLearning) => {
             setShowOnboarding(false)
             if (startLearning) setView('today')
+            focusMainHeading()
           }}
-          onClose={() => setShowOnboarding(false)}
+          onClose={() => {
+            setShowOnboarding(false)
+            focusMainHeading()
+          }}
         />
       )}
 

@@ -58,7 +58,7 @@ button.anat-item { cursor: pointer; }
   font-size: var(--text-2xl);
   font-weight: 300;
   line-height: 1;
-  color: var(--ink-4);
+  color: var(--ink-3);
   user-select: none;
 }
 
@@ -268,6 +268,7 @@ button.anat-wc:hover { color: var(--seal); }
 }
 .anat-word.is-link { cursor: pointer; }
 .anat-word.is-link:hover .anat-word-zh { color: var(--seal); }
+.anat-word.is-link:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px; }
 
 /* Touch: inline word glyphs and text links keep their look but get a taller hit area. */
 @media (pointer: coarse) {

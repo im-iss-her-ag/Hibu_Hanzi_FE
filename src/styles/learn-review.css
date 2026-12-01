@@ -104,4 +104,46 @@
   .rv-body:not(.rv-summary) > .rv-answer { width: auto; flex: 1 1 0; min-width: 0; max-width: 340px; gap: var(--space-1); }
   .rv-hv { font-size: 36px; }
   .rv-hv.rv-hv-word { font-size: 24px; }
+  .rv-summary { gap: var(--space-2); padding-block: var(--space-2); }
+  .rv-summary .rv-lead { font-size: var(--text-xl); }
+  .rv-summary .rv-count-n { font-size: var(--text-2xl); }
+  .rv-summary .rv-counts { gap: var(--space-5); }
 }
+
+/* Session progress: the same 2px rule as the Hán Việt quiz, flush under the header. */
+.rv-bar { flex: none; height: 2px; margin-top: -1px; background: var(--rule); position: relative; z-index: 1; }
+.rv-bar-fill { height: 100%; background: var(--ink-2); transition: width var(--dur-2) var(--ease); }
+
+/* "Quên": seal outline (Nhớ stays the filled primary). */
+.rv-actions .rv-forget { border-color: var(--seal); border-width: 1.5px; color: var(--seal); background: transparent; }
+.rv-actions .rv-forget:hover:not(:disabled) { background: var(--seal-soft); }
+.rv-actions .rv-forget:active:not(:disabled) { background: var(--seal-line); }
+
+/* Undo toast: a zero-height strip between the card and the answer bar, so it floats just above the buttons and never covers them. */
+.rv-dialog > .rv-toast { order: 1; flex: none; position: relative; height: 0; z-index: 5; pointer-events: none; }
+.rv-dialog > .pm-foot { order: 2; }
+/* Summary: no answer bar to float above, so while the toast shows it gets real height and pushes the content up instead of covering the chips. */
+.rv-dialog-toast-flow > .rv-toast { height: calc(var(--touch) + var(--space-3)); }
+.rv-dialog-toast-flow > .rv-toast .rv-toast-in { bottom: var(--space-1); }
+/* Short landscape: no room to spare, so the toast rides in the (empty) middle of the header row instead. */
+@media (max-height: 500px) {
+  .rv-dialog-toast-flow > .rv-toast { position: absolute; top: 0; left: 0; right: 0; height: 0; }
+  .rv-dialog-toast-flow > .rv-toast .rv-toast-in { bottom: auto; top: var(--space-1); }
+}
+.rv-toast-in { position: absolute; bottom: var(--space-2); left: 50%; translate: -50% 0; width: max-content; }
+.rv-toast-in {
+  pointer-events: auto; display: flex; align-items: center; gap: var(--space-2);
+  max-width: calc(100vw - 32px); min-height: var(--touch); padding: 0 var(--space-1) 0 var(--space-3);
+  background: var(--ink); color: var(--sheet); border-radius: var(--radius-md); box-shadow: var(--shadow-float);
+  font-size: var(--text-sm); animation: rv-toast-in var(--dur-2) var(--ease);
+}
+.rv-toast-btn {
+  min-height: var(--touch); min-width: var(--touch); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-sm);
+  background: transparent; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer;
+}
+.rv-toast-btn:hover { background: rgba(127, 127, 127, 0.25); }
+.rv-toast-btn:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+.rv-toast-btn kbd { display: none; text-decoration: none; opacity: 0.7; font-family: inherit; }
+@media (hover: hover) { .rv-toast-btn kbd { display: inline-block; } }
+@keyframes rv-toast-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .rv-toast-in { animation: none; } .rv-bar-fill { transition: none; } }

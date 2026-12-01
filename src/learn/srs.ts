@@ -326,9 +326,19 @@ export function schedule(c: SrsCard, grade: 1 | 2, now = Date.now()): SrsCard {
   return { ...base, step: Math.max(-1, c.step - 2), interval: 1, due: now + DAY, lapses: c.lapses + 1 }
 }
 
-export function grade(h: string, g: 1 | 2) {
+/** What one grade() changed, so undoGrade() can put it back exactly. */
+export interface GradeUndo {
+  h: string
+  prev: SrsCard
+  /** The revlog entry grade() appended (matched by h + t on undo). */
+  entry: RevlogEntry
+  /** Day counter touched by a first-ever review of a new card (undefined = untouched). */
+  day?: { key: string; prev: number | undefined }
+}
+
+export function grade(h: string, g: 1 | 2): GradeUndo | null {
   const c = data.cards[h]
-  if (!c) return
+  if (!c) return null
   const now = Date.now()
   const wasNew = c.state === 'new' && c.reps === 0
   const next = schedule(c, g, now)
@@ -336,12 +346,35 @@ export function grade(h: string, g: 1 | 2) {
   const newIntroduced = wasNew ? { ...data.newIntroduced, [today]: (data.newIntroduced[today] ?? 0) + 1 } : data.newIntroduced
   // Keep only recent day counters.
   for (const k of Object.keys(newIntroduced)) if (k < dayKey(now - 7 * DAY)) delete newIntroduced[k]
+  const entry: RevlogEntry = { h, t: now, g, i: next.interval }
+  const day = wasNew ? { key: today, prev: data.newIntroduced[today] } : undefined
   commit({
     ...data,
     cards: { ...data.cards, [h]: next },
     newIntroduced,
-    revlog: [...data.revlog, { h, t: now, g, i: next.interval }].slice(-REVLOG_MAX),
+    revlog: [...data.revlog, entry].slice(-REVLOG_MAX),
   })
+  return { h, prev: c, entry, day }
+}
+
+/**
+ * Reverts one grade(): restores the previous card object, the new-card day counter and removes the revlog entry.
+ * The card gets a fresh `m` so cross-device sync treats the restored state as the newest edit.
+ * Returns false (and changes nothing) when the card was modified or removed since the grade.
+ */
+export function undoGrade(u: GradeUndo): boolean {
+  const cur = data.cards[u.h]
+  if (!cur || cur.m !== u.entry.t) return false
+  const newIntroduced = { ...data.newIntroduced }
+  if (u.day) {
+    if (u.day.prev === undefined) delete newIntroduced[u.day.key]
+    else newIntroduced[u.day.key] = u.day.prev
+  }
+  let at = -1
+  for (let i = data.revlog.length - 1; i >= 0 && at < 0; i--) if (data.revlog[i].h === u.entry.h && data.revlog[i].t === u.entry.t) at = i
+  const revlog = at < 0 ? data.revlog : data.revlog.filter((_, i) => i !== at)
+  commit({ ...data, cards: { ...data.cards, [u.h]: { ...u.prev, m: Math.max(Date.now(), u.entry.t + 1) } }, newIntroduced, revlog })
+  return true
 }
 
 /**

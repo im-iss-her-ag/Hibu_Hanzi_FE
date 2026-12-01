@@ -59,7 +59,7 @@ function TileText({ hanViet, pinyin, meaning }: { hanViet: string | null; pinyin
 
 function Skeleton() {
   return (
-    <div className="anat anat-skel" aria-busy="true" aria-label="Đang tải chiết tự">
+    <div className="anat anat-skel" role="status" aria-busy="true" aria-label="Đang tải chiết tự">
       <section className="anat-sec">
         <div className="sec-head"><span className="label">Chiết tự</span></div>
         <div className="anat-skel-bars">
@@ -229,7 +229,7 @@ export function RightBreakdown({
             })}
           </div>
           {familyChars.length > FAMILY_PREVIEW && (
-            <button type="button" className="anat-link anat-more" onClick={() => setShowAllFamily((v) => !v)}>
+            <button type="button" className="anat-link anat-more" aria-expanded={showAllFamily} onClick={() => setShowAllFamily((v) => !v)}>
               {showAllFamily ? 'Thu gọn' : `Xem thêm ${familyChars.length - FAMILY_PREVIEW} chữ`}
             </button>
           )}
@@ -270,7 +270,9 @@ export function RightBreakdown({
           </div>
           <ul className="anat-words">
             {shownWords.map((w) => (
-              <li key={w.id} className={`anat-word${onSelectWord ? ' is-link' : ''}`} title={w.meaningVi} onClick={onSelectWord ? () => onSelectWord(w.word) : undefined}>
+              <li key={w.id} className={`anat-word${onSelectWord ? ' is-link' : ''}`} title={w.meaningVi} onClick={onSelectWord ? () => onSelectWord(w.word) : undefined}
+                tabIndex={onSelectWord ? 0 : undefined}
+                onKeyDown={onSelectWord ? (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onSelectWord(w.word) } } : undefined}>
                 <span className="anat-word-zh" lang="zh">
                   {Array.from(w.word).map((ch, i) =>
                     ch === character.hanzi ? (
@@ -296,7 +298,7 @@ export function RightBreakdown({
             ))}
           </ul>
           {words.length > WORDS_PREVIEW && (
-            <button type="button" className="anat-link anat-more" onClick={() => setShowAllWords((v) => !v)}>
+            <button type="button" className="anat-link anat-more" aria-expanded={showAllWords} onClick={() => setShowAllWords((v) => !v)}>
               {showAllWords ? 'Thu gọn' : `Xem thêm ${words.length - WORDS_PREVIEW} từ`}
             </button>
           )}

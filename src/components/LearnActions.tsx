@@ -67,7 +67,7 @@ export function LearnActions({ hanzi, hskWords }: { hanzi: string; hskWords?: re
         className={`st-icon-btn la-btn rv-add${inReview ? ' on' : ''}`}
         onClick={onReview}
         title={inReview ? 'Đang trong ôn tập — bấm để bỏ ra' : 'Thêm vào ôn tập'}
-        aria-label={inReview ? 'Bỏ khỏi ôn tập' : 'Thêm vào ôn tập'}
+        aria-label={inReview ? `Bỏ ${hanzi} khỏi ôn tập` : `Thêm ${hanzi} vào ôn tập`}
         aria-pressed={inReview}
       >
         {inReview ? <CalendarCheck size={16} aria-hidden="true" /> : <CalendarPlus size={16} aria-hidden="true" />}

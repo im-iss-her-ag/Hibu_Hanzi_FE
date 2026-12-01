@@ -45,6 +45,7 @@ export function HanziWriterCanvas({
   const [mode, setMode] = useState<Mode>(defaultMode)
   const [isPaused, setIsPaused] = useState(false)
   const [speed, setSpeed] = useState<number>(1)
+  const [liveMistakes, setLiveMistakes] = useState(0)
   const [quizResult, setQuizResult] = useState<{ mistakes: number } | null>(null)
   const [boxPx, setBoxPx] = useState(size ?? 0)
 
@@ -143,6 +144,7 @@ export function HanziWriterCanvas({
       return
     }
     setQuizResult(null)
+    setLiveMistakes(0)
     setIsPaused(false)
     setCurrentStrokeIndex(0)
 
@@ -181,6 +183,7 @@ export function HanziWriterCanvas({
       writer.quiz({
         showHintAfterMisses: 3,
         onCorrectStroke: (d) => setCurrentStrokeIndex(d.strokeNum + 1),
+        onMistake: (d) => setLiveMistakes(d.totalMistakes),
         onComplete: (summary) => {
           setQuizResult({ mistakes: summary.totalMistakes })
           onCompleteQuiz?.(summary.totalMistakes)
@@ -210,10 +213,12 @@ export function HanziWriterCanvas({
   const handleStartQuiz = useCallback(() => {
     if (mode === 'quiz' && writerRef.current) {
       setQuizResult(null)
+      setLiveMistakes(0)
       setCurrentStrokeIndex(0)
       writerRef.current.quiz({
         showHintAfterMisses: 3,
         onCorrectStroke: (d) => setCurrentStrokeIndex(d.strokeNum + 1),
+        onMistake: (d) => setLiveMistakes(d.totalMistakes),
         onComplete: (summary) => {
           setQuizResult({ mistakes: summary.totalMistakes })
           onCompleteQuiz?.(summary.totalMistakes)
@@ -298,9 +303,13 @@ export function HanziWriterCanvas({
         </button>
       </div>
 
-      <div className={`st-controls${mode !== 'display' || noData ? ' on' : ''}`} aria-live="polite">
+      <div className="st-controls on" aria-live="polite">
         {noData && <span className="st-stroke-status st-nodata" title="Chưa có dữ liệu nét viết cho chữ này">Chưa có dữ liệu nét</span>}
-        {!noData && mode === 'display' && <span className="st-stroke-status st-hint">Chọn Nét hoặc Viết để luyện</span>}
+        {!noData && mode === 'display' && (
+          <button type="button" className="st-ctl st-ctl-text st-practice" onClick={handleStartQuiz} title="Tập viết lên ô kẻ">
+            Tập viết
+          </button>
+        )}
         {!noData && mode === 'animate' && (
           <>
             <button type="button" className="st-ctl" onClick={handlePrevStroke} title="Nét trước" aria-label="Nét trước">
@@ -333,7 +342,7 @@ export function HanziWriterCanvas({
                   {quizResult.mistakes > 0 ? ` · sai ${quizResult.mistakes}` : ''}
                 </span>
                 <button type="button" className="st-ctl st-ctl-text" onClick={handleStartQuiz} title="Xóa và viết lại">
-                  <RotateCcw size={13} />&nbsp;Viết lại
+                  <RotateCcw size={13} />Viết lại
                 </button>
               </>
             ) : (
@@ -345,7 +354,7 @@ export function HanziWriterCanvas({
                   Gợi ý
                 </button>
                 <span className="st-stroke-status">
-                  {totalStrokes > 0 ? <><b>Nét {Math.min(currentStrokeIndex + 1, totalStrokes)}/{totalStrokes}</b></> : 'Vẽ từng nét'}
+                  {totalStrokes > 0 ? <><b>Nét {Math.min(currentStrokeIndex + 1, totalStrokes)}/{totalStrokes}</b>{liveMistakes > 0 && ` · sai ${liveMistakes}`}</> : 'Vẽ từng nét'}
                 </span>
               </>
             )}

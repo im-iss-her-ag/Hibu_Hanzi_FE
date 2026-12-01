@@ -17,3 +17,18 @@
 @media (max-width: 600px) {
   .bk-actions .pm-btn, .bk-file, .bk-dialog .pm-section > .pm-btn { width: 100%; justify-content: center; }
 }
+
+/* Sync disclosure: collapsed by default when sync is off, open when on. Summary is a full-width 40/44 tap row. */
+.bk-sync { border-top: 1px solid var(--rule); padding-top: var(--space-1); }
+.bk-sync-sum {
+  display: flex; align-items: center; gap: var(--space-2); min-height: var(--dlg-btn-h); cursor: pointer; list-style: none;
+  font-size: var(--text-md); font-weight: 600; color: var(--ink); border-radius: var(--radius-md);
+}
+.bk-sync-sum::-webkit-details-marker { display: none; }
+.bk-sync-sum:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+.bk-sync-on { font-size: var(--text-xs); font-weight: 600; color: var(--ink-3); padding: 1px var(--space-2); border: 1px solid var(--rule-strong); border-radius: 999px; }
+.bk-sync-chev { margin-left: auto; color: var(--ink-3); transition: transform 0.15s; }
+.bk-sync[open] .bk-sync-chev { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) { .bk-sync-chev { transition: none; } }
+.bk-sync > .sy-section { padding-top: var(--space-2); }
+.bk-msg-in:empty { margin-top: calc(-1 * var(--space-2)); }

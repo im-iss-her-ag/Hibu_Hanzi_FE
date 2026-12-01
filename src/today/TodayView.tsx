@@ -181,132 +181,136 @@ export function TodayView({ characters, onStartReview, onOpenStats, onOpenStudio
           <p className="pg-sub td-date">{dateLabel}</p>
         </header>
 
-        {fresh ? (
-          <p className="td-intro">
-            Mỗi ngày một ít: học {plan.goal} chữ mới, nghe âm, xem nét viết và âm Hán Việt. Ứng dụng nhắc bạn ôn đúng lúc sắp quên.
-          </p>
-        ) : (
-          <>
-            <section className="td-hero pg-sec" aria-label="Tiến độ hôm nay">
-              <div
-                className="td-ring"
-                role="progressbar"
-                aria-label="Tiến độ hôm nay"
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={pct}
-                aria-valuetext={total > 0 ? `Đã xong ${doneN} trên ${total} việc` : 'Chưa có việc nào'}
-                data-testid="today-ring"
-              >
-                <svg viewBox="0 0 120 120" aria-hidden="true">
-                  <circle className="td-ring-track" cx="60" cy="60" r={RING_R} />
-                  <circle
-                    className="td-ring-bar"
-                    cx="60"
-                    cy="60"
-                    r={RING_R}
-                    strokeDasharray={RING_C}
-                    strokeDashoffset={RING_C * (1 - plan.progress)}
-                    transform="rotate(-90 60 60)"
-                  />
-                </svg>
-                <div className="td-ring-text" aria-hidden="true">
-                  {complete ? (
-                    <Check size={32} strokeWidth={2.25} />
-                  ) : total === 0 ? (
-                    <span className="td-ring-n">–</span>
-                  ) : (
-                    <>
-                      <span className="td-ring-n">{doneN}</span>
-                      <span className="td-ring-of">/ {total}</span>
-                    </>
+        <div className="td-cols">
+          <div className="td-primary">
+            {fresh && (
+              <p className="td-intro">
+                Mỗi ngày một ít: học {plan.goal} chữ mới, nghe âm, xem nét viết và âm Hán Việt. Ứng dụng nhắc bạn ôn đúng lúc sắp quên.
+              </p>
+            )}
+            {plan.next === 'done' ? (
+              <section className="td-done pg-sec" data-testid="today-done" aria-label="Đã xong hôm nay">
+                <p className="td-done-text">
+                  {doneSummary ? `Hôm nay bạn đã ${doneSummary}.` : plan.exhausted ? 'Hiện chưa có chữ nào để học hoặc ôn.' : 'Hôm nay không có chữ nào cần học hoặc ôn.'}
+                  {due !== null && ` Lượt ôn kế tiếp: ${relDue(due, now)}.`}
+                </p>
+                <div className="td-done-actions">
+                  {more.length > 0 && (
+                    <button type="button" className="td-btn" onClick={() => setLearnQueue(more)} data-testid="today-more">
+                      Học thêm {more.length} chữ
+                    </button>
                   )}
+                  <button type="button" className="td-btn" onClick={onOpenStats}>
+                    Xem thống kê
+                  </button>
                 </div>
-              </div>
-
-              <dl className="td-plan">
-                <div className="td-row">
-                  <dt className="label">Chữ mới</dt>
-                  <dd className="td-count" data-testid="today-new-count">
-                    <b>{plan.newQueue.length}</b> chữ mới
-                  </dd>
-                  <dd className="td-sub">
-                    {plan.newDone > 0 ? `Đã học ${Math.min(plan.newDone, plan.goal)}/${plan.goal}` : `Mục tiêu ${plan.goal} chữ`}
-                  </dd>
-                </div>
-                <div className="td-row">
-                  <dt className="label">Cần ôn</dt>
-                  <dd className="td-count" data-testid="today-due-count">
-                    <b>{plan.dueLeft}</b> thẻ cần ôn
-                  </dd>
-                  <dd className="td-sub">{plan.reviewedToday > 0 ? `Đã ôn ${plan.reviewedToday} thẻ` : 'Đến hạn hôm nay'}</dd>
-                </div>
-              </dl>
-            </section>
-
-            <section className="td-streak pg-sec" data-testid="today-streak" aria-label="Chuỗi ngày học">
-              <div className="td-streak-label label">
-                <Flame className="td-streak-icon" size={16} aria-hidden="true" />
-                Chuỗi ngày
-              </div>
-              {streak.current > 0 ? (
-                <p className="td-count">
-                  <span>
-                    <b>{streak.current}</b> ngày học liên tiếp
-                  </span>
-                  {streak.todayActive && <span className="td-sub"> · hôm nay đã tính</span>}
-                </p>
-              ) : (
-                <p className="td-count">Học hôm nay để bắt đầu chuỗi ngày học của bạn.</p>
-              )}
-              {streak.atRisk && (
-                <p className="td-warn" role="status">
-                  Hôm qua bạn nghỉ — học hôm nay để giữ chuỗi.
-                </p>
-              )}
-              <p className="td-sub">Nghỉ 1 ngày không sao — nghỉ 2 ngày liền thì chuỗi bắt đầu lại.</p>
-            </section>
-          </>
-        )}
-
-        {exhaustedNote && (
-          <div className="td-note" role="status">
-            <p className="td-note-text">
-              <b>{exhaustedNote.text}</b> {exhaustedNote.hint}
-            </p>
-            {exhaustedNote.prev && (
-              <button type="button" className="td-btn" onClick={() => updateDaily({ track: 'hsk', level: exhaustedNote.prev! })}>
-                Về HSK {exhaustedNote.prev}
+              </section>
+            ) : (
+              <button type="button" className="td-cta" onClick={runNext} data-testid="today-next">
+                {ctaLabel}
               </button>
             )}
+            {exhaustedNote && (
+              <div className="td-note" role="status">
+                <p className="td-note-text">
+                  <b>{exhaustedNote.text}</b> {exhaustedNote.hint}
+                </p>
+                {exhaustedNote.prev && (
+                  <button type="button" className="td-btn" onClick={() => updateDaily({ track: 'hsk', level: exhaustedNote.prev! })}>
+                    Về HSK {exhaustedNote.prev}
+                  </button>
+                )}
+              </div>
+            )}
+            {!fresh && (
+              <section className="td-hero pg-sec" aria-label="Tiến độ hôm nay">
+                <div
+                  className="td-ring"
+                  role="progressbar"
+                  aria-label="Tiến độ hôm nay"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={pct}
+                  aria-valuetext={total > 0 ? `Đã xong ${doneN} trên ${total} việc` : 'Chưa có việc nào'}
+                  data-testid="today-ring"
+                >
+                  <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <circle className="td-ring-track" cx="60" cy="60" r={RING_R} />
+                    <circle
+                      className="td-ring-bar"
+                      cx="60"
+                      cy="60"
+                      r={RING_R}
+                      strokeDasharray={RING_C}
+                      strokeDashoffset={RING_C * (1 - plan.progress)}
+                      transform="rotate(-90 60 60)"
+                    />
+                  </svg>
+                  <div className="td-ring-text" aria-hidden="true">
+                    {complete ? (
+                      <Check size={32} strokeWidth={2.25} />
+                    ) : total === 0 ? (
+                      <span className="td-ring-n">–</span>
+                    ) : (
+                      <>
+                        <span className="td-ring-n">{doneN}</span>
+                        <span className="td-ring-of">/ {total}</span>
+                      </>
+                    )}
+                  </div>
+                </div>
+
+                <dl className="td-plan">
+                  <div className="td-row">
+                    <dt className="label">Chữ mới</dt>
+                    <dd className="td-count" data-testid="today-new-count">
+                      <b>{plan.newQueue.length}</b> chữ mới
+                    </dd>
+                    <dd className="td-sub">
+                      {plan.newDone > 0 ? `Đã học ${Math.min(plan.newDone, plan.goal)}/${plan.goal}` : `Mục tiêu ${plan.goal} chữ`}
+                    </dd>
+                  </div>
+                  <div className="td-row">
+                    <dt className="label">Cần ôn</dt>
+                    <dd className="td-count" data-testid="today-due-count">
+                      <b>{plan.dueLeft}</b> thẻ cần ôn
+                    </dd>
+                    <dd className="td-sub">{plan.reviewedToday > 0 ? `Đã ôn ${plan.reviewedToday} thẻ` : 'Đến hạn hôm nay'}</dd>
+                  </div>
+                </dl>
+              </section>
+            )}
           </div>
-        )}
 
-        {plan.next === 'done' ? (
-          <section className="td-done pg-sec" data-testid="today-done" aria-label="Đã xong hôm nay">
-            <p className="td-done-text">
-              {doneSummary ? `Hôm nay bạn đã ${doneSummary}.` : plan.exhausted ? 'Hiện chưa có chữ nào để học hoặc ôn.' : 'Hôm nay không có chữ nào cần học hoặc ôn.'}
-              {due !== null && ` Lượt ôn kế tiếp: ${relDue(due, now)}.`}
-            </p>
-            <div className="td-done-actions">
-              {more.length > 0 && (
-                <button type="button" className="td-btn" onClick={() => setLearnQueue(more)} data-testid="today-more">
-                  Học thêm {more.length} chữ
-                </button>
-              )}
-              <button type="button" className="td-btn" onClick={onOpenStats}>
-                Xem thống kê
-              </button>
-            </div>
-          </section>
-        ) : (
-          <button type="button" className="td-cta" onClick={runNext} data-testid="today-next">
-            {ctaLabel}
-          </button>
-        )}
-
-        {settings}
-        {links}
+          <div className="td-secondary">
+            {!fresh && (
+              <section className="td-streak pg-sec" data-testid="today-streak" aria-label="Chuỗi ngày học">
+                <div className="td-streak-label label">
+                  <Flame className="td-streak-icon" size={16} aria-hidden="true" />
+                  Chuỗi ngày
+                </div>
+                {streak.current > 0 ? (
+                  <p className="td-count">
+                    <span>
+                      <b>{streak.current}</b> ngày học liên tiếp
+                    </span>
+                    {streak.todayActive && <span className="td-sub"> · hôm nay đã tính</span>}
+                  </p>
+                ) : (
+                  <p className="td-count">Học hôm nay để bắt đầu chuỗi ngày học của bạn.</p>
+                )}
+                {streak.atRisk && (
+                  <p className="td-warn" role="status">
+                    Hôm qua bạn nghỉ — học hôm nay để giữ chuỗi.
+                  </p>
+                )}
+                <p className="td-sub">Nghỉ 1 ngày không sao — nghỉ 2 ngày liền thì chuỗi bắt đầu lại.</p>
+              </section>
+            )}
+            {settings}
+            {links}
+          </div>
+        </div>
       </div>
 
       {learnQueue && (

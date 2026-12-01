@@ -52,3 +52,14 @@
   .sy-nudge-actions .pm-icon-btn { margin-left: 0; width: 44px; height: 44px; }
   .sy-nudge-actions .pm-btn { height: 44px; white-space: nowrap; }
 }
+
+/* Advanced (destructive-ish) actions: quiet text links, still 44px tall on touch. */
+.sy-adv { display: flex; flex-direction: column; gap: var(--space-1); width: 100%; padding-top: var(--space-3); border-top: 1px solid var(--rule); }
+.sy-adv-links { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
+.sy-link {
+  display: inline-flex; align-items: center; min-height: var(--dlg-btn-h); padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: var(--text-md); color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px;
+}
+.sy-link:hover:not(:disabled) { color: var(--ink); }
+.sy-link:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; border-radius: var(--radius-sm, 4px); }
+.sy-link:disabled { opacity: 0.5; cursor: default; }

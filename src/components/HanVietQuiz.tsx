@@ -92,6 +92,17 @@ export function HanVietQuiz({
     setHint(false)
   }, [scope, words, characters])
 
+  const retryMissed = useCallback(() => {
+    if (!session) return
+    const missed = session.filter((_, i) => results[i] === false)
+    if (missed.length === 0) return
+    setSession(missed)
+    setIndex(0)
+    setPicked(null)
+    setResults([])
+    setHint(false)
+  }, [session, results])
+
   const q = session && index < session.length ? session[index] : null
   const done = session !== null && q === null
   const answered = picked !== null
@@ -165,12 +176,25 @@ export function HanVietQuiz({
     if (!answered) return
     nextRef.current?.focus({ preventScroll: false })
     // On phones the explanation sits below the fold: bring it into view so the learner sees why.
-    if (window.matchMedia('(max-height: 520px)').matches) return // landscape: options stay beside the explanation
     const t = window.setTimeout(() => {
       document.querySelector('.hq-reveal')?.scrollIntoView({ block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
     }, 60)
     return () => window.clearTimeout(t)
   }, [answered])
+
+  // Finishing removes the focused "Xem kết quả" button; land on the score so focus is not dropped to <body>.
+  const scoreRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (done) scoreRef.current?.focus()
+  }, [done])
+
+  // A fresh round replaces the focused result button; land on the question so focus is not lost.
+  const questionRef = useRef<HTMLDivElement>(null)
+  const roundRef = useRef<QuizQuestion[] | null>(null)
+  useEffect(() => {
+    if (session && roundRef.current && roundRef.current !== session) questionRef.current?.focus()
+    roundRef.current = session
+  }, [session])
 
   const correctCount = results.filter(Boolean).length
   const mistakes = session ? session.filter((_, i) => results[i] === false) : []
@@ -180,7 +204,7 @@ export function HanVietQuiz({
   if (initialScope.kind === 'char') scopes.push({ key: 'char', label: `Chữ ${initialScope.hanzi}` })
   if (selectedLevel != null) scopes.push({ key: 'level', label: `HSK ${selectedLevel}` })
   scopes.push({ key: 'learned', label: knownList ? `Đã thuộc (${knownList.length} chữ)` : `Đã học (HSK 1–${selectedLevel ?? 1})` })
-  scopes.push({ key: 'favorites', label: 'Sổ tay', disabled: favorites.length === 0 })
+  scopes.push({ key: 'favorites', label: favorites.length === 0 ? 'Sổ tay (trống)' : 'Sổ tay', disabled: favorites.length === 0 })
 
   const liveText =
     q && picked !== null
@@ -243,7 +267,7 @@ export function HanVietQuiz({
           )}
 
           {q && (
-            <div className="hq-question">
+            <div className="hq-question" ref={questionRef} tabIndex={-1}>
               <div className="hq-progress" aria-hidden="true">
                 <div className="hq-progress-fill" style={{ width: `${(index / total) * 100}%` }} />
               </div>
@@ -347,9 +371,10 @@ export function HanVietQuiz({
 
           {done && (
             <div className="hq-summary">
-              <div className="hq-score">Đúng {correctCount}/{total}</div>
+              <div className="hq-score" ref={scoreRef} tabIndex={-1} role="status">Đúng {correctCount} / {total} từ</div>
               {mistakes.length > 0 ? (
                 <>
+                  <button type="button" className="pm-btn hq-retry" onClick={retryMissed}>Làm lại các từ sai ({mistakes.length})</button>
                   <div className="pm-section-title hq-mistakes-title">Các từ cần xem lại</div>
                   <ul className="hq-mistakes">
                     {mistakes.map((m) => (

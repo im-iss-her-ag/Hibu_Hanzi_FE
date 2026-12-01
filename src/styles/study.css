@@ -167,7 +167,7 @@
   border-radius: var(--radius-md);
 }
 .st-ctl:hover { background: var(--hover); color: var(--ink); }
-.st-ctl-text { font-size: var(--text-sm); font-weight: 600; padding: 0 var(--space-1); }
+.st-ctl-text { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; font-size: var(--text-sm); font-weight: 600; padding: 0 var(--space-1); }
 .st-stroke-status {
   flex: 1; min-width: 0; margin-left: var(--space-1);
   overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
@@ -307,7 +307,7 @@
   border-bottom: 1px solid var(--rule);
   animation: st-in var(--dur-2) var(--ease) both;
 }
-.st-word-han { display: flex; gap: 2px; }
+.st-word-han { display: flex; flex-wrap: wrap; gap: 0 2px; min-width: 0; } /* long words wrap instead of running under the action buttons */
 .st-word-ch {
   font-family: var(--font-han); font-size: 40px; line-height: 1.1; color: var(--ink-3);
   background: transparent; border: 0; padding: 0 var(--space-1); cursor: pointer;
@@ -318,6 +318,10 @@
 .st-word-ch.current { color: var(--ink); border-bottom-color: var(--seal); cursor: default; }
 .st-word-ch.current:hover { background: transparent; }
 .st-word-ch:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+@media (pointer: coarse) {
+  /* 34–40px glyphs leave the button ~39px tall: keep a 44px tap target, glyph size unchanged */
+  .st-word-ch { min-width: var(--touch); min-height: var(--touch); }
+}
 .st-word-info { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); min-width: 0; }
 .st-word-py { font-size: var(--text-xl); font-weight: 500; }
 .st-word-hv { font-family: var(--font-display); font-size: var(--text-md); letter-spacing: 0.06em; color: var(--ink); }
@@ -328,6 +332,7 @@
 @container st (max-width: 560px) {
   .st-word { grid-template-columns: minmax(0, 1fr) auto; }
   .st-word-han { grid-column: 1; }
+  .st-word-ch { font-size: 34px; }
   .st-word-actions { grid-column: 2; grid-row: 1; }
   .st-word-info { grid-column: 1 / -1; }
 }
@@ -335,7 +340,9 @@
 .st-segmented button:disabled { color: var(--ink-4); cursor: not-allowed; background: transparent; }
 .st-sq:disabled { color: var(--ink-4); cursor: not-allowed; background: transparent; }
 .st-nodata { margin-left: 0; text-align: left; }
-.st-hint { text-align: center; }
+.st-controls .st-practice { margin: 0 auto; padding: 0 var(--space-3); border: 1px solid var(--rule-strong); color: var(--ink); background: var(--sheet); }
+.st-controls .st-practice:hover { background: var(--hover); }
+.st-controls .st-practice:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
 
 /* Space hint on the random button: keep legible */
 .sn-btn.sn-random kbd { font-size: 11px; }

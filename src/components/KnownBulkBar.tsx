@@ -4,9 +4,11 @@ import { isKnown, restoreSnapshot, setKnown, snapshotFor, useLearnData } from '.
 interface Props {
   level: number
   hanzi: string[]
+  /** Idle trigger is only shown when true (select mode); confirm / undo states always show. */
+  showIdle?: boolean
 }
 
-export function KnownBulkBar({ level, hanzi }: Props) {
+export function KnownBulkBar({ level, hanzi, showIdle = true }: Props) {
   const data = useLearnData()
   const [confirming, setConfirming] = useState(false)
   const [done, setDone] = useState<{ n: number; snap: ReturnType<typeof snapshotFor> } | null>(null)
@@ -42,6 +44,7 @@ export function KnownBulkBar({ level, hanzi }: Props) {
         <button type="button" className="kn-bulk-btn" onClick={undo}>Hoàn tác</button>
       </div>
     )
+  if (!showIdle && !confirming) return null
   if (pending.length === 0) return <div className="kn-bulk kn-bulk-done">Đã thuộc hết HSK {level}</div>
   if (confirming)
     return (

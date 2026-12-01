@@ -4,7 +4,7 @@ import { AlertCircle } from 'lucide-react'
 // info column, one anatomy section), so the swap to real content does not move anything.
 export function SheetSkeleton() {
   return (
-    <div className="sheet sheet-skeleton" role="status" aria-label="Đang tải dữ liệu">
+    <div className="sheet sheet-skeleton" role="status" aria-busy="true">
       <div className="sk-body" aria-hidden="true">
         <div className="sk-meta">
           <span className="sk-bar sk-meta-line" />
@@ -53,7 +53,8 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry: () 
     <div className="sheet sheet-state" role="alert">
       <AlertCircle size={32} aria-hidden="true" />
       <h2>Không thể tải kho dữ liệu</h2>
-      <p>{message}</p>
+      <p>Hãy kiểm tra kết nối mạng rồi thử lại.</p>
+      <p className="sheet-state-detail">{message.replace(/^Error:\s*/, '')}</p>
       <button type="button" className="sh-btn sh-btn-primary" onClick={onRetry}>
         Thử kết nối lại
       </button>

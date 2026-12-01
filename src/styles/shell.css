@@ -457,7 +457,7 @@
   background: var(--hover);
 }
 @media (pointer: coarse) {
-  .pip-chip { height: var(--touch); }
+  .pip-chip { height: var(--touch); min-width: var(--touch); }
 }
 .pip-chip.active {
   border-color: var(--seal);
@@ -596,7 +596,7 @@
   flex: none;
   display: flex;
   justify-content: center;
-  padding: var(--space-3) 0 var(--space-2);
+  padding: var(--space-4) 0 var(--space-3);   /* ~32px grab area */
   touch-action: none;
   cursor: grab;
 }
@@ -891,6 +891,10 @@
   line-height: var(--leading);
   overflow-wrap: anywhere;
 }
+.sheet-state .sheet-state-detail {
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
 .sheet-state svg {
   color: var(--seal);
 }
@@ -1068,6 +1072,13 @@
   .rail-skeleton span {
     animation: none;
   }
+  .rail,
+  .rail[data-mode],
+  .scrim,
+  .app-body {
+    transition-duration: 0.01ms;
+    transition-delay: 0s;
+  }
 }
 
 /* Shown while the API is unreachable and the built-in sample is in use (App.tsx, usingSample). */
@@ -1173,3 +1184,6 @@
   .sh-header .rv-entry .rv-entry-count { top: 4px; right: 2px; }
   .sh-header .rv-entry.sh-today .rv-entry-count { position: absolute; top: 4px; right: 2px; background: var(--seal); color: var(--seal-ink); }
 }
+
+/* Programmatic focus target after onboarding closes: not a keyboard-operable control, so no ring. */
+#main:focus, #main h1[tabindex="-1"]:focus { outline: none; }

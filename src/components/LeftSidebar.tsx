@@ -1,9 +1,9 @@
 import { useState, useMemo, useEffect, useLayoutEffect, useRef } from 'react'
-import { Search, X, ArrowLeft, ArrowUpDown, Star, Check, Eraser } from 'lucide-react'
+import { Search, X, ArrowLeft, ArrowUpDown, Star, Check, Eraser, ListChecks } from 'lucide-react'
 import type { BundleCharacter, LevelFilter, RadicalFamily } from '../core'
 import { searchCharacters, searchRadicals } from '../core'
 import { orderRadicalFamilies } from '../utils/radicalOrder'
-import { isKnown, useLearnData } from '../learn/srs'
+import { isKnown, restoreSnapshot, setKnown, snapshotFor, useLearnData } from '../learn/srs'
 import { KnownBulkBar } from './KnownBulkBar'
 
 interface LeftSidebarProps {
@@ -31,6 +31,8 @@ const familyName = (f: RadicalFamily) => f.info.nameVi ?? `Bộ ${f.info.hanViet
 /** Minimum cell width in px; columns = floor(width / MIN_CELL), so cells land between 68 and ~85px (wide enough for NGUYÊN, PHƯƠNG, THƯỜNG). */
 const MIN_CELL = 68
 const LEVELS = [1, 2, 3, 4, 5, 6] as const
+const LONG_PRESS_MS = 450
+const LONG_PRESS_SLOP = 10
 
 type KnownFilter = 'all' | 'unknown' | 'known'
 const KNOWN_OPTIONS: { id: KnownFilter; label: string }[] = [
@@ -81,6 +83,31 @@ export function LeftSidebar({
     return () => document.removeEventListener('mousedown', onDown)
   }, [menuOpen])
 
+  // Multi-select mode: tap toggles, the action bar writes known state through the learn store.
+  const [selectMode, setSelectMode] = useState(false)
+  const [picked, setPicked] = useState<ReadonlySet<string>>(() => new Set())
+  const [undo, setUndo] = useState<{ n: number; known: boolean; snap: ReturnType<typeof snapshotFor> } | null>(null)
+  const undoTimer = useRef<number | undefined>(undefined)
+  const press = useRef<{ timer?: number; x: number; y: number; fired: boolean }>({ x: 0, y: 0, fired: false })
+  const cancelPress = () => {
+    window.clearTimeout(press.current.timer)
+    press.current.timer = undefined
+  }
+  const clearUndo = () => {
+    window.clearTimeout(undoTimer.current)
+    setUndo(null)
+  }
+  const exitSelect = () => {
+    cancelPress()
+    clearUndo()
+    setSelectMode(false)
+    setPicked(new Set())
+  }
+  useEffect(() => () => {
+    window.clearTimeout(press.current.timer)
+    window.clearTimeout(undoTimer.current)
+  }, [])
+
   const favSet = useMemo(() => new Set(favorites), [favorites])
 
   // "Bộ thủ" without a chosen radical lists radical families instead of characters.
@@ -119,6 +146,52 @@ export function LeftSidebar({
     return list
   }, [characters, radicalCharacters, savedOnly, favSet, knownFilter, learn, selectedLevel, q, query, sortOrder])
 
+  // Changing level / filter / search / radical drops the selection (and leaves the mode on radical index).
+  const clearKey = `${selectedLevel}|${activeFamily?.key ?? ''}|${savedOnly}|${knownFilter}|${q}`
+  useEffect(() => {
+    setPicked((p) => (p.size ? new Set() : p))
+    clearUndo()
+  }, [clearKey])
+  useEffect(() => {
+    if (listingRadicals && selectMode) exitSelect()
+  }, [listingRadicals, selectMode])
+
+  // Esc leaves select mode before anything else (e.g. the drawer) sees it.
+  useEffect(() => {
+    if (!selectMode) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return
+      e.stopImmediatePropagation()
+      e.preventDefault()
+      exitSelect()
+    }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
+  }, [selectMode])
+
+  const togglePicked = (h: string) =>
+    setPicked((p) => {
+      const n = new Set(p)
+      if (!n.delete(h)) n.add(h)
+      return n
+    })
+  const allPicked = filteredList.length > 0 && filteredList.every((c) => picked.has(c.hanzi))
+  const toggleAll = () => setPicked(allPicked ? new Set() : new Set(filteredList.map((c) => c.hanzi)))
+  const applyKnown = (known: boolean) => {
+    const list = [...picked]
+    if (!list.length) return
+    const snap = snapshotFor(list)
+    setKnown(list, known) // same write path as KnownBulkBar / per-char toggle: commit() persists + syncs
+    setPicked(new Set())
+    window.clearTimeout(undoTimer.current)
+    setUndo({ n: list.length, known, snap })
+    undoTimer.current = window.setTimeout(() => setUndo(null), 8000)
+  }
+  const undoApply = () => {
+    if (undo) restoreSnapshot(undo.snap)
+    clearUndo()
+  }
+
   const levelHanzi = useMemo(
     () => (typeof selectedLevel === 'number' ? characters.filter((c) => c.hsk3Level === selectedLevel).map((c) => c.hanzi) : []),
     [characters, selectedLevel],
@@ -138,7 +211,8 @@ export function LeftSidebar({
   // Measure the scroller so the grid uses whole columns; the app maps ↑/↓ to one row and PgUp/PgDn to one screen.
   const scrollRef = useRef<HTMLDivElement>(null)
   const [cols, setCols] = useState(5)
-  useEffect(() => {
+  // Layout effect: measure before first paint so the grid never flashes 5 columns then reflows.
+  useLayoutEffect(() => {
     const el = scrollRef.current
     if (!el) return
     const measure = () => {
@@ -215,7 +289,7 @@ export function LeftSidebar({
   }
 
   return (
-    <div className="lib">
+    <div className={`lib${selectMode && !query ? ' lib-selecting' : ''}${selectMode && knownFilter === 'all' ? ' lib-sel-all' : ''}`}>
       <div className="lib-head">
         <div className="lib-levels">
           <span className="label">HSK</span>
@@ -279,6 +353,16 @@ export function LeftSidebar({
               >
                 <Star size={14} fill={savedOnly ? 'currentColor' : 'none'} />
                 <span>Sổ tay</span>
+              </button>
+              <button
+                type="button"
+                className={`lib-tool lib-tool-select ${selectMode ? 'on' : ''}`}
+                onClick={() => (selectMode ? exitSelect() : setSelectMode(true))}
+                aria-pressed={selectMode}
+                title={selectMode ? 'Thoát chế độ chọn nhiều (Esc)' : 'Chọn nhiều chữ (hoặc nhấn giữ một ô)'}
+              >
+                <ListChecks size={14} />
+                <span>Chọn</span>
               </button>
               <div className="lib-menu-wrap" ref={menuRef}>
                 <button
@@ -347,7 +431,7 @@ export function LeftSidebar({
                 ))}
               </div>
             </div>
-            <KnownBulkBar level={selectedLevel} hanzi={levelHanzi} />
+            <KnownBulkBar level={selectedLevel} hanzi={levelHanzi} showIdle={selectMode && !listingRadicals} />
           </>
         )}
 
@@ -440,23 +524,70 @@ export function LeftSidebar({
             ))}
           </div>
         ) : (
-          <div className="lib-grid" role="list" style={gridStyle}>
+          <div
+            className={`lib-grid ${selectMode ? 'is-selecting' : ''}`}
+            role={selectMode ? 'listbox' : 'list'}
+            aria-multiselectable={selectMode || undefined}
+            aria-label={selectMode ? 'Chọn nhiều chữ' : undefined}
+            style={gridStyle}
+          >
             {filteredList.map((item) => {
               const selected = item.hanzi === activeHanzi
+              const checked = picked.has(item.hanzi)
               const primary = item.readings[0]
               return (
                 <button
                   type="button"
                   key={item.hanzi}
-                  role="listitem"
-                  aria-current={selected ? 'true' : undefined}
-                  className={`lib-cell ${selected ? 'is-selected' : ''}`}
+                  role={selectMode ? 'option' : 'listitem'}
+                  aria-selected={selectMode ? checked : undefined}
+                  aria-current={selected && !selectMode ? 'true' : undefined}
+                  className={`lib-cell ${selected ? 'is-selected' : ''} ${checked ? 'is-checked' : ''}`}
                   title={`${primary?.pinyin ?? ''} · ${primary?.meaningVi ?? ''}${item.strokeCount ? ` (${item.strokeCount} nét)` : ''}`}
-                  onClick={() => {
+                  onPointerDown={(e) => {
+                    press.current.fired = false
+                    if (selectMode || e.pointerType === 'mouse') return
+                    press.current.x = e.clientX
+                    press.current.y = e.clientY
+                    cancelPress()
+                    press.current.timer = window.setTimeout(() => {
+                      press.current.fired = true
+                      press.current.timer = undefined
+                      setSelectMode(true)
+                      setPicked(new Set([item.hanzi]))
+                      navigator.vibrate?.(12)
+                    }, LONG_PRESS_MS)
+                  }}
+                  onPointerMove={(e) => {
+                    if (press.current.timer === undefined) return
+                    if (Math.hypot(e.clientX - press.current.x, e.clientY - press.current.y) > LONG_PRESS_SLOP) cancelPress()
+                  }}
+                  onPointerUp={cancelPress}
+                  onPointerCancel={cancelPress}
+                  onPointerLeave={cancelPress}
+                  onContextMenu={(e) => {
+                    if (press.current.fired || selectMode) e.preventDefault()
+                  }}
+                  onClick={(e) => {
+                    if (press.current.fired) {
+                      // The click that ends a long-press must not open the character.
+                      press.current.fired = false
+                      e.preventDefault()
+                      return
+                    }
+                    if (selectMode) {
+                      togglePicked(item.hanzi)
+                      return
+                    }
                     onSelectHanzi(item.hanzi)
                     onCloseMobile?.()
                   }}
                 >
+                  {selectMode && (
+                    <span className="lib-check" aria-hidden>
+                      {checked && <Check size={12} strokeWidth={3} />}
+                    </span>
+                  )}
                   {favSet.has(item.hanzi) && <span className="lib-saved" aria-label="Đã lưu" />}
                   {isKnown(item.hanzi, learn) && <span className="kn-mark" role="img" aria-label="Đã thuộc" />}
                   <span className="lib-glyph" lang="zh">{item.hanzi}</span>
@@ -468,6 +599,35 @@ export function LeftSidebar({
           </div>
         )}
       </div>
+
+      {selectMode && !listingRadicals && (
+        <div className="lib-selbar" role="toolbar" aria-label="Thao tác với chữ đã chọn">
+          <div className="lib-selbar-info" role="status" aria-live="polite">
+            {undo ? (
+              <>
+                <span>{undo.known ? `Đã đánh dấu ${undo.n} chữ đã thuộc` : `Đã bỏ thuộc ${undo.n} chữ`}</span>
+                <button type="button" className="lib-selbar-undo" onClick={undoApply}>Hoàn tác</button>
+              </>
+            ) : (
+              <>
+                <span>Đã chọn <strong>{picked.size}</strong></span>
+                <button type="button" className="lib-selbar-undo" onClick={toggleAll} disabled={filteredList.length === 0}>
+                  {allPicked ? 'Bỏ chọn hết' : `Chọn hết (${filteredList.length})`}
+                </button>
+              </>
+            )}
+          </div>
+          <div className="lib-selbar-btns">
+            <button type="button" className="lib-selbar-btn lib-selbar-primary" disabled={picked.size === 0} onClick={() => applyKnown(true)}>
+              Đánh dấu đã thuộc
+            </button>
+            <button type="button" className="lib-selbar-btn" disabled={picked.size === 0} onClick={() => applyKnown(false)}>
+              Bỏ thuộc
+            </button>
+            <button type="button" className="lib-selbar-btn" onClick={exitSelect}>Huỷ</button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

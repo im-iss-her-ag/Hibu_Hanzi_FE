@@ -106,6 +106,8 @@
   cursor: pointer;
 }
 .rf-search-clear:hover { background: var(--hover); color: var(--ink); }
+@media (pointer: coarse) { .rf-search input { height: calc(100% + 2px); margin-block: -1px; } }
+@media (pointer: coarse) { .rf-search-clear { width: var(--touch); height: var(--touch); margin-block: -1px; margin-right: -4px; } }
 .rf-filters { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: var(--space-1); }
 .rf-filter-select {
   display: none;
@@ -140,6 +142,7 @@
   color: var(--ink);
 }
 .rf-inspector-tones { display: flex; gap: var(--space-2); }
+.rf-guide-btn { margin-left: auto; flex: none; white-space: nowrap; }
 .rf-tone-chip {
   position: relative;
   display: inline-flex;
@@ -459,7 +462,7 @@
   .rf-inspector-syl { min-width: 0; }
   .rf-inspector-tones { flex: 1 1 100%; order: 3; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .rf-tone-chip { justify-content: center; padding: 0 var(--space-1); }
-  .rf-inspector .rf-link { margin-left: auto; }
+  .rf-inspector .rf-guide-btn { margin-left: auto; }
   .rf-count-hint { display: none; }
   .rf-entry { grid-template-columns: 52px minmax(0, 1fr); }
   .rf-entry-sym { font-size: 26px; }

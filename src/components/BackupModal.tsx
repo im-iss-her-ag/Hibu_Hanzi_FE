@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { X, Download, Upload } from 'lucide-react'
+import { X, Download, Upload, ChevronDown } from 'lucide-react'
 import { useModalDialog } from '../utils/useModalA11y'
 import { useLearnData } from '../learn/srs'
 import { MAX_BACKUP_BYTES, applyBackup, downloadBackup, parseBackup, requestPersist } from '../learn/backup'
@@ -20,7 +20,8 @@ export function BackupModal({ favorites, onFavoritesChange, onClose }: BackupMod
   const [persist, setPersist] = useState<boolean | null>(null)
   const [pending, setPending] = useState<BackupFile | null>(null)
   const [confirmOver, setConfirmOver] = useState(false)
-  const [msg, setMsg] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null)
+  const [msg, setMsg] = useState<{ kind: 'ok' | 'err'; text: string; at: 'dl' | 'imp' } | null>(null)
+  const [syncOpen, setSyncOpen] = useState(syncOn)
 
   useEffect(() => {
     let alive = true
@@ -37,14 +38,14 @@ export function BackupModal({ favorites, onFavoritesChange, onClose }: BackupMod
     setPending(null)
     if (!f) return
     if (f.size > MAX_BACKUP_BYTES) {
-      setMsg({ kind: 'err', text: 'File sao lưu quá lớn.' })
+      setMsg({ kind: 'err', text: 'File sao lưu quá lớn.', at: 'imp' })
       return
     }
     try {
       setPending(parseBackup(await f.text()))
       setMsg(null)
     } catch (err) {
-      setMsg({ kind: 'err', text: err instanceof Error ? err.message : 'Không đọc được file.' })
+      setMsg({ kind: 'err', text: err instanceof Error ? err.message : 'Không đọc được file.', at: 'imp' })
     }
   }
 
@@ -52,9 +53,9 @@ export function BackupModal({ favorites, onFavoritesChange, onClose }: BackupMod
     if (!pending) return
     try {
       onFavoritesChange(applyBackup(pending, mode, favorites))
-      setMsg({ kind: 'ok', text: mode === 'merge' ? 'Đã gộp dữ liệu từ file sao lưu.' : 'Đã ghi đè bằng dữ liệu từ file sao lưu.' })
+      setMsg({ kind: 'ok', at: 'imp', text: mode === 'merge' ? 'Đã gộp dữ liệu từ file sao lưu.' : 'Đã ghi đè bằng dữ liệu từ file sao lưu.' })
     } catch {
-      setMsg({ kind: 'err', text: 'Không áp dụng được file sao lưu.' })
+      setMsg({ kind: 'err', text: 'Không áp dụng được file sao lưu.', at: 'imp' })
     }
     setPending(null)
     setConfirmOver(false)
@@ -94,32 +95,24 @@ export function BackupModal({ favorites, onFavoritesChange, onClose }: BackupMod
           </div>
         </div>
         <div className="pm-body pm-stack bk-body">
-          <p className="pm-note">
-            {syncOn
-              ? 'Dữ liệu học được lưu trên máy này và đồng bộ (đã mã hoá) với các thiết bị dùng chung mã đồng bộ. Vẫn nên tải file sao lưu thỉnh thoảng phòng khi mất mã.'
-              : 'Dữ liệu học của bạn chỉ nằm trên thiết bị này, không có tài khoản. Hãy tải file sao lưu định kỳ, hoặc bật đồng bộ, để không mất tiến độ khi đổi máy hoặc xoá dữ liệu trình duyệt.'}
-          </p>
-          <SyncSection />
           <section className="pm-section" aria-label="Dữ liệu hiện có">
             <h3 className="pm-section-title">Dữ liệu hiện có</h3>
             {stat(nKnown, nReview, favorites.length)}
             <p className="bk-meta">
               {d.lastBackup ? `Sao lưu lần cuối: ${new Date(d.lastBackup).toLocaleString('vi-VN')}` : 'Chưa sao lưu'}
+              {persist === false ? '. Trình duyệt có thể xoá dữ liệu khi thiếu dung lượng' : ''}
             </p>
-            <p className="bk-meta">
-              {persist === true
-                ? 'Trình duyệt đã cho phép lưu bền'
-                : persist === false
-                  ? 'Trình duyệt có thể xoá dữ liệu khi thiếu dung lượng'
-                  : ''}
-            </p>
-            <button type="button" className={`pm-btn${pending ? '' : ' pm-btn-accent'}`} onClick={() => { downloadBackup(favorites); setMsg({ kind: 'ok', text: 'Đã tạo file sao lưu.' }) }}>
+            <button type="button" className={`pm-btn${pending ? '' : ' pm-btn-accent'}`} onClick={() => { downloadBackup(favorites); setMsg({ kind: 'ok', text: 'Đã tạo file sao lưu.', at: 'dl' }) }}>
               <Download size={14} /> Tải file sao lưu
             </button>
+            <div className={`bk-msg bk-msg-in${msg?.at === 'dl' && msg.kind === 'err' ? ' bk-msg-err' : ''}`} role="status" aria-live="polite">
+              {msg?.at === 'dl' ? msg.text : ''}
+            </div>
+            <p className="bk-meta">Dữ liệu học chỉ nằm trên thiết bị này, không có tài khoản. Hãy tải file sao lưu định kỳ{syncOn ? ' phòng khi mất mã đồng bộ.' : ', hoặc bật đồng bộ bên dưới.'}</p>
           </section>
 
-          <section className="pm-section" aria-label="Nhập file">
-            <h3 className="pm-section-title">Nhập file</h3>
+          <section className="pm-section" aria-label="Nhập từ file">
+            <h3 className="pm-section-title">Nhập từ file</h3>
             <label className="pm-btn bk-file">
               <Upload size={14} /> Nhập file sao lưu
               <input type="file" accept="application/json,.json" onChange={onFile} className="bk-file-input" />
@@ -157,11 +150,19 @@ export function BackupModal({ favorites, onFavoritesChange, onClose }: BackupMod
                 )}
               </div>
             )}
+            <div className={`bk-msg bk-msg-in${msg?.at === 'imp' && msg.kind === 'err' ? ' bk-msg-err' : ''}`} role="status" aria-live="polite">
+              {msg?.at === 'imp' ? msg.text : ''}
+            </div>
           </section>
 
-          <div className={`bk-msg${msg?.kind === 'err' ? ' bk-msg-err' : ''}`} role="status" aria-live="polite">
-            {msg?.text}
-          </div>
+          <details className="bk-sync" open={syncOpen} onToggle={(e) => setSyncOpen(e.currentTarget.open)}>
+            <summary className="bk-sync-sum">
+              <span>Đồng bộ giữa các thiết bị</span>
+              {syncOn && <span className="bk-sync-on">Đang bật</span>}
+              <ChevronDown size={16} className="bk-sync-chev" aria-hidden="true" />
+            </summary>
+            <SyncSection />
+          </details>
         </div>
       </div>
     </div>

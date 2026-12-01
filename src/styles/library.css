@@ -5,6 +5,7 @@
    LIBRARY — fills any container (rail / drawer / bottom sheet)
    ===================================================================== */
 .lib {
+  --lib-seal-text: color-mix(in srgb, var(--seal) 65%, var(--ink));
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -117,7 +118,7 @@
 }
 .lib-tool:hover { background: var(--hover); color: var(--ink); }
 .lib-tool:active { background: var(--press); }
-.lib-tool.on { color: var(--seal); background: var(--seal-soft); }
+.lib-tool.on { color: var(--lib-seal-text); background: var(--seal-soft); }
 .lib-tool-icon { padding: 0; }
 
 .lib-menu-wrap { position: relative; }
@@ -261,7 +262,7 @@
   text-transform: uppercase;
   color: var(--ink-3);
 }
-.lib-cell.is-selected .lib-hv { color: var(--seal); }
+.lib-cell.is-selected .lib-hv { color: var(--lib-seal-text); } /* seal on seal-soft was 4.29:1 in light */
 .lib-saved {
   position: absolute;
   top: 5px;
@@ -310,6 +311,10 @@
 }
 .lib-empty-btn:hover { background: var(--hover); }
 
+@media (pointer: coarse) and (min-width: 768px) {
+  /* Tablet rail is ~335px: 6 level segments + "Bộ thủ" only reach 44px wide with a tighter radicals button. */
+  .lib-seg-wide { padding: 0 var(--space-2); }
+}
 @media (pointer: coarse), (max-width: 767px) {
   .lib-seg { height: calc(var(--touch) + 2px); } /* border-box: the segments inside get the full 44px */
   .lib-filter-input { height: var(--touch); font-size: 16px; }
@@ -466,6 +471,8 @@
 .fm-item { display: flex; align-items: center; padding-right: var(--space-2); }
 .fm-item:hover { background: var(--hover); }
 .fm-item .fm-open { flex: 1; min-width: 0; width: auto; grid-template-columns: 48px 92px 92px minmax(0, 1fr) auto; }
+.fm-item .fm-open.fm-missing { cursor: default; grid-template-columns: 48px minmax(0, 1fr); }
+.fm-missing-note { color: var(--ink-3); }
 .fm-remove { color: var(--ink-3); }
 .fm-remove:hover { color: var(--seal); }
 @media (max-width: 767px) {
@@ -488,6 +495,11 @@
 /* Landscape phone drawer: the stacked head (~270px) ate the whole 390px panel. Widen the drawer and lay
    the head out as two columns so every row (levels, filter, stats, known filter, bulk) stays visible and
    the grid scrolls below it. */
+@media (pointer: coarse) and (min-height: 501px) {
+  /* Narrow touch: label sits above the segments so each of the 6 levels + "Bộ thủ" keeps a 44px-wide target. */
+  .lib-levels { flex-wrap: wrap; row-gap: 2px; }
+  .lib-levels > .lib-seg { flex: 1 1 100%; }
+}
 @media (max-height: 500px) and (pointer: coarse) {
   .rail[data-mode='drawer'] { width: min(560px, 92vw); }
   .rail[data-mode='drawer'] .lib-head {
@@ -503,7 +515,152 @@
   .rail[data-mode='drawer'] .lib-head > .lib-levels { grid-column: 1 / -1; }
   .rail[data-mode='drawer'] .lib-head > .lib-filter { order: 1; }
   .rail[data-mode='drawer'] .lib-head > .kn-row { order: 2; }
-  .rail[data-mode='drawer'] .lib-head > .lib-bar { order: 3; }
-  .rail[data-mode='drawer'] .lib-head > :nth-child(n + 5) { order: 4; }
+  .rail[data-mode='drawer'] .lib-head > .lib-bar { order: 3; grid-column: 1 / -1; flex-wrap: nowrap; }
+  .rail[data-mode='drawer'] .lib-head > :nth-child(n + 5) { order: 4; grid-column: 1 / -1; }
   .rail[data-mode='drawer'] .lib-head .kn-row .lib-seg { width: 100%; }
 }
+
+/* Recent searches (sm-rs-*): picks from the search box, shown above the examples when the box is empty. */
+.sm-rs { margin-bottom: var(--space-4); width: 100%; min-width: 0; }
+.sm-rs-head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.sm-rs-clear { height: 28px; font-size: var(--text-xs); color: var(--ink-3); flex: none; position: relative; }
+.sm-rs-clear::after { content: ''; position: absolute; inset: -8px -4px; }
+.sm-rs-list { width: 100%; display: flex; flex-direction: column; border-top: 1px solid var(--rule); }
+.sm-rs-item {
+  position: relative;
+  display: flex; align-items: center; gap: var(--space-3);
+  min-height: 48px; padding: var(--space-1) 0 var(--space-1) var(--space-1);
+  border-bottom: 1px solid var(--rule);
+  cursor: pointer; color: var(--ink);
+}
+.sm-rs-item:hover, .sm-rs-item.active { background: var(--hover); }
+.sm-rs-item.active::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--seal); }
+.sm-rs-glyph { flex: none; min-width: 40px; text-align: center; font-family: var(--font-han); font-size: 24px; line-height: 1.2; white-space: nowrap; }
+.sm-rs-text { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: var(--space-2); font-size: var(--text-sm); }
+.sm-rs-py { flex: none; font-weight: 500; white-space: nowrap; }
+.sm-rs-mean { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); }
+.sm-rs-x { flex: none; width: 32px; height: 32px; color: var(--ink-3); }
+.sm-rs-x:hover { color: var(--seal); }
+@media (pointer: coarse) {
+  .sm-rs-item { min-height: var(--touch); }
+  .sm-rs-x { width: var(--touch); height: var(--touch); }
+  .sm-rs-clear { height: 36px; }
+}
+
+/* =====================================================================
+   MULTI-SELECT (LeftSidebar) — tap toggles, long-press enters on touch
+   ===================================================================== */
+.lib-grid.is-selecting .lib-cell,
+.lib-cell { -webkit-touch-callout: none; }
+.lib-grid.is-selecting .lib-cell { -webkit-user-select: none; user-select: none; }
+.lib-check {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: var(--radius-round);
+  background: var(--sheet);
+  color: var(--seal-ink);
+  pointer-events: none;
+}
+.lib-cell.is-checked,
+.lib-cell.is-checked:hover { background: var(--seal-soft); }
+.lib-cell.is-checked .lib-check { background: var(--seal); border-color: var(--seal); }
+.lib-cell.is-checked .lib-hv { color: var(--lib-seal-text); }
+.lib-tool:disabled { opacity: 0.45; cursor: default; }
+
+.lib-selbar {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3) calc(var(--space-2) + env(safe-area-inset-bottom));
+  background: var(--sheet);
+  border-top: 1px solid var(--rule-strong);
+  box-shadow: 0 -4px 12px rgb(0 0 0 / 0.06);
+}
+.rail[data-mode='sheet'] .lib-selbar { padding-bottom: var(--space-2); } /* the sheet already pads the safe area */
+.lib-selbar-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 20px;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.lib-selbar-info strong { color: var(--ink); }
+.lib-selbar-btns { display: flex; gap: var(--space-2); }
+.lib-selbar-btn,
+.lib-selbar-undo {
+  height: var(--control-h-sm);
+  padding: 0 var(--space-2);
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  background: var(--sheet);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.lib-selbar-btn { flex: 0 1 auto; min-width: 0; }
+.lib-selbar-primary { flex: 1 1 auto; color: var(--seal-ink); background: var(--seal); border-color: var(--seal); }
+.lib-selbar-btn:hover:not(:disabled),
+.lib-selbar-undo:hover { background: var(--hover); color: var(--ink); }
+.lib-selbar-primary:hover:not(:disabled) { background: var(--seal); color: var(--seal-ink); filter: brightness(1.08); }
+.lib-selbar-btn:disabled { opacity: 0.45; cursor: default; }
+.lib-selbar-undo { height: auto; min-height: 28px; border: 0; background: transparent; color: var(--seal); font-weight: 600; }
+@media (pointer: coarse), (max-width: 767px) {
+  .lib-selbar-btn { height: var(--touch); min-width: var(--touch); }
+  .lib-selbar-undo { min-height: var(--touch); padding: 0 var(--space-3); margin: calc(var(--space-2) * -1) calc(var(--space-3) * -1) calc(var(--space-2) * -1) 0; }
+}
+@media (max-height: 480px) {
+  .lib-selbar { flex-direction: row; align-items: center; }
+  .lib-selbar-info { flex: none; }
+  .lib-selbar-undo { margin-right: 0; }
+  .lib-selbar-btns { flex: 1; }
+}
+
+/* The bar gained a "Chọn" tool: let it wrap instead of clipping the sort button; icon-only on phones until selecting. */
+.lib-bar { flex-wrap: wrap; row-gap: 0; }
+@media (max-width: 480px) {
+  .lib-tool-select span { display: none; }
+  .lib-tool-select { padding: 0; }
+}
+@media (max-height: 500px) and (pointer: coarse) {
+  .rail[data-mode='drawer'] .lib-bar .lib-tool span { display: none; }
+  .rail[data-mode='drawer'] .lib-bar .lib-tool { padding: 0; }
+  .rail[data-mode='drawer'] .lib-bar .kn-progress { margin-left: 0; }
+}
+
+/* Multi-select on short/narrow screens: hide level switcher + filter (no query active) so the grid shows ≥4 rows. */
+@media (max-width: 767px), (max-height: 500px) {
+  .lib-selecting .lib-levels,
+  .lib-selecting .lib-filter,
+  .lib-selecting .lib-note,
+  .lib-sel-all .kn-row,
+  .lib-selecting .lib-count { display: none; } /* "Đã chọn n" in the select bar replaces it */
+  /* Bulk "đánh dấu cả HSK n" shares one row with the tools. */
+  .lib-selecting .lib-head { display: flex; flex-flow: row wrap; align-items: center; }
+  .lib-selecting .lib-head > * { flex: 1 1 100%; }
+  .lib-selecting .lib-head > .kn-bulk { flex: 1 1 auto; order: -1; }
+  .lib-selecting .lib-head > .lib-bar { flex: 0 0 auto; margin-left: auto; }
+  .lib-selecting .lib-head > .kn-bulk { min-width: 0; width: auto; flex-basis: 0; }
+  .lib-selecting .kn-bulk-btn { min-width: 0; line-height: 1.2; }
+  .lib-selecting .lib-bar .kn-progress { display: none; }
+  .lib-selecting .lib-tool > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-height: 500px) and (pointer: coarse) {
+  /* Landscape drawer grid: bulk button | tools on one row while selecting. */
+  .rail[data-mode='drawer'] .lib-selecting .lib-head { grid-auto-flow: dense; }
+  .rail[data-mode='drawer'] .lib-selecting .lib-head > .kn-bulk { order: 3; grid-column: 1; }
+  .rail[data-mode='drawer'] .lib-selecting .lib-head > .lib-bar { order: 3; grid-column: 2; justify-self: end; }
+}
+.lib-selecting .kn-bulk-btn { text-wrap: balance; }

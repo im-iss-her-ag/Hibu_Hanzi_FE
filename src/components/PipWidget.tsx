@@ -358,8 +358,8 @@ export function PipWidget({ characters, favorites, onCharacterChange }: PipWidge
         <div className="pip-settings" ref={settingsRef} role="group" aria-label="Cài đặt cửa sổ nổi">
           <div className="pip-settings-head">
             <span>Cài đặt cửa sổ nổi</span>
-            <button type="button" className="pip-icon-btn" onClick={() => setShowSettings(false)} aria-label="Đóng">
-              <X size={15} />
+            <button type="button" className="pip-icon-btn" onClick={() => setShowSettings(false)} aria-label="Đóng cài đặt cửa sổ nổi">
+              <X size={15} aria-hidden="true" />
             </button>
           </div>
 
@@ -368,6 +368,7 @@ export function PipWidget({ characters, favorites, onCharacterChange }: PipWidge
             <button
               type="button"
               className={`pip-chip ${settings.source === 'hsk' ? 'active' : ''}`}
+              aria-pressed={settings.source === 'hsk'}
               onClick={() => setSettings((s) => ({ ...s, source: 'hsk' }))}
             >
               HSK
@@ -375,6 +376,7 @@ export function PipWidget({ characters, favorites, onCharacterChange }: PipWidge
             <button
               type="button"
               className={`pip-chip ${settings.source === 'favorites' ? 'active' : ''}`}
+              aria-pressed={settings.source === 'favorites'}
               onClick={() => setSettings((s) => ({ ...s, source: 'favorites' }))}
             >
               Sổ tay ({favorites.length})
@@ -383,13 +385,15 @@ export function PipWidget({ characters, favorites, onCharacterChange }: PipWidge
 
           {settings.source === 'hsk' && (
             <>
-              <span className="pip-field-label">Cấp độ</span>
+              <span className="pip-field-label">Cấp HSK</span>
               <div className="pip-chip-row">
                 {LEVELS.map((lvl) => (
                   <button
                     key={lvl}
                     type="button"
                     className={`pip-chip ${settings.levels.includes(lvl) ? 'active' : ''}`}
+                    aria-pressed={settings.levels.includes(lvl)}
+                    aria-label={`HSK ${lvl}`}
                     onClick={() => toggleLevel(lvl)}
                   >
                     {lvl}
@@ -406,9 +410,10 @@ export function PipWidget({ characters, favorites, onCharacterChange }: PipWidge
                 key={sec}
                 type="button"
                 className={`pip-chip ${settings.intervalSec === sec ? 'active' : ''}`}
+                aria-pressed={settings.intervalSec === sec}
                 onClick={() => setSettings((s) => ({ ...s, intervalSec: sec }))}
               >
-                {sec < 60 ? `${sec}s` : `${sec / 60}p`}
+                {sec < 60 ? `${sec} giây` : `${sec / 60} phút`}
               </button>
             ))}
           </div>

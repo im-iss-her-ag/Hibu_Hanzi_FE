@@ -1,5 +1,5 @@
 import { useState, useMemo, useRef, memo, useCallback } from 'react'
-import { X, Search, Volume2 } from 'lucide-react'
+import { X, Search, Volume2, BookOpen } from 'lucide-react'
 import {
   INITIALS_DATA,
   FINALS_DATA,
@@ -253,8 +253,8 @@ function MatrixTab({ onInspectPinyin }: { onInspectPinyin: (p: string) => void }
             </button>
           ))}
         </div>
-        <button type="button" className="rf-link" onClick={() => onInspectPinyin(variants[2]?.pinyin || selected)}>
-          Xem hướng dẫn
+        <button type="button" className="pm-btn rf-guide-btn" onClick={() => onInspectPinyin(variants[2]?.pinyin || selected)}>
+          <BookOpen size={16} aria-hidden="true" /> Hướng dẫn phát âm
         </button>
       </div>
 

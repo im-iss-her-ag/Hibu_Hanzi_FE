@@ -37,7 +37,7 @@ const SHORTCUTS: { keys: string[]; desc: string }[] = [
   { keys: ['↑', '↓'], desc: 'Lên / xuống một hàng (hoặc W, S)' },
   { keys: ['Ctrl+←', 'Ctrl+→'], desc: 'Trang trước / sau' },
   { keys: ['Backspace'], desc: 'Quay lại chữ vừa xem' },
-  { keys: ['1', '–', '6'], desc: 'Chuyển cấp HSK' },
+  { keys: ['1–6'], desc: 'Chuyển cấp HSK' },
   { keys: ['L'], desc: 'Mở / đóng danh sách chữ' },
   { keys: ['B'], desc: 'Bộ thủ' },
   { keys: ['M'], desc: 'Đổi Hiện đại / Thành phần' },
@@ -155,7 +155,8 @@ export function Navbar({
         className="sh-search"
         onClick={onOpenSearch}
         title={tip('Tìm chữ, pinyin, Hán Việt', 'F hoặc Ctrl+K')}
-        aria-label="Tìm kiếm"
+        aria-label="Tìm chữ, pinyin, Hán Việt"
+        aria-keyshortcuts="Control+K F"
       >
         <Search size={18} aria-hidden="true" />
         <span className="sh-search-text">

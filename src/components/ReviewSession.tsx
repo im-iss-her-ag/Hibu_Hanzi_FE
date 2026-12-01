@@ -6,7 +6,7 @@ import { api } from '../api'
 import { primaryReading } from '../core/lookup'
 import { useModalDialog } from '../utils/useModalA11y'
 import { speakChinese, prefetchChinese } from '../utils/speech'
-import { buildQueue, dayKey, grade, getLearnData, isLeech, isWordKey, NEW_PER_DAY, nextDueAt, SESSION_SIZE, useLearnData } from '../learn/srs'
+import { buildQueue, dayKey, grade, undoGrade, type GradeUndo, getLearnData, isLeech, isWordKey, NEW_PER_DAY, nextDueAt, SESSION_SIZE, useLearnData } from '../learn/srs'
 import { TonePinyin } from './TonePinyin'
 
 interface ReviewSessionProps {
@@ -33,6 +33,20 @@ function relTime(t: number, now = Date.now()): string {
   return `sau ${days} ngày (${d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' })})`
 }
 
+const UNDO_MS = 4000
+
+interface UndoRec {
+  id: number
+  hanzi: string
+  g: 1 | 2
+  index: number
+  /** null in practice mode (no schedule was touched). */
+  token: GradeUndo | null
+  addedForgotten: boolean
+  addedRequeue: boolean
+}
+let undoSeq = 0
+
 export function ReviewSession({ characters, onClose, onOpenCharacter, words, onOpenWord }: ReviewSessionProps) {
   const { ref: dialogRef, titleId, dialogProps } = useModalDialog<HTMLDivElement>(onClose)
   const learn = useLearnData()
@@ -46,8 +60,15 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
   // "Ôn lại" replays this session's forgotten characters as practice: no grades, schedule untouched.
   const [practice, setPractice] = useState(false)
   const requeued = useRef(new Set<string>())
+  const forgottenRef = useRef<string[]>([])
+  forgottenRef.current = forgotten
+  const indexRef = useRef(0)
+  indexRef.current = index
+  // One level of undo: the last answer, shown as a toast for UNDO_MS.
+  const [undo, setUndo] = useState<UndoRec | null>(null)
   const startRound = (next: string[], asPractice: boolean) => {
     requeued.current = new Set()
+    setUndo(null)
     setQueue(next)
     setIndex(0)
     setRevealed(false)
@@ -105,8 +126,12 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
   const answer = useCallback(
     (g: 1 | 2) => {
       if (!hanzi) return
-      if (g === 1) setForgotten((f) => (f.includes(hanzi) ? f : [...f, hanzi]))
+      const addedForgotten = g === 1 && !forgottenRef.current.includes(hanzi)
+      if (addedForgotten) setForgotten((f) => [...f, hanzi])
+      const rec = (token: GradeUndo | null, addedRequeue: boolean) =>
+        setUndo({ id: ++undoSeq, hanzi, g, index: indexRef.current, token, addedForgotten, addedRequeue })
       if (practice) {
+        rec(null, false)
         if (g === 2) setGood((n) => n + 1)
         else setBad((n) => n + 1)
         setIndex((i) => i + 1)
@@ -116,31 +141,67 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
       const c = getLearnData().cards[hanzi]
       // Card removed meanwhile (other tab, backup overwrite): skip it without counting a grade.
       if (!c) {
+        if (addedForgotten) setForgotten((f) => f.filter((x) => x !== hanzi))
         setIndex((i) => i + 1)
         setRevealed(false)
         return
       }
       const wasNew = c.state === 'new'
-      grade(hanzi, g)
+      const token = grade(hanzi, g)
+      let addedRequeue = false
       if (g === 2) setGood((n) => n + 1)
       else {
         setBad((n) => n + 1)
         if (wasNew && !requeued.current.has(hanzi)) {
           requeued.current.add(hanzi)
+          addedRequeue = true
           setQueue((q) => [...q, hanzi])
         }
       }
+      rec(token, addedRequeue)
       setIndex((i) => i + 1)
       setRevealed(false)
     },
     [hanzi, practice],
   )
 
-  const stateRef = useRef({ done, revealed, reveal, answer })
-  stateRef.current = { done, revealed, reveal, answer }
+  const doUndo = useCallback(() => {
+    const u = undo
+    if (!u) return
+    setUndo(null)
+    // The card changed elsewhere meanwhile (sync, other tab): leave it alone, just drop the toast.
+    if (u.token && !undoGrade(u.token)) return
+    if (u.g === 2) setGood((n) => Math.max(0, n - 1))
+    else setBad((n) => Math.max(0, n - 1))
+    if (u.addedForgotten) setForgotten((f) => f.filter((x) => x !== u.hanzi))
+    if (u.addedRequeue) {
+      requeued.current.delete(u.hanzi)
+      setQueue((q) => (q.length > u.index + 1 && q[q.length - 1] === u.hanzi ? q.slice(0, -1) : q))
+    }
+    setIndex(u.index)
+    setRevealed(true)
+  }, [undo])
+  useEffect(() => {
+    if (!undo) return
+    const t = window.setTimeout(() => setUndo((cur) => (cur?.id === undo.id ? null : cur)), UNDO_MS)
+    return () => window.clearTimeout(t)
+  }, [undo])
+
+  const stateRef = useRef({ done, revealed, reveal, answer, undo: !!undo, doUndo })
+  stateRef.current = { done, revealed, reveal, answer, undo: !!undo, doUndo }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null
+      const typing = !!t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))
+      const isUndoKey = (e.key === 'z' || e.key === 'Z') ? (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey : (e.key === 'u' || e.key === 'U') && !e.ctrlKey && !e.metaKey && !e.altKey
+      if (isUndoKey) {
+        if (typing || !stateRef.current.undo) return
+        e.preventDefault()
+        e.stopPropagation()
+        if (!e.repeat) stateRef.current.doUndo()
+        return
+      }
       if (e.ctrlKey || e.metaKey || e.altKey) return
       const k = e.key
       if (k === 'Escape' || k === 'Tab') return
@@ -176,7 +237,7 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
 
   return (
     <div className="pm-backdrop">
-      <div ref={dialogRef} {...dialogProps} className="pm-dialog pm-sm rv-dialog">
+      <div ref={dialogRef} {...dialogProps} className={`pm-dialog pm-sm rv-dialog${done && undo ? ' rv-dialog-toast-flow' : ''}`}>
         <div className="pm-header">
           <h2 id={titleId} className="pm-title">Ôn tập</h2>
           {!done && (
@@ -190,6 +251,22 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
               <X size={18} />
             </button>
           </div>
+        </div>
+
+        {!done && (
+          <div className="rv-bar" role="progressbar" aria-label="Tiến độ phiên ôn" aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={index}>
+            <div className="rv-bar-fill" style={{ width: `${(index / Math.max(1, queue.length)) * 100}%` }} />
+          </div>
+        )}
+        <div className="rv-toast" aria-live="polite">
+          {undo && (
+            <div className="rv-toast-in" key={undo.id}>
+              <span>{undo.g === 2 ? 'Đã ghi nhớ' : 'Đã ghi quên'}</span>
+              <button type="button" className="rv-toast-btn" onClick={doUndo}>
+                Hoàn tác <kbd>U</kbd>
+              </button>
+            </div>
+          )}
         </div>
 
         {done ? (
@@ -325,7 +402,7 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
             <div className="pm-foot pm-foot-answers rv-actions">
               {revealed ? (
                 <>
-                  <button type="button" className="pm-btn" onClick={() => answer(1)}>
+                  <button type="button" className="pm-btn pm-btn-accent rv-forget" onClick={() => answer(1)}>
                     Quên <kbd>1</kbd>
                   </button>
                   <button type="button" className="pm-btn pm-btn-primary" onClick={() => answer(2)}>

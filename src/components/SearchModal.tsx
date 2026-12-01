@@ -5,6 +5,7 @@ import { RADICAL_CHARACTERS } from '../core'
 import { speakChinese } from '../utils/speech'
 import { filterAndSortCharacters, filterAndSortWords, normalizeFolded, scoreCharacterMatch } from '../utils/search'
 import { charsByHanViet } from '../utils/homophones'
+import { loadRecentSearches, pushRecentSearch, removeRecentSearch, saveRecentSearches, type RecentSearch } from '../utils/recentSearches'
 import { useModalDialog } from '../utils/useModalA11y'
 import { addToReview, isInReview, removeFromReview, useLearnData } from '../learn/srs'
 import { CharRowBody, TonePinyin, highlight } from './CharRowBody'
@@ -45,6 +46,7 @@ export function SearchModal({
   const [query, setQuery] = useState('')
   const [tab, setTab] = useState<'chars' | 'words'>('chars')
   const [cursor, setCursor] = useState(0)
+  const [recentSearches, setRecentSearches] = useState<RecentSearch[]>(loadRecentSearches)
   const listRef = useRef<HTMLDivElement>(null)
   const learn = useLearnData()
   // Adding a word to review changes nothing visible in the row but the icon: say it too.
@@ -133,7 +135,9 @@ export function SearchModal({
   const hasQuery = query.trim().length > 0
   // A bare Hán Việt syllable ("an", "hảo"): show every same-reading character at a glance.
   const homophones = useMemo(() => charsByHanViet(characters, query), [characters, query])
-  const rowCount = !hasQuery ? 0 : tab === 'chars' ? shownChars.length : shownWords.length
+  const wordByText = useMemo(() => new Map(words.map((w) => [w.word, w])), [words])
+  const charByHanzi = useMemo(() => new Map(searchableCharacters.map((c) => [c.hanzi, c])), [searchableCharacters])
+  const rowCount = !hasQuery ? recentSearches.length : tab === 'chars' ? shownChars.length : shownWords.length
 
   useEffect(() => setCursor(0), [query, tab])
 
@@ -142,18 +146,33 @@ export function SearchModal({
   }, [cursor, query, tab])
 
   const pickChar = (hanzi: string) => {
+    pushRecentSearch({ k: 'c', t: hanzi })
     onSelectHanzi(hanzi)
     onClose()
   }
-  const pickWord = (w: Word) => {
+  const pickWordText = (word: string) => {
+    pushRecentSearch({ k: 'w', t: word })
     if (onSelectWord) {
-      onSelectWord(w.word)
+      onSelectWord(word)
       onClose()
       return
     }
-    const first = Array.from(w.word)[0]
+    const first = Array.from(word)[0]
     if (first) onSelectHanzi(first)
     onClose()
+  }
+  const pickWord = (w: Word) => pickWordText(w.word)
+  const openRecentSearch = (r: RecentSearch) => (r.k === 'c' ? pickChar(r.t) : pickWordText(r.t))
+  const dropRecentSearch = (r: RecentSearch) => {
+    const next = removeRecentSearch(r)
+    setRecentSearches(next)
+    setCursor((c) => Math.min(c, Math.max(0, next.length - 1)))
+  }
+  const clearRecentSearches = () => {
+    saveRecentSearches([])
+    setRecentSearches([])
+    setCursor(0)
+    document.getElementById('global-hanzi-search')?.focus()
   }
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -166,6 +185,12 @@ export function SearchModal({
     } else if (e.key === 'ArrowUp' && rowCount > 0) {
       e.preventDefault()
       setCursor((c) => Math.max(0, c - 1))
+    } else if (e.key === 'Delete' && !hasQuery && recentSearches[cursor]) {
+      e.preventDefault()
+      dropRecentSearch(recentSearches[cursor])
+    } else if (e.key === 'Enter' && !hasQuery && recentSearches[cursor]) {
+      e.preventDefault()
+      openRecentSearch(recentSearches[cursor])
     } else if (e.key === 'Enter' && rowCount === 0 && tab === 'chars' && matchedFamilies[0] && onBrowseRadical) {
       // "bộ nữ" ⏎ opens the radical itself when no character matches.
       e.preventDefault()
@@ -214,7 +239,9 @@ export function SearchModal({
             aria-label="Tra cứu chữ Hán, pinyin, Hán Việt hoặc nghĩa tiếng Việt"
             role="combobox"
             aria-expanded={rowCount > 0}
-            aria-controls="sm-listbox"
+            aria-autocomplete="list"
+            aria-controls={rowCount > 0 ? 'sm-listbox' : undefined}
+            aria-activedescendant={rowCount > 0 ? `sm-opt-${cursor}` : undefined}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             autoFocus
@@ -270,9 +297,62 @@ export function SearchModal({
             </span>
           </div>
         )}
-        <div className="pm-body pm-body-flush sm-results" ref={listRef} role="listbox" id="sm-listbox">
+        <div className="pm-body pm-body-flush sm-results" ref={listRef} {...(hasQuery && rowCount > 0 ? { role: 'listbox', id: 'sm-listbox', 'aria-label': tab === 'chars' ? 'Kết quả chữ' : 'Kết quả từ ghép' } : {})}>
           {!hasQuery ? (
             <div className="sm-start">
+              {recentSearches.length > 0 && (
+                <section className="pm-section sm-rs" aria-labelledby="sm-rs-title">
+                  <div className="sm-rs-head">
+                    <h3 id="sm-rs-title" className="pm-section-title sm-start-title"><History size={12} aria-hidden /> Tìm gần đây</h3>
+                    <button type="button" className="pm-chip sm-rs-clear" onMouseDown={(e) => e.preventDefault()} onClick={clearRecentSearches}>
+                      Xoá hết
+                    </button>
+                  </div>
+                  <div className="sm-rs-list" role="listbox" id="sm-listbox" aria-labelledby="sm-rs-title">
+                    {recentSearches.map((r, i) => {
+                      const active = i === cursor
+                      const c = r.k === 'c' ? charByHanzi.get(r.t) : undefined
+                      const w = r.k === 'w' ? wordByText.get(r.t) : undefined
+                      const sub = c ? c.readings[0]?.meaningVi : w?.meaningVi
+                      const label = r.k === 'c' ? `chữ ${r.t}` : `từ ${r.t}`
+                      return (
+                        <div
+                          key={`${r.k}:${r.t}`}
+                          id={`sm-opt-${i}`}
+                          role="option"
+                          aria-selected={active}
+                          data-active={active}
+                          aria-label={label}
+                          className={`sm-rs-item ${active ? 'active' : ''}`}
+                          onMouseMove={() => active || setCursor(i)}
+                          onClick={() => openRecentSearch(r)}
+                        >
+                          <span className="sm-rs-glyph" lang="zh">{r.t}</span>
+                          <span className="sm-rs-text">
+                            {w && <span className="sm-rs-py"><TonePinyin pinyin={w.pinyin} /></span>}
+                            {c && c.readings[0]?.hanViet && <span className="sm-rs-py">{c.readings[0].hanViet.toUpperCase()}</span>}
+                            {sub && <span className="sm-rs-mean">{sub}</span>}
+                          </span>
+                          <button
+                            type="button"
+                            className="pm-icon-btn sm-rs-x"
+                            tabIndex={-1}
+                            onMouseDown={(e) => e.preventDefault()}
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              dropRecentSearch(r)
+                            }}
+                            aria-label={`Xoá ${r.t} khỏi tìm gần đây`}
+                            title="Xoá khỏi tìm gần đây (Del)"
+                          >
+                            <X size={14} aria-hidden />
+                          </button>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </section>
+              )}
               {recentChars.length > 0 && (
                 <section className="pm-section">
                   <h3 className="pm-section-title sm-start-title"><History size={12} aria-hidden /> Gần đây</h3>
@@ -320,6 +400,7 @@ export function SearchModal({
                   <button
                     type="button"
                     key={c.hanzi}
+                    id={`sm-opt-${i}`}
                     role="option"
                     aria-selected={active}
                     data-active={active}
@@ -347,6 +428,7 @@ export function SearchModal({
               return (
                 <div
                   key={w.id}
+                  id={`sm-opt-${i}`}
                   role="option"
                   aria-selected={active}
                   data-active={active}
@@ -398,6 +480,7 @@ export function SearchModal({
         <div className="sm-footer">
           <span><kbd>↑</kbd><kbd>↓</kbd> chọn</span>
           <span><kbd>Enter</kbd> mở</span>
+          {!hasQuery && recentSearches.length > 0 && <span><kbd>Del</kbd> xoá mục</span>}
           {hasQuery && <span><kbd>Tab</kbd> đổi loại</span>}
           {hasQuery && tab === 'words' && <span><kbd>Ctrl</kbd><kbd>Enter</kbd> ôn tập</span>}
           <span><kbd>Esc</kbd> đóng</span>

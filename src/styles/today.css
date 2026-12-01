@@ -183,6 +183,13 @@
 .td-select:hover { border-color: var(--ink-4); }
 .td-select:focus-visible { outline-offset: 1px; }
 
+/* ---------- Column layout ----------
+   Portrait/desktop: one column, the primary action (CTA / done) first, then progress, streak, settings, links.
+   Landscape phones: two columns, left = CTA + progress, right = streak + settings + links. */
+.td-cols { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
+.td-primary, .td-secondary { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
+.td-primary > :first-child.pg-sec { padding-top: 0; border-top: 0; }
+
 /* ---------- Links ---------- */
 .td-links { flex-direction: row; flex-wrap: wrap; gap: var(--space-2); }
 
@@ -200,6 +207,22 @@
   .td-note { flex-direction: column; align-items: stretch; }
   /* The source select ("Hán Việt, chữ hay gặp trước") clips in a half-width column: stack the two fields. */
   .td-settings { grid-template-columns: minmax(0, 1fr); }
+}
+/* Landscape phone (short viewport): use the width, keep the CTA and progress in view without scrolling. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .pg { max-width: none; padding: var(--space-3) var(--space-4); gap: var(--space-3); }
+  .pg-head { flex-direction: row; align-items: baseline; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
+  .pg-title { font-size: var(--text-xl); }
+  .td-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-6); align-items: start; gap: var(--space-4) var(--space-6); }
+  .td-primary, .td-secondary { gap: var(--space-4); }
+  .td-secondary > :first-child.pg-sec { padding-top: 0; border-top: 0; }
+  .td-hero { gap: var(--space-4); }
+  .td-ring { --ring: 88px; }
+  .td-settings { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .td-links { gap: var(--space-1); }
+}
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  .td-seg, .td-select, .td-btn, .pg-ghost { height: var(--touch); }
 }
 @media (prefers-reduced-motion: reduce) {
   .td-ring-bar { transition: none; }

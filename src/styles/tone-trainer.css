@@ -19,6 +19,27 @@
   .tt-backdrop { --dlg-top: var(--space-4); }
 }
 
+/* FIXED SHEET HEIGHT — intro / calibration / practice / no-mic never resize the dialog; the body scrolls if it must. */
+@media (min-width: 768px) {
+  .pm-dialog.tt-dialog { height: min(790px, calc(100dvh - var(--dlg-top) - var(--space-4))); }
+}
+@media (max-width: 767px) {
+  .pm-backdrop .pm-dialog.pm-sheet.tt-dialog { height: 85dvh; max-height: 85dvh; }
+}
+.tt-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+
+/* no mic / blocked: one light notice in the feedback slot; the listening tool stays fully usable */
+.tt-mic-note { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-sm); color: var(--ink-2); }
+.tt-mic-note-line { margin: 0; display: flex; align-items: flex-start; gap: var(--space-2); color: var(--ink); }
+.tt-mic-note-line svg { flex: none; margin-top: 2px; color: var(--seal); }
+.tt-mic-note-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.tt-mic-retry { height: var(--control-h); }
+.tt-mic-why { flex-basis: 100%; }
+.tt-mic-why summary { cursor: pointer; display: inline-flex; align-items: center; min-height: 28px; color: var(--ink-2); text-decoration: underline; }
+.tt-mic-why p { margin: var(--space-1) 0 0; padding-left: var(--space-3); border-left: 2px solid var(--rule-strong); line-height: var(--leading); }
+@media (pointer: coarse) { .tt-mic-retry, .tt-mic-why summary { min-height: var(--touch); } }
+.tt-dialog[data-tt-mic='off'] .tt-mic:not(:hover) { color: var(--ink-3); }
+
 /* mode tabs: shared .pm-tabs / .pm-tab right under the header */
 .tt-modes .pm-tab:disabled { color: var(--ink-4); cursor: default; }
 
@@ -66,7 +87,7 @@
 .tt-dialog[data-state='voiced'] .tt-vu span { background: var(--tt-tone); }
 
 /* feedback slot: status line OR result card, always the same height */
-.tt-feedback { flex: none; display: flex; flex-direction: column; justify-content: flex-start; min-height: 108px; } /* head + 2 feedback lines */
+.tt-feedback { flex: none; display: flex; flex-direction: column; justify-content: flex-start; min-height: 108px; overflow-y: auto; } /* head + 2 feedback lines */
 .tt-dialog[data-phase='calibrate'] .tt-feedback { min-height: 44px; }
 .tt-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); min-height: 22px; font-size: var(--text-sm); color: var(--ink-2); }
 .tt-dot { width: 8px; height: 8px; border-radius: var(--radius-round); background: var(--ink-4); flex: none; }
@@ -146,6 +167,7 @@
   .tt-body { padding: var(--space-3); }
   .tt-stage { height: clamp(130px, calc(100dvh - 510px), 220px); }
   .tt-feedback { min-height: 104px; }
+  .tt-dialog[data-tt-mic='off'] .tt-stage { height: clamp(100px, calc(100dvh - 640px), 140px); }   /* room for the notice + retry button without scrolling */
   .tt-hide-sm { display: none !important; }
   .tt-chip, .tt-sq { min-height: var(--touch); }
   .tt-chip-base { min-width: var(--touch); justify-content: center; }
@@ -185,7 +207,10 @@
   .tt-body > .tt-target, .tt-body > .tt-calib { grid-column: 1; grid-row: 1 / span 2; }          /* controls left … */
   .tt-body > .tt-stage, .tt-body > .tt-note { grid-column: 2; grid-row: 1; height: auto; min-height: 110px; }   /* … chart + feedback right */
   .tt-body > .tt-feedback { grid-column: 2; grid-row: 2; overflow: hidden; }
-  .tt-dialog[data-phase='practice'] .tt-feedback { min-height: 60px; }   /* status line OR result card: same slot, same height */
+  .tt-dialog[data-phase='practice'] .tt-feedback { min-height: 60px; }
+  .tt-mic-note { flex-direction: row; align-items: center; gap: var(--space-3); }   /* notice line + retry on one row; the "Vì sao?" detail is dropped (no room) */
+  .tt-mic-note-actions { flex: none; }
+  .tt-mic-why { display: none; }   /* status line OR result card: same slot, same height */
   .tt-goal { margin-top: var(--space-2); }
   .tt-state { padding-block: var(--space-3); }
   .tt-score-n { font-size: var(--text-2xl); }

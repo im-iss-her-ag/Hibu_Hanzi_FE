@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { X, Mic, MicOff, Volume2, RotateCcw, ArrowRight, SlidersHorizontal, ShieldCheck, Stethoscope } from 'lucide-react'
+import { X, Mic, MicOff, Volume2, RotateCcw, ArrowRight, SlidersHorizontal, ShieldCheck } from 'lucide-react'
 import type { EngineError, EngineState, PitchEngine, PitchFrame, SpeakerRange, ToneResult } from '../voice/types'
 import type { PitchEngineExt } from '../voice/engine'
 import { useModalDialog } from '../utils/useModalA11y'
@@ -286,7 +286,7 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
       if (e.key === ' ' && !onOtherButton && k.phase !== 'intro' && !k.error) {
         e.preventDefault()
         k.toggle()
-      } else if (e.key.toLowerCase() === 'r' && k.phase === 'practice' && !e.repeat) {
+      } else if (e.key.toLowerCase() === 'r' && k.phase === 'practice' && !k.error && !e.repeat) {
         e.preventDefault()
         k.retry()
       }
@@ -330,6 +330,10 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
     engineRef.current?.stop() // release the mic: the check opens its own stream
     setDevCheck(true)
   }
+  // No mic (or blocked): the trainer stays a listening tool, so the practice layout is shown instead of a dead-end error screen.
+  const view: Phase = error ? 'practice' : phase
+  const retryMic = () => (phase === 'intro' ? enable() : start())
+  const canRetry = error !== 'insecure-context' && error !== 'unsupported'
   const toneVar = (t: number) => ({ ['--tt-tone' as string]: `var(--tone-${t})` }) as React.CSSProperties
 
   return (
@@ -346,7 +350,8 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
           }
         }}
         data-state={engState}
-        data-phase={phase}
+        data-phase={view}
+        data-tt-mic={error ? 'off' : 'on'}
         style={toneVar(target.tone)}
       >
         <header className="pm-header tt-header">
@@ -364,7 +369,7 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
           </div>
         </header>
 
-        {phase === 'practice' && !error && !devCheck && (
+        {view === 'practice' && !devCheck && (
           <div className="pm-tabs tt-modes" role="tablist" aria-label="Chế độ luyện">
             <button type="button" role="tab" className="pm-tab" aria-selected={mode === 'char'} disabled={!syllables.length} onClick={() => setMode('char')}>
               Chữ đang học
@@ -378,23 +383,7 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
         <div className="pm-body tt-body">
           {devCheck ? (
             <DeviceCheck onBack={() => setDevCheck(false)} />
-          ) : error ? (
-            <section className="pm-empty tt-state" data-tt-error={error} role="alert">
-              <MicOff size={28} aria-hidden="true" className="tt-state-icon" />
-              <h3 className="pm-empty-title">{ERROR_TEXT[error].title}</h3>
-              <p>{ERROR_TEXT[error].body}</p>
-              <div className="tt-state-actions">
-                {(error === 'permission-denied' || error === 'no-microphone' || error === 'mic-busy' || error === 'unknown') && (
-                  <button type="button" className="pm-btn pm-btn-primary" onClick={start} data-tt="enable">
-                    Thử lại
-                  </button>
-                )}
-                <button type="button" className="pm-btn" onClick={openDevCheck} data-tt="devcheck">
-                  <Stethoscope size={16} aria-hidden="true" /> Kiểm tra thiết bị
-                </button>
-              </div>
-            </section>
-          ) : phase === 'intro' ? (
+          ) : view === 'intro' ? (
             <section className="pm-empty tt-state tt-intro">
               <Mic size={28} aria-hidden="true" className="tt-state-icon" />
               <h3 className="pm-empty-title">Luyện thanh điệu bằng giọng của bạn</h3>
@@ -412,7 +401,7 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
             </section>
           ) : (
             <>
-              {phase === 'calibrate' ? (
+              {view === 'calibrate' ? (
                 <section className="tt-calib">
                   <p className="tt-label">Đo quãng giọng · bước {calibStep + 1}/{CALIB.length}</p>
                   <p className="tt-calib-text">
@@ -469,7 +458,7 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
                 </section>
               )}
 
-              {tone4 === null && phase === 'practice' ? (
+              {tone4 === null && view === 'practice' ? (
                 <p className="tt-note">Âm “{target.text}” là thanh nhẹ, đọc ngắn và nhẹ, không có đường mẫu cố định. Hãy chọn âm khác hoặc chuyển sang Luyện tự do.</p>
               ) : (
                 <div className="tt-stage">
@@ -479,7 +468,7 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
                   </div>
                   <ToneTrainerCanvas
                     live={live}
-                    tone={phase === 'calibrate' ? (calibStep + 1) as T4 : tone4}
+                    tone={view === 'calibrate' ? (calibStep + 1) as T4 : tone4}
                     result={result?.contour.length ? result.contour : null}
                     listening={listening}
                     label={result ? `Đường giọng của bạn so với mẫu ${TONE_NAME[result.target]}` : 'Đường cao độ giọng nói theo thời gian, thang 1 thấp đến 5 cao'}
@@ -492,7 +481,23 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
               )}
 
               <div className="tt-feedback">
-              {!result && (
+              {error && (
+                <div className="tt-mic-note" role="status" data-tt-error={error}>
+                  <p className="tt-mic-note-line"><MicOff size={16} aria-hidden="true" /> <span>Không dùng được micro — vẫn có thể nghe mẫu.</span></p>
+                  <div className="tt-mic-note-actions">
+                    {canRetry && (
+                      <button type="button" className="pm-btn tt-mic-retry" onClick={retryMic} data-tt="enable">
+                        <Mic size={16} aria-hidden="true" /> Thử lại mic
+                      </button>
+                    )}
+                    <details className="tt-mic-why">
+                      <summary>Vì sao?</summary>
+                      <p><b>{ERROR_TEXT[error].title}.</b> {ERROR_TEXT[error].body}</p>
+                    </details>
+                  </div>
+                </div>
+              )}
+              {!result && !error && (
               <div className="tt-status" aria-live="polite">
                 <span className={`tt-dot ${listening ? 'is-on' : ''} ${engState === 'voiced' ? 'is-voiced' : ''}`} aria-hidden="true" />
                 <span>{statusText}</span>
@@ -535,12 +540,12 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
           )}
         </div>
 
-        {!error && !devCheck && phase !== 'intro' && (
+        {!devCheck && view !== 'intro' && (
           <footer className="pm-foot tt-actions">
-            {phase === 'calibrate' ? (
+            {view === 'calibrate' ? (
               <>
                 <button type="button" className="pm-btn" onClick={skipCalib} data-tt="calib-skip">Bỏ qua</button>
-                <button type="button" className={`tt-mic ${listening ? 'is-on' : ''}`} onClick={toggle} data-tt="mic" aria-pressed={listening} aria-label={listening ? 'Tắt micro' : 'Bật micro'}>
+                <button type="button" className={`tt-mic ${listening ? 'is-on' : ''}`} onClick={error ? retryMic : toggle} data-tt="mic" aria-pressed={listening} aria-label={listening ? 'Tắt micro' : 'Bật micro'}>
                   {listening ? <Mic size={22} /> : <MicOff size={22} />}
                 </button>
                 <span className="tt-actions-gap" />
@@ -555,7 +560,7 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
                     <RotateCcw size={16} aria-hidden="true" /> Thử lại <kbd>R</kbd>
                   </button>
                 ) : (
-                  <button type="button" className={`tt-mic ${listening ? 'is-on' : ''}`} onClick={toggle} data-tt="mic" aria-pressed={listening} aria-label={listening ? 'Tắt micro (Space)' : 'Bật micro (Space)'} title="Space">
+                  <button type="button" className={`tt-mic ${listening ? 'is-on' : ''}`} onClick={error ? retryMic : toggle} data-tt="mic" aria-pressed={listening} aria-label={listening ? 'Tắt micro (Space)' : 'Bật micro (Space)'} title="Space">
                     {listening ? <Mic size={22} /> : <MicOff size={22} />}
                   </button>
                 )}
@@ -568,7 +573,7 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
         )}
         <p className="tt-foot">
           <ShieldCheck size={12} aria-hidden="true" /> Âm thanh chỉ xử lý trên máy bạn, không gửi đi đâu.
-          {!devCheck && !error && phase !== 'intro' && <button type="button" className="dc-open" onClick={openDevCheck}>Kiểm tra thiết bị</button>}
+          {!devCheck && view !== 'intro' && <button type="button" className="dc-open" onClick={openDevCheck}>Kiểm tra thiết bị</button>}
           <span className="tt-keys tt-hide-sm"><kbd>Space</kbd> bật/tắt micro · <kbd>R</kbd> thử lại · <kbd>Esc</kbd> đóng</span>
         </p>
       </div>

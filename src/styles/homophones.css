@@ -22,7 +22,7 @@
   box-shadow: var(--shadow-float);
   text-align: left; outline: none; overflow: hidden;
 }
-.hp-n { color: var(--ink-4); margin-left: 2px; font-variant-numeric: tabular-nums; }
+.hp-n { color: var(--ink-3); margin-left: 2px; font-variant-numeric: tabular-nums; }
 .pm-tab.active .hp-n { color: var(--seal); }
 .hp-toggle { display: flex; align-items: center; gap: 6px; padding: 6px var(--dlg-pad); font: var(--text-sm) var(--font-ui); color: var(--ink-2); cursor: pointer; border-bottom: 1px solid var(--rule); }
 .hp-toggle input { accent-color: var(--seal); margin: 0; }
@@ -85,6 +85,7 @@
 
 /* Touch: ≥44px targets, safe-area aware sheet */
 @media (pointer: coarse) {
+  .sm-homophone-glyphs button { min-width: var(--touch); height: var(--touch); }
   .hp-trigger { position: relative; }
   /* 44px hit area without making the button look bulky (36px visible). */
   .hp-trigger::after { content: ''; position: absolute; inset: -4px; }

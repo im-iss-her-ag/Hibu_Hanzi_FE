@@ -134,7 +134,7 @@ export function SyncSection() {
 
   return (
     <section
-      className="pm-section"
+      className="pm-section sy-section"
       aria-label="Đồng bộ giữa các thiết bị"
       onKeyDown={(e) => {
         // Esc backs out of an open confirmation / the code form first; the dialog closes on the next Esc.
@@ -148,8 +148,6 @@ export function SyncSection() {
         }
       }}
     >
-      <h3 className="pm-section-title">Đồng bộ giữa các thiết bị</h3>
-
       {!st.enabled && (
         <>
           {PRIVACY}
@@ -226,13 +224,21 @@ export function SyncSection() {
                   Tải lại dữ liệu máy này lên
                 </button>
               )}
-              <button type="button" className="pm-btn" disabled={busy} onClick={() => setConfirm('off')}>
-                Tắt đồng bộ trên máy này
-              </button>
-              <button type="button" className="pm-btn" disabled={busy} onClick={() => setConfirm('erase')}>
-                Xoá dữ liệu trên máy chủ
-              </button>
             </span>
+          )}
+
+          {confirm === null && (
+            <div className="sy-adv">
+              <span className="pm-section-title">Nâng cao</span>
+              <span className="sy-adv-links">
+                <button type="button" className="sy-link" disabled={busy} onClick={() => setConfirm('erase')}>
+                  Xoá dữ liệu trên máy chủ
+                </button>
+                <button type="button" className="sy-link" disabled={busy} onClick={() => setConfirm('off')}>
+                  Tắt đồng bộ trên máy này
+                </button>
+              </span>
+            </div>
           )}
 
           {confirm === 'off' && (
