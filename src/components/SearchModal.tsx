@@ -149,6 +149,17 @@ export function SearchModal({
 
   useEffect(() => setCursor(0), [query, tab])
 
+  // 120ms opacity crossfade when the result set changes (no height animation). WAAPI: instant fallback where missing.
+  const resultSig = !hasQuery ? '' : tab === 'chars' ? shownChars.map((c) => c.hanzi).join('') : shownWords.map((w) => w.word).join('|')
+  const prevSig = useRef(resultSig)
+  useEffect(() => {
+    if (prevSig.current === resultSig) return
+    prevSig.current = resultSig
+    const el = listRef.current
+    if (!el || typeof el.animate !== 'function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    el.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 120, easing: 'ease-out' })
+  }, [resultSig])
+
   useEffect(() => {
     listRef.current?.querySelector('[data-active="true"]')?.scrollIntoView({ block: 'nearest' })
   }, [cursor, query, tab])

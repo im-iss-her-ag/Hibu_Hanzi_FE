@@ -48,10 +48,13 @@
     font: 600 11px/1.1 var(--font-ui);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition: transform var(--dur-1) var(--spring), background-color var(--dur-2) var(--ease), color var(--dur-2) var(--ease);
+    transition: scale var(--press-dur, 90ms) var(--ease-release, var(--ease)), color var(--dur-2) var(--ease);
   }
-  .tb-item:active { transform: scale(var(--press-scale)); }
-  .tb-item.is-active { color: var(--seal); background: var(--seal-soft); }
+  .tb-item:active, .tb-item[data-pressed] { scale: var(--press-scale); }
+  .tb-item.is-active { color: var(--seal); }
+  /* Active pill: one indicator slides between items (useSlidingIndicator sets --ind-x/--ind-w). */
+  .tabbar.slide-ind { position: fixed; --ind-inset-y: calc((var(--tabbar-h) - 52px) / 2); }
+  .tabbar.slide-ind::before { border-radius: var(--radius-pill); background: var(--seal-soft); }
   .tb-item:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px; }
   .tb-icon { position: relative; display: inline-flex; }
   .tb-label { white-space: nowrap; }
@@ -76,6 +79,7 @@
 /* Landscape phones (short + touch, 768–1199 wide): same phone shell, but the tab bar docks into the
    header row so it costs no vertical space. Header keeps logo · tabs · search icon · "…". */
 @media (min-width: 768px) and (max-width: 1199px) and (max-height: 500px) and (pointer: coarse) {
+  .tabbar.slide-ind { position: fixed; }
   .tabbar {
     display: grid;
     position: fixed;
@@ -105,10 +109,10 @@
     color: var(--ink-3);
     font: 600 12px/1 var(--font-ui);
     cursor: pointer;
-    transition: transform var(--dur-1) var(--spring), background-color var(--dur-2) var(--ease);
+    transition: scale var(--press-dur, 90ms) var(--ease-release, var(--ease)), background-color var(--dur-2) var(--ease);
   }
   .tb-item svg { width: 18px; height: 18px; }
-  .tb-item:active { transform: scale(var(--press-scale)); }
+  .tb-item:active, .tb-item[data-pressed] { scale: var(--press-scale); }
   .tb-item.is-active { color: var(--seal); background: var(--sheet); box-shadow: var(--e1); }
   .tb-item:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px; }
   .tb-icon { position: relative; display: inline-flex; }

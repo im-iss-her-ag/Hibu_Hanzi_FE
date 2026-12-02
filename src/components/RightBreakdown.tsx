@@ -1,14 +1,18 @@
-import { Fragment, useEffect, useMemo, useState, type CSSProperties } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { ChevronDown, Volume2 } from 'lucide-react'
 import type { BundleCharacter, CharacterDetail, PartInfo, RadicalFamily, Word } from '../core'
 import { charactersWithRadical, findFamily, partPinyin } from '../core'
 import { parseChietTuRoles, type ComponentRole } from '../lib/chietTuRoles'
 import { speakChinese } from '../utils/speech'
 import { WordExamples } from './WordExamples'
+import { Collapse } from './Collapse'
 import { pinyinSyllables } from '../utils/tone'
 
 const WORDS_PREVIEW = 8
 const FAMILY_PREVIEW = 24
+
+// Newly revealed extras fade/rise in with a 30ms stagger, capped at 6 steps.
+const revealStyle = (i: number): CSSProperties => ({ '--reveal-i': Math.min(i, 5) } as CSSProperties)
 const HAN_RUN = /([㐀-鿿豈-﫿]+)/
 
 interface RightBreakdownProps {
@@ -227,10 +231,10 @@ export function RightBreakdown({
             <span className="anat-count">{familyChars.length}</span>
           </div>
           <div className="anat-family">
-            {shownFamily.map((c) => {
+            {shownFamily.map((c, idx) => {
               const r = c.readings.find((x) => x.isPrimary) ?? c.readings[0]
               return (
-                <button key={c.hanzi} type="button" className="anat-fcell" onClick={() => onSelectHanzi(c.hanzi)} title={r ? `${c.hanzi} · ${r.pinyin}` : c.hanzi}>
+                <button key={c.hanzi} type="button" className={`anat-fcell${idx >= FAMILY_PREVIEW ? ' anat-reveal' : ''}`} style={idx >= FAMILY_PREVIEW ? revealStyle(idx - FAMILY_PREVIEW) : undefined} onClick={() => onSelectHanzi(c.hanzi)} title={r ? `${c.hanzi} · ${r.pinyin}` : c.hanzi}>
                   <span className="anat-fglyph" lang="zh">{c.hanzi}</span>
                   <span className="anat-fhv">{r?.hanViet ?? ''}</span>
                 </button>
@@ -278,8 +282,8 @@ export function RightBreakdown({
             )}
           </div>
           <ul className="anat-words">
-            {shownWords.map((w) => (
-              <WordRow key={w.id} w={w} current={character.hanzi} onSelectHanzi={onSelectHanzi} onSelectWord={onSelectWord} siblings={shownWordKeys} />
+            {shownWords.map((w, idx) => (
+              <WordRow key={w.id} reveal={idx >= WORDS_PREVIEW ? idx - WORDS_PREVIEW : -1} w={w} current={character.hanzi} onSelectHanzi={onSelectHanzi} onSelectWord={onSelectWord} siblings={shownWordKeys} />
             ))}
           </ul>
           {words.length > WORDS_PREVIEW && (
@@ -294,7 +298,8 @@ export function RightBreakdown({
 }
 
 // One "Từ ghép" row. The meaning is clamped to 2 lines; "Ví dụ" un-clamps it and shows usage + example sentences.
-function WordRow({ w, current, onSelectHanzi, onSelectWord, siblings }: {
+function WordRow({ w, current, onSelectHanzi, onSelectWord, siblings, reveal }: {
+  reveal: number
   w: Word
   current: string
   onSelectHanzi: (hanzi: string) => void
@@ -303,8 +308,31 @@ function WordRow({ w, current, onSelectHanzi, onSelectWord, siblings }: {
 }) {
   const [expanded, setExpanded] = useState(false)
   const panelId = `wx-${w.id}`
+  const meanRef = useRef<HTMLSpanElement>(null)
+  const prevMeanH = useRef<number | null>(null)
+  const toggle = () => {
+    prevMeanH.current = meanRef.current?.getBoundingClientRect().height ?? null
+    setExpanded((v) => !v)
+  }
+  // Line-clamp cannot transition: pin the old height, then ease to the new one (200ms, then release).
+  useLayoutEffect(() => {
+    const el = meanRef.current
+    const from = prevMeanH.current
+    prevMeanH.current = null
+    if (!el || from == null || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const to = el.getBoundingClientRect().height
+    if (Math.abs(to - from) < 2) return
+    el.style.transition = 'none'
+    el.style.height = `${from}px`
+    el.style.overflow = 'hidden'
+    void el.offsetHeight
+    el.style.transition = 'height 200ms var(--ease-enter)'
+    el.style.height = `${to}px`
+    const t = window.setTimeout(() => { el.style.transition = ''; el.style.height = ''; el.style.overflow = '' }, 240)
+    return () => { window.clearTimeout(t); el.style.transition = ''; el.style.height = ''; el.style.overflow = '' }
+  }, [expanded])
   return (
-    <li className={`anat-word${onSelectWord ? ' is-link' : ''}${expanded ? ' is-open' : ''}`} title={expanded ? undefined : w.meaningVi} onClick={onSelectWord ? () => onSelectWord(w.word) : undefined}
+    <li className={`anat-word${onSelectWord ? ' is-link' : ''}${expanded ? ' is-open' : ''}${reveal >= 0 ? ' anat-reveal' : ''}`} style={reveal >= 0 ? revealStyle(reveal) : undefined} title={expanded ? undefined : w.meaningVi} onClick={onSelectWord ? () => onSelectWord(w.word) : undefined}
       tabIndex={onSelectWord ? 0 : undefined}
       onKeyDown={onSelectWord ? (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onSelectWord(w.word) } } : undefined}>
       <span className="anat-word-zh" lang="zh">
@@ -323,9 +351,9 @@ function WordRow({ w, current, onSelectHanzi, onSelectWord, siblings }: {
           <Py text={w.pinyin} />
           {w.hanViet && <span className="anat-hv">{w.hanViet}</span>}
         </span>
-        <span className={`anat-word-mean${expanded ? ' is-open' : ''}`}>{w.meaningVi}</span>
+        <span ref={meanRef} className={`anat-word-mean${expanded ? ' is-open' : ''}`}>{w.meaningVi}</span>
         <button type="button" className="anat-expand" aria-expanded={expanded} aria-controls={panelId}
-          onClick={(e) => { e.stopPropagation(); setExpanded((v) => !v) }}
+          onClick={(e) => { e.stopPropagation(); toggle() }}
           onKeyDown={(e) => e.stopPropagation()}>
           <span>{expanded ? 'Thu gọn' : 'Ví dụ'}</span>
           <ChevronDown size={14} aria-hidden="true" />
@@ -334,7 +362,9 @@ function WordRow({ w, current, onSelectHanzi, onSelectWord, siblings }: {
       <button type="button" className="anat-speak" onClick={(e) => { e.stopPropagation(); speakChinese(w.word, 1, w.pinyin) }} title="Nghe phát âm" aria-label={`Phát âm ${w.word}`}>
         <Volume2 size={16} />
       </button>
-      {expanded && <WordExamples id={panelId} word={w.word} siblings={siblings} />}
+      <Collapse open={expanded} lazy animateResize id={panelId} className="wx-cx">
+        <WordExamples word={w.word} siblings={siblings} />
+      </Collapse>
     </li>
   )
 }

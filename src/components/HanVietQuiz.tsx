@@ -1,3 +1,4 @@
+import { haptic } from '../utils/haptic'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { X, Volume2 } from 'lucide-react'
 import type { BundleCharacter, Word } from '../core'
@@ -131,6 +132,7 @@ export function HanVietQuiz({
       if (!q || picked !== null) return
       const correct = i === q.answerIndex
       setPicked(i)
+      if (correct) haptic.tap(); else haptic.error()
       setResults((r) => [...r, correct])
       recordAnswer(q.word.word, correct)
     },
@@ -305,7 +307,7 @@ export function HanVietQuiz({
           {q && (
             <div className="hq-question" ref={questionRef} tabIndex={-1}>
               <div className="hq-progress" aria-hidden="true">
-                <div className="hq-progress-fill" style={{ width: `${(index / total) * 100}%` }} />
+                <div className="hq-progress-fill" style={{ transform: `scaleX(${index / total})` }} />
               </div>
 
               <div className="hq-word" lang="zh">
@@ -330,7 +332,7 @@ export function HanVietQuiz({
               <div className="hq-options" role="group" aria-label="Chọn nghĩa của từ">
                 {q.options.map((opt, i) => {
                   const isAnswer = i === q.answerIndex
-                  const state = !answered ? '' : isAnswer ? ' is-correct' : i === picked ? ' is-wrong' : ' is-dim'
+                  const state = !answered ? '' : isAnswer ? ' is-correct fb-correct' : i === picked ? ' is-wrong fb-wrong' : ' is-dim'
                   return (
                     <button
                       key={i}

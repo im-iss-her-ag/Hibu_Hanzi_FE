@@ -1,3 +1,4 @@
+import { Collapse } from './Collapse'
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import HanziWriter from 'hanzi-writer'
 import { Settings, X, PictureInPicture2, Download } from 'lucide-react'
@@ -311,7 +312,9 @@ export function PipWidget({ characters, favorites, onCharacterChange }: PipWidge
 
   // The menu scrolls on short (landscape) screens: bring the freshly opened settings into view.
   useEffect(() => {
-    if (showSettings) settingsRef.current?.scrollIntoView({ block: 'nearest' })
+    if (!showSettings) return
+    const t = window.setTimeout(() => settingsRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 240)
+    return () => window.clearTimeout(t)
   }, [showSettings])
 
   const toggleLevel = (lvl: HskLevel) => {
@@ -360,7 +363,7 @@ export function PipWidget({ characters, favorites, onCharacterChange }: PipWidge
           <span>Cài đặt cửa sổ nổi</span>
         </button>
       </div>
-      {showSettings && (
+      <Collapse open={showSettings} lazy>
         <div className="pip-settings" ref={settingsRef} role="group" aria-label="Cài đặt cửa sổ nổi">
           <div className="pip-settings-head">
             <span>Cài đặt cửa sổ nổi</span>
@@ -424,7 +427,7 @@ export function PipWidget({ characters, favorites, onCharacterChange }: PipWidge
             ))}
           </div>
         </div>
-      )}
+      </Collapse>
     </div>
   )
 }

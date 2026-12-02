@@ -1,5 +1,7 @@
+import { useRef } from 'react'
 import { BookOpen, LayoutGrid, RotateCcw, Target } from 'lucide-react'
 import { dueCount, useLearnSelector } from '../learn/srs'
+import { useSlidingIndicator } from '../hooks/useSlidingIndicator'
 
 export type TabKey = 'today' | 'studio' | 'review' | 'library'
 
@@ -16,6 +18,8 @@ const dueCountOf = (d: Parameters<typeof dueCount>[0]) => dueCount(d)
 /** Phone (<768) floating bottom navigation. Hidden by CSS on wider screens. */
 export function BottomTabBar({ active, onToday, onStudio, onReview, onLibrary }: BottomTabBarProps) {
   const due = useLearnSelector(dueCountOf)
+  const navRef = useRef<HTMLElement>(null)
+  useSlidingIndicator(navRef, active)
   const tab = (key: TabKey, label: string, icon: React.ReactNode, onClick: () => void, extra?: React.ReactNode, aria?: Record<string, unknown>) => (
     <button
       type="button"
@@ -29,7 +33,7 @@ export function BottomTabBar({ active, onToday, onStudio, onReview, onLibrary }:
     </button>
   )
   return (
-    <nav className="tabbar" aria-label="Điều hướng chính">
+    <nav ref={navRef} className="tabbar slide-ind" aria-label="Điều hướng chính">
       {tab('today', 'Hôm nay', <Target size={22} aria-hidden="true" />, onToday)}
       {tab('studio', 'Học', <BookOpen size={22} aria-hidden="true" />, onStudio)}
       {tab(

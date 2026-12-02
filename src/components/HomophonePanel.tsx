@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import type { BundleCharacter } from '../core'
@@ -33,6 +33,32 @@ export function HomophonePanel({ characters, character, onSelect, onClose }: Pro
     lockScroll: isSheet,
     initialFocus: '[role="tab"][aria-selected="true"]',
   })
+
+  // Exit: the parent unmounts this panel the moment it closes, so leave a non-interactive DOM copy behind that plays the
+  // exit animation and removes itself (no state, no handlers, ids stripped). Skipped for StrictMode's simulated unmount.
+  const scrimRef = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const panel = ref.current
+    const scrim = scrimRef.current
+    return () => {
+      const parent = panel?.parentNode
+      if (!panel || !parent || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      const ghosts = ([scrim, panel].filter(Boolean) as HTMLElement[]).map((n) => {
+        const g = n.cloneNode(true) as HTMLElement
+        for (const el of [g, ...g.querySelectorAll<HTMLElement>('[id]')]) el.removeAttribute('id')
+        for (const a of ['role', 'aria-modal', 'aria-labelledby', 'tabindex']) g.removeAttribute(a)
+        g.setAttribute('inert', '')
+        g.setAttribute('aria-hidden', 'true')
+        g.classList.add('hp-ghost')
+        return g
+      })
+      queueMicrotask(() => {
+        if (panel.isConnected) return
+        ghosts.forEach((g) => parent.appendChild(g))
+        window.setTimeout(() => ghosts.forEach((g) => g.remove()), 215)
+      })
+    }
+  }, [ref])
 
   const counts = useMemo(
     () => ({
@@ -103,7 +129,7 @@ export function HomophonePanel({ characters, character, onSelect, onClose }: Pro
 
   const content = (
     <>
-      <div className="hp-scrim" aria-hidden onClick={onClose} />
+      <div className="hp-scrim" ref={scrimRef} aria-hidden onClick={onClose} />
       <div className="hp-panel" ref={ref} {...dialogProps} tabIndex={-1}>
         <div className="pm-header hp-head">
           <h2 className="pm-title" id={titleId}>Đồng âm với {character.hanzi}</h2>

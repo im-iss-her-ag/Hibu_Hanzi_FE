@@ -1,3 +1,4 @@
+import { haptic } from '../utils/haptic'
 import { sandhiTone, type SandhiTone } from './toneSandhi'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { X, Mic, MicOff, Volume2, RotateCcw, ArrowRight, SlidersHorizontal, ShieldCheck } from 'lucide-react'
@@ -344,6 +345,12 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
     return { head, body, more: msgs.slice(1, 3) }
   })()
 
+  // One haptic per scored attempt (the result object is new for every utterance).
+  useEffect(() => {
+    if (!result || result.detected == null) return
+    if (result.detected === result.target) haptic.tap(); else haptic.error()
+  }, [result])
+
   const openDevCheck = () => {
     engineRef.current?.stop() // release the mic: the check opens its own stream
     setDevCheck(true)
@@ -532,7 +539,7 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
               )}
 
               {result && resultLine && (
-                <section className="tt-result" ref={resultRef} aria-live="polite" style={toneVar(result.target)}>
+                <section className={`tt-result${result.detected == null ? '' : result.detected === result.target ? ' is-correct fb-correct' : ' is-wrong fb-wrong'}`} ref={resultRef} aria-live="polite" style={toneVar(result.target)}>
                   <div className="tt-score">
                     <span className="tt-score-n">{result.score}</span>
                     <span className="tt-score-of">/100</span>

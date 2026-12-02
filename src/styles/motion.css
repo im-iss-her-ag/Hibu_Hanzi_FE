@@ -1,11 +1,11 @@
 /* Motion helpers shared across the app. All neutralised under prefers-reduced-motion. */
 :root {
-  --m-spring: cubic-bezier(.2, .9, .3, 1.2);
+  --m-spring: cubic-bezier(.2, 0, 0, 1); /* Team F: no overshoot */
   --m-ease-out: cubic-bezier(.2, .8, .2, 1);
 }
 
-.press { transition: transform .16s var(--m-spring); -webkit-tap-highlight-color: transparent; }
-.press:active { transform: scale(.96); }
+.press { transition: scale .16s var(--m-spring); -webkit-tap-highlight-color: transparent; }
+.press:active { scale: .96; }
 
 @keyframes m-enter { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
 @keyframes m-exit { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(10px) scale(.96); } }
@@ -18,8 +18,92 @@
 .fly-right { animation: fly-right .28s var(--m-ease-out) forwards; }
 
 @media (prefers-reduced-motion: reduce) {
-  .press, .press:active { transition: none; transform: none; }
+  .press, .press:active { transition: none; scale: none; }
   .m-enter, .m-exit { animation: none; }
   .m-exit { opacity: 0; }
   .fly-left, .fly-right { animation: none; opacity: 0; }
+}
+
+/* ==========================================================================
+   Team F: calm micro-interactions. transform / opacity / scale only, no overshoot.
+   ========================================================================== */
+
+/* Universal press. Uses the independent `scale` property so it composes with any transform.
+   :where() keeps specificity at zero, so a component's own transition/scale always wins.
+   Controls that already scale themselves via `transform` (dialog.css, library.css, anatomy.css,
+   homophones.css) are excluded to avoid a double press. */
+:where(
+  button, [role=button], a[href], .tappable
+):where(:not(
+  :disabled, [aria-disabled=true],
+  .pm-icon-btn, .pm-btn, .pm-seg-btn, .pm-chip,
+  .lib-seg-btn, .lib-tool, .lib-chip, .lib-cell, .lib-empty-btn, .sm-row, .sm-recent-cell, .sm-rs-item,
+  .lib-selbar-btn, .lib-selbar-undo, .lib-pill,
+  .anat-item, .anat-fcell, .hp-trigger, .sm-homophone-glyphs button
+)) {
+  -webkit-tap-highlight-color: transparent;
+  transition: scale var(--press-dur) var(--ease-release);
+}
+:where(
+  button, [role=button], a[href], .tappable
+):where(:not(
+  :disabled, [aria-disabled=true],
+  .pm-icon-btn, .pm-btn, .pm-seg-btn, .pm-chip,
+  .lib-seg-btn, .lib-tool, .lib-chip, .lib-cell, .lib-empty-btn, .sm-row, .sm-recent-cell, .sm-rs-item,
+  .lib-selbar-btn, .lib-selbar-undo, .lib-pill,
+  .anat-item, .anat-fcell, .hp-trigger, .sm-homophone-glyphs button
+)):is(:active, [data-pressed]) {
+  scale: var(--press-scale);
+}
+/* Large rows and cards press less. */
+.tappable-lg:is(:active, [data-pressed]):not(:disabled) { scale: var(--press-scale-lg); }
+
+/* Hover wash (pointer devices only). */
+@media (hover: hover) {
+  .tappable:not(:disabled):hover { background-color: var(--hover); }
+  .tappable { transition: scale var(--press-dur) var(--ease-release), background-color 150ms var(--ease); }
+}
+
+/* Speaking: the control that triggered playback gets a calm pulsing ring and a tinted icon. */
+:where([data-speaking]:not(.st-tiny, .st-star, .la-btn)) { position: relative; }
+[data-speaking] > svg { color: var(--seal); }
+[data-speaking]:not(.st-tiny, .st-star, .la-btn)::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 0 2px var(--seal-line);
+  animation: speak-ring 900ms ease-in-out infinite;
+}
+@keyframes speak-ring {
+  0%, 100% { opacity: 0.25; scale: 1; }
+  50% { opacity: 0.9; scale: 1.12; }
+}
+
+/* Answer feedback (Staff 2 applies these to the card): quick pulse; wrong adds a small shake. */
+@keyframes fb-pulse { 0% { opacity: 0.7; scale: 0.985; } 100% { opacity: 1; scale: 1; } }
+@keyframes fb-shake { 0%, 100% { translate: 0; } 25% { translate: -3px; } 75% { translate: 3px; } }
+.fb-correct { animation: fb-pulse 180ms var(--ease-release) both; }
+.fb-wrong { animation: fb-pulse 180ms var(--ease-release) both, fb-shake 220ms var(--ease-release); }
+
+/* Sliding indicator (hooks/useSlidingIndicator). Container: class "slide-ind", children mark the active
+   one with aria-pressed / aria-selected / aria-current=page / .is-active. Width animates here only
+   (a thumb of a few px; scaleX would distort its rounded ends). */
+.slide-ind { position: relative; isolation: isolate; }
+.slide-ind::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none;
+  left: 0; top: var(--ind-inset-y, 0); bottom: var(--ind-inset-y, 0);
+  width: var(--ind-w, 0px);
+  transform: translateX(var(--ind-x, 0px));
+  opacity: 0;
+}
+.slide-ind.ind-ready::before {
+  opacity: 1;
+  transition: transform 220ms var(--ease-out), width 220ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(button, [role=button], a[href], .tappable) { transition: none; }
+  :where(button, [role=button], a[href], .tappable):is(:active, [data-pressed]),
+  .tappable-lg:is(:active, [data-pressed]) { scale: none; }
+  [data-speaking]:not(.st-tiny, .st-star, .la-btn)::after { animation: none; opacity: 0.7; scale: 1; }
+  .fb-correct, .fb-wrong { animation: none; }
+  .slide-ind.ind-ready::before { transition: none; }
 }

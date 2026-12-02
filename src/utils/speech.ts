@@ -8,6 +8,7 @@
 
 import { PINYIN_AUDIO_KEYS, PINYIN_AUDIO_VERSION, PINYIN_AUDIO_WARM } from './pinyinAudioManifest'
 import { parsePinyin, VALID_SYLLABLES } from './pinyinData'
+import { getRecentTrigger } from '../hooks/usePressFeedback'
 
 const LOCAL_PINYIN_BASE = `${import.meta.env.BASE_URL}audio/pinyin/`
 const LOCAL_KEYS = new Set(PINYIN_AUDIO_KEYS.split(' ').filter(Boolean))
@@ -464,7 +465,47 @@ let currentSource: AudioBufferSourceNode | null = null
 let currentEl: HTMLAudioElement | null = null
 let currentUtterance: SpeechSynthesisUtterance | null = null // kept referenced (Chrome GC bug)
 
+// ---- Speaking store ----------------------------------------------------------
+// One playback is "speaking" at a time. UI reads it via hooks/useSpeaking; the control the user just
+// pressed also gets [data-speaking] (CSS in motion.css draws the ring).
+let speakingText: string | null = null
+let speakingToken = -1
+let speakingEl: HTMLElement | null = null
+let speakingTimer = 0
+let requestedText = '' // display text of the latest speakChinese() call
+const speakingListeners = new Set<() => void>()
+
+export function onSpeakingChange(cb: () => void): () => void {
+  speakingListeners.add(cb)
+  return () => { speakingListeners.delete(cb) }
+}
+export function getSpeakingText(): string | null {
+  return speakingText
+}
+
+function endSpeaking(token?: number) {
+  if (speakingText === null || (token !== undefined && token !== speakingToken)) return
+  clearTimeout(speakingTimer)
+  speakingText = null
+  speakingToken = -1
+  speakingEl?.removeAttribute('data-speaking')
+  speakingEl = null
+  speakingListeners.forEach((cb) => cb())
+}
+
+function beginSpeaking(token: number, maxMs?: number) {
+  if (token !== playToken) return
+  endSpeaking()
+  speakingText = requestedText
+  speakingToken = token
+  speakingEl = typeof document === 'undefined' ? null : getRecentTrigger()
+  speakingEl?.setAttribute('data-speaking', '')
+  if (maxMs) speakingTimer = window.setTimeout(() => endSpeaking(token), maxMs)
+  speakingListeners.forEach((cb) => cb())
+}
+
 function stopAll() {
+  endSpeaking()
   if (currentSource) {
     try { currentSource.stop() } catch { /* already stopped */ }
     currentSource.disconnect()
@@ -523,8 +564,9 @@ function playElement(src: string, rate: number, volume: number, token: number): 
       resolve(ok)
     }
     const timer = setTimeout(() => finish(false), LOAD_TIMEOUT_MS)
-    el.addEventListener('playing', () => finish(true), { once: true })
-    el.addEventListener('error', () => finish(false), { once: true })
+    el.addEventListener('playing', () => { finish(true); beginSpeaking(token) }, { once: true })
+    el.addEventListener('ended', () => endSpeaking(token), { once: true })
+    el.addEventListener('error', () => { finish(false); endSpeaking(token) }, { once: true })
     el.play().catch(() => finish(false))
   })
 }
@@ -537,21 +579,21 @@ function playBuffer(key: string, buf: AudioBuffer, rate: number, token: number):
     const src = c.createBufferSource()
     src.buffer = buf
     src.connect(master)
-    src.onended = () => { if (currentSource === src) currentSource = null; src.disconnect() }
+    src.onended = () => { const mine = currentSource === src; if (mine) currentSource = null; src.disconnect(); if (mine) endSpeaking(token) }
     src.start()
     currentSource = src
-    if (c.state === 'running') return Promise.resolve(true)
+    if (c.state === 'running') { beginSpeaking(token); return Promise.resolve(true) }
     // Context still locked (no user gesture yet): do not let this sound surface later on some
     // unrelated click; give the resume a moment, then use a media element instead.
     return new Promise((resolve) => {
       const t = setTimeout(() => {
         if (token !== playToken) return resolve(false)
-        if (c.state === 'running') return resolve(true)
+        if (c.state === 'running') { beginSpeaking(token); return resolve(true) }
         try { src.stop() } catch { /* not started */ }
         if (currentSource === src) currentSource = null
         resolve(playWav(key, buf, rate, token))
       }, 300)
-      c.resume().then(() => { if (c.state === 'running') { clearTimeout(t); resolve(token === playToken) } }, () => {})
+      c.resume().then(() => { if (c.state === 'running') { clearTimeout(t); if (token === playToken) beginSpeaking(token); resolve(token === playToken) } }, () => {})
     })
   }
   return playWav(key, buf, rate, token)
@@ -594,7 +636,8 @@ function speakSynth(text: string, rate: number, token: number): void {
     u.rate = Math.min(1.2, Math.max(0.5, 0.9 * rate))
     u.pitch = 1
     u.volume = 1
-    u.onend = u.onerror = () => { if (currentUtterance === u) currentUtterance = null }
+    u.onstart = () => beginSpeaking(token, Math.max(1500, text.length * 450))
+    u.onend = u.onerror = () => { if (currentUtterance === u) currentUtterance = null; endSpeaking(token) }
     currentUtterance = u
     window.speechSynthesis.speak(u)
   }
@@ -685,6 +728,7 @@ export function speakChinese(text: string, rate: number = 1.0, pinyinHint?: stri
   if (typeof window === 'undefined') return
   const token = ++playToken
   stopAll()
+  requestedText = text.trim()
 
   const clean = (pinyinHint || text).trim()
   if (!clean) return

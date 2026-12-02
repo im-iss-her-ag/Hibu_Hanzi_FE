@@ -65,7 +65,7 @@ async function check(page, vp, name, sel, { minH = 44, minW = 44 } = {}) {
     for (let i = 0; i < 2; i++) {
       await check(page, vp, 'menu trigger #' + i, 'button[aria-label="Thêm"]')
       await tapSel(page, 'button[aria-label="Thêm"]'); await sleep(300)
-      const open = await page.evaluate(() => !document.getElementById('sh-menu-popover').hidden)
+      const open = await page.evaluate(() => { const p = document.getElementById('sh-menu-popover'); return p.hasAttribute('data-open') && !p.inert })
       rec(vp, 'menu opens #' + i, open)
       if (open) {
         const items = await page.evaluate(() => [...document.querySelectorAll('#sh-menu-popover button')].map((b, i) => { b.setAttribute('data-pi', i); const r = b.getBoundingClientRect(); return { i, t: (b.textContent || '').trim().slice(0, 24), w: Math.round(r.width), h: Math.round(r.height) } }))
@@ -77,7 +77,7 @@ async function check(page, vp, name, sel, { minH = 44, minW = 44 } = {}) {
         if (i === 0) await page.screenshot({ path: `${OUT}menu-${vp}.png` })
         // close by tap outside
         await page.touchscreen.tap(w / 2, h - 5); await sleep(300)
-        const closed = await page.evaluate(() => document.getElementById('sh-menu-popover').hidden)
+        const closed = await page.evaluate(() => { const p = document.getElementById('sh-menu-popover'); return !p.hasAttribute('data-open') && p.inert })
         rec(vp, 'menu closes on outside tap #' + i, closed)
         if (!closed) { await tapSel(page, 'button[aria-label="Thêm"]'); await sleep(200) }
       }

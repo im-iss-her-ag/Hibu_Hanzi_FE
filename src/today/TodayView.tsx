@@ -83,6 +83,13 @@ export function TodayView({ characters, onStartReview, onOpenStats, onOpenCharac
   const total = doneN + plan.newQueue.length
   const ringProgress = total > 0 ? doneN / total : 0
   const pct = Math.round(ringProgress * 100)
+  // Ring animates from empty on mount, and from its previous value afterwards: paint at the old/full-offset value first, apply the new one two frames later.
+  const [ringShown, setRingShown] = useState(0)
+  useEffect(() => {
+    let id2 = 0
+    const id1 = requestAnimationFrame(() => { id2 = requestAnimationFrame(() => setRingShown(ringProgress)) })
+    return () => { cancelAnimationFrame(id1); cancelAnimationFrame(id2) }
+  }, [ringProgress])
   const complete = plan.newQueue.length === 0 && doneN > 0
   const nextChar = plan.newQueue[0]
   const hasDue = plan.dueLeft > 0
@@ -244,7 +251,7 @@ export function TodayView({ characters, onStartReview, onOpenStats, onOpenCharac
                       cy="60"
                       r={RING_R}
                       strokeDasharray={RING_C}
-                      strokeDashoffset={RING_C * (1 - ringProgress)}
+                      strokeDashoffset={RING_C * (1 - ringShown)}
                       transform="rotate(-90 60 60)"
                     />
                   </svg>

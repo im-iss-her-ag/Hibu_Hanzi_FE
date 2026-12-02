@@ -3,6 +3,7 @@ import { Volume2, X } from 'lucide-react'
 import type { BundleCharacter } from '../core'
 import { primaryReading } from '../core/lookup'
 import { useModalDialog } from '../utils/useModalA11y'
+import { haptic } from '../utils/haptic'
 import { prefetchChinese, speakChinese, stopChinese } from '../utils/speech'
 import { buildQueue, getLearnData, setKnown } from '../learn/srs'
 import { getDaily, learnNewToday, newCandidates } from '../learn/daily'
@@ -78,6 +79,7 @@ export function LearnStep({ queue, characters, onClose, onFinished, onOpenCharac
 
   const markKnown = useCallback(() => {
     if (!hanzi || Date.now() - shownAt.current < GUARD_MS) return
+    haptic.tap()
     setKnown([hanzi], true)
     setKnownCount((n) => n + 1)
     // Marking "already known" does not count toward the goal: pull in the next candidate to keep the session's size.

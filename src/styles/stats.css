@@ -52,14 +52,12 @@
 .sv-tip span { color: var(--ink-2); }
 
 /* Table view: the toggle is a .pg-ghost control; the chevron replaces the native marker. */
-.sv-table summary { list-style: none; }
-.sv-table summary::-webkit-details-marker { display: none; }
-.sv-table summary::before {
+.sv-table-btn::before {
   content: ''; width: 6px; height: 6px; margin-right: var(--space-1);
   border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg);
   transition: transform var(--dur-1) var(--ease);
 }
-.sv-table[open] summary::before { transform: rotate(45deg); }
+.sv-table[data-open] .sv-table-btn::before { transform: rotate(45deg); }
 .sv-table-scroll { max-height: 220px; overflow-y: auto; margin-top: var(--space-2); border-radius: var(--radius-md); background: var(--surface-sunken); }
 .sv-table table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
 .sv-table th, .sv-table td { padding: var(--space-1) var(--space-3); text-align: right; border-bottom: 1px solid var(--rule); color: var(--ink-2); }

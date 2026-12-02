@@ -132,7 +132,13 @@
   border-radius: var(--radius-md);
   background: var(--surface-1);
   box-shadow: var(--e3);
+  transform-origin: top right;
 }
+.lib-menu[data-state='enter'], .lib-menu[data-state='open'] { animation: lib-pop-in 180ms var(--ease-enter) both; }
+.lib-menu[data-state='exit'] { animation: lib-pop-out 120ms var(--ease-exit) both; }
+@keyframes lib-pop-in { from { opacity: 0; transform: translateY(-4px) scale(0.97); } }
+@keyframes lib-pop-out { to { opacity: 0; transform: translateY(-4px) scale(0.97); } }
+@media (prefers-reduced-motion: reduce) { .lib-menu[data-state] { animation-duration: 0.01ms; } }
 .lib-menu-label { padding: var(--space-2) var(--space-2) var(--space-1); }
 .lib-menu-item {
   width: 100%;

@@ -571,6 +571,10 @@ function RulesTab() {
 
 export function PinyinChartModal({ onClose, onInspectPinyin }: PinyinChartModalProps) {
   const [activeTab, setActiveTab] = useState<TabId>('matrix')
+  // Body fades in on tab switches only (not on the dialog's own enter).
+  const firstTab = useRef(activeTab)
+  const tabSwitched = useRef(false)
+  if (activeTab !== firstTab.current) tabSwitched.current = true
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({})
 
   // Esc, Tab trap, scroll lock and focus return (also when a syllable's pronunciation modal is stacked on top).
@@ -623,7 +627,7 @@ export function PinyinChartModal({ onClose, onInspectPinyin }: PinyinChartModalP
           ))}
         </div>
 
-        <div className={`pm-body rf-body${activeTab === 'matrix' ? ' rf-body-fill' : ''}`} id="rf-panel" role="tabpanel" aria-labelledby={`rf-tab-${activeTab}`}>
+        <div key={activeTab} className={`pm-body rf-body${activeTab === 'matrix' ? ' rf-body-fill' : ''}${tabSwitched.current ? ' tx-tab' : ''}`} id="rf-panel" role="tabpanel" aria-labelledby={`rf-tab-${activeTab}`}>
           {activeTab === 'matrix' && <MatrixTab onInspectPinyin={onInspectPinyin} />}
           {activeTab === 'initials' && <InitialsTab onInspectPinyin={onInspectPinyin} />}
           {activeTab === 'finals' && <FinalsTab onInspectPinyin={onInspectPinyin} />}

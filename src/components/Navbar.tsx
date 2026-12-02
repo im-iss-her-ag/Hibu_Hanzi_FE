@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { ReviewEntry } from './ReviewEntry'
 import { TodayEntry } from '../today/TodayEntry'
+import { Collapse } from './Collapse'
 import type { BundleCharacter } from '../core'
 import { BarChart3, BookMarked,DatabaseBackup, Moon, Sun, Search, MoreHorizontal, Keyboard, ChevronDown, LayoutGrid } from 'lucide-react'
 
@@ -99,13 +100,21 @@ export function Navbar({
   // Move focus into the menu when it opens.
   useEffect(() => {
     if (!menuOpen) return
-    popoverRef.current?.querySelector<HTMLElement>('button:not(:disabled), a[href]')?.focus()
+    // The menu flips from visibility:hidden in this same commit; focus() needs it rendered (and, under
+    // reduced motion, the 0.01ms inherited-visibility transitions finished), so try next frame, then retry once.
+    let t = 0
+    const focusFirst = () => popoverRef.current?.querySelector<HTMLElement>('button:not(:disabled), a[href]')?.focus()
+    const r = requestAnimationFrame(() => {
+      focusFirst()
+      if (!popoverRef.current?.contains(document.activeElement)) t = window.setTimeout(focusFirst, 50)
+    })
+    return () => { cancelAnimationFrame(r); window.clearTimeout(t) }
   }, [menuOpen])
 
   const focusables = () =>
     Array.from(
       popoverRef.current?.querySelectorAll<HTMLElement>('button:not(:disabled), a[href]') ?? [],
-    ).filter((el) => el.getClientRects().length > 0) // skip items hidden at this width (ArrowDown used to stall on them)
+    ).filter((el) => el.getClientRects().length > 0 && !el.closest('[inert]')) // skip items hidden at this width (ArrowDown used to stall on them)
 
   const onMenuKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Escape') {
@@ -216,14 +225,15 @@ export function Navbar({
             <MoreHorizontal size={18} aria-hidden="true" />
           </button>
 
-          {/* Always mounted (hidden when closed) so the PiP widget keeps running. */}
+          {/* Always mounted (data-open + inert when closed) so the PiP widget keeps running. */}
           <div
             id="sh-menu-popover"
             className="sh-popover"
             ref={popoverRef}
             role="group"
             aria-label="Thêm"
-            hidden={!menuOpen}
+            data-open={menuOpen ? '' : undefined}
+            inert={!menuOpen || undefined}
             onClick={(e) => {
               // Launching an item closes the menu; interactive settings keep it open.
               const el = (e.target as HTMLElement).closest<HTMLElement>('[data-menu-close]')
@@ -326,7 +336,7 @@ export function Navbar({
                 <span>Phím tắt</span>
                 <ChevronDown size={14} className={`sh-chevron ${showShortcuts ? 'is-open' : ''}`} aria-hidden="true" />
               </button>
-              {showShortcuts && (
+              <Collapse open={showShortcuts} lazy>
                 <ul className="sh-shortcuts">
                   {SHORTCUTS.map((s) => (
                     <li key={s.desc}>
@@ -339,7 +349,7 @@ export function Navbar({
                     </li>
                   ))}
                 </ul>
-              )}
+              </Collapse>
             </div>
           </div>
         </div>

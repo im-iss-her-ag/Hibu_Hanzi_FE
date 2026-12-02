@@ -23,7 +23,11 @@
   border: 0; border-radius: var(--radius-lg);
   box-shadow: var(--e3);
   text-align: left; outline: none; overflow: hidden;
+  animation: hpPopIn 160ms var(--ease-enter) backwards;
 }
+@keyframes hpPopIn { from { opacity: 0; transform: translateY(-4px); } }
+@keyframes hpPopOut { to { opacity: 0; transform: translateY(-4px); } }
+.hp-panel.hp-ghost { animation: hpPopOut 140ms var(--ease-exit) both; pointer-events: none; }
 .hp-n { color: var(--ink-3); margin-left: 2px; font-variant-numeric: tabular-nums; }
 .pm-tab.active .hp-n { color: var(--seal); }
 .hp-toggle { display: flex; align-items: center; gap: 6px; padding: 6px var(--dlg-pad); font: var(--text-sm) var(--font-ui); color: var(--ink-2); cursor: pointer; background: var(--surface-sunken); }
@@ -49,13 +53,16 @@
 /* Phones, tablets (an anchored popover under a trigger that sits mid-screen runs off the bottom) and any screen too short for one: bottom sheet — same form as
    .pm-sheet in dialog.css: square corners, no handle, scrim = var(--scrim), bottom safe area padded once (here). */
 @media (max-width: 1023px), (max-height: 640px) {
-  .hp-scrim { display: block; position: fixed; inset: 0; z-index: var(--z-sheet); background: var(--scrim); }
+  .hp-scrim { display: block; position: fixed; inset: 0; z-index: var(--z-sheet); background: var(--scrim); animation: pmFade 200ms var(--ease-enter) backwards; }
+  .hp-scrim.hp-ghost { animation: pmFadeOut 160ms var(--ease-exit) both; pointer-events: none; }
   .hp-panel {
     position: fixed; z-index: calc(var(--z-sheet) + 1); top: auto; left: 0; right: 0; bottom: 0;
     width: 100%; max-width: none; max-height: calc(100dvh - var(--space-5));
     border: 0; border-radius: var(--radius-xl) var(--radius-xl) 0 0; box-shadow: var(--e3);
     padding-bottom: env(safe-area-inset-bottom, 0px);
+    animation: pmSheetIn 260ms var(--ease-enter) backwards;
   }
+  .hp-panel.hp-ghost { animation: pmSheetOut 200ms var(--ease-exit) both; pointer-events: none; }
 }
 @media (max-height: 520px) and (min-width: 600px) {
   .hp-head { min-height: 44px; }

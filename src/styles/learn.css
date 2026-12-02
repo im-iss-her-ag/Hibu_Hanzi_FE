@@ -27,6 +27,15 @@
    every width. Height is the shared --h; the row layout (spread vs. right-aligned) lives in study.css (.st-actions). */
 .la-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); width: auto; padding: 0 var(--space-2); }
 .la-btn > svg { flex: none; }
+.la-ic { position: relative; display: inline-grid; flex: none; width: 16px; height: 16px; }
+.la-ic > svg { grid-area: 1 / 1; transition: opacity var(--state-dur, 200ms) var(--ease); }
+.la-ic-on, .la-btn.on .la-ic-off { opacity: 0; }
+.la-btn.on .la-ic-on { opacity: 1; }
+.la-ic-fade > svg { opacity: 0.55; }
+.la-btn.on .la-ic-fade > svg { opacity: 1; }
+.la-btn.la-pop .la-ic { animation: la-settle 200ms var(--ease-out); }
+@keyframes la-settle { from { transform: scale(0.9); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .la-btn.la-pop .la-ic { animation: none; } }
 .la-label { font-size: var(--text-sm); font-weight: 500; line-height: 1; white-space: nowrap; }
 .la-toast { position: fixed; left: 50%; bottom: calc(var(--study-nav-h, 64px) + 16px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: var(--z-toast); pointer-events: none; width: max-content; max-width: calc(100vw - 32px); }
 .la-toast span {
@@ -57,7 +66,7 @@
 .ls-dialog .ls-glyph::before, .ls-dialog .ls-glyph::after { display: none; }
 .ls-dialog .ls-hv { font-family: var(--font-display); letter-spacing: 0.03em; }
 .ls-dialog .ls-speak { background: var(--seal-soft); color: var(--seal); border-radius: var(--radius-round); }
-.ls-dialog .ls-speak:active { transform: scale(var(--press-scale, .96)); }
+.ls-dialog .ls-speak:active, .ls-dialog .ls-speak[data-pressed] { scale: var(--press-scale, .96); }
 .ls-dialog .ls-known {
   margin-left: 0; border-radius: var(--radius-pill); text-decoration: none; color: var(--ink-2);
   background: var(--surface-sunken); padding-inline: var(--space-3); min-height: 36px;
@@ -68,10 +77,12 @@
 .ls-dialog .ls-answer { border-radius: var(--radius-pill); }
 .ls-dialog .ls-chip {
   border: 0; border-radius: var(--radius-md); background: var(--surface-1); box-shadow: var(--e1);
-  transition: transform var(--dur-1, .12s) var(--ease, ease), background var(--dur-1, .12s) var(--ease, ease);
+  transition: scale var(--press-dur, 90ms) var(--ease-release, var(--ease, ease)), background var(--dur-1, .12s) var(--ease, ease);
 }
 .ls-dialog .ls-chip:hover { background: var(--hover); border: 0; }
-.ls-dialog .ls-chip:active { transform: scale(var(--press-scale, .96)); }
+.ls-dialog .ls-chip:active, .ls-dialog .ls-chip[data-pressed] { scale: var(--press-scale, .96); }
+.ls-dialog .ls-known, .ls-dialog .ls-speak { transition: scale var(--press-dur, 90ms) var(--ease-release, var(--ease, ease)), background-color var(--state-dur, 200ms) var(--ease, ease), color var(--state-dur, 200ms) var(--ease, ease); }
+.ls-dialog .ls-known:active, .ls-dialog .ls-known[data-pressed] { scale: var(--press-scale, .96); }
 .ls-dialog .ls-chip:focus-visible, .ls-dialog .ls-known:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
 @media (pointer: coarse) { .ls-dialog .ls-chip { min-height: var(--touch); } }
 @media (max-height: 700px) and (max-width: 767px) {

@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect, useMemo, useCallback, useRef } from 'react'
+import { useState, useEffect, useLayoutEffect, useMemo, useCallback, useRef, type ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import type { BundleCharacter, HskLevel, LevelFilter } from './core'
 import {
@@ -37,12 +37,48 @@ import { useAutoSync } from './learn/useAutoSync'
 import { toggleKnown } from './learn/srs'
 import { SETTINGS_RESTORED_EVENT } from './learn/backup'
 import { StudyNav } from './components/StudyNav'
+import { Presence } from './components/Presence'
 import { BottomTabBar } from './components/BottomTabBar'
 import './styles/tabbar.css'
+import './styles/transitions.css'
 import { EmptyState, ErrorState, RailSkeleton, SheetSkeleton } from './components/ShellStates'
 import { useShellMode } from './components/useShellMode'
 import { orderRadicalFamilies } from './utils/radicalOrder'
 import { buildCharacterUrl, getSavedLevelFallback, parseRouteFromUrl } from './utils/routing'
+
+/** Last non-null value: an exiting dialog keeps rendering the data it closed with. */
+function useLast<T>(v: T | null): T | null {
+  const r = useRef<T | null>(v)
+  if (v !== null) r.current = v
+  return v ?? r.current
+}
+/** Increments on every closed -> open edge: a reopen during an exit mounts a fresh dialog (focus, state).
+ *  A reopen right after a close (still in its exit, where `inert` has already dropped focus to <body>) puts focus back on
+ *  the original trigger first, so the fresh dialog captures the right opener for its own focus return. */
+function useOpenGen(open: boolean): number {
+  const gen = useRef(0)
+  const was = useRef(false)
+  const opener = useRef<HTMLElement | null>(null)
+  const closedAt = useRef(0)
+  if (open && !was.current) {
+    gen.current++
+    const a = document.activeElement as HTMLElement | null
+    if (a && a !== document.body) opener.current = a
+    else if (opener.current?.isConnected && performance.now() - closedAt.current < 500) opener.current.focus({ preventScroll: true })
+  } else if (!open && was.current) closedAt.current = performance.now()
+  was.current = open
+  return gen.current
+}
+/** Dialog presence: mounted through its 160ms exit (inert, pointer-events none), then unmounted. Focus returns to
+ *  the trigger in useModalDialog's unmount cleanup, i.e. only after the exit. */
+function Overlay({ show, children }: { show: boolean; children: ReactNode }) {
+  const gen = useOpenGen(show)
+  return (
+    <Presence show={show} exit={window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 20 : 105}>
+      <div className="pm-host" key={gen}>{children}</div>
+    </Presence>
+  )
+}
 
 export interface HistoryEntry {
   hanzi: string
@@ -835,6 +871,9 @@ export function App() {
   }, [pronounceTarget, allCharacters])
 
   const [quizScope, setQuizScope] = useState<QuizScope | null>(null)
+  const quizScopeLast = useLast(quizScope)
+  const pronounceExampleLast = useLast(pronounceExample)
+  const toneTrainerLast = useLast(toneTrainer)
   const modalOpen = quizScope !== null || showSearch || showFavorites || showPinyinChart || pronounceTarget !== null || showReview || showBackup || toneTrainer !== null || learnOpen
 
   useEffect(() => setHomophoneFor(null), [activeChar?.hanzi])
@@ -1001,6 +1040,30 @@ export function App() {
     if (el && libVisible) el.scrollTop = libScrollRef.current
   }, [libVisible])
   const loaded = !waitingForData && !bundle.isError
+
+  // View switch + character navigation play on STABLE elements (no key/remount, so HanziWriter keeps its state):
+  // flipping data-vt / data-cn between 'a' and 'b' restarts a CSS animation (keyframes in transitions.css).
+  const sheetRef = useRef<HTMLDivElement>(null)
+  const prevViewRef = useRef(view)
+  const navIdxNow = usingSidebarList && navIndex >= 0 ? navIndex : currentIndex
+  const prevNavRef = useRef<{ hanzi: string | null; idx: number }>({ hanzi: activeChar?.hanzi ?? null, idx: navIdxNow })
+  useEffect(() => {
+    const flip = (el: HTMLElement | null, key: 'vt' | 'cn') => {
+      if (el) el.dataset[key] = el.dataset[key] === 'a' ? 'b' : 'a'
+    }
+    const viewChanged = prevViewRef.current !== view
+    prevViewRef.current = view
+    if (viewChanged) flip(view === 'library' ? libPageRef.current : mainRef.current, 'vt')
+    const prev = prevNavRef.current
+    prevNavRef.current = { hanzi: activeHanzi, idx: navIdxNow }
+    const el = sheetRef.current
+    if (!viewChanged && view === 'studio' && el && activeHanzi && prev.hanzi && prev.hanzi !== activeHanzi) {
+      const back = prev.idx >= 0 && navIdxNow >= 0 && navIdxNow < prev.idx
+      el.style.setProperty('--cn-x', back ? '-12px' : '12px')
+      flip(el, 'cn')
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [view, activeHanzi])
   const libraryList = loaded ? (
     <LeftSidebar
       variant={phoneLibrary ? 'page' : 'panel'}
@@ -1100,13 +1163,13 @@ export function App() {
             ref={mainRef}
             hidden={libVisible}
           >
-            {bundle.isPlaceholderData && !waitingForData && (
-              <div className="sample-notice" role="status">
+            <Presence show={bundle.isPlaceholderData && !waitingForData} exit={160}>
+              <div className="sample-notice tx-rise" role="status">
                 <span>Đang tải đầy đủ dữ liệu, tạm hiện bộ chữ mẫu…</span>
               </div>
-            )}
-            {usingSample && !bundle.isLoading && (
-              <div className="sample-notice" role="status">
+            </Presence>
+            <Presence show={usingSample && !bundle.isLoading} exit={160}>
+              <div className="sample-notice tx-rise" role="status">
                 <span>
                   Chưa kết nối được máy chủ nên đang hiện bộ chữ mẫu. Ứng dụng tự thử lại sau mỗi 15 giây.
                 </span>
@@ -1114,7 +1177,7 @@ export function App() {
                   {bundle.isFetching ? 'Đang thử…' : 'Thử lại'}
                 </button>
               </div>
-            )}
+            </Presence>
             {waitingForData ? (
               <SheetSkeleton />
             ) : bundle.isError ? (
@@ -1131,7 +1194,7 @@ export function App() {
             ) : view === 'stats' ? (
               <StatsView characters={allCharacters} onOpenCharacter={handleSelectHanzi} onBack={() => setView('today')} />
             ) : activeChar ? (
-              <div className="sheet">
+              <div className="sheet" ref={sheetRef}>
                 <StudioCenter
                   homophoneOpen={homophoneFor !== null && homophoneFor === activeChar.hanzi}
                   onHomophoneOpenChange={(o) => setHomophoneFor(o ? activeChar.hanzi : null)}
@@ -1215,7 +1278,7 @@ export function App() {
       )}
 
       {/* Search Modal */}
-      {showSearch && (
+      <Overlay show={showSearch}>
         <SearchModal
           initialQuery={searchSeed}
           characters={allCharacters}
@@ -1236,9 +1299,9 @@ export function App() {
           }}
           onClose={() => setShowSearch(false)}
         />
-      )}
+      </Overlay>
 
-      {showReview && loaded && (
+      <Overlay show={showReview && loaded}>
         <ReviewSession
           characters={allCharacters}
           words={allWords}
@@ -1252,14 +1315,14 @@ export function App() {
             handleSelectHanzi(h)
           }}
         />
-      )}
-      {showBackup && (
+      </Overlay>
+      <Overlay show={showBackup}>
         <BackupModal favorites={favorites} onFavoritesChange={setFavorites} onClose={() => setShowBackup(false)} />
-      )}
+      </Overlay>
       <BackupReminder hidden={modalOpen} onOpenBackup={() => setShowBackup(true)} />
 
       {/* Favorites Modal */}
-      {showFavorites && (
+      <Overlay show={showFavorites}>
         <FavoritesModal
           favorites={favorites}
           characters={allCharacters}
@@ -1273,10 +1336,10 @@ export function App() {
           onClearAll={() => setFavorites([])}
           onClose={() => setShowFavorites(false)}
         />
-      )}
+      </Overlay>
 
       {/* Comprehensive Pinyin Chart Modal */}
-      {showPinyinChart && (
+      <Overlay show={showPinyinChart}>
         <PinyinChartModal
           onInspectPinyin={(pinyin) => {
             // Stacked on top of the chart (not replacing it): Esc returns to the chart, focus on the cell.
@@ -1284,50 +1347,53 @@ export function App() {
           }}
           onClose={() => setShowPinyinChart(false)}
         />
-      )}
+      </Overlay>
 
-      {quizScope && (
-        <HanVietQuiz
+      <Overlay show={quizScope !== null}>
+        {quizScopeLast && <HanVietQuiz
           words={allWords}
           characters={allCharacters}
-          initialScope={quizScope}
+          initialScope={quizScopeLast}
           selectedLevel={typeof selectedLevel === 'number' ? selectedLevel : null}
           favorites={favorites}
           onSelectWord={handleSelectWord}
           onClose={() => setQuizScope(null)}
-        />
-      )}
+        />}
+      </Overlay>
 
       {/* Pronunciation guide for a syllable picked in the pinyin chart */}
-      {pronounceTarget !== null && pronounceExample && (
-        <PronunciationModal
-          hanzi={pronounceExample.hanzi}
-          pinyin={pronounceExample.pinyin}
-          hanViet={pronounceExample.hanViet}
-          meaningVi={pronounceExample.meaningVi}
+      <Overlay show={pronounceTarget !== null && !!pronounceExample}>
+        {pronounceExampleLast && <PronunciationModal
+          hanzi={pronounceExampleLast.hanzi}
+          pinyin={pronounceExampleLast.pinyin}
+          hanViet={pronounceExampleLast.hanViet}
+          meaningVi={pronounceExampleLast.meaningVi}
           onClose={() => setPronounceTarget(null)}
           onPractice={() => {
-            setToneTrainer({ mode: 'char', hanzi: pronounceExample.hanzi, pinyin: pronounceExample.pinyin, hanViet: pronounceExample.hanViet })
+            setToneTrainer({ mode: 'char', hanzi: pronounceExampleLast.hanzi, pinyin: pronounceExampleLast.pinyin, hanViet: pronounceExampleLast.hanViet })
             setPronounceTarget(null)
           }}
-        />
-      )}
+        />}
+      </Overlay>
 
-      {toneTrainer && (() => {
+      <Overlay show={toneTrainer !== null}>
+      {toneTrainerLast && (() => {
+        const tt = toneTrainerLast
         const primary = activeChar ? (activeChar.readings?.find((r) => r.isPrimary) ?? activeChar.readings?.[0]) : undefined
-        const explicit = toneTrainer.pinyin !== undefined
+        const explicit = tt.pinyin !== undefined
         return (
           <ToneTrainer
-            key={explicit ? `x:${toneTrainer.hanzi}:${toneTrainer.pinyin}` : 'active'}
-            hanzi={explicit ? (toneTrainer.hanzi ?? '') : (activeChar?.hanzi ?? '')}
-            pinyin={explicit ? (toneTrainer.pinyin ?? '') : (primary?.pinyin ?? '')}
-            hanViet={explicit ? toneTrainer.hanViet : primary?.hanViet}
-            initialMode={toneTrainer.mode}
+            key={explicit ? `x:${tt.hanzi}:${tt.pinyin}` : 'active'}
+            hanzi={explicit ? (tt.hanzi ?? '') : (activeChar?.hanzi ?? '')}
+            pinyin={explicit ? (tt.pinyin ?? '') : (primary?.pinyin ?? '')}
+            hanViet={explicit ? tt.hanViet : primary?.hanViet}
+            initialMode={tt.mode}
             onNextChar={explicit ? undefined : handleNext}
             onClose={() => setToneTrainer(null)}
           />
         )
       })()}
+      </Overlay>
     </div>
   )
 }

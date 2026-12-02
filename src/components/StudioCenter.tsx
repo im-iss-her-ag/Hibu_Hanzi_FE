@@ -105,6 +105,7 @@ export function StudioCenter({
   const primary = readings.find((r) => r.isPrimary) ?? readings[0]
   // Keyed by hanzi so the panel closes when the character changes.
   const [homophoneFor, setHomophoneFor] = useState<string | null>(null)
+  const [starPop, setStarPop] = useState(false)
   const controlled = onHomophoneOpenChange !== undefined
   const showHomophones = controlled ? !!homophoneOpen : homophoneFor === character.hanzi
   const setShowHomophones = (f: boolean | ((v: boolean) => boolean)) => {
@@ -276,13 +277,17 @@ export function StudioCenter({
         <div className="st-actions">
           <button
             type="button"
-            className={`st-icon-btn la-btn st-star${isFavorite ? ' saved' : ''}`}
-            onClick={onToggleFavorite}
+            className={`st-icon-btn la-btn st-star${isFavorite ? ' saved on' : ''}${starPop ? ' la-pop' : ''}`}
+            onClick={() => { setStarPop(!isFavorite); onToggleFavorite() }}
+            onAnimationEnd={(e) => { if ((e.target as HTMLElement).classList.contains('la-ic')) setStarPop(false) }}
             title={isFavorite ? `Bỏ lưu chữ ${character.hanzi} khỏi sổ tay (G)` : `Lưu chữ ${character.hanzi} vào sổ tay (G)`}
             aria-label={`Lưu chữ ${character.hanzi} vào sổ tay`}
             aria-pressed={isFavorite}
           >
-            <Star size={16} fill={isFavorite ? 'currentColor' : 'none'} aria-hidden="true" />
+            <span className="la-ic">
+              <Star className="la-ic-off" size={16} fill="none" aria-hidden="true" />
+              <Star className="la-ic-on" size={16} fill="currentColor" aria-hidden="true" />
+            </span>
             <span className="la-label" aria-hidden="true">{isFavorite ? 'Đã lưu' : 'Lưu'}</span>
           </button>
           <LearnActions hanzi={character.hanzi} hskWords={hskWords} noData={isStub} />

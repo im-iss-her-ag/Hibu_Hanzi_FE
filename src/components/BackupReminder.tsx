@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { X } from 'lucide-react'
+import { Presence } from './Presence'
 import { useLearnSelector, type LearnData } from '../learn/srs'
 import { useSyncStatus } from '../learn/sync'
 import '../styles/learn-sync.css'
@@ -46,7 +47,7 @@ export function BackupReminder({ hidden, onOpenBackup }: Props) {
   }, [])
 
   const stale = lastBackup === null || Date.now() - lastBackup > STALE_AFTER
-  if (!ready || dismissed || hidden || sync.enabled || items < MIN_ITEMS || !stale || Date.now() < snoozedUntil()) return null
+  const visible = !(!ready || dismissed || hidden || sync.enabled || items < MIN_ITEMS || !stale || Date.now() < snoozedUntil())
 
   const snooze = () => {
     try {
@@ -62,7 +63,8 @@ export function BackupReminder({ hidden, onOpenBackup }: Props) {
   }
 
   return (
-    <div className="sy-nudge" role="region" aria-label="Nhắc sao lưu">
+    <Presence show={visible} exit={160}>
+    <div className="sy-nudge tx-fade" role="region" aria-label="Nhắc sao lưu">
       <p className="sy-nudge-text">
         <span className="sy-nudge-long">
           {lastBackup === null ? 'Bạn chưa sao lưu tiến độ học.' : 'Đã hơn 2 tuần bạn chưa sao lưu tiến độ học.'} Dữ liệu chỉ nằm trên thiết bị này.
@@ -76,5 +78,6 @@ export function BackupReminder({ hidden, onOpenBackup }: Props) {
         </button>
       </span>
     </div>
+    </Presence>
   )
 }

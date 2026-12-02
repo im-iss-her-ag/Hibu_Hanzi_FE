@@ -31,6 +31,9 @@ import './styles/learn-backup.css'
 import './styles/learn.css'
 import './styles/homophones.css'
 import './styles/motion.css'
+import { installPressFeedback } from './hooks/usePressFeedback'
+
+installPressFeedback()
 
 // Dictionary data changes rarely, so cached answers stay fresh for the whole session.
 const queryClient = new QueryClient({

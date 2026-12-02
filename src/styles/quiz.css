@@ -14,7 +14,7 @@
 .hq-question > .hq-hint { display: flex; margin: 0 auto var(--space-4); }
 
 .hq-progress { height: 6px; border-radius: var(--radius-pill); background: var(--surface-sunken); overflow: hidden; margin-bottom: var(--space-4); }
-.hq-progress-fill { height: 100%; border-radius: var(--radius-pill); background: var(--seal); transition: width var(--dur-3) var(--ease-out); }
+.hq-progress-fill { height: 100%; width: 100%; transform-origin: left; background: var(--seal); transition: transform 250ms var(--ease-out); }
 
 .hq-word { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4); margin: var(--space-3) 0; padding: var(--space-4) var(--space-3); border-radius: var(--radius-lg); background: var(--glow-seal, none), var(--surface-1); box-shadow: var(--e1); }
 .hq-char { display: flex; flex-direction: column; align-items: center; min-width: 64px; text-align: center; }
@@ -28,10 +28,10 @@
   padding: var(--space-3) var(--space-4); text-align: left;
   border: 0; border-radius: var(--radius-md);
   background: var(--surface-1); box-shadow: var(--e1), inset 0 0 0 2px transparent; color: var(--ink); font: inherit; font-size: var(--text-md); cursor: pointer;
-  transition: background-color var(--dur-1) var(--ease), box-shadow var(--dur-2) var(--ease), transform var(--dur-1) var(--spring);
+  transition: background-color var(--dur-1) var(--ease), box-shadow var(--dur-2) var(--ease), scale var(--press-dur, 90ms) var(--ease-release, var(--ease));
 }
 .hq-option:hover:not(:disabled) { background: var(--hover); }
-.hq-option:active:not(:disabled) { transform: scale(var(--press-scale)); }
+.hq-option:active:not(:disabled), .hq-option[data-pressed]:not(:disabled) { scale: var(--press-scale); }
 .hq-option:disabled { cursor: default; opacity: 1; color: var(--ink); }
 .hq-num { flex: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-round); background: var(--surface-sunken); font-size: var(--text-sm); font-weight: 600; color: var(--ink-2); }
 .hq-opt-text { flex: 1; min-width: 0; }
@@ -40,11 +40,9 @@
 .hq-option.is-correct { background: var(--tone-2-soft); box-shadow: var(--e1), inset 0 0 0 2px var(--tone-2); }
 .hq-option.is-correct .hq-mark { background: var(--tone-2); color: var(--surface-1); }
 .hq-option.is-correct .hq-num { background: var(--tone-2); color: var(--surface-1); }
-.hq-option.is-wrong { background: var(--seal-soft); box-shadow: var(--e1), inset 0 0 0 2px var(--seal); animation: hqShake 280ms var(--ease) 1; }
+.hq-option.is-wrong { background: var(--seal-soft); box-shadow: var(--e1), inset 0 0 0 2px var(--seal); }
 .hq-option.is-wrong .hq-mark { background: var(--seal); color: var(--seal-ink); }
 .hq-option.is-dim { color: var(--ink-3); box-shadow: none; background: var(--surface-sunken); }
-@keyframes hqShake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
-@media (prefers-reduced-motion: reduce) { .hq-option.is-wrong { animation: none; } }
 
 /* Explanation: one hairline section, no boxes (the trap / lệch notes are a left rule, not a card). */
 .hq-reveal { margin-top: var(--space-4); padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface-2); }
@@ -80,7 +78,7 @@
   background: var(--surface-1); box-shadow: var(--e1); color: inherit; font: inherit; cursor: pointer;
 }
 .hq-mistake:hover { background: var(--hover); }
-.hq-mistake:active { transform: scale(var(--press-scale)); }
+.hq-mistake:active, .hq-mistake[data-pressed] { scale: var(--press-scale); }
 .hq-mistake:focus-visible { outline-offset: 2px; }
 .hq-mistake .hq-part-han { white-space: nowrap; flex-shrink: 0; }
 

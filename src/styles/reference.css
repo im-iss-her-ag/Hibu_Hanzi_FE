@@ -56,9 +56,9 @@
   background: none;
   color: var(--ink-3);
   cursor: pointer;
-  transition: background-color var(--dur-1) var(--ease), transform var(--dur-1) var(--spring);
+  transition: background-color var(--dur-1) var(--ease), scale var(--press-dur) var(--ease-release);
 }
-.rf-say:active { transform: scale(var(--press-scale)); }
+.rf-say:active { scale: var(--press-scale); }
 .rf-say:hover { background: var(--hover); color: var(--ink); }
 
 /* ---------- matrix tab ---------- */
@@ -158,10 +158,10 @@
   color: var(--c);
   font: 600 var(--text-lg) / 33px var(--font-ui);
   cursor: pointer;
-  transition: filter var(--dur-1) var(--ease), transform var(--dur-1) var(--spring);
+  transition: filter var(--dur-1) var(--ease), scale var(--press-dur) var(--ease-release);
 }
 .rf-tone-chip:hover { filter: brightness(.96); }
-.rf-tone-chip:active { transform: scale(var(--press-scale)); }
+.rf-tone-chip:active { scale: var(--press-scale); }
 .rf-tone-chip-n { font-size: var(--text-xs); font-weight: 500; color: inherit; opacity: .85; }
 .rf-count {
   flex: none;
@@ -298,7 +298,7 @@
   color: var(--ink);
   font: 700 30px / 1.15 var(--font-display);
   cursor: pointer;
-  transition: color var(--dur-1) var(--ease);
+  transition: color var(--dur-1) var(--ease), scale var(--press-dur) var(--ease-release);
 }
 .rf-entry-sym svg { color: var(--ink-4); }
 .rf-entry-sym:hover { color: var(--seal); }
@@ -388,10 +388,10 @@
   color: var(--ink-2);
   font: 600 var(--text-lg) / 28px var(--font-ui);
   cursor: pointer;
-  transition: background-color var(--dur-1) var(--ease), transform var(--dur-1) var(--spring);
+  transition: background-color var(--dur-1) var(--ease), scale var(--press-dur) var(--ease-release);
 }
 .rf-sample:hover { background: var(--hover); }
-.rf-sample:active { transform: scale(var(--press-scale)); }
+.rf-sample:active { scale: var(--press-scale); }
 .rf-sample .rf-han { font-size: var(--text-lg); }
 .rf-sample svg { align-self: center; }
 
@@ -409,10 +409,10 @@
   color: var(--ink);
   text-align: left;
   cursor: pointer;
-  transition: background-color var(--dur-1) var(--ease), transform var(--dur-1) var(--spring);
+  transition: background-color var(--dur-1) var(--ease), scale var(--press-dur) var(--ease-release);
 }
 .rf-tile:hover { background: var(--cs); }
-.rf-tile:active { transform: scale(var(--press-scale)); }
+.rf-tile:active { scale: var(--press-scale); }
 .rf-tile.active { background: var(--cs); box-shadow: inset 0 0 0 2px var(--c); }
 .rf-tile-py { color: var(--c); }
 .rf-tile-top { display: flex; align-items: center; justify-content: space-between; color: var(--ink-3); font-size: var(--text-xs); font-weight: 600; letter-spacing: var(--tracking-label); text-transform: uppercase; }
@@ -553,10 +553,10 @@
   text-align: left;
   cursor: pointer;
   position: relative;
-  transition: background var(--dur-1) var(--ease), transform var(--dur-1) var(--spring);
+  transition: background var(--dur-1) var(--ease), scale var(--press-dur) var(--ease-release);
 }
 .sg-pair-btn:hover { background: var(--hover); }
-.sg-pair-btn:active { background: var(--press); transform: scale(var(--press-scale)); }
+.sg-pair-btn:active { background: var(--press); scale: var(--press-scale); }
 .sg-pair-han { grid-area: han; font: 400 26px / 1 var(--font-han); }
 .sg-pair-py { grid-area: py; font: 600 var(--text-lg) / 1.2 var(--font-ui); padding-right: 18px; }
 .sg-pair-vi { grid-area: vi; color: var(--ink-3); font-size: var(--text-sm); line-height: 1.3; }

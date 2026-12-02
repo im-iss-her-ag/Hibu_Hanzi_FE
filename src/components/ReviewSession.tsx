@@ -8,6 +8,7 @@ import { useModalDialog } from '../utils/useModalA11y'
 import { speakChinese, prefetchChinese } from '../utils/speech'
 import { buildQueue, dayKey, grade, isKnown, undoGrade, type GradeUndo, getLearnData, isLeech, isWordKey, NEW_PER_DAY, nextDueAt, SESSION_SIZE, useLearnSelector } from '../learn/srs'
 import { TonePinyin } from './TonePinyin'
+import { haptic } from '../utils/haptic'
 import { prefersReducedMotion, useSwipe, type SwipeDir } from '../hooks/useSwipe'
 
 interface ReviewSessionProps {
@@ -193,6 +194,7 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
   // The answer buttons appear exactly where "Lật thẻ" was: a double-tap would grade the card unseen.
   const tapAnswer = (g: 1 | 2) => {
     if (Date.now() - revealedAt.current < 350) return
+    if (g === 2) haptic.tap(); else haptic.error()
     answer(g)
   }
   const doUndo = useCallback(() => {
@@ -234,18 +236,19 @@ swipedAt.current = Date.now()
     if (!revealed) { reveal(); return }
     if (Date.now() - revealedAt.current < 350) return
     const side = dir === 'left' ? 'left' : 'right'
+    if (side === 'right') haptic.tap(); else haptic.error()
     const at = indexRef.current
     setFly(side)
     flyTimer.current = window.setTimeout(() => {
       setFly(null)
       if (indexRef.current === at) answer(side === 'right' ? 2 : 1)
-    }, prefersReducedMotion() ? 120 : 200)
+    }, prefersReducedMotion() ? 120 : 240)
   }
   const swipe = useSwipe({ axis: 'x', threshold: 80, enabled: !done && !fly, onSwipe })
   const dragX = revealed && swipe.dragging ? swipe.offset : 0
   const dragP = Math.min(1, Math.abs(dragX) / 80)
   const cardStyle: CSSProperties = fly
-    ? ({ '--rv-p': 1, translate: `${fly === 'right' ? 130 : -130}vw 0`, rotate: `${fly === 'right' ? 14 : -14}deg` } as CSSProperties)
+    ? ({ '--rv-p': 1, translate: `${fly === 'right' ? 130 : -130}vw 0`, rotate: `${fly === 'right' ? 6 : -6}deg` } as CSSProperties)
     : ({ '--rv-p': dragP, translate: dragX ? `${dragX}px 0` : undefined, rotate: dragX ? `${Math.max(-12, Math.min(12, dragX / 16))}deg` : undefined } as CSSProperties)
   const han = (
     <div className={`rv-han${isWord ? ` rv-han-word${Array.from(hanzi ?? '').length > 3 ? ' rv-han-long' : ''}` : ''}`} lang="zh">
@@ -355,7 +358,7 @@ swipedAt.current = Date.now()
 
         {!done && (
           <div className="rv-bar" role="progressbar" aria-label="Tiến độ phiên ôn" aria-valuemin={0} aria-valuemax={queue.length} aria-valuenow={index}>
-            <div className="rv-bar-fill" style={{ width: `${(index / Math.max(1, queue.length)) * 100}%` }} />
+            <div className="rv-bar-fill" style={{ ["--rv-fill" as string]: index / Math.max(1, queue.length) }} />
           </div>
         )}
         <div className="rv-toast" aria-live="polite">
@@ -460,7 +463,7 @@ swipedAt.current = Date.now()
               <div
                 key={index}
                 {...swipe.bind}
-                className={`rv-card m-enter${revealed ? ' rv-card-back' : ''}${swipe.dragging ? ' is-dragging' : ''}${fly ? ' is-flying' : ''}${side ? ` rv-side-${side}` : ''}`}
+                className={`rv-card${revealed ? ' rv-card-back' : ''}${swipe.dragging ? ' is-dragging' : ''}${fly ? ' is-flying' : ''}${side ? ` rv-side-${side}` : ''}`}
                 style={cardStyle}
                 onClick={() => { if (!revealed && Date.now() - swipedAt.current > 300) reveal() }}
               >

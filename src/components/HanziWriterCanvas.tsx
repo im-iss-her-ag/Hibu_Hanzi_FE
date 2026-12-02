@@ -3,6 +3,7 @@ import HanziWriter from 'hanzi-writer'
 import { createWriter } from '../utils/hanziWriter'
 import { Play, Pause, RotateCcw, CheckCircle, ChevronLeft, ChevronRight } from 'lucide-react'
 import { loadStrokeTypes, getStrokeName } from '../utils/strokeNames'
+import { useSlidingIndicator } from '../hooks/useSlidingIndicator'
 
 type Mode = 'display' | 'animate' | 'quiz'
 
@@ -279,6 +280,13 @@ export function HanziWriterCanvas({
   const toggleSpeed = () => setSpeed(speed === 1 ? 1.5 : speed === 1.5 ? 0.6 : 1)
 
   const totalStrokes = charData?.strokes.length ?? 0
+  // Sliding thumb under the Chữ/Nét/Viết switch, and a 150ms opacity crossfade of the stage on mode change
+  // (two identical keyframes alternate so every change restarts the animation; none on first paint).
+  const segRef = useRef<HTMLDivElement>(null)
+  useSlidingIndicator(segRef, mode)
+  const modeSeen = useRef({ mode, n: 0 })
+  if (modeSeen.current.mode !== mode) modeSeen.current = { mode, n: modeSeen.current.n + 1 }
+  const fadeClass = modeSeen.current.n === 0 ? '' : ` st-mode-fade-${modeSeen.current.n % 2}`
   const boxStyle = size ? ({ ['--box' as string]: `${size}px` } as React.CSSProperties) : undefined
 
   return (
@@ -291,7 +299,7 @@ export function HanziWriterCanvas({
           <line x1="0" y1="50" x2="100" y2="50" vectorEffect="non-scaling-stroke" />
         </svg>
 
-        <div className="st-drag" style={dragStyle}>
+        <div className={`st-drag${fadeClass}`} style={dragStyle}>
         <div
           key={hanzi}
           ref={glyphRef}
@@ -309,7 +317,7 @@ export function HanziWriterCanvas({
         </div>
       </div>
 
-      <div className="st-segmented" role="group" aria-label="Chế độ chữ Hán">
+      <div className="st-segmented slide-ind" ref={segRef} role="group" aria-label="Chế độ chữ Hán">
         <button type="button" className={mode === 'display' ? 'active' : ''} aria-pressed={mode === 'display'} onClick={() => setMode('display')} title="Xem chữ">
           Chữ
         </button>

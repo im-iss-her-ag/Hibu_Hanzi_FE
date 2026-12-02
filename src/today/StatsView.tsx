@@ -1,6 +1,7 @@
 import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { PointerEvent as RPointerEvent } from 'react'
 import { ArrowLeft } from 'lucide-react'
+import { Collapse } from '../components/Collapse'
 import type { BundleCharacter } from '../core'
 import { primaryReading } from '../core/lookup'
 import { dayKey, useLearnData } from '../learn/srs'
@@ -80,6 +81,7 @@ function niceMax(v: number) {
 // ---------- Reviews per day ----------
 
 function ReviewsChart({ series }: { series: ReturnType<typeof activitySeries> }) {
+  const [tableOpen, setTableOpen] = useState(false)
   const [boxRef, W] = useWidth<HTMLDivElement>(320)
   const { wrapRef, tip, show, hide } = useTip()
 
@@ -159,8 +161,9 @@ function ReviewsChart({ series }: { series: ReturnType<typeof activitySeries> })
         )}
       </div>
       <Tip tip={tip} width={W} />
-      <details className="sv-table">
-        <summary className="pg-ghost pg-hang">Xem dạng bảng</summary>
+      <div className="sv-table" data-open={tableOpen ? '' : undefined}>
+        <button type="button" className="pg-ghost pg-hang sv-table-btn" aria-expanded={tableOpen} aria-controls="sv-table-body" onClick={() => setTableOpen((v) => !v)}>Xem dạng bảng</button>
+        <Collapse open={tableOpen} id="sv-table-body">
         <div className="sv-table-scroll">
           <table>
             <thead>
@@ -173,7 +176,8 @@ function ReviewsChart({ series }: { series: ReturnType<typeof activitySeries> })
             </tbody>
           </table>
         </div>
-      </details>
+        </Collapse>
+      </div>
     </div>
   )
 }

@@ -114,7 +114,7 @@
 
 /* Session progress: the same 2px rule as the Hán Việt quiz, flush under the header. */
 .rv-bar { flex: none; height: 2px; margin-top: -1px; background: var(--rule); position: relative; z-index: 1; }
-.rv-bar-fill { height: 100%; background: var(--ink-2); transition: width var(--dur-2) var(--ease); }
+.rv-bar-fill { height: 100%; width: 100%; background: var(--ink-2); transform: scaleX(var(--rv-fill, 0)); transform-origin: left; transition: transform 250ms var(--ease-out); }
 
 /* "Quên": seal outline (Nhớ stays the filled primary). */
 .rv-actions .rv-forget { border-color: var(--seal); border-width: 1.5px; color: var(--seal); background: transparent; }
@@ -159,10 +159,12 @@
   box-shadow: 0 1px 2px rgba(60, 40, 20, 0.06), 0 6px 14px -4px rgba(60, 40, 20, 0.12), 0 22px 44px -18px rgba(60, 40, 20, 0.28);
   touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: pointer;
   transition: translate var(--dur-3) var(--ease-out), rotate var(--dur-3) var(--ease-out), opacity var(--dur-3) var(--ease-out);
+  animation: rv-card-in 200ms var(--ease-out) backwards;
 }
+@keyframes rv-card-in { from { opacity: 0; transform: translateY(8px); } }
 .rv-card.rv-card-back { cursor: grab; }
 .rv-card.is-dragging { transition: none; cursor: grabbing; }
-.rv-card.is-flying { transition: translate var(--dur-3) var(--ease-in), rotate var(--dur-3) var(--ease-in), opacity var(--dur-3) var(--ease-in); opacity: 0; pointer-events: none; }
+.rv-card.is-flying { transition: translate 240ms var(--ease-in), rotate 240ms var(--ease-in), opacity 240ms var(--ease-in); opacity: 0; pointer-events: none; }
 html.dark .rv-card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 0 1px rgba(241, 235, 223, 0.06), 0 22px 44px -16px rgba(0, 0, 0, 0.75); }
 .rv-card .rv-han { margin-top: 0; }
 /* Drag tint + label, driven by --rv-p (0..1). */
@@ -179,6 +181,8 @@ html.dark .rv-card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 0 
 .rv-card.rv-side-right .rv-stamp-yes, .rv-card.rv-side-left .rv-stamp-no { opacity: var(--rv-p, 0); }
 html.dark .rv-stamp-yes { color: #6fd09a; }
 @media (prefers-reduced-motion: reduce) {
+  .rv-card { animation: none; }
+  .rv-card.is-flying { translate: none !important; rotate: none !important; }
   .rv-card, .rv-card.is-flying { transition: opacity var(--dur-2) linear; }
   .rv-flip { transition: none; transform: none !important; }
   .rv-face { transition: opacity var(--dur-2) linear; }
@@ -192,7 +196,7 @@ html.dark .rv-stamp-yes { color: #6fd09a; }
 .rv-card { perspective: 1200px; }
 .rv-flip {
   display: grid; width: 100%; transform-style: preserve-3d;
-  transition: transform var(--dur-4, 520ms) var(--m-spring);
+  transition: transform 320ms var(--ease);
 }
 .rv-card-back .rv-flip { transform: rotateY(180deg); }
 .rv-face {

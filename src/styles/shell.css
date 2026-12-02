@@ -320,15 +320,20 @@ html.dark .sh-search {
   background: var(--surface-1);
   box-shadow: var(--e3);
 }
-.sh-popover:not([hidden]) {
-  animation: sh-pop var(--dur-2) var(--ease-out);
+.sh-popover {
   transform-origin: top right;
+  opacity: 0;
+  transform: translateY(-4px) scale(0.97);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 120ms var(--ease-exit), transform 120ms var(--ease-exit), visibility 0s linear 120ms;
 }
-@keyframes sh-pop {
-  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
-}
-.sh-popover[hidden] {
-  display: none;
+.sh-popover[data-open] {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 180ms var(--ease-enter), transform 180ms var(--ease-enter), visibility 0s;
 }
 .sh-menu-section {
   display: flex;
@@ -1323,5 +1328,5 @@ html.dark .sheet { box-shadow: var(--e1); }
 }
 @media (prefers-reduced-motion: reduce) {
   .sh-segmented::before { transition-duration: 0.01ms; }
-  .sh-popover:not([hidden]) { animation: none; }
+  .sh-popover, .sh-popover[data-open] { transition: none; }
 }

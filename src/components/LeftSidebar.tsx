@@ -6,6 +6,7 @@ import { orderRadicalFamilies } from '../utils/radicalOrder'
 import { isKnown, restoreSnapshot, setKnown, snapshotFor, useLearnSelector } from '../learn/srs'
 import { KnownBulkBar } from './KnownBulkBar'
 import { TonePinyin } from './TonePinyin'
+import { Presence } from './Presence'
 
 interface LeftSidebarProps {
   characters: BundleCharacter[]
@@ -58,6 +59,77 @@ const SORT_OPTIONS: { id: SortOrder; label: string }[] = [
 
 const selKnown = (d: { known: Record<string, number> }) => d.known
 
+// Own state so opening the menu does not re-render the whole library grid (that stalled the open animation ~100ms).
+function SortMenu({ sortOrder, sortActive, onChange }: { sortOrder: SortOrder; sortActive: boolean; onChange: (o: SortOrder) => void }) {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuRef = useRef<HTMLDivElement>(null)
+  const menuBtnRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const onDown = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false)
+    }
+    document.addEventListener('mousedown', onDown)
+    return () => document.removeEventListener('mousedown', onDown)
+  }, [menuOpen])
+
+  return (
+      <div className="lib-menu-wrap" ref={menuRef}>
+        <button
+          ref={menuBtnRef}
+          type="button"
+          className={`lib-tool lib-tool-icon ${sortActive ? 'on' : ''}`}
+          onClick={() => setMenuOpen((v) => !v)}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape' && menuOpen) {
+              e.stopPropagation()
+              setMenuOpen(false)
+            }
+          }}
+          title="Sắp xếp"
+          aria-label="Sắp xếp"
+          aria-haspopup="menu"
+          aria-expanded={menuOpen}
+        >
+          <ArrowUpDown size={14} />
+        </button>
+        <Presence show={menuOpen} exit={120}>
+          <div
+            className="lib-menu"
+            role="menu"
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') {
+                e.stopPropagation()
+                setMenuOpen(false)
+                menuBtnRef.current?.focus()
+              }
+            }}
+          >
+            <div className="label lib-menu-label">Sắp xếp</div>
+            {SORT_OPTIONS.map((o) => (
+              <button
+                key={o.id}
+                type="button"
+                role="menuitemradio"
+                aria-checked={sortOrder === o.id}
+                className="lib-menu-item"
+                autoFocus={sortOrder === o.id}
+                onClick={() => {
+                  onChange(o.id)
+                  setMenuOpen(false)
+                }}
+              >
+                <span className="lib-menu-check">{sortOrder === o.id && <Check size={14} />}</span>
+                {o.label}
+              </button>
+            ))}
+          </div>
+        </Presence>
+      </div>
+  )
+}
+
 export function LeftSidebar({
   characters,
   activeHanzi,
@@ -83,18 +155,6 @@ export function LeftSidebar({
   const knownSet = useLearnSelector(selKnown)
   const learn = useMemo(() => ({ known: knownSet }), [knownSet])
   const [sortOrder, setSortOrder] = useState<SortOrder>('default')
-  const [menuOpen, setMenuOpen] = useState(false)
-  const menuRef = useRef<HTMLDivElement>(null)
-  const menuBtnRef = useRef<HTMLButtonElement>(null)
-
-  useEffect(() => {
-    if (!menuOpen) return
-    const onDown = (e: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false)
-    }
-    document.addEventListener('mousedown', onDown)
-    return () => document.removeEventListener('mousedown', onDown)
-  }, [menuOpen])
 
   // Multi-select mode: tap toggles, the action bar writes known state through the learn store.
   const [selectMode, setSelectMode] = useState(false)
@@ -410,58 +470,7 @@ export function LeftSidebar({
                 <ListChecks size={14} />
                 <span>Chọn</span>
               </button>
-              <div className="lib-menu-wrap" ref={menuRef}>
-                <button
-                  ref={menuBtnRef}
-                  type="button"
-                  className={`lib-tool lib-tool-icon ${sortActive ? 'on' : ''}`}
-                  onClick={() => setMenuOpen((v) => !v)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Escape' && menuOpen) {
-                      e.stopPropagation()
-                      setMenuOpen(false)
-                    }
-                  }}
-                  title="Sắp xếp"
-                  aria-label="Sắp xếp"
-                  aria-haspopup="menu"
-                  aria-expanded={menuOpen}
-                >
-                  <ArrowUpDown size={14} />
-                </button>
-                {menuOpen && (
-                  <div
-                    className="lib-menu"
-                    role="menu"
-                    onKeyDown={(e) => {
-                      if (e.key === 'Escape') {
-                        e.stopPropagation()
-                        setMenuOpen(false)
-                        menuBtnRef.current?.focus()
-                      }
-                    }}
-                  >
-                    <div className="label lib-menu-label">Sắp xếp</div>
-                    {SORT_OPTIONS.map((o) => (
-                      <button
-                        key={o.id}
-                        type="button"
-                        role="menuitemradio"
-                        aria-checked={sortOrder === o.id}
-                        className="lib-menu-item"
-                        autoFocus={sortOrder === o.id}
-                        onClick={() => {
-                          setSortOrder(o.id)
-                          setMenuOpen(false)
-                        }}
-                      >
-                        <span className="lib-menu-check">{sortOrder === o.id && <Check size={14} />}</span>
-                        {o.label}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
+              <SortMenu sortOrder={sortOrder} sortActive={sortActive} onChange={setSortOrder} />
             </div>
           )}
         </div>

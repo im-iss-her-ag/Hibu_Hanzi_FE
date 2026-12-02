@@ -51,10 +51,10 @@
   display: inline-flex; align-items: center; gap: 6px; min-height: var(--control-h); padding: 0 var(--space-3);
   border: 0; border-radius: var(--radius-pill); background: var(--surface-1); box-shadow: var(--e1); color: var(--ink);
   font: inherit; font-size: var(--text-md); cursor: pointer;
-  transition: background-color var(--dur-1) var(--ease), box-shadow var(--dur-2) var(--ease), transform var(--dur-1) var(--spring);
+  transition: background-color var(--dur-1) var(--ease), box-shadow var(--dur-2) var(--ease), scale var(--press-dur, 90ms) var(--ease-release, var(--ease));
 }
 .tt-chip:hover { background: var(--hover); }
-.tt-chip:active { transform: scale(var(--press-scale)); }
+.tt-chip:active, .tt-chip[data-pressed] { scale: var(--press-scale); }
 .tt-chip.is-on { background: var(--tt-soft, var(--surface-1)); box-shadow: inset 0 0 0 2px var(--tt-c), var(--e1); }
 .tt-chip-han { font-family: var(--font-han); font-size: 18px; }
 .tt-chip-py { font-weight: 600; color: var(--tt-c); }
@@ -71,9 +71,9 @@
 .tt-sq {
   margin-left: auto; width: var(--control-h); height: var(--control-h); display: inline-flex; align-items: center; justify-content: center;
   border: 0; border-radius: var(--radius-round); background: var(--tt-soft, var(--surface-1)); box-shadow: var(--e1); color: var(--tt-tone, var(--ink-2)); cursor: pointer;
-  transition: transform var(--dur-1) var(--spring);
+  transition: scale var(--press-dur, 90ms) var(--ease-release, var(--ease));
 }
-.tt-sq:active { transform: scale(var(--press-scale)); }
+.tt-sq:active, .tt-sq[data-pressed] { scale: var(--press-scale); }
 .tt-sq:hover { background: var(--hover); color: var(--ink); }
 
 /* stage: axis words · canvas · VU */
@@ -153,10 +153,10 @@
   width: 64px; height: var(--dlg-btn-h); display: inline-flex;   /* same height as the footer buttons: no jump when swapped for "Thử lại" */
   align-items: center; justify-content: center;
   border: 0; border-radius: var(--radius-pill); background: var(--surface-1); box-shadow: var(--e2); color: var(--ink-2); cursor: pointer;
-  transition: background-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease), transform var(--dur-1) var(--spring);
+  transition: background-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease), scale var(--press-dur, 90ms) var(--ease-release, var(--ease));
 }
 .tt-mic:hover { background: var(--hover); }
-.tt-mic:active { transform: scale(var(--press-scale)); }
+.tt-mic:active, .tt-mic[data-pressed] { scale: var(--press-scale); }
 .tt-mic.is-on { background: var(--seal); box-shadow: var(--e-seal); color: var(--seal-ink); }
 .tt-dialog .pm-btn kbd, .tt-keys kbd { font: inherit; font-size: var(--text-xs); padding: 0 4px; border: 1px solid currentColor; border-radius: var(--radius-sm); opacity: 0.7; }
 .tt-recal { height: var(--control-h); white-space: nowrap; }  /* same height as the close button next to it */
@@ -248,9 +248,9 @@
 .rf-tone .rf-curve-label { font-size: 13px; }
 .rf-tone .rf-tone-card { border: 0; border-radius: var(--radius-xl); background: color-mix(in srgb, var(--c) 9%, var(--surface-1)); box-shadow: var(--e1); }
 .rf-tone .rf-tone-mark { display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 72px; min-width: 72px; border-radius: var(--radius-round); background: var(--surface-1); box-shadow: var(--e1); font-size: 40px; }
-.rf-tone .rf-sample { border: 0; border-radius: var(--radius-pill); background: var(--surface-1); box-shadow: var(--e1); transition: background-color var(--dur-1) var(--ease), transform var(--dur-1) var(--spring); }
-.rf-tone .rf-sample:active { transform: scale(var(--press-scale)); }
-.rf-tone .rf-tile { border: 0; border-radius: var(--radius-lg); background: color-mix(in srgb, var(--c) 7%, var(--surface-1)); box-shadow: var(--e1); transition: background-color var(--dur-1) var(--ease), box-shadow var(--dur-2) var(--ease), transform var(--dur-1) var(--spring); }
-.rf-tone .rf-tile:active { transform: scale(var(--press-scale)); }
+.rf-tone .rf-sample { border: 0; border-radius: var(--radius-pill); background: var(--surface-1); box-shadow: var(--e1); transition: background-color var(--dur-1) var(--ease), scale var(--press-dur, 90ms) var(--ease-release, var(--ease)); }
+.rf-tone .rf-sample:active, .rf-tone .rf-sample[data-pressed] { scale: var(--press-scale); }
+.rf-tone .rf-tile { border: 0; border-radius: var(--radius-lg); background: color-mix(in srgb, var(--c) 7%, var(--surface-1)); box-shadow: var(--e1); transition: background-color var(--dur-1) var(--ease), box-shadow var(--dur-2) var(--ease), scale var(--press-dur, 90ms) var(--ease-release, var(--ease)); }
+.rf-tone .rf-tile:active, .rf-tone .rf-tile[data-pressed] { scale: var(--press-scale); }
 .rf-tone .rf-tile.active { background: color-mix(in srgb, var(--c) 16%, var(--surface-1)); box-shadow: var(--e1), inset 0 0 0 2px var(--c); }
 @media (prefers-reduced-motion: reduce) { .rf-tone .rf-curve.on .rf-curve-line { filter: none; } }

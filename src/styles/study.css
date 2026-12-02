@@ -62,7 +62,7 @@
 .st-icon-btn, .st-chip, .st-sq, .st-tiny, .st-ctl, .st-segmented button {
   font: inherit;
   cursor: pointer;
-  transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease);
+  transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease), scale var(--press-dur) var(--ease-release);
 }
 .st-icon-btn {
   display: inline-grid; place-items: center;
@@ -72,6 +72,9 @@
 }
 .st-icon-btn:hover { background: var(--hover); color: var(--ink); }
 .st-icon-btn:active, .st-chip:active, .st-sq:active, .st-tiny:active, .st-ctl:active { background: var(--press); }
+/* Team F: these only changed background before; they now also press in. Scale is visual, the hit area is unchanged. */
+.st-icon-btn:active:not(:disabled), .st-chip:active:not(:disabled), .st-tiny:active:not(:disabled), .st-ctl:active:not(:disabled),
+.st-icon-btn[data-pressed]:not(:disabled), .st-chip[data-pressed]:not(:disabled), .st-tiny[data-pressed]:not(:disabled), .st-ctl[data-pressed]:not(:disabled) { scale: var(--press-scale); }
 .st-star.saved { color: var(--seal); background: var(--seal-soft); }
 /* Action row: quiet pills on a sunken wash, no outlines. */
 .st-actions .la-btn {
@@ -79,7 +82,7 @@
   background: var(--surface-sunken); color: var(--ink-2);
 }
 .st-actions .la-btn:hover { background: var(--hover); color: var(--ink); }
-.st-actions .la-btn:active { transform: scale(var(--press-scale)); }
+.st-actions .la-btn:active { scale: var(--press-scale); }
 .st-actions .la-btn.on { background: var(--seal-soft); }
 .st-actions .la-btn.kn-toggle.on { background: var(--tone-2-soft); }
 .st-actions .la-btn.rv-add.on { background: var(--tone-1-soft); }
@@ -162,11 +165,16 @@
   border: 0; background: transparent; color: var(--ink-2);
   border-radius: var(--radius-pill);
   font-size: var(--text-md); font-weight: 500;
-  transition: background var(--dur-2) var(--ease), color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease), transform var(--dur-1) var(--spring);
+  transition: background var(--dur-2) var(--ease), color var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease), scale var(--press-dur) var(--ease-release);
 }
 .st-segmented button:hover:not(.active):not(:disabled) { color: var(--ink); }
-.st-segmented button:active:not(:disabled) { transform: scale(var(--press-scale)); }
+.st-segmented button:active:not(:disabled), .st-segmented button[data-pressed]:not(:disabled) { scale: var(--press-scale); }
 .st-segmented button.active { background: var(--surface-1); color: var(--ink); font-weight: 700; box-shadow: var(--e1); }
+/* Sliding thumb (hooks/useSlidingIndicator + .slide-ind in motion.css): once the thumb is measured the
+   active button is transparent and the ::before thumb carries the raised look. */
+.st-segmented { --ind-inset-y: 4px; isolation: isolate; }
+.st-segmented::before { background: var(--surface-1); box-shadow: var(--e1); border-radius: var(--radius-pill); }
+.st-segmented.ind-ready button.active { background: transparent; box-shadow: none; }
 
 /* Controls row: fixed height so modes never shift layout */
 .st-controls {
@@ -220,10 +228,10 @@
   width: var(--h); height: var(--h); padding: 0;
   border: 0; background: var(--surface-sunken); color: var(--ink-2);
   border-radius: var(--radius-round);
-  transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease), transform var(--dur-1) var(--spring);
+  transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease), scale var(--press-dur) var(--ease-release);
 }
 .st-sq:hover { background: var(--hover); color: var(--ink); }
-.st-sq:active:not(:disabled) { transform: scale(var(--press-scale)); }
+.st-sq:active:not(:disabled), .st-sq[data-pressed]:not(:disabled) { scale: var(--press-scale); }
 /* Speaker: tinted with the syllable's tone (--tc / --tc-soft set inline on .st-audio). */
 .st-sq.st-sq-tone { background: var(--tc-soft, var(--surface-sunken)); color: var(--tc, var(--ink-2)); }
 .st-sq.st-sq-tone:hover { background: var(--tc-soft, var(--hover)); filter: brightness(.96); color: var(--tc, var(--ink)); }
@@ -344,7 +352,7 @@
   font-family: var(--font-han); font-size: 40px; line-height: 1.1; color: var(--ink-3);
   background: transparent; border: 0; padding: 0 var(--space-1); cursor: pointer;
   border-bottom: 2px solid transparent; border-radius: 0;
-  transition: color var(--dur-1) var(--ease), background var(--dur-1) var(--ease);
+  transition: color var(--dur-1) var(--ease), background var(--dur-1) var(--ease), scale var(--press-dur) var(--ease-release);
 }
 .st-word-ch:hover { background: var(--hover); color: var(--ink); }
 .st-word-ch.current { color: var(--ink); border-bottom-color: var(--seal); cursor: default; }
@@ -372,7 +380,6 @@
 .st-segmented button:disabled { color: var(--ink-4); cursor: not-allowed; background: transparent; }
 .st-sq:disabled { color: var(--ink-4); cursor: not-allowed; background: transparent; }
 .st-nodata { margin-left: 0; text-align: left; }
-
 /* Space hint on the random button: keep legible */
 .sn-btn.sn-random kbd { font-size: 11px; }
 
@@ -387,3 +394,10 @@
 }
 
 .la-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Mode change: the stage content crossfades in (opacity only). */
+@keyframes st-mode-in-0 { from { opacity: 0; } to { opacity: 1; } }
+@keyframes st-mode-in-1 { from { opacity: 0; } to { opacity: 1; } }
+.st-mode-fade-0 { animation: st-mode-in-0 150ms var(--ease) both; }
+.st-mode-fade-1 { animation: st-mode-in-1 150ms var(--ease) both; }
+@media (prefers-reduced-motion: reduce) { .st-mode-fade-0, .st-mode-fade-1 { animation: none; } }

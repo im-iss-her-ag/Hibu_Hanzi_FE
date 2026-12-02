@@ -1,0 +1,81 @@
+/* Team E: size, layout and enter/exit transitions. Calm: no overshoot, nothing > 280ms. */
+:root {
+  --dur-enter: 220ms;
+  --dur-exit: 160ms;
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* <Collapse> */
+.cx {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 180ms var(--ease-exit), opacity 140ms var(--ease-exit);
+}
+.cx[data-open] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows 240ms var(--ease-enter), opacity 200ms var(--ease-enter);
+}
+.cx-in { min-height: 0; min-width: 0; overflow: hidden; }
+
+/* Generic presence fade/rise (opt in with .tx-rise / .tx-fade on the Presence child) */
+@keyframes tx-fade-in { from { opacity: 0; } }
+@keyframes tx-fade-out { to { opacity: 0; } }
+@keyframes tx-rise-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes tx-rise-out { to { opacity: 0; transform: translateY(6px); } }
+.tx-fade[data-state='enter'], .tx-fade[data-state='open'] { animation: tx-fade-in var(--dur-enter) var(--ease-enter) both; }
+.tx-fade[data-state='exit'] { animation: tx-fade-out var(--dur-exit) var(--ease-exit) both; pointer-events: none; }
+.tx-rise[data-state='enter'], .tx-rise[data-state='open'] { animation: tx-rise-in var(--dur-enter) var(--ease-enter) both; }
+.tx-rise[data-state='exit'] { animation: tx-rise-out var(--dur-exit) var(--ease-exit) both; pointer-events: none; }
+[data-state='exit'] { pointer-events: none; }
+
+/* View enter (keyed wrapper) */
+@keyframes tx-view-in { from { opacity: 0; transform: translateY(6px); } }
+.vt-in { animation: tx-view-in 200ms var(--ease-enter) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cx, .cx[data-open] { transition: none; }
+  .tx-fade, .tx-rise, .vt-in, [data-state] { animation-duration: 1ms !important; }
+}
+
+/* ==== E2 ==== */
+/* View switch: re-trigger by flipping data-vt a/b on a STABLE element (no remount). Enter only. */
+@keyframes tx-vswap-a { from { opacity: 0; transform: translateY(6px); } }
+@keyframes tx-vswap-b { from { opacity: 0; transform: translateY(6px); } }
+[data-vt='a'] { animation: tx-vswap-a 200ms var(--ease-enter) backwards; }
+[data-vt='b'] { animation: tx-vswap-b 200ms var(--ease-enter) backwards; }
+
+/* Character navigation: 12px slide in the direction of travel (--cn-x set from JS) + fade, 200ms. */
+@keyframes tx-cn-a { from { opacity: 0; transform: translateX(var(--cn-x, 12px)); } }
+@keyframes tx-cn-b { from { opacity: 0; transform: translateX(var(--cn-x, 12px)); } }
+[data-cn='a'] { animation: tx-cn-a 200ms var(--ease-enter) backwards; }
+[data-cn='b'] { animation: tx-cn-b 200ms var(--ease-enter) backwards; }
+
+/* Dialog host: <Presence> needs one DOM child; the wrapper adds no box. */
+.pm-host { display: contents; }
+
+/* LearnActions toast: fade-down on exit (enter stays learn.css la-toast-in). */
+@keyframes tx-toast-out { to { opacity: 0; transform: translateY(6px); } }
+.la-toast > span[data-state='exit'] { animation: tx-toast-out var(--dur-exit) var(--ease-exit) both; }
+
+/* Tab body swap inside modals */
+@keyframes tx-tab-in { from { opacity: 0; } }
+.tx-tab { animation: tx-tab-in 150ms var(--ease-enter) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-vt], [data-cn], .tx-tab, .la-toast > span[data-state='exit'] { animation-duration: 1ms !important; }
+}
+
+/* E2: Rail drawer / sheet + scrim, calm timings (enter 240-260ms, exit 200ms; visibility waits for the exit). */
+.app-body .rail[data-mode='drawer'] { transition: transform 200ms var(--ease-exit), visibility 0s linear 200ms; }
+.app-body .rail[data-mode='drawer'][data-open='true'] { transition: transform 240ms var(--ease-enter), visibility 0s; }
+.app-body .rail[data-mode='sheet'] { transition: transform 200ms var(--ease-exit), visibility 0s linear 200ms; }
+.app-body .rail[data-mode='sheet'][data-open='true'] { transition: transform 260ms var(--ease-enter), visibility 0s; }
+.app-body .rail[data-mode='sheet'][data-dragging='true'] { transition: none; }
+.app-body .scrim { transition: opacity 160ms var(--ease-exit), visibility 0s linear 160ms; }
+.app-body .scrim[data-open='true'] { transition: opacity 200ms var(--ease-enter), visibility 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .app-body .rail[data-mode], .app-body .scrim { transition: none; }
+}

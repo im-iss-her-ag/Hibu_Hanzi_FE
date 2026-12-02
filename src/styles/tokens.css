@@ -107,12 +107,18 @@
   --ease: cubic-bezier(0.2, 0, 0, 1);          /* standard */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);   /* enter / settle */
   --ease-in: cubic-bezier(0.4, 0, 1, 1);       /* exit */
-  --spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* press-release, thumbs, tabs (small overshoot) */
+  --spring: cubic-bezier(0.2, 0, 0, 1);         /* press-release, thumbs, tabs (Team F: no overshoot) */
   --dur-1: 120ms;   /* press, hover */
   --dur-2: 200ms;   /* small state changes */
   --dur-3: 320ms;   /* thumbs, sheets */
   --dur-4: 450ms;   /* page/char transitions (max) */
   --press-scale: 0.96;
+
+  /* ---- Team F: calm micro-interactions (no overshoot, no bounce; transform/opacity/scale only) ---- */
+  --press-dur: 90ms;                         /* press-down / release of the scale */
+  --state-dur: 200ms;                        /* selected / active state changes */
+  --ease-release: cubic-bezier(0.2, 0, 0, 1);
+  --press-scale-lg: 0.98;                    /* large rows and cards (.tappable-lg) */
 
   /* Layout */
   --header-h: 56px;
@@ -239,7 +245,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root { --press-scale: 1; }
+  :root { --press-scale: 1; --press-scale-lg: 1; }
   *,
   *::before,
   *::after {

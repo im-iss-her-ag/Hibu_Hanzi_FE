@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'react'
+import { useState, useMemo, useEffect, useRef } from 'react'
 import { X, Volume2, Mic } from 'lucide-react'
 import { parsePinyin, getFinalSampleSyllable } from '../utils/pinyinData'
 import { SoundGuide, guideTraits } from './SoundGuide'
@@ -27,6 +27,10 @@ export function PronunciationModal({
   onPractice,
 }: PronunciationModalProps) {
   const [activeTab, setActiveTab] = useState<'initial' | 'final' | 'tone'>('initial')
+  // Body fades in on tab switches only (not on the dialog's own enter).
+  const firstTab = useRef(activeTab)
+  const tabSwitched = useRef(false)
+  if (activeTab !== firstTab.current) tabSwitched.current = true
 
   const parsed = useMemo(() => parsePinyin(pinyin), [pinyin])
   const [selectedTone, setSelectedTone] = useState<1 | 2 | 3 | 4 | 0>(parsed.tone)
@@ -108,7 +112,7 @@ export function PronunciationModal({
           ))}
         </div>
 
-        <div className="pm-body rf-body" role="tabpanel">
+        <div key={activeTab} className={`pm-body rf-body${tabSwitched.current ? ' tx-tab' : ''}`} role="tabpanel">
           {activeTab === 'initial' &&
             (initialInfo && iGuide ? (
               <>
