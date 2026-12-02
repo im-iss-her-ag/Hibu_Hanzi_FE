@@ -63,4 +63,9 @@
 .sy-link:hover:not(:disabled) { color: var(--ink); }
 .sy-link:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; border-radius: var(--radius-sm, 4px); }
 .sy-link:disabled { opacity: 0.5; cursor: default; }
-.has-tabbar .sy-nudge { bottom: calc(var(--tabbar-space) + var(--space-2)); }  /* sit above the floating tab bar */
+/* Phone: the floating tab bar (tabbar.css) and, on the study screen, the in-flow study nav sit at the bottom.
+   Keep the nudge above both so it never covers their buttons. */
+@media (max-width: 767px) {
+  .sy-nudge { bottom: calc(var(--tabbar-space) + var(--space-2)); }
+  body:has(.study-nav) .sy-nudge { bottom: calc(var(--tabbar-space) + var(--nav-h) + var(--space-2)); }
+}

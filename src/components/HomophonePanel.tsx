@@ -90,7 +90,8 @@ export function HomophonePanel({ characters, character, onSelect, onClose }: Pro
     }
     const onDown = (e: PointerEvent) => {
       const t = e.target as HTMLElement
-      if (ref.current && !ref.current.contains(t) && !t.closest('.hp-trigger')) onClose()
+      // The sheet scrim closes on click: closing on pointerdown unmounts it before the touch's compat click, which then lands on whatever is underneath (tab bar, nav).
+      if (ref.current && !ref.current.contains(t) && !t.closest('.hp-trigger, .hp-scrim')) onClose()
     }
     window.addEventListener('keydown', onKey, true)
     window.addEventListener('pointerdown', onDown)
@@ -102,7 +103,7 @@ export function HomophonePanel({ characters, character, onSelect, onClose }: Pro
 
   const content = (
     <>
-      <div className="hp-scrim" aria-hidden />
+      <div className="hp-scrim" aria-hidden onClick={onClose} />
       <div className="hp-panel" ref={ref} {...dialogProps} tabIndex={-1}>
         <div className="pm-header hp-head">
           <h2 className="pm-title" id={titleId}>Đồng âm với {character.hanzi}</h2>

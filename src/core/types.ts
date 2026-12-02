@@ -115,3 +115,16 @@ export interface Bundle {
   // Set by the client when the API was unreachable and the small built-in sample is shown instead.
   offline?: boolean
 }
+
+// GET /examples?w=…: a short Vietnamese usage note and example sentences per word.
+export interface WordExample {
+  zh: string
+  pinyin: string
+  vi: string
+}
+
+export interface WordExamples {
+  word: string
+  usage: string | null
+  examples: WordExample[]
+}

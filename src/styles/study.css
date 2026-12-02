@@ -156,6 +156,7 @@
   height: calc(var(--h) + 8px); padding: 4px;
   border-radius: var(--radius-pill);
   background: var(--surface-sunken);
+  position: relative; z-index: 2; /* always above the stage: the animate svg is scaled past the box and must never eat taps on the tabs */
 }
 .st-segmented button {
   border: 0; background: transparent; color: var(--ink-2);

@@ -304,7 +304,8 @@ export function HanziWriterCanvas({
         >
           {hanzi}
         </div>
-        <div ref={containerRef} className={`st-writer${mode === 'animate' ? ' st-writer-align' : ''}`} hidden={showStatic} />
+        {/* Animate mode takes no input and its svg is scaled/shifted past the stage (st-writer-align), so it would cover the top of the Chữ|Nét|Viết tabs: let taps fall through. Quiz keeps pointer events (drawing). */}
+        <div ref={containerRef} className={`st-writer${mode === 'animate' ? ' st-writer-align' : ''}`} style={mode === 'animate' ? { pointerEvents: 'none' } : undefined} hidden={showStatic} />
         </div>
       </div>
 

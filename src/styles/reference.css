@@ -454,8 +454,16 @@
 @media (pointer: coarse) {
   .rf-link, .rf-say { min-height: var(--touch); min-width: var(--touch); }
   .rf-sample { min-height: var(--touch); min-width: var(--touch); justify-content: center; }
-  .rf-matrix th, .rf-matrix td { height: 40px; }
-  .rf-matrix thead tr:nth-child(2) th { top: 40px; }
+  .rf-matrix th, .rf-matrix td { height: var(--touch, 44px); }
+  .rf-matrix thead tr:nth-child(2) th { top: var(--touch, 44px); }
+}
+
+/* Short landscape phones: toolbar + inspector would leave ~1 matrix row under the sticky header,
+   so the whole tab scrolls and the matrix keeps a usable window. */
+@media (max-height: 520px) {
+  .rf-body.rf-body-fill { overflow-y: auto; display: block; }
+  .rf-matrix-tab { display: block; }
+  .rf-matrix-scroll { min-height: 240px; max-height: calc(100dvh - 110px); overscroll-behavior: auto; }
 }
 
 /* ---------- narrower than the dialog's comfortable width ---------- */

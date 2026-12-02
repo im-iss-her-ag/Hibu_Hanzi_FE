@@ -255,19 +255,46 @@ function getContext(): AudioContext | null {
   return ctx
 }
 
-// Create/resume the shared context on the first user gesture anywhere, so the first
-// "play" click does not also pay for audio-device start-up.
+// iOS: let Web Audio / media play even with the ringer switch on silent (Safari 16.4+).
+try {
+  const as = (navigator as Navigator & { audioSession?: { type: string } }).audioSession
+  if (as) as.type = 'playback'
+} catch { /* unsupported */ }
+
+// Tiny silent WAV; playing it inside a gesture marks the page as media-playing on iOS (so the
+// mute switch no longer silences Web Audio) and unlocks later HTMLAudio.play() calls.
+const SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAABErAAABAAgAZGF0YQAAAAA='
+let primedEl = false
+
+/** Must run synchronously inside a user gesture: create/resume the context and prime audio. */
+function unlockAudio() {
+  const c = getContext()
+  if (c && c.state !== 'running') c.resume().catch(() => {})
+  if (c && !primedEl) {
+    try { // silent buffer start inside the gesture: the classic iOS unlock
+      const b = c.createBuffer(1, 1, 22050)
+      const s = c.createBufferSource()
+      s.buffer = b
+      s.connect(c.destination)
+      s.start(0)
+    } catch { /* ignore */ }
+  }
+  if (!primedEl) {
+    primedEl = true
+    try {
+      const a = new Audio(SILENT_WAV)
+      a.volume = 0
+      a.play().catch(() => { primedEl = false })
+    } catch { primedEl = false }
+  }
+}
+
+// Unlock on user gestures anywhere (kept installed: iOS re-suspends the context after the app
+// is backgrounded or interrupted, and a later gesture must be able to resume it).
 function installUnlock() {
   if (typeof document === 'undefined') return
-  const events = ['pointerdown', 'keydown', 'touchend'] as const
-  const unlock = () => {
-    const c = getContext()
-    if (!c) return done()
-    if (c.state === 'running') return done()
-    c.resume().then(() => { if (c.state === 'running') done() }, () => {})
-  }
-  const done = () => events.forEach((e) => document.removeEventListener(e, unlock, true))
-  events.forEach((e) => document.addEventListener(e, unlock, true))
+  const events = ['pointerdown', 'keydown', 'touchend', 'click'] as const
+  events.forEach((e) => document.addEventListener(e, unlockAudio, true))
 }
 installUnlock()
 // Chrome loads voices lazily; ask early so the first fallback utterance has them.
@@ -556,15 +583,6 @@ function pickZhVoice(): SpeechSynthesisVoice | null | undefined {
   return zhVoice
 }
 
-function waitForVoices(ms: number): Promise<void> {
-  return new Promise((resolve) => {
-    const s = window.speechSynthesis
-    const t = setTimeout(done, ms)
-    function done() { clearTimeout(t); s.removeEventListener('voiceschanged', done); resolve() }
-    s.addEventListener('voiceschanged', done)
-  })
-}
-
 function speakSynth(text: string, rate: number, token: number): void {
   if (typeof window === 'undefined' || !('speechSynthesis' in window) || token !== playToken) return
   const go = () => {
@@ -580,17 +598,9 @@ function speakSynth(text: string, rate: number, token: number): void {
     currentUtterance = u
     window.speechSynthesis.speak(u)
   }
-  // Speak synchronously when voices are known (iOS needs the call inside the gesture);
-  // otherwise wait briefly for them so the first utterance does not get a random voice.
-  if (pickZhVoice() !== undefined) go()
-  else waitForVoices(800).then(() => {
-    // Still nothing: use the default voice from now on instead of waiting on every call.
-    if (pickZhVoice() === undefined) {
-      zhVoice = null
-      window.speechSynthesis.addEventListener('voiceschanged', () => { zhVoice = undefined }, { once: true })
-    }
-    go()
-  })
+  // Always speak synchronously: iOS ignores speak() that is not inside the gesture. If voices
+  // are not loaded yet, u.lang = 'zh-CN' still selects a Chinese voice; re-probe next time.
+  go()
 }
 
 // ---- Public API ------------------------------------------------------------
@@ -678,8 +688,7 @@ export function speakChinese(text: string, rate: number = 1.0, pinyinHint?: stri
 
   const clean = (pinyinHint || text).trim()
   if (!clean) return
-  const c = getContext()
-  if (c && c.state !== 'running') c.resume().catch(() => {})
+  unlockAudio() // synchronous, inside the tap: iOS only honours resume()/play() started here
 
   const isHanzi = /[\u4e00-\u9fff]/.test(clean)
   // A hanzi whose reading carries no tone mark or digit is neutral tone (的 de, 吗 ma, 儿 r):

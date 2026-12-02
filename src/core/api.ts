@@ -1,4 +1,4 @@
-import type { Bundle, CharacterDetail, WordDetail } from './types'
+import type { Bundle, CharacterDetail, WordDetail, WordExamples } from './types'
 import { getLocalBundle, getLocalCharacterDetail, getLocalWordDetail } from './data/localStore'
 
 // Client for the API in DESIGN.md §6.
@@ -78,6 +78,12 @@ export function createApi(baseUrl?: string) {
       const local = getLocalWordDetail(word)
       if (!local) throw new ApiError(404, 'not_found')
       return local
+    },
+
+    // No local fallback: the caller shows an error state and offers a retry.
+    getExamples: async (words: string[]): Promise<WordExamples[]> => {
+      const res = await get<{ items: WordExamples[] }>(`/examples?w=${encodeURIComponent(words.join(','))}`)
+      return res.items
     },
   }
 }
