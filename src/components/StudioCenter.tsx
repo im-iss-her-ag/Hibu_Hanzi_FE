@@ -178,10 +178,12 @@ export function StudioCenter({
       .map((w) => w.word)
   }, [allWords, character.hanzi])
 
-  // Swipe the hero: left = next, right = previous. Off while the writer is animating / in write mode.
+  // Mouse-drag the hero: left = next, right = previous. Touch swipe was removed on purpose: users swipe up on the
+  // character to scroll the page, so fingers must never be captured here (use the prev/next buttons).
   const [writerBusy, setWriterBusy] = useState(false)
   const swipe = useSwipe({
     axis: 'x',
+    pointerTypes: ['mouse'],
     enabled: !writerBusy && !!(onNext || onPrev),
     onSwipe: (d) => { if (d === 'left') onNext?.(); else if (d === 'right') onPrev?.() },
   })
@@ -294,7 +296,7 @@ export function StudioCenter({
         </div>
       </div>
 
-      <div className="st-hero" {...swipe.bind} style={{ touchAction: 'pan-y' }}>
+      <div className="st-hero" {...swipe.bind}>
         <HanziWriterCanvas hanzi={character.hanzi} displayMode={displayMode} defaultMode="display" onBusyChange={setWriterBusy} dragStyle={dragStyle} />
 
         <div className="st-info" key={character.hanzi}>

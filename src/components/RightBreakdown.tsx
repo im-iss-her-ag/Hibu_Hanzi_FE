@@ -142,6 +142,9 @@ export function RightBreakdown({
     )
   }, [detail, allWords, hanzi])
 
+  // The character as a word in its own right (好, 看): its usage note + sentences are shown above Từ ghép.
+  const selfWord = useMemo(() => (hanzi ? (allWords ?? []).find((w) => w.word === hanzi) ?? null : null), [allWords, hanzi])
+
   const ownFamily = useMemo(() => (hanzi ? findFamily(families, hanzi) : null), [families, hanzi])
   const familyChars = useMemo(
     () => (ownFamily && characters ? charactersWithRadical(characters, ownFamily) : []),
@@ -270,6 +273,16 @@ export function RightBreakdown({
             </section>
           )}
         </div>
+      )}
+
+      {selfWord && (
+        <section className="anat-sec" aria-labelledby="anat-h-usage">
+          <div className="sec-head">
+            <h2 id="anat-h-usage" className="label">Cách dùng <span className="anat-han" lang="zh">{selfWord.word}</span></h2>
+          </div>
+          {/* Fetched with the visible compounds, so opening their "Ví dụ" needs no further request. */}
+          <WordExamples word={selfWord.word} siblings={shownWordKeys} className="is-self" />
+        </section>
       )}
 
       {words.length > 0 && (

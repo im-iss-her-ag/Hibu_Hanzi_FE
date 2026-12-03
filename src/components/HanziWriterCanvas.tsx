@@ -312,8 +312,8 @@ export function HanziWriterCanvas({
         >
           {hanzi}
         </div>
-        {/* Animate mode takes no input and its svg is scaled/shifted past the stage (st-writer-align), so it would cover the top of the Chữ|Nét|Viết tabs: let taps fall through. Quiz keeps pointer events (drawing). */}
-        <div ref={containerRef} className={`st-writer${mode === 'animate' ? ' st-writer-align' : ''}`} style={mode === 'animate' ? { pointerEvents: 'none' } : undefined} hidden={showStatic} />
+        {/* Only quiz (Viết) takes input. In display/animate the svg is inert (study.css: .st-writer:not([data-mode='quiz']) { pointer-events: none }) so taps fall through to the glyph/tabs (animate svg is also shifted past the stage by st-writer-align) and vertical swipes scroll the page. */}
+        <div ref={containerRef} className={`st-writer${mode === 'animate' ? ' st-writer-align' : ''}`} data-mode={mode} hidden={showStatic} />
         </div>
       </div>
 

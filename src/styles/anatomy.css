@@ -340,3 +340,6 @@ button.anat-wc:hover { color: var(--seal); }
   .anat-expand svg, .wx-speak { transition: none; }
   .anat-reveal { animation: none; }
 }
+
+/* The character's own usage + sentences (section "Cách dùng"): no divider, the section head already separates it. */
+.wx.is-self { margin-top: 0; padding-top: 0; border-top: 0; }

@@ -148,7 +148,10 @@
   animation: st-in var(--dur-2) var(--ease) both;
 }
 .st-writer-align svg { transform: translateY(5.5%) scale(1.06); } /* hanzi-writer ink sits higher/smaller than the font glyph; match it (animate only: quiz input needs an unscaled svg) */
-.st-writer svg { display: block; width: 100%; height: 100%; touch-action: none; }
+.st-writer svg { display: block; width: 100%; height: 100%; }
+/* Only Viết (quiz) takes input. In Chữ/Nét the svg must not swallow touches, so taps reach the glyph and a vertical swipe on the character scrolls the page. */
+.st-writer:not([data-mode='quiz']) { pointer-events: none; }
+.st-writer[data-mode='quiz'] svg { touch-action: none; }
 
 /* Segmented switch: Chữ | Nét | Viết, same width as the box */
 /* Segmented switch: T1 pill track, raised thumb on the active mode. */

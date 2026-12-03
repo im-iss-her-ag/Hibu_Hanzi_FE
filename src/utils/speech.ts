@@ -530,9 +530,17 @@ export function stopChinese(): void {
   stopAll()
 }
 
-function encodeWav(buf: AudioBuffer): Blob {
-  const data = buf.getChannelData(0)
+/** Encode mono 16-bit WAV, padded with silence so the phone's audio output can wake before the sound. */
+const BUFFER_LEAD_S = 0.08 // Web Audio start delay so the first ms are not clipped
+const WAV_PAD_START_S = 0.12
+const WAV_PAD_END_S = 0.15
+
+function encodeWav(buf: AudioBuffer, padStartS = 0, padEndS = 0): Blob {
   const sr = buf.sampleRate
+  const src = buf.getChannelData(0)
+  const head = Math.round(padStartS * sr)
+  const data = new Float32Array(head + src.length + Math.round(padEndS * sr))
+  data.set(src, head)
   const out = new DataView(new ArrayBuffer(44 + data.length * 2))
   const str = (o: number, s: string) => { for (let i = 0; i < s.length; i++) out.setUint8(o + i, s.charCodeAt(i)) }
   str(0, 'RIFF'); out.setUint32(4, 36 + data.length * 2, true); str(8, 'WAVE'); str(12, 'fmt ')
@@ -580,7 +588,7 @@ function playBuffer(key: string, buf: AudioBuffer, rate: number, token: number):
     src.buffer = buf
     src.connect(master)
     src.onended = () => { const mine = currentSource === src; if (mine) currentSource = null; src.disconnect(); if (mine) endSpeaking(token) }
-    src.start()
+    src.start(c.currentTime + BUFFER_LEAD_S)
     currentSource = src
     if (c.state === 'running') { beginSpeaking(token); return Promise.resolve(true) }
     // Context still locked (no user gesture yet): do not let this sound surface later on some
@@ -601,7 +609,7 @@ function playBuffer(key: string, buf: AudioBuffer, rate: number, token: number):
 
 function playWav(key: string, buf: AudioBuffer, rate: number, token: number): Promise<boolean> {
   let url = wavUrls.get(key)
-  if (!url) { url = URL.createObjectURL(encodeWav(buf)); wavUrls.set(key, url) }
+  if (!url) { url = URL.createObjectURL(encodeWav(buf, WAV_PAD_START_S, WAV_PAD_END_S)); wavUrls.set(key, url) }
   return playElement(url, rate, 1, token)
 }
 
@@ -625,25 +633,49 @@ function pickZhVoice(): SpeechSynthesisVoice | null | undefined {
   return zhVoice
 }
 
+const SYNTH_LEAD_MS = 180 // gap after cancel()/before speak(); phones clip the start otherwise
+let synthPrimed = false // true once an utterance has started (first speak() must stay in the gesture)
+
+function synthUnits(text: string): number {
+  const cjk = text.match(/[\u4e00-\u9fff]/g)
+  return cjk ? cjk.length : text.trim().split(/\s+/).filter(Boolean).length
+}
+
+/** Length-aware speechSynthesis rate: short items slower to be clear, long ones a bit faster. */
+export function synthRateFor(text: string, rate: number): number {
+  const n = synthUnits(text)
+  const base = n <= 1 ? 0.85 : n <= 4 ? 0.72 : 0.78
+  return Math.min(1.1, Math.max(0.45, base * rate))
+}
+
 function speakSynth(text: string, rate: number, token: number): void {
   if (typeof window === 'undefined' || !('speechSynthesis' in window) || token !== playToken) return
+  const hasCjk = /[\u4e00-\u9fff]/.test(text)
+  // Final punctuation gives sentence-final intonation and a short trailing pause.
+  const spoken = hasCjk && !/[。！？!?.，,；;…]\s*$/.test(text) ? `${text}。` : text
+  const synthRate = synthRateFor(text, rate)
+  const maxMs = Math.max(2500, (synthUnits(text) * 650) / Math.max(0.45, synthRate)) + SYNTH_LEAD_MS
   const go = () => {
     if (token !== playToken) return
-    const u = new SpeechSynthesisUtterance(text)
+    const u = new SpeechSynthesisUtterance(spoken)
     u.lang = 'zh-CN'
     const v = pickZhVoice()
     if (v) u.voice = v
-    u.rate = Math.min(1.2, Math.max(0.5, 0.9 * rate))
+    u.rate = synthRate
     u.pitch = 1
     u.volume = 1
-    u.onstart = () => beginSpeaking(token, Math.max(1500, text.length * 450))
+    u.onstart = () => { synthPrimed = true; beginSpeaking(token, maxMs) }
     u.onend = u.onerror = () => { if (currentUtterance === u) currentUtterance = null; endSpeaking(token) }
     currentUtterance = u
     window.speechSynthesis.speak(u)
   }
-  // Always speak synchronously: iOS ignores speak() that is not inside the gesture. If voices
-  // are not loaded yet, u.lang = 'zh-CN' still selects a Chinese voice; re-probe next time.
-  go()
+  // The first speak() must be synchronous: iOS ignores one outside the gesture. If voices are not
+  // loaded yet, u.lang = 'zh-CN' still selects a Chinese voice; re-probe next time.
+  if (!synthPrimed) go()
+  else {
+    beginSpeaking(token, maxMs) // instant visual feedback during the lead-in
+    window.setTimeout(go, SYNTH_LEAD_MS)
+  }
 }
 
 // ---- Public API ------------------------------------------------------------

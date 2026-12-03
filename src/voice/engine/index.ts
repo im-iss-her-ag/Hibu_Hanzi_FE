@@ -5,6 +5,7 @@
 import type { EngineError, EngineState, PitchEngine, PitchFrame } from '../types'
 import { PitchTracker, type TrackerOptions } from './tracker'
 import { observeUtterance } from './range'
+import { beginCapture, endCapture } from '../audioSession'
 
 export { PitchTracker, trimVoiced } from './tracker'
 export { yin } from './yin'
@@ -31,6 +32,8 @@ export interface PitchEngineExt extends PitchEngine {
    * the engine retries resume() on the next user gesture, so the UI only needs to tell the user to tap / unmute.
    */
   onHealth(cb: (h: EngineHealth) => void): () => void
+  /** technical detail of the last failure (`Name: message`), for bug reports */
+  readonly errorDetail: string | null
 }
 
 export type EngineHealth = 'ok' | 'muted' | 'interrupted'
@@ -114,6 +117,8 @@ export function createPitchEngine(opts: PitchEngineOptions = {}): PitchEngineExt
   let muted = false
   let lastHealth: EngineHealth = 'ok'
   let gen = 0
+  let capturing = false
+  let errorDetail: string | null = null
   const stats = {
     path: null as 'worklet' | 'analyser' | null,
     sampleRate: 0, frames: 0, fps: 0, baseLatencyMs: 0, outputLatencyMs: 0,
@@ -133,8 +138,12 @@ export function createPitchEngine(opts: PitchEngineOptions = {}): PitchEngineExt
     lastHealth = h
     healthCbs.forEach(cb => cb(h))
   }
-  const fail = (e: EngineError) => {
+  const fail = (e: EngineError, detail?: unknown) => {
     error = e
+    if (detail !== undefined) {
+      const d = detail as { name?: string; message?: string }
+      errorDetail = d?.name || d?.message ? `${d.name ?? 'Error'}: ${d.message ?? ''}`.trim() : String(detail)
+    }
     teardown()
     setState('error')
   }
@@ -152,6 +161,7 @@ export function createPitchEngine(opts: PitchEngineOptions = {}): PitchEngineExt
     nodes = []
     stream?.getTracks().forEach(t => t.stop())
     stream = null
+    if (capturing) { capturing = false; endCapture() }
     if (ctx) {
       ctx.onstatechange = null
       if (ctx.state !== 'closed') ctx.close().catch(() => {}) // iOS Safari keeps only a handful of live contexts
@@ -176,6 +186,7 @@ export function createPitchEngine(opts: PitchEngineOptions = {}): PitchEngineExt
     if (state === 'listening' || state === 'voiced' || state === 'requesting-permission') return
     teardown()
     error = null
+    errorDetail = null
     const my = gen
     if (typeof window === 'undefined') return fail('unsupported')
     if (window.isSecureContext === false) return fail('insecure-context')
@@ -184,6 +195,8 @@ export function createPitchEngine(opts: PitchEngineOptions = {}): PitchEngineExt
 
     // Create + resume the context synchronously inside the user gesture (iOS Safari autoplay policy):
     // https://webkit.org/blog/6784/new-video-policies-for-ios/ . Do not add an `await` above this line.
+    beginCapture()
+    capturing = true
     let c: AudioContext
     try { c = makeContext(AC) } catch { return fail('unsupported') }
     ctx = c
@@ -202,7 +215,7 @@ export function createPitchEngine(opts: PitchEngineOptions = {}): PitchEngineExt
       }
     } catch (e) {
       if (my !== gen) return
-      return fail(classifyMediaError(e))
+      return fail(classifyMediaError(e), e)
     }
     if (my !== gen) { ms.getTracks().forEach(t => t.stop()); return }
     if (document.hidden) { ms.getTracks().forEach(t => t.stop()); teardown(); return setState('idle') }
@@ -338,7 +351,8 @@ export function createPitchEngine(opts: PitchEngineOptions = {}): PitchEngineExt
       // iOS mutes the track during phone calls / Siri; unplugging or revoking ends it.
       const onMute = () => { if (my !== gen) return; muted = true; emitHealth() }
       const onUnmute = () => { if (my !== gen) return; muted = false; kick(); emitHealth() }
-      const onEnded = () => { if (my === gen) fail('no-microphone') }
+      const t0 = performance.now()
+      const onEnded = () => { if (my === gen) fail(performance.now() - t0 < 1500 ? 'mic-ended' : 'no-microphone', 'track ended') }
       track?.addEventListener('mute', onMute)
       track?.addEventListener('unmute', onUnmute)
       track?.addEventListener('ended', onEnded)
@@ -347,8 +361,8 @@ export function createPitchEngine(opts: PitchEngineOptions = {}): PitchEngineExt
 
       setState('listening')
       emitHealth()
-    } catch {
-      if (my === gen) fail('unknown')
+    } catch (e) {
+      if (my === gen) fail('unknown', e)
     }
   }
 
@@ -366,6 +380,7 @@ export function createPitchEngine(opts: PitchEngineOptions = {}): PitchEngineExt
     endUtterance: () => tracker?.flush(),
     get state() { return state },
     get error() { return error },
+    get errorDetail() { return errorDetail },
     get stats(): EngineStats {
       if (ctx) {
         stats.baseLatencyMs = (ctx.baseLatency ?? 0) * 1000

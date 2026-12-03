@@ -32,7 +32,7 @@ const FREE_BASES = ['ma', 'ba', 'yi', 'shi']
 const ERROR_TEXT: Record<EngineError, { title: string; body: string }> = {
   'permission-denied': {
     title: 'Micro đang bị chặn',
-    body: 'Bấm biểu tượng ổ khoá (hoặc micro) cạnh thanh địa chỉ → Quyền trang web → Micro → Cho phép, rồi tải lại trang. Trên điện thoại: Cài đặt → trình duyệt → Micro.',
+    body: 'Bấm biểu tượng ổ khoá (hoặc micro) cạnh thanh địa chỉ → Quyền trang web → Micro → Cho phép, rồi tải lại trang.',
   },
   'no-microphone': {
     title: 'Không tìm thấy micro',
@@ -41,6 +41,10 @@ const ERROR_TEXT: Record<EngineError, { title: string; body: string }> = {
   'mic-busy': {
     title: 'Micro đang được dùng hoặc không mở được',
     body: 'Có ứng dụng khác (cuộc gọi, Zoom, Meet, tab khác) đang giữ micro, hoặc micro vừa bị rút/ngắt kết nối. Đóng ứng dụng đó, thử cắm lại tai nghe, rồi bấm Thử lại.',
+  },
+  'mic-ended': {
+    title: 'Micro bị ngắt ngay khi mở',
+    body: 'Có thể ứng dụng hoặc cuộc gọi khác vừa chiếm micro, hoặc thiết bị đang đổi chế độ âm thanh. Hãy đóng cuộc gọi/ứng dụng đang dùng micro, rút rồi cắm lại tai nghe Bluetooth, rồi bấm Thử lại.',
   },
   'insecure-context': {
     title: 'Cần kết nối bảo mật (HTTPS)',
@@ -54,6 +58,23 @@ const ERROR_TEXT: Record<EngineError, { title: string; body: string }> = {
     title: 'Không mở được micro',
     body: 'Có thể micro đang được ứng dụng khác dùng. Đóng ứng dụng đó rồi thử lại.',
   },
+}
+
+function errorText(e: EngineError): { title: string; body: string } {
+  const base = ERROR_TEXT[e]
+  if (typeof navigator === 'undefined') return base
+  const ua = navigator.userAgent
+  const ios = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
+  const android = /Android/i.test(ua)
+  const inApp = /FBAN|FBAV|Instagram|Zalo|Line\//i.test(ua)
+  if (e === 'permission-denied') {
+    if (inApp) return { ...base, body: 'Trình duyệt trong ứng dụng (Zalo, Facebook, ...) chặn micro. Chạm ⋯ → Mở bằng trình duyệt (Safari/Chrome), rồi cho phép micro.' }
+    if (ios) return { ...base, body: 'Chạm “aA” (hoặc biểu tượng ⋯) ở thanh địa chỉ → Cài đặt trang web → Micro → Cho phép, rồi bấm Thử lại. Hoặc Cài đặt iPhone → Safari → Micro → Hỏi/Cho phép.' }
+    if (android) return { ...base, body: 'Chạm biểu tượng ổ khoá/cài đặt cạnh địa chỉ → Quyền → Micro → Cho phép, rồi bấm Thử lại. Nếu vẫn bị chặn: Cài đặt điện thoại → Ứng dụng → Chrome → Quyền → Micro.' }
+  }
+  if (e === 'mic-ended' && ios) return { ...base, body: `${base.body} Nếu vẫn lỗi, hãy tải lại trang.` }
+  if (e === 'unknown' && inApp) return { ...base, body: 'Trình duyệt trong ứng dụng có thể không cho dùng micro. Chạm ⋯ → Mở bằng trình duyệt (Safari/Chrome) rồi thử lại.' }
+  return base
 }
 
 function precheck(): EngineError | null {
@@ -123,6 +144,7 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
   const [phase, setPhase] = useState<Phase>(() => (readLS(INTRO_KEY) ? (getRange().source === 'default' ? 'calibrate' : 'practice') : 'intro'))
   const [engState, setEngState] = useState<EngineState>('idle')
   const [error, setError] = useState<EngineError | null>(usingMock() ? null : pre)
+  const [errorDetail, setErrorDetail] = useState<string | null>(null)
   const [result, setResult] = useState<ToneResult | null>(null)
   const [range, setRange] = useState<SpeakerRange>(getRange)
   const [calibStep, setCalibStep] = useState(0)
@@ -151,7 +173,7 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
     let lastSteer: 'up' | 'down' | 'ok' | null = null
     const offState = eng.onState((s) => {
       setEngState(s)
-      if (s === 'error') setError(eng.error ?? 'unknown')
+      if (s === 'error') { setError(eng.error ?? 'unknown'); setErrorDetail((eng as Partial<PitchEngineExt>).errorDetail ?? null) }
       if (s === 'voiced' && !ctx.current.resultShown) {
         live.current.points = []; live.current.onset = null
         setHint(null)
@@ -245,7 +267,7 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
     } catch {
       /* state handler reports */
     }
-    if (eng.error) setError(eng.error)
+    if (eng.error) { setError(eng.error); setErrorDetail((eng as Partial<PitchEngineExt>).errorDetail ?? null) }
   }, [])
   const stop = useCallback(() => engineRef.current?.stop(), [])
   const toggle = useCallback(() => (listening ? stop() : start()), [listening, start, stop])
@@ -508,19 +530,17 @@ export function ToneTrainer({ hanzi, pinyin, hanViet, initialMode = 'char', onNe
 
               <div className="tt-feedback">
               {error && (
-                <div className="tt-mic-note" role="status" data-tt-error={error}>
-                  <p className="tt-mic-note-line"><MicOff size={16} aria-hidden="true" /> <span>Không dùng được micro — vẫn có thể nghe mẫu.</span></p>
-                  <div className="tt-mic-note-actions">
-                    {canRetry && (
+                <div className="tt-mic-note" role="alert" data-tt-error={error}>
+                  <p className="tt-mic-note-line"><MicOff size={16} aria-hidden="true" /> <span><b>{errorText(error).title}.</b> {errorText(error).body}</span></p>
+                  {error === 'unknown' && errorDetail && <p className="tt-mic-code">Mã lỗi: {errorDetail}</p>}
+                  <p className="tt-mic-sub">Vẫn có thể nghe mẫu.</p>
+                  {canRetry && (
+                    <div className="tt-mic-note-actions">
                       <button type="button" className="pm-btn tt-mic-retry" onClick={retryMic} data-tt="enable">
                         <Mic size={16} aria-hidden="true" /> Thử lại mic
                       </button>
-                    )}
-                    <details className="tt-mic-why">
-                      <summary>Vì sao?</summary>
-                      <p><b>{ERROR_TEXT[error].title}.</b> {ERROR_TEXT[error].body}</p>
-                    </details>
-                  </div>
+                    </div>
+                  )}
                 </div>
               )}
               {!result && !error && (

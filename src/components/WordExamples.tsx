@@ -52,12 +52,12 @@ export function highlightWord(zh: string, word: string): ReactNode[] {
 
 const stop = (e: { stopPropagation: () => void }) => e.stopPropagation()
 
-export function WordExamples({ word, enabled = true, siblings, id }: { word: string; enabled?: boolean; siblings?: readonly string[]; id?: string }) {
+export function WordExamples({ word, enabled = true, siblings, id, className }: { word: string; enabled?: boolean; siblings?: readonly string[]; id?: string; className?: string }) {
   const { status, data, retry } = useWordExamples(word, enabled, siblings)
   const empty = status === 'ready' && !data?.usage && !data?.examples.length
 
   return (
-    <div className="wx" id={id} onClick={stop} onKeyDown={stop}>
+    <div className={className ? `wx ${className}` : 'wx'} id={id} onClick={stop} onKeyDown={stop}>
       <div aria-live="polite" className="wx-status">
         {status === 'loading' && <span className="wx-muted">Đang tải ví dụ…</span>}
         {status === 'error' && (

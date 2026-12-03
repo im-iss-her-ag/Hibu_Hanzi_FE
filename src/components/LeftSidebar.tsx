@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useLayoutEffect, useRef } from 'react'
+import { memo, useDeferredValue, useState, useMemo, useEffect, useLayoutEffect, useRef } from 'react'
 import { Search, X, ArrowLeft, ArrowUpDown, Star, Check, Eraser, ListChecks } from 'lucide-react'
 import type { BundleCharacter, LevelFilter, RadicalFamily } from '../core'
 import { searchCharacters, searchRadicals } from '../core'
@@ -40,6 +40,57 @@ const MIN_CELL_PAGE = 84
 const LEVELS = [1, 2, 3, 4, 5, 6] as const
 const LONG_PRESS_MS = 450
 const LONG_PRESS_SLOP = 10
+
+type CellHandlers = {
+  down: (hanzi: string, e: React.PointerEvent<HTMLButtonElement>) => void
+  move: (e: React.PointerEvent<HTMLButtonElement>) => void
+  cancel: () => void
+  ctx: (e: React.MouseEvent<HTMLButtonElement>) => void
+  click: (hanzi: string, e: React.MouseEvent<HTMLButtonElement>) => void
+}
+
+const LibCell = memo(function LibCell({ item, selected, checked, selectMode, saved, known, page, showStrokeBadge, handlers }: {
+  item: BundleCharacter
+  selected: boolean
+  checked: boolean
+  selectMode: boolean
+  saved: boolean
+  known: boolean
+  page: boolean
+  showStrokeBadge: boolean
+  handlers: CellHandlers
+}) {
+  const primary = item.readings[0]
+  return (
+    <button
+      type="button"
+      role={selectMode ? 'option' : undefined}
+      aria-selected={selectMode ? checked : undefined}
+      aria-current={selected && !selectMode ? 'true' : undefined}
+      className={`lib-cell ${selected ? 'is-selected' : ''} ${checked ? 'is-checked' : ''}`}
+      title={`${primary?.pinyin ?? ''} · ${primary?.meaningVi ?? ''}${item.strokeCount ? ` (${item.strokeCount} nét)` : ''}`}
+      onPointerDown={(e) => handlers.down(item.hanzi, e)}
+      onPointerMove={handlers.move}
+      onPointerUp={handlers.cancel}
+      onPointerCancel={handlers.cancel}
+      onPointerLeave={handlers.cancel}
+      onContextMenu={handlers.ctx}
+      onClick={(e) => handlers.click(item.hanzi, e)}
+    >
+      {selectMode && (
+        <span className="lib-check" aria-hidden>
+          {checked && <Check size={12} strokeWidth={3} />}
+        </span>
+      )}
+      {saved && <span className="lib-saved" aria-label="Đã lưu" />}
+      {known && <span className="kn-mark" role="img" aria-label="Đã thuộc" />}
+      <span className="lib-glyph" lang="zh">{item.hanzi}</span>
+      {page && primary?.pinyin && <TonePinyin pinyin={primary.pinyin} className="lib-py" />}
+      <span className="lib-hv">{primary?.hanViet ?? '—'}</span>
+      {showStrokeBadge && item.strokeCount ? <span className="lib-badge">{item.strokeCount}</span> : null}
+    </button>
+  )
+})
 
 type KnownFilter = 'all' | 'unknown' | 'known'
 const KNOWN_OPTIONS: { id: KnownFilter; label: string }[] = [
@@ -132,7 +183,7 @@ function SortMenu({ sortOrder, sortActive, onChange }: { sortOrder: SortOrder; s
 
 export function LeftSidebar({
   characters,
-  activeHanzi,
+  activeHanzi: activeHanziProp,
   onSelectHanzi,
   selectedLevel,
   onLevelChange,
@@ -148,6 +199,9 @@ export function LeftSidebar({
   variant = 'panel',
 }: LeftSidebarProps) {
   const page = variant === 'page'
+  // The grid's selection follows the study screen in a deferred (interruptible) render, so Next/Prev paints the new
+  // character first instead of blocking on hundreds of grid cells (the library is usually hidden on phones anyway).
+  const activeHanzi = useDeferredValue(activeHanziProp)
   const [query, setQuery] = useState('')
   const [savedOnly, setSavedOnly] = useState(false)
   const [knownFilter, setKnownFilter] = useState<KnownFilter>('all')
@@ -248,6 +302,73 @@ export function LeftSidebar({
       if (!n.delete(h)) n.add(h)
       return n
     })
+  const handlersRef = useRef<CellHandlers>(null as unknown as CellHandlers)
+  handlersRef.current = {
+    down: (hanzi, e) => {
+      press.current.fired = false
+      if (selectMode || e.pointerType === 'mouse') return
+      press.current.x = e.clientX
+      press.current.y = e.clientY
+      cancelPress()
+      press.current.timer = window.setTimeout(() => {
+        press.current.fired = true
+        press.current.timer = undefined
+        setSelectMode(true)
+        setPicked(new Set([hanzi]))
+        navigator.vibrate?.(12)
+      }, LONG_PRESS_MS)
+    },
+    move: (e) => {
+      if (press.current.timer === undefined) return
+      if (Math.hypot(e.clientX - press.current.x, e.clientY - press.current.y) > LONG_PRESS_SLOP) cancelPress()
+    },
+    cancel: () => cancelPress(),
+    ctx: (e) => {
+      if (press.current.fired || selectMode) e.preventDefault()
+    },
+    click: (hanzi, e) => {
+      if (press.current.fired) {
+        // The click that ends a long-press must not open the character.
+        press.current.fired = false
+        e.preventDefault()
+        return
+      }
+      if (selectMode) {
+        togglePicked(hanzi)
+        return
+      }
+      onSelectHanzi(hanzi)
+      onCloseMobile?.()
+    },
+  }
+  const cellHandlers = useMemo<CellHandlers>(() => ({
+    down: (h, e) => handlersRef.current.down(h, e),
+    move: (e) => handlersRef.current.move(e),
+    cancel: () => handlersRef.current.cancel(),
+    ctx: (e) => handlersRef.current.ctx(e),
+    click: (h, e) => handlersRef.current.click(h, e),
+  }), [])
+  // Memoised so a render that only changes unrelated props (callbacks from App on every character change) does not
+  // rebuild hundreds of cell elements; with the deferred activeHanzi the urgent Next/Prev render skips the grid.
+  const showStrokeBadge = sortOrder.startsWith('stroke')
+  const cells = useMemo(
+    () =>
+      filteredList.map((item) => (
+        <LibCell
+          key={item.hanzi}
+          item={item}
+          selected={item.hanzi === activeHanzi}
+          checked={picked.has(item.hanzi)}
+          selectMode={selectMode}
+          saved={favSet.has(item.hanzi)}
+          known={isKnown(item.hanzi, learn)}
+          page={!!page}
+          showStrokeBadge={showStrokeBadge}
+          handlers={cellHandlers}
+        />
+      )),
+    [filteredList, activeHanzi, picked, selectMode, favSet, learn, page, showStrokeBadge, cellHandlers],
+  )
   const allPicked = filteredList.length > 0 && filteredList.every((c) => picked.has(c.hanzi))
   const toggleAll = () => setPicked(allPicked ? new Set() : new Set(filteredList.map((c) => c.hanzi)))
   const applyKnown = (known: boolean) => {
@@ -592,72 +713,7 @@ export function LeftSidebar({
             aria-label={selectMode ? 'Chọn nhiều chữ' : undefined}
             style={gridStyle}
           >
-            {filteredList.map((item) => {
-              const selected = item.hanzi === activeHanzi
-              const checked = picked.has(item.hanzi)
-              const primary = item.readings[0]
-              return (
-                <button
-                  type="button"
-                  key={item.hanzi}
-                  role={selectMode ? 'option' : undefined}
-                  aria-selected={selectMode ? checked : undefined}
-                  aria-current={selected && !selectMode ? 'true' : undefined}
-                  className={`lib-cell ${selected ? 'is-selected' : ''} ${checked ? 'is-checked' : ''}`}
-                  title={`${primary?.pinyin ?? ''} · ${primary?.meaningVi ?? ''}${item.strokeCount ? ` (${item.strokeCount} nét)` : ''}`}
-                  onPointerDown={(e) => {
-                    press.current.fired = false
-                    if (selectMode || e.pointerType === 'mouse') return
-                    press.current.x = e.clientX
-                    press.current.y = e.clientY
-                    cancelPress()
-                    press.current.timer = window.setTimeout(() => {
-                      press.current.fired = true
-                      press.current.timer = undefined
-                      setSelectMode(true)
-                      setPicked(new Set([item.hanzi]))
-                      navigator.vibrate?.(12)
-                    }, LONG_PRESS_MS)
-                  }}
-                  onPointerMove={(e) => {
-                    if (press.current.timer === undefined) return
-                    if (Math.hypot(e.clientX - press.current.x, e.clientY - press.current.y) > LONG_PRESS_SLOP) cancelPress()
-                  }}
-                  onPointerUp={cancelPress}
-                  onPointerCancel={cancelPress}
-                  onPointerLeave={cancelPress}
-                  onContextMenu={(e) => {
-                    if (press.current.fired || selectMode) e.preventDefault()
-                  }}
-                  onClick={(e) => {
-                    if (press.current.fired) {
-                      // The click that ends a long-press must not open the character.
-                      press.current.fired = false
-                      e.preventDefault()
-                      return
-                    }
-                    if (selectMode) {
-                      togglePicked(item.hanzi)
-                      return
-                    }
-                    onSelectHanzi(item.hanzi)
-                    onCloseMobile?.()
-                  }}
-                >
-                  {selectMode && (
-                    <span className="lib-check" aria-hidden>
-                      {checked && <Check size={12} strokeWidth={3} />}
-                    </span>
-                  )}
-                  {favSet.has(item.hanzi) && <span className="lib-saved" aria-label="Đã lưu" />}
-                  {isKnown(item.hanzi, learn) && <span className="kn-mark" role="img" aria-label="Đã thuộc" />}
-                  <span className="lib-glyph" lang="zh">{item.hanzi}</span>
-                  {page && primary?.pinyin && <TonePinyin pinyin={primary.pinyin} className="lib-py" />}
-                  <span className="lib-hv">{primary?.hanViet ?? '—'}</span>
-                  {sortOrder.startsWith('stroke') && item.strokeCount ? <span className="lib-badge">{item.strokeCount}</span> : null}
-                </button>
-              )
-            })}
+            {cells}
           </div>
         )}
       </div>

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, CheckCircle2, AlertTriangle, XCircle, CircleDashed, Mic, Square, Volume2, Copy } from 'lucide-react'
 import type { EngineError } from '../voice/types'
 import { classifyMediaError as classify } from '../voice/engine'
+import { beginCapture, endCapture } from '../voice/audioSession'
 import '../styles/device-check.css'
 
 /** Inline diagnostic panel ("Kiểm tra thiết bị") rendered inside the tone trainer dialog. Self-contained: own mic stream + AudioContext. */
@@ -49,6 +50,7 @@ const ERR_ROW: Record<Exclude<DevErr, 'insecure-context' | 'unsupported'>, { tex
   'permission-denied': { text: 'Micro đang bị chặn cho trang này.', help: '' },
   'no-microphone': { text: 'Không tìm thấy micro.', help: 'Cắm tai nghe có micro hoặc bật micro của máy, rồi thử lại. Kiểm tra micro đã được chọn trong cài đặt âm thanh của hệ điều hành.' },
   'mic-busy': { text: 'Micro đang bận hoặc bị lỗi phần cứng.', help: 'Đóng Zoom, Meet, Teams, ứng dụng ghi âm hoặc tab khác đang dùng micro rồi thử lại. Vừa có cuộc gọi thì tắt cuộc gọi; vẫn lỗi thì cắm lại tai nghe hoặc khởi động lại trình duyệt.' },
+  'mic-ended': { text: 'Micro bị ngắt ngay khi mở.', help: 'Đóng cuộc gọi hoặc ứng dụng đang dùng micro, rút rồi cắm lại tai nghe Bluetooth, rồi thử lại. Trên iPhone, tải lại trang nếu vẫn lỗi.' },
   unknown: { text: 'Không mở được micro.', help: 'Tải lại trang, đóng ứng dụng khác đang dùng micro hoặc thử trình duyệt khác. Bấm “Sao chép thông tin” và gửi cho người hỗ trợ.' },
 }
 
@@ -66,7 +68,7 @@ export function DeviceCheck({ onBack }: { onBack: () => void }) {
   const [lvl, setLvl] = useState<'wait' | 'ok' | 'low'>('wait')
   const [spk, setSpk] = useState<'idle' | 'asking' | 'heard' | 'not'>('idle')
   const [copy, setCopy] = useState<{ st: 'idle' | 'ok' | 'fail'; text: string }>({ st: 'idle', text: '' })
-  const R = useRef<{ stream?: MediaStream; ctx?: AudioContext; raf?: number; timer?: number }>({})
+  const R = useRef<{ capturing?: boolean; stream?: MediaStream; ctx?: AudioContext; raf?: number; timer?: number }>({})
   const titleRef = useRef<HTMLHeadingElement>(null)
   const barRef = useRef<HTMLSpanElement>(null)
   const dbRef = useRef<HTMLSpanElement>(null)
@@ -77,6 +79,7 @@ export function DeviceCheck({ onBack }: { onBack: () => void }) {
     if (r.timer) clearTimeout(r.timer)
     r.stream?.getTracks().forEach((t) => { t.onended = null; t.stop() })
     r.ctx?.close().catch(() => {})
+    if (r.capturing) endCapture()
     R.current = {}
     setRun('idle')
   }, [])
@@ -108,8 +111,10 @@ export function DeviceCheck({ onBack }: { onBack: () => void }) {
     if (run !== 'idle') return
     setErr(null); setMic(null); setLvl('wait'); setRun('starting')
     if (!env.secure || !env.gum || !env.Ctor) { setErr(env.secure ? 'unsupported' : 'insecure-context'); setRun('idle'); return }
+    beginCapture() // iOS: audio session must be play-and-record before the mic opens (sync, inside the tap)
+    R.current.capturing = true
     let ctx: AudioContext
-    try { ctx = ensureCtx() } catch { setErr('unsupported'); setRun('idle'); return }
+    try { ctx = ensureCtx() } catch { stop(); setErr('unsupported'); return }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } })
       if (R.current.ctx !== ctx) { stream.getTracks().forEach((t) => t.stop()); return } // stopped / unmounted meanwhile

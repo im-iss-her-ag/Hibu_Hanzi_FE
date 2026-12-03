@@ -16,6 +16,11 @@ export interface UseSwipeOptions {
   onSwipe: (dir: SwipeDir) => void
   /** Extra selector of regions that must not start a swipe. */
   ignoreSelector?: string
+  /**
+   * Pointer types allowed to start a swipe (default: all). Pass ['mouse'] to disable touch/pen swipes
+   * so the browser keeps native scrolling for fingers.
+   */
+  pointerTypes?: ReadonlyArray<'mouse' | 'pen' | 'touch'>
 }
 
 export interface SwipeState {
@@ -48,6 +53,7 @@ function insideScrollable(el: HTMLElement | null, stop: HTMLElement, axis: 'x' |
  */
 export function useSwipe({
   axis = 'x', threshold = 70, velocity = 0.45, enabled = true, onSwipe, ignoreSelector,
+  pointerTypes = ['mouse', 'pen', 'touch'],
 }: UseSwipeOptions) {
   const [state, setState] = useState<SwipeState>({ offset: 0, dragging: false })
   const g = useRef<{ id: number; x: number; y: number; t: number; lock: 'yes' | 'no' | null; lastX: number; lastY: number; lastT: number } | null>(null)
@@ -76,6 +82,7 @@ export function useSwipe({
   const bind = {
     onPointerDown: (e: ReactPointerEvent<HTMLElement>) => {
       if (!enabled || !e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return
+      if (!(pointerTypes as ReadonlyArray<string>).includes(e.pointerType)) return
       const t = e.target as HTMLElement
       // Only descendants of the bound element veto a swipe: an ancestor [role=dialog] (swipe card inside a modal) must not.
       const veto = (sel: string) => { const h = t.closest(sel); return !!h && e.currentTarget.contains(h) }

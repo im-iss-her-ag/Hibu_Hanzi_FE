@@ -50,6 +50,7 @@ export type EngineError =
   | 'permission-denied'
   | 'no-microphone' // NotFoundError / DevicesNotFoundError / (second) OverconstrainedError: no input device
   | 'mic-busy' // NotReadableError / AbortError / TrackStartError: device exists but is in use or failed
+  | 'mic-ended' // track ended right after opening: OS/another app took the mic, or the iOS audio session mode ended it
   | 'insecure-context'
   | 'unsupported'
   | 'unknown'
