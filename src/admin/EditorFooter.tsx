@@ -3,10 +3,12 @@ import { useState } from 'react'
 interface Props {
   onCancel: () => void
   onSave: (andReview: boolean) => Promise<void>
+  /** Blocks both save buttons while the form has inline validation errors. */
+  saveDisabled?: boolean
 }
 
 // Save / Save & review / Cancel, with the server's validation message shown in place.
-export function EditorFooter({ onCancel, onSave }: Props) {
+export function EditorFooter({ onCancel, onSave, saveDisabled }: Props) {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -30,10 +32,10 @@ export function EditorFooter({ onCancel, onSave }: Props) {
         </p>
       )}
       <div className="adm-actions">
-        <button type="button" className="adm-btn adm-btn-primary" onClick={() => run(true)} disabled={saving}>
+        <button type="button" className="adm-btn adm-btn-primary" onClick={() => run(true)} disabled={saving || saveDisabled}>
           Lưu &amp; duyệt
         </button>
-        <button type="button" className="adm-btn" onClick={() => run(false)} disabled={saving}>
+        <button type="button" className="adm-btn" onClick={() => run(false)} disabled={saving || saveDisabled}>
           {saving ? 'Đang lưu…' : 'Lưu'}
         </button>
         <button type="button" className="adm-btn adm-btn-quiet" onClick={onCancel} disabled={saving}>

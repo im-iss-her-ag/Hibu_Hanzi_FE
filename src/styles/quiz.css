@@ -126,3 +126,5 @@
 .hq-levels { align-self: stretch; margin-top: var(--space-2); }
 .hq-levels .pm-seg-btn { flex: 1 1 0; min-width: 0; }
 @media (pointer: coarse) { .hq-levels .pm-seg-btn { min-height: var(--touch); } }
+
+.hq-pos { margin: calc(-1 * var(--space-2)) 0 var(--space-3); font-size: var(--text-sm); color: var(--ink-3); }

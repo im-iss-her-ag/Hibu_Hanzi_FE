@@ -404,3 +404,6 @@
 .st-mode-fade-0 { animation: st-mode-in-0 150ms var(--ease) both; }
 .st-mode-fade-1 { animation: st-mode-in-1 150ms var(--ease) both; }
 @media (prefers-reduced-motion: reduce) { .st-mode-fade-0, .st-mode-fade-1 { animation: none; } }
+
+.st-word-senses { display: flex; flex-direction: column; gap: 2px; flex: 1 1 100%; min-width: 0; }
+.st-word-sense { display: flex; align-items: baseline; gap: var(--space-2); min-width: 0; }

@@ -817,3 +817,5 @@
 /* Search field clear (×): a quiet glyph inside the pill input, not a second filled circle. */
 .pm-icon-btn.sm-clear { background: transparent; box-shadow: none; color: var(--ink-3); }
 .pm-icon-btn.sm-clear:hover { background: var(--hover); color: var(--ink); }
+
+.sm-pos { margin-right: var(--space-1); vertical-align: 1px; }

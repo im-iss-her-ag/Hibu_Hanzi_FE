@@ -59,6 +59,8 @@ export interface Word {
   pinyin: string
   hanViet: string | null
   meaningVi: string
+  /** Part-of-speech codes, one per meaning group, joined by "|" (see FE/src/lib/wordSenses.ts). */
+  pos?: string | null
   hsk2Level: HskLevel | null
   hsk3Level: Hsk3Level | null
 }

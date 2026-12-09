@@ -7,6 +7,7 @@ import { speakChinese } from '../utils/speech'
 import { WordExamples } from './WordExamples'
 import { Collapse } from './Collapse'
 import { pinyinSyllables } from '../utils/tone'
+import { POS_LABEL, posSummary, senseGroups } from '../lib/wordSenses'
 
 const WORDS_PREVIEW = 8
 const FAMILY_PREVIEW = 24
@@ -280,6 +281,9 @@ export function RightBreakdown({
           <div className="sec-head">
             <h2 id="anat-h-usage" className="label">Cách dùng <span className="anat-han" lang="zh">{selfWord.word}</span></h2>
           </div>
+          {selfWord.meaningVi && selfWord.pos && (
+            <p className="anat-usage-mean"><SenseList meaning={selfWord.meaningVi} pos={selfWord.pos} /></p>
+          )}
           {/* Fetched with the visible compounds, so opening their "Ví dụ" needs no further request. */}
           <WordExamples word={selfWord.word} siblings={shownWordKeys} className="is-self" />
         </section>
@@ -307,6 +311,25 @@ export function RightBreakdown({
         </section>
       )}
     </div>
+  )
+}
+
+// pos is added to Word by the data side; read it defensively until the type carries it.
+
+// A meaning split into part-of-speech groups: chip + text, one group per line. Without valid pos data
+// it is the plain meaning text, exactly as before.
+function SenseList({ meaning, pos }: { meaning: string; pos: string | null | undefined }) {
+  const groups = senseGroups(meaning, pos)
+  if (groups.length === 1 && groups[0].pos === null) return <>{meaning}</>
+  return (
+    <>
+      {groups.map((g, i) => (
+        <span key={i} className="anat-sense">
+          {g.pos && <><span className="pos-tag">{POS_LABEL[g.pos]}</span><span className="sr-only">: </span></>}
+          {g.text}
+        </span>
+      ))}
+    </>
   )
 }
 
@@ -345,7 +368,7 @@ function WordRow({ w, current, onSelectHanzi, onSelectWord, siblings, reveal }: 
     return () => { window.clearTimeout(t); el.style.transition = ''; el.style.height = ''; el.style.overflow = '' }
   }, [expanded])
   return (
-    <li className={`anat-word${onSelectWord ? ' is-link' : ''}${expanded ? ' is-open' : ''}${reveal >= 0 ? ' anat-reveal' : ''}`} style={reveal >= 0 ? revealStyle(reveal) : undefined} title={expanded ? undefined : w.meaningVi} onClick={onSelectWord ? () => onSelectWord(w.word) : undefined}
+    <li className={`anat-word${onSelectWord ? ' is-link' : ''}${expanded ? ' is-open' : ''}${reveal >= 0 ? ' anat-reveal' : ''}`} style={reveal >= 0 ? revealStyle(reveal) : undefined} title={expanded ? undefined : (posSummary(w.pos) ? `${posSummary(w.pos)}: ${w.meaningVi}` : w.meaningVi)} onClick={onSelectWord ? () => onSelectWord(w.word) : undefined}
       tabIndex={onSelectWord ? 0 : undefined}
       onKeyDown={onSelectWord ? (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onSelectWord(w.word) } } : undefined}>
       <span className="anat-word-zh" lang="zh">
@@ -364,7 +387,7 @@ function WordRow({ w, current, onSelectHanzi, onSelectWord, siblings, reveal }: 
           <Py text={w.pinyin} />
           {w.hanViet && <span className="anat-hv">{w.hanViet}</span>}
         </span>
-        <span ref={meanRef} className={`anat-word-mean${expanded ? ' is-open' : ''}`}>{w.meaningVi}</span>
+        <span ref={meanRef} className={`anat-word-mean${expanded ? ' is-open' : ''}`}><SenseList meaning={w.meaningVi} pos={w.pos} /></span>
         <button type="button" className="anat-expand" aria-expanded={expanded} aria-controls={panelId}
           onClick={(e) => { e.stopPropagation(); toggle() }}
           onKeyDown={(e) => e.stopPropagation()}>

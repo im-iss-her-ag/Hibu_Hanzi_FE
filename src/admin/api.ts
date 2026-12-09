@@ -1,5 +1,7 @@
 // Client for BE/src/admin.ts. Lives under src/admin so it is only in the lazily loaded chunk.
 
+import { isPosCode } from '../lib/wordSenses'
+
 export type Std = 'hsk2' | 'hsk3'
 export type Kind = 'characters' | 'words'
 export type StatusFilter = 'draft' | 'reviewed' | 'all'
@@ -44,6 +46,8 @@ export interface AdminWord {
   pinyin: string
   hanViet: string | null
   meaningVi: string | null
+  /** One part-of-speech code per meaning group, joined by "|" (null before migration 21 or when unset). */
+  pos?: string | null
   hsk2Level: number | null
   hsk3Level: number | null
   status: RowStatus
@@ -66,6 +70,7 @@ export interface WordInput {
   pinyin: string
   hanViet: string | null
   meaningVi: string | null
+  pos: string | null
 }
 
 export interface LevelStat {
@@ -174,6 +179,17 @@ export function characterProblems(c: AdminCharacter): string[] {
   if (!c.radical) out.push('Thiếu bộ thủ')
   if (c.parts.some((p) => !p.resolved)) out.push('Có thành phần không tra được')
   return out
+}
+
+/** Same rules as BE normalizePos: empty is fine, else known codes and one per ";" group. Returns an error or null. */
+export function posError(pos: string, meaningVi: string): string | null {
+  if (!pos.trim()) return null
+  const codes = pos.split('|').map((c) => c.trim())
+  const bad = codes.filter((c) => !isPosCode(c))
+  if (bad.length) return `Loại từ không hợp lệ: ${bad.map((b) => b || '(rỗng)').join(', ')}`
+  const groups = meaningVi.split(';').map((p) => p.trim()).filter(Boolean).length
+  if (codes.length !== groups) return `Có ${codes.length} loại từ nhưng ${groups} nhóm nghĩa (tách bằng ";")`
+  return null
 }
 
 export function wordProblems(w: AdminWord): string[] {

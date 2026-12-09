@@ -1,4 +1,5 @@
 import { haptic } from '../utils/haptic'
+import { posSummary } from '../lib/wordSenses'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { X, Volume2 } from 'lucide-react'
 import type { BundleCharacter, Word } from '../core'
@@ -367,6 +368,7 @@ export function HanVietQuiz({
                     <span className={`hq-badge hq-badge-${q.cls}`}>{CLASS_LABEL[q.cls]}</span>
                   </div>
                   <div className="hq-meaning" lang="vi">{q.word.meaningVi}</div>
+                  {posSummary(q.word.pos) && <div className="hq-pos">{posSummary(q.word.pos)}</div>}
 
                   <ul className="hq-parts">
                     {q.parts.map((p, i) => (

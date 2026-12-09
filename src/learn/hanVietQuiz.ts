@@ -28,18 +28,22 @@ const MAX_LEN = 60
 function norm(s: string): string {
   return s.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim().replace(/\s+/g, ' ')
 }
-/** Split on ; , but not inside parentheses (so "mở (cửa hàng, khóa học)" stays one sense). */
-function splitTop(s: string): string[] {
+/** Split on the given separators, but not inside parentheses (so "mở (cửa hàng, khóa học)" stays one sense). */
+function splitOn(s: string, sep: RegExp): string[] {
   const out: string[] = []
   let depth = 0
   let cur = ''
   for (const ch of s) {
     if (ch === '(' || ch === '（') depth++
     else if ((ch === ')' || ch === '）') && depth > 0) depth--
-    if (depth === 0 && /[;,，；]/.test(ch)) { out.push(cur); cur = '' } else cur += ch
+    if (depth === 0 && sep.test(ch)) { out.push(cur); cur = '' } else cur += ch
   }
   out.push(cur)
   return out.map((x) => x.trim()).filter(Boolean)
+}
+/** Split on ; and , (all senses). */
+function splitTop(s: string): string[] {
+  return splitOn(s, /[;,，；]/)
 }
 function senses(s: string): string[] {
   return splitTop(s)
@@ -67,18 +71,26 @@ function cleanMeaning(m: string, pinyin: string | undefined): string {
   })
   return out.replace(/\s+/g, ' ').replace(/^[\s;,，；]+|[\s;,，；]+$/g, '').replace(/([;,，；])\s*(?=[;,，；])/g, '').trim() || m.trim()
 }
-/** Full meaning, but cut at a sense boundary when longer than MAX_LEN. */
-function displayMeaning(m: string, pinyin?: string): string {
-  const t = cleanMeaning(m.trim(), pinyin)
-  if (t.length <= MAX_LEN) return t
-  const parts = splitTop(t)
+/** Greedily joins parts with `glue` while the result stays within MAX_LEN. */
+function joinWithin(parts: string[], glue: string): string {
   let acc = ''
   for (const p of parts) {
-    const next = acc ? acc + '; ' + p : p
+    const next = acc ? acc + glue + p : p
     if (next.length > MAX_LEN) break
     acc = next
   }
-  return acc || parts[0] || t
+  return acc
+}
+/** Full meaning; when longer than MAX_LEN, cut at a ";" group boundary first, keeping the ", " inside
+ *  each group. If even the first group is too long, cut at its senses, joined with ", ". */
+function displayMeaning(m: string, pinyin?: string): string {
+  const t = cleanMeaning(m.trim(), pinyin)
+  if (t.length <= MAX_LEN) return t
+  const groups = splitOn(t, /[;；]/)
+  const byGroup = joinWithin(groups, '; ')
+  if (byGroup) return byGroup
+  const bySense = joinWithin(splitOn(groups[0] ?? t, /[,，]/), ', ')
+  return bySense || groups[0] || t
 }
 
 interface Info { hv: string; mean: string; first: string; sense: Set<string> }

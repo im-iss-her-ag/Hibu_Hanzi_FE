@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from 'react'
+import { posSummary, POS_LABEL, isPosCode } from '../lib/wordSenses'
 import { Search, X, Volume2, History, CalendarPlus, CalendarCheck } from 'lucide-react'
 import type { BundleCharacter, RadicalFamily, Word } from '../core'
 import { RADICAL_CHARACTERS } from '../core'
@@ -458,7 +459,10 @@ export function SearchModal({
                   <span className={`sm-glyph ${Array.from(w.word).length > 2 ? 'sm-glyph-long' : ''}`} lang="zh">{w.word}</span>
                   <span className="sm-py-col"><TonePinyin pinyin={w.pinyin} /></span>
                   <span className="sm-hv" title={w.hanViet ?? undefined}>{w.hanViet ? highlight(w.hanViet.toUpperCase(), query) : ''}</span>
-                  <span className="sm-mean" title={w.meaningVi}>{highlight(w.meaningVi, query)}</span>
+                  <span className="sm-mean" title={posSummary(w.pos) ? `${posSummary(w.pos)}: ${w.meaningVi}` : w.meaningVi}>
+                    {firstPos(w.pos) && <span className="pos-tag sm-pos">{firstPos(w.pos)}</span>}
+                    {highlight(w.meaningVi, query)}
+                  </span>
                   <span className="sm-end">
                     {tag && <span className="pm-tag sm-tag">{tag}</span>}
                     <button
@@ -507,4 +511,10 @@ export function SearchModal({
       </div>
     </div>
   )
+}
+
+/** Label of the first part-of-speech group, for the compact search row. */
+function firstPos(pos: string | null | undefined): string {
+  const c = (pos ?? '').split('|')[0]?.trim() ?? ''
+  return isPosCode(c) ? POS_LABEL[c] : ''
 }

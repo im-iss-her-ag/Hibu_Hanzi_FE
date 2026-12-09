@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { senseGroups, POS_LABEL } from '../lib/wordSenses'
 import { Volume2, Star, ArrowLeft, X, Mic } from 'lucide-react'
 import type { BundleCharacter, CharacterDetail, LevelFilter, Word } from '../core'
 import type { HistoryEntry } from '../App'
@@ -59,7 +60,7 @@ interface StudioCenterProps {
   onSelectTrailEntry: (entry: HistoryEntry) => void
   onOpenMobileList?: () => void
   /** Word the user came from (search / Từ ghép); shown as a banner above the hero. */
-  wordInfo?: { word: string; pinyin: string; hanViet: string | null; meaningVi: string } | null
+  wordInfo?: { word: string; pinyin: string; hanViet: string | null; meaningVi: string; pos?: string | null } | null
   onSelectWordChar?: (hanzi: string) => void
   /** Full word list: powers "Từ HSK" (add this character's HSK words to review). */
   allWords?: readonly Word[]
@@ -229,7 +230,7 @@ export function StudioCenter({
               <span className="st-word-py"><Pinyin text={wordInfo.pinyin} /></span>
             )}
             {wordInfo.hanViet && <span className="st-word-hv">{wordInfo.hanViet.toUpperCase()}</span>}
-            {wordInfo.meaningVi && <span className="st-word-mean">{wordInfo.meaningVi}</span>}
+            {wordInfo.meaningVi && <WordSenses meaningVi={wordInfo.meaningVi} pos={wordInfo.pos} />}
           </div>
           <div className="st-word-actions">
             <LearnActions hanzi={wordInfo.word} />
@@ -380,5 +381,22 @@ export function StudioCenter({
         </div>
       </div>
     </section>
+  )
+}
+
+/** Meaning of the word banner: one line per part-of-speech group (chip + text); a plain span when
+ *  the word has no pos data. */
+function WordSenses({ meaningVi, pos }: { meaningVi: string; pos?: string | null }) {
+  const groups = senseGroups(meaningVi, pos)
+  if (groups.length === 1 && !groups[0].pos) return <span className="st-word-mean">{meaningVi}</span>
+  return (
+    <span className="st-word-senses">
+      {groups.map((g, i) => (
+        <span className="st-word-sense" key={i}>
+          {g.pos && <span className="pos-tag">{POS_LABEL[g.pos]}</span>}
+          <span className="st-word-mean">{g.text}</span>
+        </span>
+      ))}
+    </span>
   )
 }

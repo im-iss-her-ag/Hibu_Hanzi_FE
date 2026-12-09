@@ -343,3 +343,18 @@ button.anat-wc:hover { color: var(--seal); }
 
 /* The character's own usage + sentences (section "Cách dùng"): no divider, the section head already separates it. */
 .wx.is-self { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* Part-of-speech chip (loại từ). Generic: reused in search results and the word banner. */
+.pos-tag {
+  display: inline-block; vertical-align: baseline;
+  margin-right: var(--space-1, 4px); padding: 0 6px;
+  font-size: var(--text-xs); font-weight: 500; line-height: 1.5; letter-spacing: 0;
+  color: var(--ink-2); background: var(--surface-sunken);
+  border: 1px solid var(--rule); border-radius: var(--radius-xs);
+  white-space: nowrap;
+}
+/* "Từ ghép" rows and the usage section: one sense group per line. */
+.anat-sense { display: block; }
+.anat-sense + .anat-sense { margin-top: 1px; }
+.anat-usage-mean { margin: 0; font-size: var(--text-sm); line-height: 1.5; color: var(--ink-2); }
+.anat-usage-mean .pos-tag { margin-right: var(--space-2); }
