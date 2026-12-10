@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "../BE/node_modules/.bin/tsx --test src/**/*.test.ts",
+    "test": "../BE/node_modules/.bin/tsx --test $(find src -name '*.test.ts')",
     "build:desktop": "tsc --noEmit && vite build --base=./ --outDir desktop/renderer --emptyOutDir"
   },
   "dependencies": {

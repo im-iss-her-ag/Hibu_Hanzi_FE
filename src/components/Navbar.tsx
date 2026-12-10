@@ -3,6 +3,7 @@ import { ReviewEntry } from './ReviewEntry'
 import { TodayEntry } from '../today/TodayEntry'
 import { Collapse } from './Collapse'
 import type { BundleCharacter } from '../core'
+import type { AppMode } from '../flashcard/engine/types'
 import { BarChart3, BookMarked,DatabaseBackup, Moon, Sun, Search, MoreHorizontal, Keyboard, ChevronDown, LayoutGrid } from 'lucide-react'
 
 interface NavbarProps {
@@ -31,6 +32,9 @@ interface NavbarProps {
   widget?: React.ReactNode
   // Phones: the bottom tab bar carries Hôm nay / Ôn tập / Kho chữ, so the header keeps only logo, search and "…".
   phoneTabs?: boolean
+  // Truyền thống | Flashcard switch. In 'flash' the classic-only controls are hidden (brand + theme stay).
+  appMode?: AppMode
+  onChangeAppMode?: (m: AppMode) => void
 }
 
 const SHORTCUTS: { keys: string[]; desc: string }[] = [
@@ -75,6 +79,8 @@ export function Navbar({
   onOpenList,
   widget,
   phoneTabs = false,
+  appMode,
+  onChangeAppMode,
 }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [showShortcuts, setShowShortcuts] = useState(false)
@@ -135,12 +141,13 @@ export function Navbar({
     if (e.key === ' ' || e.key === 'Tab' || menuOpen) e.stopPropagation()
   }
 
+  const flash = appMode === 'flash'
   const tip = (label: string, key?: string) => (key ? `${label} (${key})` : label)
 
   return (
     <header className="sh-header" onKeyDown={stopGlobalKeys}>
       <div className="sh-left">
-        {showListButton && (
+        {showListButton && !flash && (
           <button
             type="button"
             className="sh-list-btn"
@@ -154,7 +161,7 @@ export function Navbar({
             <span>Danh sách</span>
           </button>
         )}
-        {onOpenToday ? (
+        {onOpenToday && !flash ? (
           <button type="button" className="sh-brand sh-brand-btn" title="Hibu Hanzi" aria-label="Về trang Hôm nay" onClick={onOpenToday}>
             <span className="sh-logo" lang="zh" aria-hidden="true">漢</span>
             <span className="sh-brand-name" aria-hidden="true">Hibu Hanzi</span>
@@ -165,8 +172,21 @@ export function Navbar({
             <span className="sh-brand-name">Hibu Hanzi</span>
           </div>
         )}
+        {appMode && onChangeAppMode && (
+          <div className="sh-mode" role="group" aria-label="Chế độ ứng dụng" data-mode={appMode}>
+            <button type="button" aria-pressed={appMode === 'classic'} onClick={() => appMode !== 'classic' && onChangeAppMode('classic')}>
+              Truyền thống
+            </button>
+            <button type="button" aria-pressed={appMode === 'flash'} onClick={() => appMode !== 'flash' && onChangeAppMode('flash')}>
+              Flashcard
+            </button>
+          </div>
+        )}
       </div>
 
+      {flash ? (
+        <span aria-hidden="true" />
+      ) : (
       <button
         type="button"
         className="sh-search"
@@ -182,8 +202,20 @@ export function Navbar({
         </span>
         <kbd className="sh-kbd">Ctrl K</kbd>
       </button>
+      )}
 
       <div className="sh-actions">
+        {flash ? (
+          <button
+            type="button"
+            className="sh-icon-btn"
+            onClick={onToggleDarkMode}
+            title={isDarkMode ? 'Giao diện sáng' : 'Giao diện tối'}
+            aria-label={isDarkMode ? 'Giao diện sáng' : 'Giao diện tối'}
+          >
+            {isDarkMode ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+          </button>
+        ) : (<>
         <button
           type="button"
           className="sh-icon-btn sh-only-sm"
@@ -353,6 +385,7 @@ export function Navbar({
             </div>
           </div>
         </div>
+        </>)}
       </div>
     </header>
   )

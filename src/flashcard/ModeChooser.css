@@ -1,0 +1,39 @@
+/* Mode chooser + Flashcard boot line (eager, tiny). */
+.mc-page {
+  position: fixed; inset: 0; overflow-y: auto; display: flex; align-items: center; justify-content: center;
+  padding: var(--space-5) var(--space-4); background: var(--paper); color: var(--ink);
+}
+.mc-wrap { width: 100%; max-width: 720px; margin: auto; }
+.mc-brand { display: flex; align-items: center; justify-content: center; gap: var(--space-3); }
+.mc-logo {
+  display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px;
+  border-radius: var(--radius-sm); background: var(--seal); color: var(--seal-ink);
+  font-family: var(--font-han); font-size: 24px; font-weight: 700; line-height: 1;
+}
+.mc-title { margin: 0; font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; }
+.mc-sub { margin: var(--space-3) 0 var(--space-5); text-align: center; color: var(--ink-3); font-size: var(--text-md); }
+.mc-cards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.mc-card {
+  display: grid; grid-template-rows: 72px auto 1fr; justify-items: center; align-content: start; gap: var(--space-2); min-height: 200px;
+  padding: var(--space-5) var(--space-4); border: 0; border-radius: var(--radius-lg);
+  background: var(--surface-1); box-shadow: var(--e1), inset 0 0 0 2px transparent; color: var(--ink);
+  font: inherit; text-align: center; cursor: pointer; justify-content: center;
+  transition: box-shadow var(--dur-2) var(--ease), background-color var(--dur-1) var(--ease), scale var(--press-dur, 90ms) var(--ease);
+}
+.mc-card:hover { box-shadow: var(--e2), inset 0 0 0 2px var(--seal-line); }
+.mc-card:active { scale: var(--press-scale-lg); }
+.mc-card:focus-visible { outline: 2px solid var(--seal); outline-offset: 3px; }
+.mc-glyph { display: flex; align-items: center; justify-content: center; height: 72px; font-family: var(--font-han); font-size: 56px; line-height: 1; color: var(--seal); }
+.mc-name { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; }
+.mc-desc { color: var(--ink-2); font-size: var(--text-md); line-height: 1.4; max-width: 24ch; text-wrap: balance; }
+@media (max-width: 599px) {
+  .mc-cards { grid-template-columns: 1fr; gap: var(--space-3); }
+  .mc-card { min-height: 148px; grid-template-rows: 56px auto 1fr; padding: var(--space-4); }
+  .mc-glyph { height: 56px; font-size: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .mc-card { transition: none; } .mc-card:active { scale: 1; } }
+
+.fc-boot { flex: 1; display: flex; align-items: center; justify-content: center; color: var(--ink-3); font-size: var(--text-md); }
+
+/* Flash mode has no bottom tab bar: drop the padding tabbar.css reserves for it on phones. */
+.app-shell.fc-shell { padding-bottom: 0; }

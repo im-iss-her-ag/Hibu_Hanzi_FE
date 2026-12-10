@@ -1,4 +1,4 @@
-import { useState, useEffect, useLayoutEffect, useMemo, useCallback, useRef, type ReactNode } from 'react'
+import { useState, useEffect, useLayoutEffect, useMemo, useCallback, useRef, lazy, Suspense, type ReactNode } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import type { BundleCharacter, HskLevel, LevelFilter } from './core'
 import {
@@ -45,6 +45,12 @@ import { EmptyState, ErrorState, RailSkeleton, SheetSkeleton } from './component
 import { useShellMode } from './components/useShellMode'
 import { orderRadicalFamilies } from './utils/radicalOrder'
 import { buildCharacterUrl, getSavedLevelFallback, parseRouteFromUrl } from './utils/routing'
+import { ModeChooser } from './flashcard/ModeChooser'
+import { initialAppMode, saveAppMode } from './flashcard/appMode'
+import type { AppMode } from './flashcard/engine/types'
+
+// Flashcard mode (and its CSS) is a separate chunk: classic mode never downloads it.
+const FlashcardApp = lazy(() => import('./flashcard/FlashcardApp'))
 
 /** Last non-null value: an exiting dialog keeps rendering the data it closed with. */
 function useLast<T>(v: T | null): T | null {
@@ -119,6 +125,14 @@ function landingView(): AppView {
 }
 
 export function App() {
+  // 'classic' | 'flash' | null (first visit: full-page chooser). ?m= wins and is saved.
+  const [appMode, setAppMode] = useState<AppMode | null>(initialAppMode)
+  const appModeRef = useRef(appMode)
+  appModeRef.current = appMode
+  const changeAppMode = useCallback((m: AppMode) => {
+    saveAppMode(m)
+    setAppMode(m)
+  }, [])
   // Query full bundle (server or local offline dataset)
   const bundle = useQuery({
     queryKey: ['bundle'],
@@ -914,6 +928,7 @@ export function App() {
   // Keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (appModeRef.current !== 'classic') return // Flashcard mode / chooser own the keyboard
       // Ctrl/Cmd+K opens search from anywhere, including the sidebar filter input.
       if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k') {
         e.preventDefault()
@@ -1088,6 +1103,29 @@ export function App() {
     <RailSkeleton />
   )
 
+  if (appMode === null) return <ModeChooser onChoose={changeAppMode} />
+  if (appMode === 'flash') {
+    return (
+      <div className="app-shell fc-shell">
+        <Navbar
+          isDarkMode={isDarkMode}
+          onToggleDarkMode={toggleDarkMode}
+          displayMode={displayMode}
+          onToggleDisplayMode={toggleDisplayMode}
+          favoritesCount={favorites.length}
+          onOpenFavorites={() => setShowFavorites(true)}
+          onOpenSearch={() => setShowSearch(true)}
+          onOpenPinyinChart={() => setShowPinyinChart(true)}
+          appMode={appMode}
+          onChangeAppMode={changeAppMode}
+        />
+        <Suspense fallback={<div className="fc-boot" role="status">Đang tải Flashcard…</div>}>
+          <FlashcardApp words={allWords} waiting={waitingForData} />
+        </Suspense>
+      </div>
+    )
+  }
+
   return (
     <div className="app-shell">
       <a
@@ -1108,6 +1146,8 @@ export function App() {
         favoritesCount={favorites.length}
         onOpenFavorites={() => setShowFavorites(true)}
         phoneTabs={shellMode === 'sheet'}
+        appMode={appMode}
+        onChangeAppMode={changeAppMode}
         onOpenSearch={() => setShowSearch(true)}
         onOpenPinyinChart={() => setShowPinyinChart(true)}
         onOpenReview={() => setShowReview(true)}

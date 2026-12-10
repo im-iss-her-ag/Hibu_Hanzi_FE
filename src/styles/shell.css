@@ -1330,3 +1330,45 @@ html.dark .sheet { box-shadow: var(--e1); }
   .sh-segmented::before { transition-duration: 0.01ms; }
   .sh-popover, .sh-popover[data-open] { transition: none; }
 }
+
+/* ==========================================================================
+   Truyền thống | Flashcard switch (header). Two pill buttons on a sunken track, fits 360px.
+   ========================================================================== */
+.sh-mode {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-sunken);
+}
+.sh-mode button {
+  min-height: var(--touch);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease);
+}
+.sh-mode button:hover:not([aria-pressed='true']) { color: var(--ink); }
+.sh-mode button[aria-pressed='true'] {
+  background: var(--surface-1);
+  box-shadow: var(--e1);
+  color: var(--ink);
+  font-weight: 600;
+}
+.sh-mode button:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px; }
+@media (max-width: 767px) {
+  .sh-left { gap: var(--space-2); }
+  .sh-mode button { padding: 0 var(--space-2); font-size: 12px; }
+}
+@media (max-width: 479px) {
+  /* Phones: the logo mark stands for the brand so the switch has room next to the search / menu buttons. */
+  .sh-brand-name { display: none; }
+}

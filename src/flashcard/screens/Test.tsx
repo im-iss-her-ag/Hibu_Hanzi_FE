@@ -1,0 +1,163 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { useModalDialog } from '../../utils/useModalA11y'
+import type { PointResult, Question, Word, WordExample } from '../engine/types'
+import { buildTest } from '../engine/questions'
+import { Cloze } from '../questions/Cloze'
+import { Order } from '../questions/Order'
+import { Match3 } from '../questions/Match3'
+import { Listen } from '../questions/Listen'
+import { MeaningPick } from '../questions/MeaningPick'
+
+interface Props {
+  words: Word[]
+  /** null = examples unavailable (offline path). */
+  examples: Map<string, WordExample[]> | null
+  /** All words of the level (distractor pool). */
+  pool: Word[]
+  onFinish: (points: PointResult[], total: number) => void
+  onExit: () => void
+}
+
+const AUTO_MS = 900
+
+function announce(q: Question, pts: PointResult[]): string {
+  if (pts.every((p) => p.correct)) return 'Đúng'
+  switch (q.kind) {
+    case 'cloze':
+    case 'order':
+      return `Sai, đáp án: ${q.answer}`
+    case 'listen':
+    case 'meaning':
+      return `Sai, đáp án: ${q.word.word} ${q.word.pinyin}`
+    case 'match': {
+      const bad = pts.filter((p) => !p.correct).map((p) => p.word)
+      return `Còn sai ${bad.length} từ: ${bad.join(', ')}`
+    }
+  }
+}
+
+export function Test({ words, examples, pool, onFinish, onExit }: Props) {
+  const plan = useMemo(() => buildTest({ words, examples, pool, rng: Math.random }), []) // eslint-disable-line react-hooks/exhaustive-deps
+  const [idx, setIdx] = useState(0)
+  const [points, setPoints] = useState<PointResult[]>([])
+  const [resolved, setResolved] = useState<PointResult[] | null>(null)
+  const [confirming, setConfirming] = useState(false)
+  const resolvedRef = useRef<PointResult[] | null>(null)
+  const pointsRef = useRef<PointResult[]>([])
+  const headRef = useRef<HTMLDivElement>(null)
+  const nextRef = useRef<HTMLButtonElement>(null)
+
+  const q = plan.questions[idx]
+  const answered = points.length
+  const allRight = resolved !== null && resolved.every((p) => p.correct)
+
+  const onResolve = useCallback((pts: PointResult[]) => {
+    if (resolvedRef.current) return
+    resolvedRef.current = pts
+    pointsRef.current = [...pointsRef.current, ...pts]
+    setPoints(pointsRef.current)
+    setResolved(pts)
+  }, [])
+
+  const next = useCallback(() => {
+    if (!resolvedRef.current) return
+    resolvedRef.current = null
+    setResolved(null)
+    if (idx + 1 >= plan.questions.length) onFinish(pointsRef.current, plan.total)
+    else setIdx(idx + 1)
+  }, [idx, plan, onFinish])
+
+  // Correct → move on by itself; Tiếp / Enter / a click on the feedback skip the wait.
+  useEffect(() => {
+    if (!allRight || confirming) return
+    const t = window.setTimeout(next, AUTO_MS)
+    return () => window.clearTimeout(t)
+  }, [allRight, confirming, next])
+
+  // Focus: the Tiếp button after answering (Enter works natively), the prompt after moving on.
+  useEffect(() => {
+    if (resolved) nextRef.current?.focus({ preventScroll: true })
+  }, [resolved])
+  useEffect(() => {
+    headRef.current?.focus({ preventScroll: true })
+  }, [idx])
+
+  useEffect(() => {
+    if (!resolved || confirming) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' || e.repeat) return
+      const tag = (e.target as HTMLElement | null)?.tagName
+      if (tag === 'BUTTON' || tag === 'A' || tag === 'INPUT') return
+      e.preventDefault()
+      next()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [resolved, confirming, next])
+
+  const exit = () => (answered >= 1 ? setConfirming(true) : onExit())
+
+  const common = { paused: confirming, onResolve }
+  const body = (() => {
+    switch (q.kind) {
+      case 'cloze': return <Cloze key={q.id} q={q} {...common} />
+      case 'order': return <Order key={q.id} q={q} {...common} />
+      case 'match': return <Match3 key={q.id} q={q} {...common} />
+      case 'listen': return <Listen key={q.id} q={q} {...common} />
+      case 'meaning': return <MeaningPick key={q.id} q={q} {...common} />
+    }
+  })()
+
+  return (
+    <div className="fc-wrap">
+      <div className="fc-topbar">
+        <button type="button" className="fc-btn fc-btn-ghost" onClick={exit}>
+          <ArrowLeft size={18} aria-hidden="true" /> Thoát
+        </button>
+        <span className="fc-progress-label" aria-label={`Đã trả lời ${answered} trên ${plan.total} điểm`}>{answered}/{plan.total}</span>
+      </div>
+      <div className="fc-bar" aria-hidden="true"><span style={{ transform: `scaleX(${answered / plan.total})` }} /></div>
+      {plan.offline && <p className="fc-notice">Không tải được câu ví dụ nên bài kiểm tra chỉ gồm câu hỏi về từ.</p>}
+
+      <div className="fc-live" role="status" aria-live="polite">{resolved ? announce(q, resolved) : ''}</div>
+
+      <div className="fc-test-body" ref={headRef} tabIndex={-1} onClick={(e) => {
+        if (allRight && !(e.target as HTMLElement).closest('button')) next()
+      }}>
+        {body}
+      </div>
+
+      {resolved && (
+        <div className={`fc-result-bar ${allRight ? 'is-correct' : 'is-wrong'}`}>
+          <strong>{allRight ? 'Đúng' : 'Chưa đúng'}</strong>
+          <button ref={nextRef} type="button" className="fc-btn fc-btn-primary" onClick={next}>
+            {idx + 1 >= plan.questions.length ? 'Xem kết quả' : 'Tiếp'} <ArrowRight size={18} aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
+      {confirming && <ExitConfirm answered={answered} onStay={() => setConfirming(false)} onLeave={onExit} />}
+    </div>
+  )
+}
+
+function ExitConfirm({ answered, onStay, onLeave }: { answered: number; onStay: () => void; onLeave: () => void }) {
+  const { ref, titleId, dialogProps } = useModalDialog<HTMLDivElement>(onStay)
+  return (
+    <div className="pm-backdrop" onClick={onStay}>
+      <div ref={ref} {...dialogProps} className="pm-dialog pm-sm" onClick={(e) => e.stopPropagation()}>
+        <div className="pm-header">
+          <h2 className="pm-title" id={titleId}>Thoát bài kiểm tra?</h2>
+        </div>
+        <div className="pm-body">
+          <p>Bạn đã trả lời {answered} câu. Thoát bây giờ sẽ không lưu kết quả lần này.</p>
+        </div>
+        <div className="pm-foot">
+          <button type="button" className="pm-btn" onClick={onLeave}>Thoát</button>
+          <button type="button" className="pm-btn pm-btn-primary" autoFocus onClick={onStay}>Làm tiếp</button>
+        </div>
+      </div>
+    </div>
+  )
+}
