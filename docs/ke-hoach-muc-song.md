@@ -147,3 +147,22 @@ src/mascot/
 7. **Tắt được:** công tắc Mực trong menu tắt hết phần nói, kéo, dẫn đường.
 8. **Đẹp ở mọi cỡ:** 360×640, 390×844, 820×1180, 1440×900, sáng và tối.
 9. `npx tsc --noEmit` sạch, `npm test` qua hết, logic mới có test. Không đổi định dạng dữ liệu đã lưu.
+
+## 11. Kết quả nghiệm thu (23/12/2026)
+
+Đo trên bản build production bằng Chromium, API giả lập.
+
+| Tiêu chí | Kết quả |
+|---|---|
+| Nhẹ | Lần tải đầu 277,5 KB gzip, tăng 4,3 KB. Phần hồn 13,4 KB, dẫn đường 10,6 KB, đều tải sau |
+| Mượt | Trung vị 16,7 ms mỗi khung ở 390×844 (CPU chậm 4 lần) và 1440×900. Có một tác vụ 51 ms ở lần ném đầu tiên, hơn mức 50 ms một chút |
+| Không lạc | Đổi màn hình, mở dialog, đổi cỡ, chuyển tab giữa lúc bay: Mực luôn về chỗ. 18 cú ném liên tiếp về chỗ sau 2,2 đến 4,7 giây |
+| Không cản đường | Học, ôn và trả lời được trong lúc Mực đang bay |
+| Giảm chuyển động | Không bay, không vòng lặp nào |
+| Tắt được | Không còn chỗ ngồi, phần hồn không tải. Hôm nay vẫn giữ hình Mực tĩnh làm thước mực |
+| Mọi cỡ | 360×640, 390×844, 820×1180, 844×390, 1440×900, chụp 12 cảnh mỗi cỡ; giao diện tối ở 390 và 1440 |
+| Mã | `tsc` sạch, 214 test qua |
+
+**Chưa thử:** điện thoại thật, Safari, Firefox, âm thanh nghe bằng tai, rung, trình đọc màn hình.
+
+**Giới hạn đã biết:** vuốt ve chỉ dùng được bằng chuột (trên màn cảm ứng, rê ngón tay là nhấc Mực lên). Mốc âm lịch lấy theo lịch Trung Quốc của trình duyệt, có thể lệch một ngày so với lịch Việt.

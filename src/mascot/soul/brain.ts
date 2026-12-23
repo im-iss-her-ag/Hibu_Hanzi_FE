@@ -81,7 +81,8 @@ const RULES: readonly [(c: BrainCtx) => boolean, (c: BrainCtx) => Look][] = [
   // A newcomer is greeted, whatever the hour: no yawning at them, no nagging.
   [(c) => c.firstVisit, () => ({ mood: 'wave', fidgets: ['wave', ...GLANCE] })],
   [(c) => c.hour >= 21, (c) => clockAt(c.hour)],
-  [(c) => c.hour >= 18 && c.ink < 0.5, () => ({ mood: 'nag', fidgets: GLANCE })],
+  // Not on the lantern's own two evenings: his hands are full.
+  [(c) => c.hour >= 18 && c.ink < 0.5 && c.festival !== 'trungthu', () => ({ mood: 'nag', fidgets: GLANCE })],
   [(c) => c.forgot, () => ({ mood: 'sleepy', fidgets: ['yawn'] })],
   [(c) => c.ink >= 1 && c.done > 0, () => ({ mood: 'proud', fidgets: ['bubble', 'wave', 'sip'] })],
   // Nothing left to learn today (without having learned): content, not proud.

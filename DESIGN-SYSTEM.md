@@ -121,11 +121,12 @@ Kế hoạch đầy đủ: `docs/ke-hoach-muc-song.md`.
 
 - **Một hình gốc** (`shape.ts`). Biểu cảm chỉ thay mắt, mí, mày, miệng, tay. Không vẽ lại thân, không làm cho giống mực thật. Đồ đội và đồ cầm: mảng phẳng, tối đa ba màu, đọc được ở 60px.
 - **Một con duy nhất.** Màn hình nào cần Mực thì đặt một *chỗ ngồi* (`<MucSeat>`), không vẽ `<Muc>` trực tiếp. Chỗ ngồi mới nhất có Mực; đổi chỗ thì nó tự bơi sang.
-- `ink` 0..1 là mức mực trong thân, là **thanh tiến độ ngày**, giống nhau ở mọi màn hình. Giao diện tối thì Mực đổi sang màu sáng.
+- `ink` 0..1 là mức mực trong thân, là **thanh tiến độ ngày**, giống nhau ở mọi màn hình. Giao diện tối thì Mực đổi sang màu sáng. Chỗ ngồi ngoài Hôm nay và góc màn hình lấy `ink` và mũ lễ từ `useDress()` (`session/useDress.ts`), để Mực không đổi hình khi bơi sang.
 - Hai mức tải: `Muc.tsx`, `seat.tsx`, `seats.ts`, `bus.ts` nằm trong lần tải đầu; mọi thứ trong `soul/` tải sau. File của lần tải đầu chỉ được `import type` từ `soul/`.
 - Không che chữ, nút, hay vùng đang đọc. Khi đang bay thì không nhận chạm, trừ lúc có thể chụp lại.
 - **Diễn:** nhún lấy đà, giãn khi bay, bẹp khi chạm, khựng một nhịp rồi mới phản ứng. Trò nào lặp quá nhiều là hết vui: phải giới hạn tần suất.
 - **Giọng:** xưng "mình", gọi "bạn", ngắn, đanh đá mà thương. Ghẹo thói quen (học ít, học khuya, ngắm một chữ quá lâu), không ghẹo năng lực, ngoại hình, tiền bạc. Số nào nói ra cũng là số thật. Ghẹo xong có lối ra. Trả lời sai thì Mực đứng về phía người học. Không dọa mất chuỗi.
+- **Dẫn đường** (`tour/`): nút được chỉ mang thuộc tính `data-tour`. Thêm một bước là thêm một dòng ở `steps.ts`; bước nào không thấy nút trên màn hình thì tự bỏ qua.
 - App báo chuyện vừa xảy ra bằng `tellMuc()` (`bus.ts`); không phần nào của app phụ thuộc vào việc Mực có nghe hay không.
 
 ## 6. Bề mặt trình duyệt

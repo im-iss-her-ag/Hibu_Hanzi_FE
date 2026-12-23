@@ -73,7 +73,7 @@ test('a newcomer is greeted, never nagged', () => {
   assert.equal(mood({ firstVisit: true, hour: 2, ink: 0, done: 0 }), 'sleep')
 })
 
-test('festivals change the hat and what he holds, never the face', () => {
+test('festivals change the hat and what he holds, not the face; Trung thu evenings are for the lantern', () => {
   assert.deepEqual(wear({ festival: 'noel', hour: 12 }), ['santa'])
   assert.deepEqual(wear({ festival: 'noel', hour: 22 }), ['mask-up', 'santa'])
   assert.deepEqual(wear({ festival: 'tet', hour: 19 }), ['turban'])
@@ -82,6 +82,7 @@ test('festivals change the hat and what he holds, never the face', () => {
   assert.deepEqual(wear({ festival: 'tet', hour: 2 }), ['mask-on', 'turban'])
   assert.deepEqual([restingLook(ctx({ festival: 'trungthu', hour: 12 })).prop, wear({ festival: 'trungthu', hour: 12 })], ['lantern', ['leafhat']])
   assert.equal(mood({ festival: 'noel', hour: 20, ink: 0, done: 0 }), 'nag')
+  assert.equal(mood({ festival: 'trungthu', hour: 20, ink: 0, done: 0 }), 'idle')
 })
 
 test('turned away he shows his back, hat and all, without the mask', () => {

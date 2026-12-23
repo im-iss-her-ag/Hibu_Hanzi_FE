@@ -155,7 +155,7 @@
 }
 .rv-toast-btn:hover { background: rgba(127, 127, 127, 0.25); }
 .rv-toast-btn:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
-.rv-toast-btn kbd { display: none; text-decoration: none; opacity: 0.7; font-family: inherit; }
+.rv-toast-btn kbd { display: none; text-decoration: none; font-family: inherit; color: inherit; background: transparent; border-color: currentColor; }
 @media (hover: hover) { .rv-toast-btn kbd { display: inline-block; } }
 @keyframes rv-toast-in { from { opacity: 0; transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .rv-toast-in { animation: none; } .rv-bar-fill { transition: none; } }

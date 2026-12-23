@@ -1365,3 +1365,10 @@ html.dark .sheet { box-shadow: var(--e1); }
   /* Phones: the logo mark stands for the brand so the switch has room next to the search / menu buttons. */
   .sh-brand-name { display: none; }
 }
+@media (max-width: 389px) {
+  /* Flashcard has one more button than fits beside the switch: there the mark is only a picture, so it makes room. */
+  .sh-left:has(.sh-mode[data-mode='flash']) .sh-brand { display: none; }
+}
+@media (max-width: 359px) {
+  .sh-mode button { padding: 0 var(--space-1); }
+}
