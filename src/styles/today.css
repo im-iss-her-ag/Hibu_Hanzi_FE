@@ -1,4 +1,4 @@
-/* today.css — "Hôm nay" (td-*), the shared page frame (pg-*, also used by Thống kê) and the guided learn step (ls-*).
+/* today.css — "Hôm nay" (td-*), the shared page frame (pg-*, also used by Thống kê).
    Soft layered surfaces (cards on paper), pill controls, one seal-red primary action. Tokens only. */
 
 /* ---------- Page frame (shared by Hôm nay + Thống kê) ----------
@@ -18,6 +18,9 @@
 .pg-title { margin: 0; font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; line-height: 1.2; color: var(--ink); }
 .pg-sub { margin: 0; font-size: var(--text-md); color: var(--ink-3); }
 .td-date { text-transform: capitalize; }
+/* The date drops under the title when it does not fit; the button stays on the first line. */
+.td .pg-head { flex-wrap: nowrap; align-items: center; }
+.td-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); flex: 1; min-width: 0; }
 .pg-sec, .td-card {
   display: flex;
   flex-direction: column;
@@ -54,8 +57,8 @@
 .pg-ghost:focus-visible { outline-offset: -2px; }
 .pg-hang { margin-left: calc(var(--space-3) * -1); }
 
-/* Big figures everywhere (ring, big line, stats, Thống kê tiles): display face, bold, tabular. */
-.td-ring-n, .td-big b, .td-stat-n b, .sv-num {
+/* Big figures everywhere (big line, stats, Thống kê tiles): display face, bold, tabular. */
+.td-big b, .td-stat-n b, .sv-num {
   font-family: var(--font-display);
   font-weight: 700;
   line-height: 1;
@@ -64,21 +67,24 @@
 .td-sub { margin: 0; font-size: var(--text-sm); color: var(--ink-3); line-height: 1.4; }
 .td-h { margin: 0 0 var(--space-2) var(--space-1); font-size: var(--text-xs); font-weight: 600; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--ink-3); }
 
-/* ---------- Hero: ring + "Còn N chữ" + the one primary action ---------- */
+/* ---------- Hero: Mực fills with ink (the progress) + "Còn N chữ" + the one primary action ---------- */
 .td-hero { gap: var(--space-4); padding: var(--space-5); box-shadow: var(--e2); }
-.td-hero-top { display: flex; align-items: center; gap: var(--space-4); }
-.td-ring { --ring: 112px; position: relative; flex: none; width: var(--ring); height: var(--ring); }
-.td-ring svg { display: block; width: 100%; height: 100%; }
-.td-ring circle { fill: none; stroke-width: 10; }
-.td-ring-track { stroke: var(--rule); }
-.td-ring-bar { stroke: var(--seal); stroke-linecap: round; transition: stroke-dashoffset 450ms var(--ease-out); }
-.td-ring-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--ink); }
-.td-ring-text svg { width: auto; height: auto; color: var(--seal); }
-.td-ring-n { font-size: var(--text-2xl); }
-.td-ring-of { margin-top: var(--space-1); font-size: var(--text-sm); color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.td-hero-text { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.td-hero:has(> .has-says) { padding-top: var(--space-3); }
+.td-hero-top { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'muc text'; align-items: center; column-gap: var(--space-4); row-gap: var(--space-3); }
+.td-hero-top.has-says { grid-template-areas: 'says says' 'muc text'; }
+.td-muc { grid-area: muc; position: relative; --muc-h: 116px; }
+/* The day's progress deserves to be watched: slower than the mascot default, and not front-loaded. */
+.td-muc .muc-surf { transition: translate 1100ms var(--ease); }
+.td-muc-tap { position: absolute; inset: 0; border: 0; border-radius: var(--radius-lg); background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.td-hero-text { grid-area: text; display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
 .td-big { margin: 0; font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; line-height: 1.15; color: var(--ink); }
 .td-big b { font-size: var(--text-3xl); color: var(--seal); }
+/* Speech bubble. The row always holds two lines, so tapping through lines never moves the button below. */
+.td-says { grid-area: says; display: flex; align-items: flex-end; min-height: calc(2 * 1.45 * var(--text-md) + 2 * var(--space-2) + 2px); }
+.td-says-text { position: relative; margin: 0; max-width: 36ch; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--surface-sunken); font-size: var(--text-md); line-height: 1.45; color: var(--ink); text-wrap: pretty; animation: td-say var(--dur-2) var(--ease-out); }
+/* The tail: a rotated square corner on the bubble's own surface, pointing down at Mực. */
+.td-says-text::after { content: ''; position: absolute; left: 44px; bottom: -5px; width: 12px; height: 12px; border-radius: 0 0 3px 0; background: inherit; rotate: 45deg; }
+@keyframes td-say { from { opacity: 0; translate: 0 4px; } }
 
 /* ---------- Buttons ---------- */
 .td-cta {
@@ -166,6 +172,28 @@
 /* ---------- Streak + learned: two small surfaces ---------- */
 .td-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
 .td-stat { gap: 2px; padding: var(--space-4); }
+.td-streak { grid-column: 1 / -1; gap: var(--space-3); }
+/* Without "Đọc được" (no word yet) the learned count takes the whole row. */
+.td-stats:not(:has(> .rd-stat)) > .td-streak + .td-stat { grid-column: 1 / -1; }
+.td-streak-head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
+.td-streak-head .td-stat-icon { margin: 0; }
+.td-streak-head .td-sub { margin-left: auto; }
+
+/* The week: a vermilion print per studied day, a dashed place for today. */
+.td-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-1); }
+.td-day { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); }
+.td-day-name { font-size: var(--text-xs); color: var(--ink-3); }
+.td-day.is-today .td-day-name { font-weight: 700; color: var(--ink); }
+.td-day-seal { width: 30px; height: 30px; border-radius: var(--radius-xs); background: var(--surface-sunken); }
+.is-today .td-day-seal { background: none; border: 1.5px dashed var(--seal-line); }
+.is-future .td-day-seal { background: none; border: 1px solid var(--rule); }
+.td-day.is-done .td-day-seal { border: 0; background: none; rotate: -5deg; }
+.td-day.is-done:nth-child(even) .td-day-seal { rotate: 3deg; }
+.td-day-seal svg { display: block; width: 100%; height: 100%; }
+.td-print { fill: var(--seal); }
+.td-carve { fill: none; stroke: var(--seal-ink); stroke-width: 2.2; stroke-linejoin: round; }
+.td-day.is-stamping .td-day-seal { animation: td-stamp var(--dur-pop) var(--spring-pop) both; }
+@keyframes td-stamp { from { opacity: 0; scale: 1.6; } 1% { opacity: 1; } }
 .td-stat p { margin: 0; }
 .td-stat-icon { color: var(--seal); margin-bottom: var(--space-1); }
 .td-stat-icon.off { color: var(--ink-3); }
@@ -230,6 +258,11 @@
 
 @media (min-width: 900px) {
   .pg { padding: var(--space-6) var(--space-5); }
+  /* Room to spare: a bigger Mực on the left, the bubble and the numbers stacked beside it. */
+  .td-muc { --muc-h: 150px; }
+  .td-hero-top { column-gap: var(--space-5); }
+  .td-hero-top.has-says { grid-template-areas: 'muc says' 'muc text'; grid-template-rows: auto auto; align-content: center; }
+  .td-says-text::after { left: -5px; bottom: 12px; border-radius: 0 0 0 3px; }
   .td-cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
   .td-settings { flex-direction: column; }
   .td-field { flex: none; }
@@ -237,9 +270,15 @@
 @media (max-width: 767px) {
   .pg { max-width: none; padding: var(--space-4); }
   .pg-title { font-size: var(--text-xl); }
+  /* "Xong chữ mới" / "Hết chữ mới" beside Mực: one line. */
+  .td-big:not(:has(b)) { font-size: var(--text-xl); }
 }
 @media (max-width: 379px) {
-  .td-ring { --ring: 96px; }
+  .td-muc { --muc-h: 104px; }
+  .td-hero-top { column-gap: var(--space-3); }
+  .td-heading { column-gap: var(--space-2); }
+  .td-date { font-size: var(--text-sm); }
+  .td-done-actions > * { flex: 1 1 auto; padding: 0 var(--space-3); }
   .td-big { font-size: var(--text-xl); }
   .td-big b { font-size: var(--text-2xl); }
   .td-note { flex-direction: column; align-items: stretch; }
@@ -249,131 +288,18 @@
   .pg { max-width: none; padding: var(--space-3) var(--space-4); gap: var(--space-3); }
   .td-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
   .td-primary, .td-secondary { gap: var(--space-3); }
-  .td-ring { --ring: 84px; }
+  .td-muc { --muc-h: 80px; }
   .td-hero { padding: var(--space-4); gap: var(--space-3); }
   .td-settings { flex-direction: column; padding: var(--space-3) var(--space-4); }
   .td-field { flex: none; }
   .td-cta { min-height: 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .td-ring-bar, .td-cta, .td-btn, .td-chip, .td-seg-btn, .pg-ghost { transition: none; }
+  .td-says-text, .td-day.is-stamping .td-day-seal { animation: none; }
+  .td-muc .muc-surf { transition: none; }
+  .td-cta, .td-btn, .td-chip, .td-seg-btn, .pg-ghost { transition: none; }
   .td-cta:active, .td-btn:active, .td-chip:active, .td-seg-btn:active, .pg-ghost:active, .td-iconbtn:active,
   .td-cta[data-pressed], .td-btn[data-pressed], .td-chip[data-pressed], .td-seg-btn[data-pressed], .pg-ghost[data-pressed], .td-iconbtn[data-pressed] { scale: none; }
-}
-
-/* ---------- Learn step ---------- */
-/* On the pm-* shell (pm-md). The answer bar is .pm-foot-answers (learn-review.css), shared with Review.
-   One fixed height, so the answer bar never moves from character to character; only the body scrolls. */
-.pm-dialog.ls-dialog { max-width: 760px; height: min(640px, calc(100dvh - var(--dlg-top) - var(--space-4))); }
-.ls-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-content: start;
-  align-items: start;
-  gap: var(--space-5);
-  padding: var(--space-5) var(--space-5) var(--space-4);
-}
-.ls-main { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
-.ls-head { display: flex; align-items: center; gap: var(--space-4); min-width: 0; }
-.ls-glyph {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 112px;
-  aspect-ratio: 1;
-  border-radius: var(--radius-lg);
-  background: var(--glow-seal), var(--surface-1);
-  box-shadow: var(--e1);
-  font-family: var(--font-han);
-  font-size: 80px;
-  line-height: 1;
-  color: var(--ink);
-  user-select: none;
-}
-.ls-head-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); }
-.ls-hv {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: var(--text-3xl);
-  line-height: 1.15;
-  letter-spacing: 0.03em;
-  color: var(--seal);
-  overflow-wrap: anywhere;
-}
-.ls-py { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-xl); font-weight: 600; }
-.ls-mean { margin: 0; font-size: var(--text-xl); line-height: 1.4; overflow-wrap: anywhere; }
-/* "Already known" sits with the card it skips, not in the answer bar. */
-.ls-dialog .ls-known { flex: none; align-self: flex-start; min-width: var(--touch); padding-inline: var(--space-3); border-radius: var(--radius-pill); background: var(--surface-sunken); color: var(--ink-2); font-size: var(--text-sm); }
-.ls-dialog .ls-known:hover:not(:disabled) { color: var(--ink); background: var(--hover); }
-.ls-dialog .ls-speak { background: var(--seal-soft); color: var(--seal); }
-@media (pointer: coarse) { .ls-dialog .ls-known { min-height: var(--touch); } .ls-dialog .ls-speak { width: var(--touch); height: var(--touch); } }
-
-/* "Bạn đã biết": words that are already Vietnamese. */
-.ls-already { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
-.ls-already-lead { font-size: var(--text-md); color: var(--ink-3); }
-.ls-word {
-  display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--touch); padding: 0 var(--space-3);
-  border: 0; border-radius: var(--radius-pill); background: var(--surface-sunken); color: var(--ink); font: inherit; cursor: pointer;
-}
-.ls-word:hover { background: var(--hover); }
-.ls-word-han { font-family: var(--font-han); font-size: var(--text-xl); }
-
-/* HanziWriterCanvas reads --h/--h-sm from the study sheet (.st); inside the dialog it must get them here. */
-.ls-stroke { --h: var(--control-h); --h-sm: var(--control-h-sm); --box: 224px; overflow: clip; display: flex; flex-direction: column; align-items: center; padding: var(--space-3); border-radius: var(--radius-lg); background: var(--surface-sunken); }
-/* Tablet / desktop: the stroke controls sit under the writing box (never over the glyph) and the status line wraps
-   in full. Phones keep the shared layout (study.css: controls flank the square). */
-@media (min-width: 768px) {
-  .ls-stroke .st-controls { position: static; width: var(--box); height: auto; min-height: calc(var(--control-h) + 24px); flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 0; padding: var(--space-1) 0 0; background: transparent; }
-  .ls-stroke .st-controls .st-stroke-status { order: -1; flex: 1 0 100%; margin: 0; padding-bottom: var(--space-1); white-space: normal; overflow: visible; text-align: center; line-height: 1.3; }
-  .ls-stroke .st-ctl { min-width: var(--control-h); height: var(--control-h); }
-}
-@media (pointer: coarse) and (min-width: 768px) {
-  .ls-stroke { --h: var(--touch); --h-sm: 36px; }
-  .ls-stroke .st-controls { min-height: calc(var(--touch) + 24px); }
-  .ls-stroke .st-ctl { min-width: var(--touch); height: var(--touch); }
-}
-
-/* Two-line answer buttons (title + what happens next) inside .pm-foot-answers */
-.ls-answer { flex-direction: column; gap: 0; }
-.ls-answer-main { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: 600; }
-.ls-answer-sub { font-size: var(--text-sm); font-weight: 400; opacity: 0.8; }
-
-/* Summary */
-.ls-body.ls-summary { grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: center; text-align: center; gap: var(--space-3); }
-.ls-lead { margin: 0; font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; }
-.ls-note { margin: 0; color: var(--ink-2); max-width: 40ch; }
-.ls-learned { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
-.ls-chip {
-  display: flex; flex-direction: column; align-items: center; gap: var(--space-1); min-width: 72px; min-height: var(--touch);
-  padding: var(--space-2) var(--space-3); border: 0; border-radius: var(--radius-md); background: var(--surface-1); box-shadow: var(--e1);
-  color: var(--ink); font: inherit; cursor: pointer;
-}
-.ls-chip:hover { background: var(--hover); }
-.ls-chip-han { font-family: var(--font-han); font-size: 32px; line-height: 1.1; }
-.ls-chip-hv { font-family: var(--font-display); font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.04em; color: var(--ink-2); }
-.ls-word:focus-visible, .ls-chip:focus-visible, .ls-dialog .ls-known:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
-
-@media (max-width: 767px) {
-  .pm-dialog.ls-dialog { height: 100dvh; }
-  .ls-body { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4); }
-  .ls-glyph { width: 88px; font-size: 64px; }
-  .ls-hv { font-size: 32px; }
-  .ls-mean { font-size: var(--text-lg); }
-  .ls-stroke { --h: var(--touch); --h-sm: 36px; --box: min(220px, 100vw - 136px, 40dvh); justify-self: stretch; padding-inline: 52px; }
-}
-@media (max-height: 700px) and (max-width: 767px) {
-  .ls-body { gap: var(--space-3); padding-block: var(--space-3); }
-  .ls-main { gap: var(--space-3); }
-  .ls-glyph { width: 76px; font-size: 56px; border-radius: var(--radius-md); }
-  .ls-hv { font-size: 28px; }
-  .ls-answer-sub { display: none; }
-}
-/* Short landscape */
-@media (max-height: 520px) and (min-width: 600px) {
-  .pm-dialog.ls-dialog { height: calc(100dvh - var(--space-4)); }
-  .ls-body { grid-template-columns: minmax(0, 1fr) auto; }
-  .ls-stroke { --box: 168px; justify-self: end; }
-  .ls-answer-sub { display: none; }
 }
 
 /* ---------- Header entry ---------- */

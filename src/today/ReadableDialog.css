@@ -1,0 +1,14 @@
+.pm-dialog.rd-dialog { height: min(680px, calc(100dvh - var(--dlg-top) - var(--space-4))); outline: none; }
+.rd-bar { flex: none; display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--dlg-pad) 0; }
+.rd-bar .pm-seg { flex: 1; max-width: 260px; }
+.rd-bar .pm-btn { margin-left: auto; }
+.rd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.rd-cell { display: grid; min-width: 0; }
+.rd-level { grid-column: 1 / -1; padding-top: var(--space-2); }
+.rd-level:first-child { padding-top: 0; }
+.rd-more { display: flex; margin: var(--space-4) auto 0; }
+.pm-foot.rd-foot { justify-content: flex-start; min-height: calc(var(--touch) + var(--space-3) * 2); }
+.rd-foot-lead { font-size: var(--text-md); color: var(--ink-3); }
+.rd-char { min-width: var(--touch); height: var(--touch); padding: 0 var(--space-2); border: 0; border-radius: var(--radius-md); background: var(--surface-sunken); color: var(--ink); font-family: var(--font-han); font-size: var(--text-xl); cursor: pointer; }
+.rd-char:hover { background: var(--hover); }
+@media (max-width: 767px) { .pm-dialog.rd-dialog { height: 100dvh; } }

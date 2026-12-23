@@ -15,6 +15,10 @@ import {
   type QuizScope,
 } from '../learn/hanVietQuiz'
 import { useLearnData } from '../learn/srs'
+import { inkBurst } from '../motion/fx'
+import { sfx } from '../motion/sfx'
+import { Finale } from '../mascot/Finale'
+import { markFor } from '../mascot/SealMark'
 import '../styles/quiz.css'
 
 interface HanVietQuizProps {
@@ -128,16 +132,26 @@ export function HanVietQuiz({
   const done = session !== null && q === null
   const answered = picked !== null
 
+  const optionsRef = useRef<HTMLDivElement>(null)
   const choose = useCallback(
     (i: number) => {
       if (!q || picked !== null) return
       const correct = i === q.answerIndex
       setPicked(i)
-      if (correct) haptic.tap(); else haptic.error()
+      if (correct) {
+        haptic.tap()
+        // The note climbs with the run of right answers.
+        sfx.right(results.length - results.lastIndexOf(false))
+        const spot = optionsRef.current?.children[i]?.querySelector('.hq-num')
+        if (spot) inkBurst(spot, { count: 6, spread: 44 })
+      } else {
+        haptic.error()
+        sfx.wrong()
+      }
       setResults((r) => [...r, correct])
       recordAnswer(q.word.word, correct)
     },
-    [q, picked],
+    [q, picked, results],
   )
 
   const next = useCallback(() => {
@@ -207,7 +221,10 @@ export function HanVietQuiz({
   // Finishing removes the focused "Xem kết quả" button; land on the score so focus is not dropped to <body>.
   const scoreRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    if (done) scoreRef.current?.focus()
+    if (!done) return
+    // The last explanation may have left the body scrolled: the seal is stamped at the top.
+    scoreRef.current?.closest('.hq-body')?.scrollTo(0, 0)
+    scoreRef.current?.focus({ preventScroll: true })
   }, [done])
 
   // A fresh round replaces the focused result button; land on the question so focus is not lost.
@@ -330,10 +347,10 @@ export function HanVietQuiz({
                 Gợi ý nghĩa từng chữ <span className="kbd">H</span>
               </button>
 
-              <div className="hq-options" role="group" aria-label="Chọn nghĩa của từ">
+              <div ref={optionsRef} className="hq-options" role="group" aria-label="Chọn nghĩa của từ">
                 {q.options.map((opt, i) => {
                   const isAnswer = i === q.answerIndex
-                  const state = !answered ? '' : isAnswer ? ' is-correct fb-correct' : i === picked ? ' is-wrong fb-wrong' : ' is-dim'
+                  const state = !answered ? '' : isAnswer ? ` is-correct${i === picked ? ' pl-pop' : ''}` : i === picked ? ' is-wrong pl-no' : ' is-dim'
                   return (
                     <button
                       key={i}
@@ -411,6 +428,7 @@ export function HanVietQuiz({
 
           {done && (
             <div className="hq-summary">
+              <Finale kind={markFor(Math.floor((correctCount * 100) / Math.max(1, total)))} />
               <div className="hq-score" ref={scoreRef} tabIndex={-1} role="status">Đúng {correctCount} / {total} từ</div>
               {mistakes.length > 0 ? (
                 <>

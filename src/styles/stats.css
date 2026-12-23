@@ -31,6 +31,11 @@
 .sv-axis { stroke: var(--rule-strong); stroke-width: 1; }
 .sv-tick { fill: var(--ink-3); font-size: 11px; font-family: var(--font-ui); font-variant-numeric: tabular-nums; }
 .sv-bar-rev { fill: var(--seal); }
+/* Bars rise from the baseline once, when the page opens. */
+.sv-grow { animation: sv-grow-y var(--dur-4) var(--ease-out) backwards; }
+@keyframes sv-grow-y { from { transform: scaleY(0); } }
+@keyframes sv-grow-x { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .sv-grow, .sv-meter-grow { animation: none; } }
 .sv-bar-new { fill: var(--ink-2); }
 .sv-col { outline: none; cursor: default; }
 .sv-col:hover .sv-bar, .sv-col:focus .sv-bar { opacity: 0.78; }
@@ -74,7 +79,8 @@
 .sv-level-name { font-size: var(--text-sm); font-weight: 600; color: var(--ink-2); }
 .sv-level-fig { text-align: right; font-size: var(--text-sm); color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sv-level-fig b { color: var(--ink); font-weight: 600; }
-.sv-meter { display: flex; height: var(--space-3); background: var(--rule); gap: 2px; border-radius: var(--radius-pill); overflow: hidden; }
+.sv-meter { display: flex; height: var(--space-3); background: var(--rule); border-radius: var(--radius-pill); overflow: hidden; }
+.sv-meter-grow { display: flex; flex: 1; gap: 2px; transform-origin: left; animation: sv-grow-x var(--dur-4) var(--ease-out) backwards; }
 .sv-meter-fill { display: block; height: 100%; }
 .sv-meter-learned { background: var(--seal); }
 .sv-meter-learning { background: var(--seal-line); }

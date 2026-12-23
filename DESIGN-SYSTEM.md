@@ -6,14 +6,14 @@
 
 Người Việt học chữ Hán bằng **vở tập viết ô mễ tự, mực đen, dấu son đỏ**. App là cuốn vở đó, được làm lại cho màn hình:
 
-- **Giấy dó** làm nền (ấm, không trắng chói), **mực** cho chữ, **son đỏ** chỉ dùng cho dấu ấn: thương hiệu, âm Hán Việt của chữ đang học, hành động chính, thứ đang được chọn.
+- **Giấy dó** làm nền (ấm, không trắng chói), **mực** cho chữ, **son đỏ** chỉ dùng cho dấu ấn: thương hiệu, âm Hán Việt của chữ đang học, hành động chính, thứ đang được chọn. Ngoại lệ: trong bài kiểm tra, đỏ đã có nghĩa là *sai*, nên ô đang chọn dùng viền mực.
 - **Ô mễ tự** là motif chủ đạo: khung chữ lớn, và lặp lại tinh tế ở ô thành phần, ô trong danh sách.
 - **Chiết tự là ngôi sao.** Phép cộng 女 + 子 = 好 nằm ngay cạnh (hoặc ngay dưới) chữ, không phải một panel phụ.
 - **Mẹo nhớ là câu người ta nhớ nhất**, được dàn như một đoạn văn trong sách: serif, cỡ đọc, dòng ngắn, không đóng hộp.
 - **Pinyin tô màu theo thanh điệu** (xanh dương/lục/hổ phách/tím/xám). Đây là trợ giúp học thật, không phải trang trí.
 - **Hán Việt là điểm khác biệt của sản phẩm**, nên ở màn học nó là dòng nổi nhất sau chữ Hán: đứng **trên** pinyin, serif (Noto Serif) đậm, in hoa, màu son. Ở danh sách, tìm kiếm, từ ghép thì Hán Việt dùng serif in hoa màu mực.
 
-Cảm giác cần đạt: yên tĩnh, có chủ đích, như một cuốn từ điển in đẹp. Không gradient trang trí, không glow, không card lồng card, không viền màu một bên, không nhãn nhỏ đội đầu tiêu đề, không emoji.
+Cảm giác cần đạt: yên tĩnh, có chủ đích, như một cuốn từ điển in đẹp, có hai người bạn nhỏ sống trong đó (mục 5b). Không gradient trang trí, không glow, không card lồng card, không viền màu một bên, không nhãn nhỏ đội đầu tiêu đề, không emoji.
 
 ## 2. Token (tóm tắt, chi tiết ở tokens.css)
 
@@ -102,9 +102,23 @@ Ba mốc: **Desktop ≥ 1200**, **Tablet 768–1199**, **Mobile < 768** (điện
 - `src/errors` và `ShellStates.tsx`: một chữ Hán nói lên chuyện gì xảy ra, lời của mình, một hành động. Không để lộ lỗi hệ thống.
 
 ## 5. Chuyển động
-- **Một khoảnh khắc khi mở chữ mới:** trang trượt nhẹ theo hướng đi, phép chiết tự ghép lại từ trái sang phải (50ms mỗi ô), xong trong ≤ 450ms, không đổi layout.
-- Hover 120ms; drawer 240ms; không nảy.
-- Tôn trọng `prefers-reduced-motion`.
+Hai nhịp, không trộn:
+
+- **Nhịp êm (mặc định):** hover 120ms, đổi trạng thái 200ms, drawer/sheet 240ms, dùng `--ease-out`, không nảy. Khi mở chữ mới: trang trượt nhẹ theo hướng đi, phép chiết tự ghép lại từ trái sang phải, xong trong ≤ 450ms.
+- **Nhịp vui (`src/motion/play.css`):** được nảy (`--spring-pop`, `--spring-soft`), **chỉ** cho nhân vật, phản hồi đúng/sai và lúc hoàn thành. Dùng `.pl-pop` (đúng), `.pl-no` (sai), `.pl-arrive` (vật mới xuất hiện, lệch nhịp bằng `--i`).
+
+Hiệu ứng gọi bằng code nằm ở `src/motion/fx.ts`: `inkBurst` (tia mực), `flyGlyph` (chữ bay tới đích), `morphGlyph` (chữ trong ô phóng thành chữ lớn), `flipChildren` (các ô trượt về chỗ mới). Tất cả tự dọn, không nhận chạm, không chặn thao tác.
+
+- Chỉ chạy `transform`, `translate`, `scale`, `rotate`, `opacity`, `clip-path`.
+- Chuyển động không bắt người học chờ: chạm giữa chừng vẫn tính, đúng một lần. Vì vậy **không dùng View Transitions API** (nó nuốt mọi cú chạm tới khi chạy xong).
+- `prefers-reduced-motion`: bỏ di chuyển và vòng lặp, giữ đổi màu, hiện/ẩn.
+- Âm thanh ở `src/motion/sfx.ts`: tổng hợp, không tải file, không phát trước lần chạm đầu, tắt được trong menu ⋯ (`src/motion/prefs.ts`).
+
+## 5b. Nhân vật (`src/mascot`)
+- **Mực** (`Muc.tsx`): con mực, cũng là mực viết. `ink` 0..1 là mức mực trong thân, dùng làm **thanh tiến độ ngày**. Giao diện tối thì Mực đổi sang màu sáng.
+- **Son** (`Son.tsx`): con dấu, chỉ xuất hiện khi **xong một việc**, qua `<Finale kind>`. Lời phê ở `marks.ts`: 满分, 优, 良, 加油, 完, luôn kèm âm Hán Việt.
+- Một màn hình một Mực. Không che chữ, nút, hay vùng đang đọc. Tự nói tối đa một câu mỗi lần vào màn hình.
+- Giọng: xưng "mình", gọi "bạn", ngắn, ấm. Không trách, không dọa mất chuỗi, không khen điều không có thật.
 
 ## 6. Bề mặt trình duyệt
 Selection màu son nhạt, caret và checkbox màu son, thanh cuộn mảnh `--rule-strong`, số đếm dùng `tabular-nums`.

@@ -1,0 +1,28 @@
+/* "Play" motion: the only place in the app allowed to overshoot. Use it for the mascots, for right / wrong feedback
+   and for finishing something. Everything else keeps the calm easings of tokens.css / transitions.css.
+   transform, opacity and clip-path only. */
+:root {
+  --spring-pop: linear(0, 0.075, 0.254, 0.476, 0.696, 0.883, 1.023, 1.112, 1.155, 1.162, 1.144, 1.111, 1.075, 1.04, 1.011, 0.991, 0.979, 0.974, 0.974, 0.978, 0.984, 0.99, 0.995, 0.999, 1);
+  --spring-soft: linear(0, 0.074, 0.239, 0.432, 0.614, 0.767, 0.882, 0.962, 1.011, 1.036, 1.045, 1.044, 1.038, 1.029, 1.021, 1.013, 1.007, 1.003, 1, 0.999, 1);
+  --dur-pop: 420ms;
+  --dur-soft: 380ms;
+}
+
+/* Right: a short pop. Wrong: a sideways "no". Add the class; remove it on animationend to replay. */
+@keyframes pl-pop { 0% { scale: 1; } 35% { scale: 1.06; } 100% { scale: 1; } }
+@keyframes pl-no { 0%, 100% { translate: 0; } 18% { translate: -7px; } 38% { translate: 6px; } 58% { translate: -4px; } 78% { translate: 2px; } }
+.pl-pop { animation: pl-pop 340ms var(--ease-out); }
+.pl-no { animation: pl-no 360ms var(--ease); }
+
+/* Something arrives (a tile, a word that has just become readable). Stagger with --i. */
+@keyframes pl-arrive { from { opacity: 0; transform: translateY(14px) scale(0.86); } }
+.pl-arrive { animation: pl-arrive var(--dur-pop) var(--spring-pop) backwards; animation-delay: calc(var(--i, 0) * 55ms + var(--pl-delay, 0ms)); }
+
+/* Particles and flying glyphs live in one fixed layer that never takes a tap (motion/fx.ts). */
+.fx-layer { position: fixed; inset: 0; z-index: 2000; overflow: hidden; pointer-events: none; contain: strict; }
+.fx-drop { position: absolute; left: 0; top: 0; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; will-change: transform, opacity; }
+.fx-fly { position: absolute; left: 0; top: 0; font-family: var(--font-han); color: var(--seal); line-height: 1; will-change: transform, opacity; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pl-pop, .pl-no, .pl-arrive { animation: none; }
+}

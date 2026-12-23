@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { ClozeQuestion } from '../engine/types'
-import { SentenceBlock, useOptionKeys, type QuestionProps } from '../shared'
+import { optionClass, SentenceBlock, useOptionKeys, type QuestionProps } from '../shared'
 
 export function Cloze({ q, onResolve, paused }: QuestionProps<ClozeQuestion>) {
   const [picked, setPicked] = useState<string | null>(null)
@@ -22,7 +22,7 @@ export function Cloze({ q, onResolve, paused }: QuestionProps<ClozeQuestion>) {
           <span key={i}>
             {seg}
             {i < q.segments.length - 1 && (
-              <span className={`fc-blank${done ? ' is-correct' : ''}`}>
+              <span className={`fc-blank${done ? ' is-correct pl-pop' : ''}`}>
                 {done ? q.answer : '＿＿'}
               </span>
             )}
@@ -32,7 +32,7 @@ export function Cloze({ q, onResolve, paused }: QuestionProps<ClozeQuestion>) {
       <p className="fc-hint-vi">{q.sentence.vi}</p>
       <div className="fc-options" role="group" aria-label="Các lựa chọn">
         {q.options.map((o, i) => {
-          const cls = !done ? '' : o === q.answer ? ' is-correct' : o === picked ? ' is-wrong' : ' is-dim'
+          const cls = optionClass(done, o === q.answer, o === picked)
           return (
             <button key={o} type="button" className={`fc-option${cls}`} disabled={done} onClick={() => pick(i)}>
               <span className="fc-num" aria-hidden="true">{i + 1}</span>

@@ -1,0 +1,15 @@
+/* The controls row lies over the writing square (all of it on phones: the buttons flank the glyph). Only its buttons
+   may take the finger, or no stroke ever reaches the writer. */
+.st-stage > .st-controls.on { pointer-events: none; }
+.st-stage > .st-controls.on > button { pointer-events: auto; }
+
+/* A flawless written character earns a teacher's 对 ("right") in the corner of the box; it never moves the layout. */
+.st-praise {
+  position: absolute; right: var(--space-2); bottom: var(--space-2); z-index: 1; display: grid; place-items: center; width: 36px; height: 36px;
+  border-radius: var(--radius-xs); background: var(--seal); color: var(--seal-ink); font: 700 24px/1 var(--font-han); rotate: -7deg; pointer-events: none;
+  animation: st-praise var(--dur-pop) var(--spring-pop) backwards;
+}
+/* Wider screens lay the stroke controls over the bottom of the square: the print takes the top corner there. */
+@media (min-width: 768px) { .st-praise { top: var(--space-2); bottom: auto; } }
+@keyframes st-praise { from { opacity: 0; scale: 1.7; } }
+@media (prefers-reduced-motion: reduce) { .st-praise { animation: none; } }

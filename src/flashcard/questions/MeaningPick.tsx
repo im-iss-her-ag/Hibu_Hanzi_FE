@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { TonePinyin } from '../../components/TonePinyin'
 import type { MeaningQuestion } from '../engine/types'
-import { Meanings, useOptionKeys, WordLine, type QuestionProps } from '../shared'
+import { Meanings, optionClass, useOptionKeys, WordLine, type QuestionProps } from '../shared'
 
 export function MeaningPick({ q, onResolve, paused }: QuestionProps<MeaningQuestion>) {
   const [picked, setPicked] = useState<string | null>(null)
@@ -21,7 +21,7 @@ export function MeaningPick({ q, onResolve, paused }: QuestionProps<MeaningQuest
       <Meanings word={q.word} className="fc-meaning-big" />
       <div className="fc-options fc-options-han" role="group" aria-label="Các lựa chọn">
         {q.options.map((o, i) => {
-          const cls = !done ? '' : o.word === q.word.word ? ' is-correct' : o.word === picked ? ' is-wrong' : ' is-dim'
+          const cls = optionClass(done, o.word === q.word.word, o.word === picked)
           return (
             <button key={o.word} type="button" className={`fc-option fc-option-han${cls}`} disabled={done} onClick={() => pick(i)}>
               <span className="fc-num" aria-hidden="true">{i + 1}</span>

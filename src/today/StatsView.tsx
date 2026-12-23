@@ -17,6 +17,7 @@ import {
   useNow,
 } from '../learn/daily'
 import { TonePinyin } from '../components/TonePinyin'
+import { useCountUp } from '../motion/useCountUp'
 import '../styles/stats.css'
 
 interface StatsViewProps {
@@ -138,16 +139,19 @@ function ReviewsChart({ series }: { series: ReturnType<typeof activitySeries> })
                 }
               >
                 <rect className="sv-hit" x={cx - slot / 2} y={m.t} width={slot} height={ih} fill="transparent" />
-                {d.reviews > 0 && <rect className="sv-bar sv-bar-rev" x={cx - bw / 2} y={m.t + ih - hRev} width={bw} height={Math.max(1.5, hRev)} />}
-                {d.learned > 0 && (
-                  <rect
-                    className="sv-bar sv-bar-new"
-                    x={cx - bw / 2}
-                    y={m.t + ih - hRev - hNew - gap}
-                    width={bw}
-                    height={Math.max(1.5, hNew)}
-                  />
-                )}
+                {/* One group, so a stacked column grows from the baseline as a whole. */}
+                <g className="sv-grow" style={{ transformOrigin: `0 ${m.t + ih}px` }}>
+                  {d.reviews > 0 && <rect className="sv-bar sv-bar-rev" x={cx - bw / 2} y={m.t + ih - hRev} width={bw} height={Math.max(1.5, hRev)} />}
+                  {d.learned > 0 && (
+                    <rect
+                      className="sv-bar sv-bar-new"
+                      x={cx - bw / 2}
+                      y={m.t + ih - hRev - hNew - gap}
+                      width={bw}
+                      height={Math.max(1.5, hNew)}
+                    />
+                  )}
+                </g>
                 {showLabel && (
                   <text className="sv-tick" x={cx} y={H - 6} textAnchor="middle">{fmtDay(d.day)}</text>
                 )}
@@ -278,6 +282,12 @@ function hanVietOf(key: string, byHanzi: Map<string, BundleCharacter>): string |
 
 // ---------- Page ----------
 
+/** A tile's figure, counted up once when the page opens. */
+function Figure({ value }: { value: number }) {
+  const shown = useCountUp(value)
+  return <>{shown}</>
+}
+
 export function StatsView({ characters, onOpenCharacter, onBack }: StatsViewProps) {
   const learn = useLearnData()
   const daily = useDaily()
@@ -317,29 +327,29 @@ export function StatsView({ characters, onOpenCharacter, onBack }: StatsViewProp
       <div className="sv-tiles">
         <div className="sv-tile">
           <span className="label">Chuỗi hiện tại</span>
-          <span className="sv-num" data-testid="stats-streak">{streak.current}<small> ngày</small></span>
+          <span className="sv-num" data-testid="stats-streak"><Figure value={streak.current} /><small> ngày</small></span>
           <span className="sv-sub">{streak.todayActive ? 'Hôm nay đã học' : streak.atRisk ? 'Học hôm nay để giữ chuỗi' : 'Hôm nay chưa học'}</span>
         </div>
         <div className="sv-tile">
           <span className="label">Chuỗi dài nhất</span>
-          <span className="sv-num" data-testid="stats-longest">{streak.longest}<small> ngày</small></span>
+          <span className="sv-num" data-testid="stats-longest"><Figure value={streak.longest} /><small> ngày</small></span>
           <span className="sv-sub">Từ trước đến nay</span>
         </div>
         <div className="sv-tile">
           <span className="label">Tỉ lệ nhớ 30 ngày</span>
-          <span className="sv-num" data-testid="stats-retention">{retOk ? `${Math.round(ret.pct! * 100)}%` : '—'}</span>
+          <span className="sv-num" data-testid="stats-retention">{retOk ? <><Figure value={Math.round(ret.pct! * 100)} />%</> : '—'}</span>
           <span className="sv-sub">
             {ret.total} lượt ôn{retOk ? '' : ' · cần ít nhất 10 lượt để tính'}
           </span>
         </div>
         <div className="sv-tile">
           <span className="label">Đã học qua ôn tập</span>
-          <span className="sv-num" data-testid="stats-learned-reviewed">{reviewedChars}</span>
+          <span className="sv-num" data-testid="stats-learned-reviewed"><Figure value={reviewedChars} /></span>
           <span className="sv-sub">Chữ HSK 1–6 đã ôn ít nhất 1 lần</span>
         </div>
         <div className="sv-tile">
           <span className="label">Đánh dấu đã thuộc</span>
-          <span className="sv-num" data-testid="stats-learned-known">{markedOnly}</span>
+          <span className="sv-num" data-testid="stats-learned-known"><Figure value={markedOnly} /></span>
           <span className="sv-sub">Chữ HSK 1–6 chỉ đánh dấu, chưa ôn</span>
         </div>
       </div>
@@ -364,8 +374,10 @@ export function StatsView({ characters, onOpenCharacter, onBack }: StatsViewProp
                 role="img"
                 aria-label={`HSK ${l.level}: ${l.learned} trên ${l.total} chữ đã học, ${l.learning} đang học`}
               >
-                <span className="sv-meter-fill sv-meter-learned" style={{ width: `${l.total ? (l.learned / l.total) * 100 : 0}%` }} />
-                <span className="sv-meter-fill sv-meter-learning" style={{ width: `${l.total ? (l.learning / l.total) * 100 : 0}%` }} />
+                <span className="sv-meter-grow">
+                  <span className="sv-meter-fill sv-meter-learned" style={{ width: `${l.total ? (l.learned / l.total) * 100 : 0}%` }} />
+                  <span className="sv-meter-fill sv-meter-learning" style={{ width: `${l.total ? (l.learning / l.total) * 100 : 0}%` }} />
+                </span>
               </span>
               <span className="sv-level-fig">
                 <b>{l.learned}</b>/{l.total}

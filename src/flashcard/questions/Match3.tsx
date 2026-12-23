@@ -1,7 +1,10 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { TonePinyin } from '../../components/TonePinyin'
 import type { MatchQuestion, PointResult } from '../engine/types'
 import { haptic } from '../../utils/haptic'
+import { inkBurst } from '../../motion/fx'
+import { sfx } from '../../motion/sfx'
+import { whenQuiet } from '../feel'
 import { SpeakBtn, type QuestionProps } from '../shared'
 
 type Col = 'h' | 'p' | 'm'
@@ -19,6 +22,8 @@ export function Match3({ q, onResolve }: QuestionProps<MatchQuestion>) {
   const [missed, setMissed] = useState<ReadonlySet<number>>(new Set())
   const [shake, setShake] = useState<Sel | null>(null)
   const root = useRef<HTMLDivElement>(null)
+  const unshake = useRef(0)
+  useEffect(() => () => window.clearTimeout(unshake.current), [])
   const done = locked.size === q.words.length
 
   const order: Record<Col, number[]> = { h: q.hanziOrder, p: q.pinyinOrder, m: q.meaningOrder }
@@ -34,6 +39,9 @@ export function Match3({ q, onResolve }: QuestionProps<MatchQuestion>) {
     if (next.h === next.p && next.p === next.m) {
       haptic.tap()
       const nl = new Set(locked).add(next.h)
+      whenQuiet(() => sfx.right(nl.size))
+      const glyph = root.current?.querySelector(`.fc-cell-h[data-word="${next.h}"]`)
+      if (glyph) inkBurst(glyph, { count: 6, spread: 46 })
       setLocked(nl)
       setSel({})
       if (nl.size === q.words.length) {
@@ -42,10 +50,12 @@ export function Match3({ q, onResolve }: QuestionProps<MatchQuestion>) {
       }
     } else {
       haptic.error()
+      whenQuiet(sfx.wrong)
       setMissed((m) => new Set(m).add(next.h as number)) // first miss only: a Set
       setShake(next)
       setSel({})
-      window.setTimeout(() => setShake(null), 420)
+      window.clearTimeout(unshake.current)
+      unshake.current = window.setTimeout(() => setShake(null), 420)
     }
   }
 
@@ -83,8 +93,9 @@ export function Match3({ q, onResolve }: QuestionProps<MatchQuestion>) {
                   key={wi}
                   type="button"
                   data-col={col}
+                  data-word={wi}
                   data-row={row}
-                  className={`fc-cell fc-cell-${col}${isSel ? ' is-selected' : ''}${isLocked ? ' is-locked' : ''}${shaking ? ' is-shake' : ''}`}
+                  className={`fc-cell fc-cell-${col}${isSel ? ' is-selected' : ''}${isLocked ? ' is-locked pl-pop' : ''}${shaking ? ' is-miss pl-no' : ''}`}
                   aria-pressed={isLocked ? true : isSel}
                   disabled={isLocked}
                   onClick={() => choose(col, wi)}

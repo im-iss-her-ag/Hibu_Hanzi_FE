@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api'
 import type { FlashLevel, Phase, PointResult, Word, WordExample } from './engine/types'
 import { PHASE_SIZE } from './engine/types'
-import { buildPhases, levelWords } from './engine/phases'
+import { buildPhases, levelWords, phaseKey } from './engine/phases'
 import { pickRandomSet } from './engine/pick'
-import { applyOutcome, wrongWords } from './engine/store'
+import { applyOutcome, phasePassed, wrongWords } from './engine/store'
 import { commitFlash, getFlash, useFlash } from './engine/live'
 import { Home } from './screens/Home'
 import { CardDeck } from './screens/CardDeck'
@@ -25,7 +25,8 @@ interface Session {
 }
 
 type Screen =
-  | { name: 'home' }
+  /** `back`: arrived from a session, so the path opens at the current stop. */
+  | { name: 'home'; back?: boolean }
   | { name: 'deck'; session: Session }
   | { name: 'test'; session: Session }
   | { name: 'result'; session: Session; points: PointResult[]; total: number }
@@ -40,6 +41,9 @@ export function FlashcardApp({ words, waiting }: { words: Word[]; waiting: boole
   const [ex, setEx] = useState<ExState>({ status: 'ready', map: null })
   const cache = useRef(new Map<string, WordExample[]>())
   const runId = useRef(0)
+  const root = useRef<HTMLElement>(null)
+  // Chặng passed for the first time, waiting for the path to celebrate them. Not saved anywhere.
+  const [fresh, setFresh] = useState<string[]>([])
   const pool = useMemo(() => levelWords(words, store.level), [words, store.level])
   const phases = useMemo(() => buildPhases(words, store.level), [words, store.level])
 
@@ -75,12 +79,23 @@ export function FlashcardApp({ words, waiting }: { words: Word[]; waiting: boole
   const startRandom = () => start('random', store.level, null, pickRandomSet(pool, store.words, Math.random, PHASE_SIZE), 'deck')
 
   const finish = (session: Session, points: PointResult[], total: number) => {
-    commitFlash(applyOutcome(getFlash(), { level: session.level, phase: session.phase, points }))
+    const before = getFlash()
+    const after = applyOutcome(before, { level: session.level, phase: session.phase, points })
+    commitFlash(after)
+    if (session.phase !== null) {
+      const key = phaseKey(session.level, session.phase)
+      if (!phasePassed(before.phases[key]) && phasePassed(after.phases[key])) setFresh((f) => [...f, key])
+    }
     setScreen({ name: 'result', session, points, total })
   }
 
-  const home = () => setScreen({ name: 'home' })
+  const home = () => setScreen({ name: 'home', back: true })
   const setLevel = (level: FlashLevel) => commitFlash({ ...getFlash(), level })
+
+  // Every screen shares one scroller: a session opened from far down the path must start at the top.
+  useLayoutEffect(() => {
+    if (screen.name !== 'home' && root.current) root.current.scrollTop = 0
+  }, [screen])
 
   // Leaving the screen mid-fetch must not leave a stale "loading" for the next session.
   useEffect(() => () => { runId.current++ }, [])
@@ -98,7 +113,18 @@ export function FlashcardApp({ words, waiting }: { words: Word[]; waiting: boole
 
   let body
   if (screen.name === 'home') {
-    body = <Home words={words} store={store} onLevel={setLevel} onStartPhase={startPhase} onRandom={startRandom} />
+    body = (
+      <Home
+        words={words}
+        store={store}
+        fresh={fresh}
+        back={!!screen.back}
+        onFreshShown={() => setFresh([])}
+        onLevel={setLevel}
+        onStartPhase={startPhase}
+        onRandom={startRandom}
+      />
+    )
   } else if (screen.name === 'deck') {
     const s = screen.session
     body = (
@@ -151,7 +177,7 @@ export function FlashcardApp({ words, waiting }: { words: Word[]; waiting: boole
   }
 
   return (
-    <main className="fc-root" id="main">
+    <main className="fc-root" id="main" ref={root}>
       {screen.name === 'deck' && ex.status === 'failed' && (
         <p className="fc-notice fc-notice-top">Không tải được câu ví dụ. Thẻ vẫn dùng được, bài kiểm tra sẽ chỉ có câu hỏi về từ.</p>
       )}

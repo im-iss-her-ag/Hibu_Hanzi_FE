@@ -42,7 +42,7 @@
 /* ---- home ---- */
 .fc-home-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
 .fc-levels { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--radius-pill); background: var(--surface-sunken); }
-.fc-level { min-height: var(--touch); padding: 0 var(--space-4); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--ink-2); font-size: var(--text-md); font-weight: 500; cursor: pointer; }
+.fc-level { min-width: var(--touch); min-height: var(--touch); padding: 0 var(--space-4); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--ink-2); font-size: var(--text-md); font-weight: 500; cursor: pointer; }
 .fc-level[aria-pressed='true'] { background: var(--surface-1); box-shadow: var(--e1); color: var(--ink); font-weight: 600; }
 .fc-levels-name { align-self: center; padding: 0 var(--space-2) 0 var(--space-3); color: var(--ink-3); font-size: var(--text-sm); font-weight: 600; }
 .fc-progress .fc-sub { margin: 0; }
@@ -51,60 +51,124 @@
 .fc-home-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-4); }
 .fc-home-actions .fc-btn { flex: 1 1 200px; min-height: 48px; }
 
-/* The path: numbered stops on one line, the next one raised. */
+/* ---- the path: stops on one brush stroke ---- */
 .fc-stretch > summary { display: flex; align-items: center; gap: var(--space-3); min-height: 48px; padding: 0 var(--space-3); cursor: pointer; font-weight: 600; list-style: none; border-top: 1px solid var(--rule); }
 .fc-stretch > summary::-webkit-details-marker { display: none; }
 .fc-stretch > summary:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px; }
 .fc-stretch-count { margin-left: auto; color: var(--ink-3); font-size: var(--text-sm); font-weight: 400; font-variant-numeric: tabular-nums; }
 .fc-stretch > summary svg { flex: none; color: var(--ink-3); transition: rotate var(--dur-2) var(--ease); }
 .fc-stretch[open] > summary svg { rotate: 180deg; }
-.fc-path { list-style: none; margin: 0; padding: 0 0 var(--space-2); }
-.fc-step { position: relative; }
-.fc-step:not(:last-child)::before { content: ''; position: absolute; left: calc(var(--space-3) + 17px); top: 50%; bottom: -50%; width: 2px; background: var(--rule-strong); }
-.fc-step.is-passed:not(:last-child)::before { background: var(--tone-2); }
+.fc-path-box { position: relative; }
+.fc-stroke { position: absolute; top: 0; left: 50%; translate: -50% 0; overflow: visible; pointer-events: none; }
+.fc-stroke-faint { fill: var(--rule); }
+html.dark .fc-stroke-faint { fill: var(--rule-strong); }
+.fc-stroke-ink { fill: var(--ink); }
+.fc-stroke-ink .fc-stroke-dry { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 18 3 4 3; opacity: 0.3; }
+/* The finished part draws itself: each piece in turn, 700ms for the lot. */
+.fc-stroke-ink path { animation: fc-draw calc(700ms / var(--of)) linear calc(700ms / var(--of) * var(--n)) both; }
+.fc-stroke-ink.is-new path { animation: fc-draw 700ms var(--ease-out) 700ms both; }
+@keyframes fc-draw { from { clip-path: inset(-12px -12px 100% -12px); } to { clip-path: inset(-12px); } }
+.fc-path { position: relative; list-style: none; margin: 0; padding: 0; }
+.fc-step { position: relative; --r: 32px; }
+.fc-step.is-current { --r: 38px; }
 .fc-step > button {
-  display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 64px; padding: var(--space-2) var(--space-3);
-  border: 0; border-radius: var(--radius-md); background: transparent; color: var(--ink); text-align: left; cursor: pointer;
-  transition: background-color var(--dur-1) var(--ease), scale var(--press-dur, 90ms) var(--ease);
+  position: absolute; inset: 0; width: 100%; padding: 0; border: 0; border-radius: var(--radius-md);
+  background: transparent; color: var(--ink); cursor: pointer;
 }
-.fc-step > button:hover { background: var(--hover); }
-.fc-step > button:active { scale: var(--press-scale-lg); }
-.fc-step.is-current > button { background: var(--surface-1); box-shadow: var(--e1), inset 0 0 0 2px var(--seal); }
 .fc-node {
-  position: relative; flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-round);
-  background: var(--surface-sunken); color: var(--ink-2); font-size: var(--text-md); font-weight: 600; font-variant-numeric: tabular-nums;
+  position: absolute; top: 50%; left: calc(50% + var(--x) - var(--r)); width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin-top: calc(var(--r) * -1);
+  display: grid; place-items: center; border-radius: var(--radius-round);
+  background: var(--surface-sunken); box-shadow: inset 0 0 0 2px var(--rule-strong); color: var(--ink-2);
+  font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; font-variant-numeric: tabular-nums;
+  transition: scale var(--press-dur, 90ms) var(--ease);
 }
-.fc-step.is-passed .fc-node { background: var(--tone-2-soft); color: var(--tone-2); }
-.fc-step.is-current .fc-node { background: var(--seal); color: var(--seal-ink); }
-.fc-step-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.fc-step-name { font-weight: 600; font-size: var(--text-md); }
-.fc-step-words { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: var(--font-han); font-size: var(--text-lg); color: var(--ink-3); }
-.fc-step-score { flex: none; color: var(--ink-3); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.fc-step > button:hover .fc-node { scale: 1.05; }
+.fc-step > button:active .fc-node { scale: var(--press-scale); }
+.fc-step.is-passed .fc-node { background: var(--surface-0); box-shadow: none; }
+.fc-step.is-tried .fc-node { background: var(--surface-1); box-shadow: var(--e1); color: var(--ink); }
+.fc-step.is-current .fc-node { background: var(--seal); box-shadow: var(--e-seal); color: var(--seal-ink); font-size: var(--text-2xl); }
+.fc-ring { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; fill: none; stroke: var(--rule); stroke-width: 3; }
+.fc-ring-fill { stroke: var(--seal); stroke-linecap: round; }
+.fc-step.is-current .fc-ring { inset: -8px; width: calc(100% + 16px); height: calc(100% + 16px); stroke: transparent; }
+.fc-step.is-current .fc-ring-fill { stroke: var(--seal); }
+.fc-node-seal { display: grid; place-items: center; }
+.fc-node-seal > .seal-mark { position: relative; z-index: 2; }
+.fc-node-seal.is-fresh .seal-mark { animation-delay: 200ms; }
+/* Until the seal touches down, a just-passed stop keeps its old face. */
+.fc-node-seal.is-fresh::before { content: ''; position: absolute; inset: 0; border-radius: var(--radius-round); background: var(--surface-sunken); box-shadow: inset 0 0 0 2px var(--rule-strong); animation: fc-gone 1ms 530ms forwards; content: attr(data-n); display: grid; place-items: center; z-index: 1; }
+@keyframes fc-gone { to { opacity: 0; } }
+.fc-muc { position: absolute; top: 50%; margin-top: -46px; --muc-w: 78px; width: var(--muc-w); pointer-events: none; animation: fc-hop 640ms var(--ease) 450ms; }
+.fc-muc.is-arriving { animation: fc-arrive var(--dur-pop) var(--spring-pop) 1350ms backwards; }
+@keyframes fc-hop { 0%, 100% { translate: 0; scale: 1; } 18% { translate: 0 2px; scale: 1.08 0.9; } 50% { translate: 0 -18px; scale: 0.95 1.07; } 80% { translate: 0; scale: 1.06 0.93; } }
+@keyframes fc-arrive { from { opacity: 0; translate: 0 -28px; scale: 0.6; } }
+/* Outer side of the node (away from the label), or between node and label when the node leans too far. */
+.fc-step.is-left > button .fc-muc { left: calc(50% + var(--x) + var(--r) + 2px); }
+.fc-step.is-right > button .fc-muc { left: calc(50% + var(--x) - var(--r) - 2px - var(--muc-w)); }
+.fc-step.is-left.is-inner > button .fc-muc { left: calc(50% + var(--x) - var(--r) - 2px - var(--muc-w)); }
+.fc-step.is-right.is-inner > button .fc-muc { left: calc(50% + var(--x) + var(--r) + 2px); }
+.fc-step-text { position: absolute; top: 50%; translate: 0 -50%; display: flex; flex-direction: column; gap: 2px; min-width: 0; --gap: calc(var(--r) + 12px); }
+.fc-step.is-right .fc-step-text { left: calc(50% + var(--x) + var(--gap)); right: 0; text-align: left; }
+.fc-step.is-left .fc-step-text { left: 0; right: calc(50% - var(--x) + var(--gap)); text-align: right; align-items: flex-end; }
+.fc-step.is-inner .fc-step-text { --gap: calc(var(--r) + 86px); }
+.fc-step-name { display: flex; align-items: baseline; gap: var(--space-2); font-weight: 600; font-size: var(--text-md); }
+.fc-step-score { color: var(--ink-3); font-size: var(--text-sm); font-weight: 500; }
 .fc-step.is-passed .fc-step-score { color: var(--tone-2); font-weight: 600; }
+.fc-step-words { display: flex; flex-wrap: wrap; column-gap: 0.7em; font-family: var(--font-han); font-size: var(--text-lg); line-height: 1.4; color: var(--ink-2); }
+.fc-step-words > span { white-space: nowrap; }
+.fc-step.is-left .fc-step-words { justify-content: flex-end; }
 
 /* ---- top bar / progress ---- */
 .fc-topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
 .fc-progress-label { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink-2); }
 .fc-bar { height: 6px; margin: var(--space-2) 0 var(--space-4); border-radius: var(--radius-pill); background: var(--surface-sunken); overflow: hidden; }
 .fc-bar > span { display: block; height: 100%; width: 100%; transform-origin: left; background: var(--seal); transition: transform 250ms var(--ease-out); }
+.fc-bar-spring > span { transition: transform var(--dur-soft) var(--spring-soft); }
 
 /* ---- card deck ---- */
+.fc-deck { display: grid; position: relative; isolation: isolate; margin-bottom: 20px; }
+/* The paper waiting under the top card: only its lower edge shows. */
+.fc-under, .fc-card { grid-area: 1 / 1; }
+.fc-under { border-radius: var(--radius-xl); background: var(--surface-1); box-shadow: var(--e1), inset 0 -1px 0 var(--rule-strong); transform-origin: 50% 100%; }
+.fc-under-1 { z-index: 2; translate: 0 10px; scale: 0.955; animation: fc-lift-1 260ms var(--ease-out); }
+.fc-under-2 { z-index: 1; translate: 0 20px; scale: 0.91; animation: fc-lift-2 260ms var(--ease-out); }
+.fc-under::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--surface-sunken); opacity: 0.45; }
+.fc-under-2::after { opacity: 0.85; }
+@keyframes fc-lift-1 { from { translate: 0 20px; scale: 0.91; } }
+@keyframes fc-lift-2 { from { translate: 0 26px; scale: 0.88; opacity: 0; } }
 .fc-card {
-  display: grid; position: relative; min-height: 340px; perspective: 1200px; cursor: pointer; touch-action: pan-y;
-  user-select: none; -webkit-user-select: none;
+  display: grid; position: relative; z-index: 3; min-width: 0; min-height: clamp(340px, 100dvh - 440px, 440px); perspective: 1400px; cursor: grab; touch-action: pan-y;
+  user-select: none; -webkit-user-select: none; transform-origin: 50% 120%;
+  transition: transform var(--dur-soft) var(--spring-soft);
 }
-.fc-card.is-dragging { transition: none; }
+.fc-card.is-dragging { transition: none; cursor: grabbing; }
+.fc-card.is-dealt { animation: fc-rise 260ms var(--ease-out); }
+@keyframes fc-rise { from { translate: 0 10px; scale: 0.955; } }
+.fc-turn { display: grid; min-width: 0; transform-style: preserve-3d; transition: transform 320ms var(--ease-out); }
+.fc-card.is-flipped .fc-turn { transform: rotateY(180deg); }
 .fc-face {
   grid-area: 1 / 1; display: flex; flex-direction: column; min-width: 0; padding: var(--space-5) var(--space-4);
-  border-radius: var(--radius-xl); background: var(--glow-seal, none), var(--surface-1); box-shadow: var(--e2);
-  backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform 420ms var(--ease-out);
+  border-radius: var(--radius-xl); background: var(--surface-1); box-shadow: var(--e2);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
 }
 .fc-front { align-items: center; justify-content: center; gap: var(--space-3); }
-.fc-front-han { font-family: var(--font-han); font-size: clamp(72px, 22vw, 128px); line-height: 1.15; overflow-wrap: anywhere; text-align: center; }
+.fc-front-han, .fc-ghost-han { font-family: var(--font-han); font-size: clamp(72px, 22vw, 128px); line-height: 1.15; overflow-wrap: anywhere; text-align: center; }
 .fc-front-tip { color: var(--ink-3); font-size: var(--text-sm); }
-.fc-back { transform: rotateY(180deg); align-items: stretch; gap: var(--space-2); user-select: text; }
-.fc-card.is-flipped .fc-front { transform: rotateY(-180deg); }
-.fc-card.is-flipped .fc-back { transform: rotateY(0); }
+/* A long back scrolls inside the card: it must not stretch the front, or push the answers off a short screen. */
+.fc-back { transform: rotateY(180deg); align-items: stretch; gap: var(--space-2); user-select: text; max-height: max(260px, 100dvh - 292px); overflow-y: auto; overscroll-behavior: contain; }
+.fc-back > * { flex: none; }
+/* A scroller cuts the touch-action chain: repeat the card's, or the browser takes the sideways swipe. */
+.fc-back { touch-action: pan-y; }
+/* The verdict being given, inked in as the card is dragged. */
+.fc-stamp {
+  position: absolute; top: var(--space-5); padding: 6px 14px; border: 3px solid currentColor; border-radius: var(--radius-sm);
+  background: var(--surface-1); font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; line-height: 1.3;
+  pointer-events: none; opacity: 0;
+}
+.fc-stamp-yes { left: var(--space-4); color: var(--tone-2); rotate: -11deg; opacity: clamp(0, var(--lean, 0), 1); }
+.fc-stamp-no { right: var(--space-4); color: var(--seal); rotate: 11deg; opacity: clamp(0, calc(var(--lean, 0) * -1), 1); }
+.fc-ghost { position: absolute; inset: 0; margin: 0; z-index: 4; pointer-events: none; transition: none; animation: none; }
+body > .fc-ghost { z-index: 1900; }
+.fc-ghost .fc-turn { transition: none; }
 .fc-back-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
 .fc-back-han { font-family: var(--font-han); font-size: 44px; line-height: 1.15; overflow-wrap: anywhere; }
 .fc-back-py { font-size: var(--text-xl); }
@@ -116,8 +180,12 @@
 .fc-sent-zh { margin: 0; flex: 1; min-width: 0; font-family: var(--font-han); font-size: var(--text-xl); line-height: 1.5; overflow-wrap: anywhere; }
 .fc-sent-py { margin: 2px 0 0; color: var(--ink-3); font-size: var(--text-sm); line-height: 1.4; }
 .fc-sent-vi { margin: 2px 0 0; color: var(--ink-2); font-size: var(--text-md); line-height: 1.45; }
-.fc-deck-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-top: var(--space-4); }
+/* On very short screens (a phone on its side) the answers stay at the bottom edge. */
+.fc-deck-actions { position: sticky; bottom: calc(-1 * var(--space-5)); z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-top: var(--space-2); padding: var(--space-2) 0; background: var(--surface-0); }
 .fc-btn-flip { grid-column: 1 / -1; }
+.fc-deck-actions .fc-btn { transition: background-color var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease), scale var(--dur-soft) var(--spring-soft); }
+.fc-deck-actions[data-lean='yes'] .fc-btn-primary { scale: 1.06; filter: brightness(1.08); }
+.fc-deck-actions[data-lean='no'] .fc-btn-again { scale: 1.06; background: var(--seal-soft); box-shadow: inset 0 0 0 2px var(--seal); color: var(--seal); }
 .fc-keys { display: flex; align-items: center; justify-content: center; gap: var(--space-1); margin: var(--space-3) 0 0; color: var(--ink-3); font-size: var(--text-sm); }
 @media (hover: none), (pointer: coarse) { .fc-keys, .fc-num { display: none; } }
 
@@ -155,7 +223,7 @@
 .fc-options-han .fc-option { min-height: 84px; }
 .fc-reveal { margin: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); background: var(--surface-2); list-style: none; display: flex; flex-direction: column; gap: var(--space-2); }
 .fc-sentence { padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); background: var(--surface-2); }
-.fc-hl { background: var(--seal-soft); color: var(--seal); border-radius: 4px; }
+.fc-hl { background: color-mix(in srgb, var(--seal) 8%, transparent); color: var(--seal); border-radius: 4px; }
 .fc-wordline { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2) var(--space-3); min-width: 0; }
 .fc-wl-han { font-family: var(--font-han); font-size: 28px; line-height: 1.2; }
 .fc-wl-py { font-size: var(--text-md); }
@@ -175,48 +243,73 @@
 .fc-tile { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-4); border: 0; border-radius: var(--radius-md); background: var(--surface-1); box-shadow: var(--e1); color: var(--ink); font-family: var(--font-han); font-size: 22px; cursor: pointer; overflow-wrap: anywhere; }
 .fc-tile:active:not(:disabled) { scale: var(--press-scale); }
 .fc-tile:disabled { cursor: default; }
+.fc-tile:not(:disabled) { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .fc-tile-ghost { visibility: hidden; }
+.fc-tile.fc-float { position: fixed; z-index: 1900; margin: 0; justify-content: center; box-shadow: var(--e2), inset 0 0 0 1px var(--seal-line); pointer-events: none; cursor: grabbing; }
 .fc-tile.is-placed { background: var(--surface-1); box-shadow: var(--e1), inset 0 0 0 1px var(--seal-line); }
+/* Where the dragged tile would land. */
+.fc-tile.is-hole { background: transparent; box-shadow: inset 0 0 0 2px var(--rule-strong); color: transparent; }
 .fc-check { align-self: stretch; }
 
 .fc-match { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-2); }
 .fc-match-col { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
 .fc-match-head { color: var(--ink-3); font-size: var(--text-xs); font-weight: 600; letter-spacing: var(--tracking-label); text-transform: uppercase; text-align: center; }
-.fc-cell { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 56px; padding: var(--space-2); border: 0; border-radius: var(--radius-md); background: var(--surface-1); box-shadow: var(--e1), inset 0 0 0 2px transparent; color: var(--ink); text-align: center; font-size: var(--text-sm); line-height: 1.3; cursor: pointer; overflow-wrap: anywhere; hyphens: auto; }
+.fc-cell { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 56px; padding: var(--space-2); border: 0; border-radius: var(--radius-md); background: var(--surface-1); box-shadow: var(--e1), inset 0 0 0 2px transparent; color: var(--ink); text-align: center; font-size: var(--text-sm); line-height: 1.3; cursor: pointer; overflow-wrap: anywhere; hyphens: auto; transition: translate var(--dur-soft) var(--spring-soft); }
 .fc-cell-h { font-family: var(--font-han); font-size: 24px; }
 .fc-cell-p { font-size: var(--text-md); }
 .fc-cell:hover:not(:disabled) { background: var(--hover); }
-.fc-cell.is-selected { box-shadow: var(--e1), inset 0 0 0 2px var(--seal); background: var(--seal-soft); }
-.fc-cell.is-locked { background: var(--tone-2-soft); box-shadow: inset 0 0 0 2px var(--tone-2); color: var(--ink); cursor: default; }
-.fc-cell.is-shake { animation: fcShake 360ms var(--ease); box-shadow: var(--e1), inset 0 0 0 2px var(--seal); }
-@keyframes fcShake { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+/* Picked up, not judged: ink, because red already means wrong here. */
+.fc-cell.is-selected { box-shadow: var(--e2), inset 0 0 0 2px var(--ink); translate: 0 -3px; }
+/* A right triple pops green together, then steps back. */
+.fc-cell.is-locked { position: relative; background: var(--tone-2-soft); box-shadow: none; color: var(--ink-2); cursor: default; }
+.fc-cell.is-locked::after { content: ''; position: absolute; inset: 0; border: 2px solid var(--tone-2); border-radius: inherit; opacity: 0.25; animation: fc-settle 800ms var(--ease) backwards; }
+@keyframes fc-settle { 0%, 55% { opacity: 1; } }
+.fc-cell.is-miss { box-shadow: var(--e1), inset 0 0 0 2px var(--seal); background: var(--seal-soft); }
 .fc-match-rows { padding: var(--space-3) var(--space-4); }
 
-.fc-result-bar { position: sticky; bottom: calc(-1 * var(--space-5)); z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-4); padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); background: var(--surface-1); box-shadow: var(--e2); }
+.fc-result-bar { position: sticky; bottom: calc(-1 * var(--space-5)); z-index: 1; display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-4); padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); background: var(--surface-1); box-shadow: var(--e2); animation: fc-bar-up var(--dur-soft) var(--spring-soft); }
+@keyframes fc-bar-up { from { translate: 0 100%; opacity: 0; } }
+.fc-result-bar.has-muc { margin-top: var(--space-7); }
+.fc-result-bar > .fc-btn { margin-left: auto; }
 .fc-result-bar.is-correct { box-shadow: var(--e2), inset 0 0 0 2px var(--tone-2); }
 .fc-result-bar.is-correct strong { color: var(--tone-2); }
 .fc-result-bar.is-wrong { box-shadow: var(--e2), inset 0 0 0 2px var(--seal); }
 .fc-result-bar.is-wrong strong { color: var(--seal); }
+.fc-streak { color: var(--ink-2); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; }
+/* Mực looks over the top edge of the bar; the rest of the body stays hidden behind it. Set in from the right edge,
+   where sentence speakers sit. */
+.fc-peek { position: absolute; right: 96px; bottom: 100%; width: 52px; height: 40px; clip-path: inset(-32px -16px 0 -16px); pointer-events: none; }
+.fc-peek .muc { animation: fc-peek var(--dur-pop) var(--spring-pop) 90ms backwards; }
+@keyframes fc-peek { from { translate: 0 100%; } }
+
+/* One question leaves to the left, the next arrives from the right. */
+.fc-stage { position: relative; }
+.fc-exit { position: absolute; inset: 0 0 auto; pointer-events: none; }
+.fc-test-body > .fc-q { animation: fc-q-in 170ms var(--ease-out) 50ms backwards; }
+@keyframes fc-q-in { from { translate: 40px; opacity: 0; } }
+.fc-option.is-shown { animation: pl-pop 340ms var(--ease-out) 200ms; }
 
 /* ---- result ---- */
-.fc-score { text-align: center; padding: var(--space-5) 0 var(--space-2); }
-.fc-score-num { margin: 0; font-family: var(--font-display); font-size: 56px; line-height: 1.1; font-weight: 700; }
-.fc-score-pct { font-size: var(--text-2xl); font-weight: 600; color: var(--seal); }
+.fc-score { text-align: center; }
+.fc-score .finale-stage { padding-top: var(--space-4); }
+.fc-score-line { display: flex; align-items: baseline; justify-content: center; gap: var(--space-3); margin: var(--space-3) 0 0; font-family: var(--font-display); line-height: 1.1; }
+.fc-score-num { font-size: var(--text-3xl); font-weight: 700; }
+.fc-score-pct { font-size: var(--text-xl); font-weight: 600; color: var(--seal); }
 .fc-score-msg { margin: var(--space-2) 0 0; color: var(--ink-2); }
 .fc-wrong-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
 .fc-wrong { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2) var(--space-3); width: 100%; min-height: var(--touch); padding: var(--space-2) var(--space-3); border: 0; border-radius: var(--radius-md); background: var(--surface-1); box-shadow: var(--e1); color: var(--ink); text-align: left; cursor: pointer; }
 .fc-wrong:hover { background: var(--hover); }
-.fc-result-actions { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-5); }
+.fc-result-actions { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-4); }
 
 @media (max-width: 479px) {
   .fc-root { padding: var(--space-3) var(--space-3) calc(var(--space-6) + env(safe-area-inset-bottom, 0px)); }
   .fc-options { grid-template-columns: 1fr; }
   .fc-options-han { grid-template-columns: 1fr 1fr; }
   .fc-cloze { font-size: 22px; padding: var(--space-3); }
-  .fc-card { min-height: 380px; }
+  .fc-card { min-height: clamp(260px, 100dvh - 292px, 480px); }
   .fc-cell-h { font-size: 20px; }
   .fc-cell { padding: var(--space-1); min-height: 52px; }
-  .fc-level { padding: 0; min-width: var(--touch); }
+  .fc-level { padding: 0; }
   .fc-levels { width: 100%; justify-content: space-between; }
   .fc-topbar .fc-btn { padding: 0 var(--space-2); font-size: var(--text-sm); }
 }
@@ -227,9 +320,15 @@
   .fc-result-actions .fc-btn { flex: 1 1 auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fc-face, .fc-bar > span, .fc-btn, .fc-option, .fc-step > button, .fc-stretch > summary svg { transition: none; }
+  .fc-bar > span, .fc-btn, .fc-option, .fc-node, .fc-stretch > summary svg { transition: none; }
+  .fc-node-seal.is-fresh::before { content: none; }
+  .fc-muc, .fc-muc.is-arriving, .fc-stroke-ink path, .fc-stroke-ink.is-new path { animation: none; }
+  .fc-turn, .fc-card, .fc-deck-actions .fc-btn, .fc-bar-spring > span { transition: none; }
+  .fc-under, .fc-card.is-dealt { animation: none; }
   .fc-card.is-flipped .fc-front, .fc-card:not(.is-flipped) .fc-back { visibility: hidden; }
-  .fc-cell.is-shake { animation: none; }
+  .fc-cell { transition: none; }
+  .fc-cell.is-selected { translate: none; }
+  .fc-cell.is-locked::after, .fc-result-bar, .fc-peek .muc, .fc-test-body > .fc-q, .fc-option.is-shown { animation: none; }
   .fc-skeleton { animation: none; }
-  .fc-btn:active, .fc-option:active, .fc-step > button:active, .fc-speak:active { scale: 1; }
+  .fc-btn:active, .fc-option:active, .fc-step > button:hover .fc-node, .fc-step > button:active .fc-node, .fc-speak:active { scale: 1; }
 }

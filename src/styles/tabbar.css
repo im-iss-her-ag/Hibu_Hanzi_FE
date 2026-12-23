@@ -57,6 +57,8 @@
   .tabbar.slide-ind::before { border-radius: var(--radius-pill); background: var(--seal-soft); }
   .tb-item:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px; }
   .tb-icon { position: relative; display: inline-flex; }
+  .tb-item.is-active .tb-icon svg { animation: tb-settle var(--dur-3) var(--ease-out); }
+  @keyframes tb-settle { from { translate: 0 2px; scale: 0.88; } }
   .tb-label { white-space: nowrap; }
   .tb-badge {
     position: absolute;

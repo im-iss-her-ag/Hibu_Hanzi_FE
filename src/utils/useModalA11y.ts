@@ -11,6 +11,7 @@ import { useEffect, useId, useRef } from 'react'
  *    focus returns to the opener. If the opener is gone: the opener of the dialog that spawned this one,
  *    else the dialog now underneath. A dialog opened in the same tick (pronunciation -> tone trainer)
  *    is never robbed of focus.
+ *  - Phone bottom sheets (.pm-sheet, .hp-panel) can be dragged down by the header: same as their X button.
  *  - Scroll lock: while any scroll-locking dialog is open every scrollable background element
  *    (.main-scroll, rail body, html/body when scrollable) gets overflow-y:hidden, with padding-right added
  *    only if the scrollbar's disappearance would shift layout. Released exactly when the stack empties.
@@ -240,6 +241,60 @@ function unlockScroll() {
 }
 
 // ---------------------------------------------------------------------------------------------
+// Phone bottom sheets: drag the header down to close
+// ---------------------------------------------------------------------------------------------
+const SHEET_CLOSE_PX = 110
+const FLICK_PX_PER_MS = 0.5
+
+function sheetDrag(el: HTMLElement, close: () => void): () => void {
+  if (!el.matches('.pm-sheet, .hp-panel')) return () => {}
+  let g: { id: number; y: number; lastY: number; lastT: number; v: number; dy: number } | null = null
+  const down = (e: PointerEvent) => {
+    const t = e.target as Element
+    if (!e.isPrimary || e.button !== 0 || !window.matchMedia('(max-width: 767px)').matches) return
+    if (!t.closest('.pm-header') || t.closest('button, a, input, select, label, [role="tab"]')) return
+    g = { id: e.pointerId, y: e.clientY, lastY: e.clientY, lastT: e.timeStamp, v: 0, dy: 0 }
+    el.setPointerCapture(e.pointerId)
+  }
+  const move = (e: PointerEvent) => {
+    if (!g || e.pointerId !== g.id) return
+    const dt = e.timeStamp - g.lastT
+    if (dt > 0) g.v = (e.clientY - g.lastY) / dt
+    g.lastY = e.clientY
+    g.lastT = e.timeStamp
+    g.dy = Math.max(0, e.clientY - g.y)
+    el.style.transition = 'none'
+    el.style.translate = `0 ${g.dy}px`
+  }
+  const back = () => {
+    // On its way out: the exit animation carries on from where the finger left it.
+    if (!el.isConnected || el.closest('[data-state="exit"]')) return
+    el.style.transition = 'translate var(--dur-2) var(--ease-out)'
+    el.style.translate = ''
+  }
+  const end = (e: PointerEvent) => {
+    if (!g || e.pointerId !== g.id) return
+    const { dy, v, lastT } = g
+    g = null
+    if (e.type !== 'pointerup' || !(dy > SHEET_CLOSE_PX || (dy > 30 && v > FLICK_PX_PER_MS && e.timeStamp - lastT < 80))) return back()
+    const x = el.querySelector<HTMLButtonElement>('.pm-header .pm-close')
+    if (x) x.click()
+    else close()
+    window.setTimeout(back, 80) // still open (the close was refused): settle back
+  }
+  el.addEventListener('pointerdown', down)
+  el.addEventListener('pointermove', move)
+  el.addEventListener('pointerup', end)
+  el.addEventListener('pointercancel', end)
+  return () => {
+    el.removeEventListener('pointerdown', down)
+    el.removeEventListener('pointermove', move)
+    el.removeEventListener('pointerup', end)
+    el.removeEventListener('pointercancel', end)
+  }
+}
+
+// ---------------------------------------------------------------------------------------------
 // The hook
 // ---------------------------------------------------------------------------------------------
 export function useModalDialog<T extends HTMLElement>(onClose: () => void, options: ModalOptions = {}) {
@@ -284,6 +339,7 @@ export function useModalDialog<T extends HTMLElement>(onClose: () => void, optio
     stack.push(entry)
     if (entry.lockScroll && stack.filter((s) => s.lockScroll).length === 1) lockScroll(stack.map((s) => s.el))
     syncListeners()
+    const undrag = sheetDrag(el, entry.close)
 
     // Initial focus. The drawer may still be transitioning from visibility:hidden, so retry briefly.
     let cancelled = false
@@ -297,6 +353,7 @@ export function useModalDialog<T extends HTMLElement>(onClose: () => void, optio
 
     return () => {
       cancelled = true
+      undrag()
       timers.forEach(clearTimeout)
       alive.current = false
       registered.current = false

@@ -12,4 +12,8 @@ export const haptic = {
   error(): void {
     if (ok()) navigator.vibrate([10, 40, 10])
   },
+  /** The seal lands (end of a session). */
+  stamp(): void {
+    if (ok()) navigator.vibrate(20)
+  },
 }

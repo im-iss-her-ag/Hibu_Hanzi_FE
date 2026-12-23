@@ -1,12 +1,20 @@
-import { useMemo } from 'react'
-import { Check, ChevronDown, Shuffle } from 'lucide-react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { ChevronDown, Shuffle } from 'lucide-react'
+import { useMediaQuery } from '../../hooks/useMediaQuery'
+import { usePlayPrefs } from '../../motion/prefs'
 import { FLASH_LEVELS, type FlashLevel, type FlashStore, type Phase, type Word } from '../engine/types'
 import { buildPhases } from '../engine/phases'
 import { phasePassed, PASS_PERCENT } from '../engine/store'
+import { Path } from './Path'
 
 interface Props {
   words: Word[]
   store: FlashStore
+  /** Keys of chặng passed for the first time since this screen was last open. */
+  fresh: string[]
+  /** Coming back from a session, as opposed to opening Flashcard. */
+  back: boolean
+  onFreshShown: () => void
   onLevel: (l: FlashLevel) => void
   onStartPhase: (p: Phase) => void
   onRandom: () => void
@@ -14,9 +22,23 @@ interface Props {
 
 /** Stretches of the path: large levels (57 chặng at HSK 6) stay scannable. */
 const STRETCH = 10
-const PREVIEW = 4
 
-export function Home({ words, store, onLevel, onStartPhase, onRandom }: Props) {
+/** One folding group of the path. Its stops are only built once it has been open: HSK 6 has six of these. */
+function Stretch({ title, count, here, children }: { title: string; count: string; here: boolean; children: () => ReactNode }) {
+  const [opened, setOpened] = useState(here)
+  return (
+    <details className="fc-stretch" open={here} onToggle={(e) => { if (e.currentTarget.open) setOpened(true) }}>
+      <summary>
+        <span>{title}</span>
+        <span className="fc-stretch-count">{count}</span>
+        <ChevronDown size={16} aria-hidden="true" />
+      </summary>
+      {(opened || here) && children()}
+    </details>
+  )
+}
+
+export function Home({ words, store, fresh, back, onFreshShown, onLevel, onStartPhase, onRandom }: Props) {
   const level = store.level
   const phases = useMemo(() => buildPhases(words, level), [words, level])
   const next = phases.find((p) => !phasePassed(store.phases[p.key]))
@@ -25,28 +47,40 @@ export function Home({ words, store, onLevel, onStartPhase, onRandom }: Props) {
     () => Array.from({ length: Math.ceil(phases.length / STRETCH) }, (_, i) => phases.slice(i * STRETCH, (i + 1) * STRETCH)),
     [phases],
   )
+  const wide = useMediaQuery('(min-width: 600px)')
+  const { mascot } = usePlayPrefs()
+  const [freshNow, setFreshNow] = useState(() => new Set(fresh))
+  const currentRef = useRef<HTMLButtonElement>(null)
 
-  const step = (p: Phase) => {
-    const rec = store.phases[p.key]
-    const ok = phasePassed(rec)
-    const current = p.index === next?.index
-    return (
-      <li key={p.key} className={`fc-step${ok ? ' is-passed' : ''}${current ? ' is-current' : ''}`}>
-        <button
-          type="button"
-          onClick={() => onStartPhase(p)}
-          aria-label={`Chặng ${p.index}, ${p.words.length} từ, ${rec ? `điểm cao nhất ${rec.best}%` : 'chưa học'}${current ? ', gợi ý học tiếp' : ''}`}
-        >
-          <span className="fc-node" aria-hidden="true">{ok ? <Check size={18} /> : p.index}</span>
-          <span className="fc-step-text">
-            <span className="fc-step-name">Chặng {p.index}</span>
-            <span className="fc-step-words" lang="zh">{p.words.slice(0, PREVIEW).map((w) => w.word).join('　')}</span>
-          </span>
-          {rec && <span className="fc-step-score">{rec.best}%</span>}
-        </button>
-      </li>
-    )
-  }
+  useEffect(() => {
+    if (freshNow.size) onFreshShown()
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Back from a session far down the path: bring the current stop on screen. Opening Flashcard starts at the top,
+  // where the main button is.
+  useLayoutEffect(() => {
+    if (!back) return
+    const el = currentRef.current
+    const root = el?.closest('.fc-root')
+    if (!el || !root) return
+    const r = el.getBoundingClientRect()
+    const view = root.getBoundingClientRect()
+    if (r.top < view.top || r.bottom > view.bottom) el.scrollIntoView({ block: 'center' })
+  }, [])
+
+  const path = (list: Phase[]) => (
+    <Path
+      list={list}
+      store={store}
+      current={next?.index}
+      fresh={freshNow}
+      amp={wide ? 96 : 64}
+      wide={wide}
+      mascot={mascot}
+      currentRef={currentRef}
+      onStart={onStartPhase}
+    />
+  )
 
   return (
     <div className="fc-wrap">
@@ -55,7 +89,11 @@ export function Home({ words, store, onLevel, onStartPhase, onRandom }: Props) {
         <div className="fc-levels" role="group" aria-label="Chọn cấp HSK">
           <span className="fc-levels-name" aria-hidden="true">HSK</span>
           {FLASH_LEVELS.map((l) => (
-            <button key={l} type="button" className="fc-level" aria-pressed={level === l} aria-label={`HSK ${l}`} onClick={() => onLevel(l)}>
+            <button key={l} type="button" className="fc-level" aria-pressed={level === l} aria-label={`HSK ${l}`} onClick={() => {
+              // A stamp is celebrated once, not again on coming back to its level.
+              if (l !== level) setFreshNow(new Set())
+              onLevel(l)
+            }}>
               {l}
             </button>
           ))}
@@ -87,22 +125,18 @@ export function Home({ words, store, onLevel, onStartPhase, onRandom }: Props) {
           </div>
 
           {stretches.length === 1 ? (
-            <ol className="fc-path">{phases.map(step)}</ol>
+            <div key={level}>{path(phases)}</div>
           ) : (
-            stretches.map((list) => {
-              const done = list.filter((p) => phasePassed(store.phases[p.key])).length
-              const here = list.some((p) => p.index === (next?.index ?? 1))
-              return (
-                <details key={`${level}:${list[0].index}`} className="fc-stretch" open={here}>
-                  <summary>
-                    <span>Chặng {list[0].index}–{list[list.length - 1].index}</span>
-                    <span className="fc-stretch-count">{done}/{list.length} đạt</span>
-                    <ChevronDown size={16} aria-hidden="true" />
-                  </summary>
-                  <ol className="fc-path">{list.map(step)}</ol>
-                </details>
-              )
-            })
+            stretches.map((list) => (
+              <Stretch
+                key={`${level}:${list[0].index}`}
+                title={`Chặng ${list[0].index}–${list[list.length - 1].index}`}
+                count={`${list.filter((p) => phasePassed(store.phases[p.key])).length}/${list.length} đạt`}
+                here={list.some((p) => p.index === (next?.index ?? 1) || freshNow.has(p.key))}
+              >
+                {() => path(list)}
+              </Stretch>
+            ))
           )}
         </>
       )}

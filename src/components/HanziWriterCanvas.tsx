@@ -5,6 +5,10 @@ import { Play, Pause, RotateCcw, CheckCircle, ChevronLeft, ChevronRight } from '
 import { loadStrokeTypes, getStrokeName } from '../utils/strokeNames'
 import { useSlidingIndicator } from '../hooks/useSlidingIndicator'
 import { useStrokeData } from '../hooks/useStrokeData'
+import { haptic } from '../utils/haptic'
+import { inkBurst } from '../motion/fx'
+import { sfx } from '../motion/sfx'
+import './writing.css'
 
 type Mode = 'display' | 'animate' | 'quiz'
 
@@ -61,6 +65,32 @@ export function HanziWriterCanvas({
   const [strokeTypes, setStrokeTypes] = useState<Record<string, string> | null>(null)
 
   const dark = useDarkFlag()
+
+  const splash = useCallback((print: HTMLSpanElement | null) => {
+    if (print) inkBurst(print, { count: 8, spread: 56, colors: ['var(--seal)', 'var(--ink)'] })
+  }, [])
+
+  // Write mode, the same for the first attempt and for "Viết lại": a tick per right stroke, a buzz (no sound) for a
+  // wrong one, and at the end two notes — plus a red 对 and a splash of ink when there was no mistake at all.
+  const quizOptions = useCallback(
+    () => ({
+      showHintAfterMisses: 3,
+      onCorrectStroke: (d: { strokeNum: number }) => {
+        haptic.tap()
+        setCurrentStrokeIndex(d.strokeNum + 1)
+      },
+      onMistake: (d: { totalMistakes: number }) => {
+        haptic.error()
+        setLiveMistakes(d.totalMistakes)
+      },
+      onComplete: (summary: { totalMistakes: number }) => {
+        setQuizResult({ mistakes: summary.totalMistakes })
+        sfx.right(1)
+        onCompleteQuiz?.(summary.totalMistakes)
+      },
+    }),
+    [onCompleteQuiz],
+  )
 
   const busy = mode !== 'display'
   useEffect(() => {
@@ -174,22 +204,14 @@ export function HanziWriterCanvas({
     if (mode === 'animate') {
       Promise.resolve(writer.animateCharacter({ onComplete: () => setIsPaused(false) })).catch(() => {})
     } else if (mode === 'quiz') {
-      writer.quiz({
-        showHintAfterMisses: 3,
-        onCorrectStroke: (d) => setCurrentStrokeIndex(d.strokeNum + 1),
-        onMistake: (d) => setLiveMistakes(d.totalMistakes),
-        onComplete: (summary) => {
-          setQuizResult({ mistakes: summary.totalMistakes })
-          onCompleteQuiz?.(summary.totalMistakes)
-        },
-      })
+      writer.quiz(quizOptions())
     }
 
     return () => {
       writerRef.current = null
       release()
     }
-  }, [hanzi, mode, speed, boxPx, dark, onCompleteQuiz, displayMode, useWriter, charData])
+  }, [hanzi, mode, speed, boxPx, dark, quizOptions, displayMode, useWriter, charData])
 
   const handleStartAnimate = useCallback(() => {
     if (mode === 'animate' && writerRef.current) {
@@ -208,19 +230,11 @@ export function HanziWriterCanvas({
       setQuizResult(null)
       setLiveMistakes(0)
       setCurrentStrokeIndex(0)
-      writerRef.current.quiz({
-        showHintAfterMisses: 3,
-        onCorrectStroke: (d) => setCurrentStrokeIndex(d.strokeNum + 1),
-        onMistake: (d) => setLiveMistakes(d.totalMistakes),
-        onComplete: (summary) => {
-          setQuizResult({ mistakes: summary.totalMistakes })
-          onCompleteQuiz?.(summary.totalMistakes)
-        },
-      })
+      writerRef.current.quiz(quizOptions())
       return
     }
     setMode('quiz')
-  }, [mode, onCompleteQuiz])
+  }, [mode, quizOptions])
 
   const handleTogglePause = useCallback(() => {
     if (!writerRef.current) return
@@ -292,6 +306,9 @@ export function HanziWriterCanvas({
         {/* Only quiz (Viết) takes input. In display/animate the svg is inert (study.css: .st-writer:not([data-mode='quiz']) { pointer-events: none }) so taps fall through to the glyph/tabs (animate svg is also shifted past the stage by st-writer-align) and vertical swipes scroll the page. */}
         <div ref={containerRef} className={`st-writer${mode === 'animate' ? ' st-writer-align' : ''}`} data-mode={mode} hidden={showStatic} />
         </div>
+        {mode === 'quiz' && quizResult?.mistakes === 0 && (
+          <span ref={splash} className="st-praise" lang="zh" aria-hidden="true">对</span>
+        )}
       </div>
 
       <div className="st-segmented slide-ind" ref={segRef} role="group" aria-label="Chế độ chữ Hán">

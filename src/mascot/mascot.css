@@ -1,0 +1,178 @@
+/* Mực (squid / ink) and Son (vermilion seal). See docs/ke-hoach-muc-va-son.md.
+   Every loop is transform / opacity only and stops under .muc-still, reduced motion. */
+:root {
+  --muc-ink: #2e2823;
+  --muc-ink-2: #453c34;       /* fins, back legs: one step lighter so the shape reads */
+  --muc-ink-3: #5d5145;       /* arms folded in front of the body */
+  --muc-empty: #ddd2be;
+  --muc-empty-2: #cfc2ab;
+  --muc-white: #fffdf8;
+  --muc-dark: #17130f;
+  --muc-blush: #e2705f;
+  --muc-line: #fffdf8;        /* closed eyes and mouth on the ink body */
+  --son-1: #c23a30;
+  --son-2: #99281f;
+  --son-3: #f6d9c9;
+}
+html.dark {
+  --muc-ink: #c9bba2;
+  --muc-ink-2: #ab9c83;
+  --muc-ink-3: #ddd0b9;
+  --muc-empty: #3b342b;
+  --muc-empty-2: #302a23;
+  --muc-line: #2a231c;
+  --muc-blush: #e2705f;
+  --son-1: #dc5549;
+  --son-2: #a93a30;
+}
+
+.muc, .son { display: block; overflow: visible; user-select: none; -webkit-user-select: none; }
+.muc { height: var(--muc-h, 96px); width: calc(var(--muc-h, 96px) * 120 / 130); }
+.muc-body { transform-origin: 60px 120px; }
+.muc-ink { fill: var(--muc-ink); stroke: var(--muc-ink); }
+.muc-empty { fill: var(--muc-empty); stroke: var(--muc-empty); }
+.muc-ink :is(path, circle):not(.muc-leg, .muc-limb), .muc-empty :is(path, circle):not(.muc-leg, .muc-limb) { stroke: none; }
+.muc-leg, .muc-limb { fill: none; stroke-width: 11; stroke-linecap: round; }
+.muc-limb { stroke-width: 8.5; }
+.muc-ink .muc-fin { fill: var(--muc-ink-2); }
+.muc-ink .muc-leg:nth-child(even) { stroke: var(--muc-ink-2); }
+.muc-empty .muc-fin { fill: var(--muc-empty-2); }
+.muc-empty .muc-leg:nth-child(even) { stroke: var(--muc-empty-2); }
+.muc-shine { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; opacity: 0.16; }
+.muc-white { fill: var(--muc-white); }
+.muc-dark { fill: var(--muc-dark); }
+.muc-cheek { fill: var(--muc-blush); opacity: 0.85; }
+.muc-line { fill: none; stroke: var(--muc-line); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.muc-line-thin { stroke-width: 3.5; }
+.muc-mouth-open { fill: #8d2a22; }
+.muc-surf { transition: translate 900ms var(--ease-out); }
+.muc-pale { --muc-line: #6b5f4d; }
+html.dark .muc-pale { --muc-line: #cdbfa6; }
+/* Arms that fold over the body need to stand out from it. */
+:is(.muc-think .muc-arm-r, .muc-oops .muc-arm) { --muc-ink: var(--muc-ink-3); --muc-empty: var(--muc-empty-2); }
+.muc-ink .muc-arm { fill: var(--muc-ink); stroke: var(--muc-ink); }
+.muc-empty .muc-arm { fill: var(--muc-empty); stroke: var(--muc-empty); }
+.muc-pupil { transition: translate 160ms var(--ease-out); }
+.muc-brush-stick { fill: none; stroke: #a9743b; stroke-width: 5.5; stroke-linecap: round; }
+.muc-brush-ferrule { fill: none; stroke: #d9b36c; stroke-width: 8; }
+.muc-brush-tip { fill: var(--seal); }
+.muc-zzz { fill: none; stroke: var(--ink-3); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Origins sit at the joints, in viewBox units. */
+.muc-fin-l { transform-origin: 40px 28px; }
+.muc-fin-r { transform-origin: 80px 28px; }
+.muc-arm-l { transform-origin: 30px 84px; }
+.muc-arm-r { transform-origin: 90px 84px; }
+.muc-leg { transform-origin: 60px 98px; }
+.muc-eyes { transform-origin: 60px 65px; }
+
+@keyframes muc-float { 50% { transform: translateY(-3px); } }
+@keyframes muc-breathe { 50% { transform: scale(1.025, 0.975); } }
+@keyframes muc-leg { 50% { transform: rotate(3.5deg) scaleY(0.94); } }
+@keyframes muc-fin-l { 50% { transform: rotate(-9deg); } }
+@keyframes muc-fin-r { 50% { transform: rotate(9deg); } }
+@keyframes muc-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.08); } }
+@keyframes muc-wave-arm { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-16deg); } 65% { transform: rotate(9deg); } }
+@keyframes muc-jump { 0%, 100% { transform: none; } 14% { transform: scale(1.1, 0.86); } 40% { transform: translateY(-22px) scale(0.94, 1.08); } 62% { transform: none; } 72% { transform: scale(1.07, 0.92); } 84% { transform: none; } }
+@keyframes muc-oops { 0%, 100% { transform: none; } 20% { transform: rotate(-5deg); } 45% { transform: rotate(4deg); } 70% { transform: rotate(-2deg); } }
+@keyframes muc-tilt { 50% { transform: rotate(4deg); } }
+@keyframes muc-ripple { to { transform: translateX(60px); } }
+@keyframes muc-write { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(3px, 2px); } 50% { transform: translate(-1px, 4px); } 75% { transform: translate(-3px, 1px); } }
+@keyframes muc-zzz { 0% { opacity: 0; transform: translate(-4px, 6px); } 40%, 70% { opacity: 1; } 100% { opacity: 0; transform: translate(5px, -6px); } }
+
+.muc-body { animation: muc-breathe 3.2s ease-in-out infinite; }
+.muc-leg { animation: muc-leg 2.4s ease-in-out infinite; }
+.muc-fin-l { animation: muc-fin-l 2.8s ease-in-out infinite; }
+.muc-fin-r { animation: muc-fin-r 2.8s ease-in-out infinite; }
+.muc-eyes { animation: muc-blink 4.6s linear infinite; }
+.muc-surf { animation: muc-ripple 2.6s linear infinite; }
+.muc-happy .muc-body { animation: muc-float 1.6s ease-in-out infinite; }
+.muc-cheer .muc-body { animation: muc-jump 900ms var(--ease) 2; }
+.muc-cheer .muc-arm-l { animation: muc-wave-arm 600ms ease-in-out 3 reverse; }
+.muc-cheer .muc-arm-r, .muc-wave .muc-arm-r { animation: muc-wave-arm 700ms ease-in-out 3; }
+.muc-oops .muc-body { animation: muc-oops 460ms var(--ease) 1; }
+.muc-think .muc-body { animation: muc-tilt 3s ease-in-out infinite; }
+.muc-sleep .muc-body { animation-duration: 4.8s; }
+.muc-write :is(.muc-brush, .muc-arm-r) { animation: muc-write 1.3s ease-in-out infinite; }
+.muc-zzz { animation: muc-zzz 3s ease-in-out infinite; }
+
+.son { height: var(--son-h, 88px); width: calc(var(--son-h, 88px) * 100 / 112); }
+.son-body { transform-origin: 50px 102px; animation: muc-breathe 3s ease-in-out infinite; }
+.son-block { fill: var(--son-1); }
+.son-knob, .son-foot { fill: var(--son-2); }
+.son-hole { fill: var(--son-3); opacity: 0.9; }
+.son-shine { fill: none; stroke: #fff; stroke-width: 4.5; stroke-linecap: round; opacity: 0.28; }
+.son-white { fill: #fffdf8; }
+.son-dark { fill: #17130f; }
+.son-line { fill: none; stroke: #fffaf2; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.son-line-thin { stroke-width: 3.5; }
+.son-hand { fill: none; stroke: var(--son-2); stroke-width: 7; stroke-linecap: round; }
+.son-eyes { transform-origin: 50px 60px; animation: muc-blink 5.2s linear infinite; }
+/* One stamp: wind up, slam, hold, hop off to the side. 900ms; the print must appear at 330ms (SealMark is-stamping). */
+@keyframes son-stamp {
+  0% { transform: translateY(-120%) rotate(-10deg); opacity: 0; }
+  18% { transform: translateY(-62%) rotate(-8deg); opacity: 1; }
+  28% { transform: translateY(-70%) rotate(-6deg); }
+  37% { transform: translateY(0) scale(1.12, 0.84); }
+  46% { transform: translateY(0) scale(0.98, 1.03); }
+  58% { transform: none; }
+  100% { transform: translate(var(--son-off, 78%), 0); }
+}
+
+/* The print. Carved strokes are paper-coloured, the frame is a thin carved line. */
+.seal-mark {
+  --s: var(--seal-size, 72px);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--s);
+  height: var(--s);
+  border-radius: calc(var(--s) * 0.16);
+  background: var(--son-1);
+  color: #fffaf2;
+  rotate: -7deg;
+  flex: none;
+}
+.seal-mark::before { content: ''; position: absolute; inset: calc(var(--s) * 0.07); border: calc(var(--s) * 0.028) solid currentColor; border-radius: calc(var(--s) * 0.1); opacity: 0.9; }
+.seal-mark > span { font: 700 calc(var(--s) * 0.62) / 1 var(--font-han); }
+.seal-mark-2 > span { width: 1em; font-size: calc(var(--s) * 0.38); line-height: 1.08; }
+@keyframes seal-in { 0%, 36% { opacity: 0; scale: 1.25; } 37% { opacity: 1; scale: 1.08; } 60%, 100% { opacity: 1; scale: 1; } }
+.seal-mark.is-stamping { animation: seal-in 900ms var(--ease-out) both; }
+
+.muc-still *, .muc-still { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .muc *, .son, .son *, .finale-son { animation: none !important; }
+  .muc-surf, .muc-pupil { transition: none; }
+  .seal-mark.is-stamping { animation: none; }
+}
+
+/* ---- Finale: Mực on the left, the print on the right, Son hops off to its side ---- */
+.finale { display: grid; justify-items: center; gap: var(--space-2); }
+.finale-stage { display: flex; align-items: flex-end; justify-content: center; gap: var(--space-4); padding-top: var(--space-5); padding-right: 64px; }
+.finale-muc { --muc-h: 112px; }
+.finale-print { position: relative; display: grid; place-items: center; width: 92px; height: 92px; }
+.finale-son { position: absolute; left: calc(50% - 37px); bottom: 2px; --son-h: 84px; --son-off: 104%; animation: son-stamp 900ms var(--ease) both; }
+.finale-son.is-parked { animation: none; transform: translate(var(--son-off), 0); }
+.finale-cap { font-size: var(--text-md); color: var(--ink-3); }
+.finale-cap [lang='zh'] { font-family: var(--font-han); font-size: var(--text-lg); color: var(--ink); }
+.finale-cap b { font-family: var(--font-display); color: var(--ink); }
+
+/* ---- Speech bubble ---- */
+.says { display: flex; align-items: flex-end; gap: var(--space-3); }
+.says-top { flex-direction: column-reverse; align-items: center; }
+.says-bubble {
+  position: relative;
+  max-width: 34ch;
+  margin-bottom: 22px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  box-shadow: var(--e1);
+  font-size: var(--text-md);
+  line-height: 1.45;
+  color: var(--ink);
+}
+/* The tail is one rotated square corner, same surface as the bubble. */
+.says-bubble::after { content: ''; position: absolute; width: 12px; height: 12px; border-radius: 0 0 0 3px; background: inherit; left: -4px; bottom: 14px; rotate: 45deg; }
+.says-top > .says-bubble { margin-bottom: 0; text-align: center; }
+.says-top > .says-bubble::after { left: calc(50% - 6px); bottom: -4px; border-radius: 0 0 3px 0; }

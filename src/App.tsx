@@ -47,9 +47,16 @@ import { buildCharacterUrl, getSavedLevelFallback, parseRouteFromUrl } from './u
 import { ModeChooser } from './flashcard/ModeChooser'
 import { initialAppMode, saveAppMode } from './flashcard/appMode'
 import type { AppMode } from './flashcard/engine/types'
+import { getRecentTrigger } from './hooks/usePressFeedback'
+import { morphGlyph } from './motion/fx'
+import { usePlayPrefs } from './motion/prefs'
+import { useAppBadge } from './mascot/companion/useAppBadge'
+import './motion/play.css'
 
 // Flashcard mode (and its CSS) is a separate chunk: classic mode never downloads it.
 const FlashcardApp = lazy(() => import('./flashcard/FlashcardApp'))
+// Mực in the corner: never part of the first load, mounted once the browser is idle.
+const Companion = lazy(() => import('./mascot/companion/Companion').catch(() => ({ default: () => null })))
 
 // What the first screen does not need: separate chunks, prefetched when the browser is idle.
 const SearchModal = preloadable(() => import('./components/SearchModal').then((m) => m.SearchModal))
@@ -729,12 +736,20 @@ export function App() {
   }, [activeChar, activeWord, allWords, view])
 
   // Smart character navigation: automatically switch level if the character or radical belongs to another level
+  const glyphFlying = useRef(false)
   const handleSelectHanzi = useCallback(
     (h: string) => {
       const resolved = resolveTarget(h)
-      navigateTo(resolved.hanzi, resolved.level, 'push')
+      // Picked by tapping its glyph (Kho chữ, Hôm nay, chiết tự, tìm kiếm): that glyph grows into the big one.
+      const glyph = getRecentTrigger(600)?.querySelector<HTMLElement>('[lang^="zh"]')
+      const from = glyph?.textContent?.trim() === h && currentHanzi !== h ? glyph : null
+      morphGlyph(from ?? null, '.sheet .st-glyph', () => {
+        glyphFlying.current = !!from // the flying glyph is the transition: no page slide on top of it
+        navigateTo(resolved.hanzi, resolved.level, 'push')
+      })
+      glyphFlying.current = false
     },
-    [resolveTarget, navigateTo],
+    [resolveTarget, navigateTo, currentHanzi],
   )
 
   // Word context: a word picked from search / Từ ghép keeps its banner while browsing its characters
@@ -923,6 +938,14 @@ export function App() {
   const toneTrainerLast = useLast(toneTrainer)
   const modalOpen = quizScope !== null || showSearch || showFavorites || showPinyinChart || pronounceTarget !== null || showReview || showBackup || toneTrainer !== null || learnOpen
 
+  const { mascot } = usePlayPrefs()
+  useAppBadge()
+  const [idleReady, setIdleReady] = useState(false)
+  useEffect(() => {
+    const t = window.setTimeout(() => setIdleReady(true), 2500)
+    return () => window.clearTimeout(t)
+  }, [])
+
   useEffect(() => setHomophoneFor(null), [activeChar?.hanzi])
   // Back / Android Back closes the top-most overlay (one layer per press) instead of leaving the app.
   // A fresh ?mode=review load: keep the base entry clean, the review gets its own entry (with the param).
@@ -941,7 +964,6 @@ export function App() {
     { id: 'chart', open: showPinyinChart, close: () => setShowPinyinChart(false) },
     { id: 'review', open: showReview, close: () => setShowReview(false) },
     { id: 'backup', open: showBackup, close: () => setShowBackup(false) },
-    { id: 'learn', open: learnOpen, close: () => setLearnOpen(false) },
     { id: 'quiz', open: quizScope !== null, close: () => setQuizScope(null) },
     { id: 'tone', open: toneTrainer !== null, close: () => setToneTrainer(null) },
     { id: 'homophone', open: homophoneFor !== null && homophoneFor === activeChar?.hanzi, close: () => setHomophoneFor(null) },
@@ -1103,11 +1125,11 @@ export function App() {
     }
     const viewChanged = prevViewRef.current !== view
     prevViewRef.current = view
-    if (viewChanged) flip(view === 'library' ? libPageRef.current : mainRef.current, 'vt')
+    if (viewChanged && !glyphFlying.current) flip(view === 'library' ? libPageRef.current : mainRef.current, 'vt')
     const prev = prevNavRef.current
     prevNavRef.current = { hanzi: activeHanzi, idx: navIdxNow }
     const el = sheetRef.current
-    if (!viewChanged && view === 'studio' && el && activeHanzi && prev.hanzi && prev.hanzi !== activeHanzi) {
+    if (!viewChanged && !glyphFlying.current && view === 'studio' && el && activeHanzi && prev.hanzi && prev.hanzi !== activeHanzi) {
       const back = prev.idx >= 0 && navIdxNow >= 0 && navIdxNow < prev.idx
       el.style.setProperty('--cn-x', back ? '-12px' : '12px')
       flip(el, 'cn')
@@ -1362,6 +1384,22 @@ export function App() {
           onReview={() => setShowReview(true)}
           onLibrary={() => setView('library')}
         />
+      )}
+
+      {mascot && idleReady && loaded && view !== 'today' && (
+        <Suspense fallback={null}>
+          <Companion
+            view={view}
+            hidden={modalOpen || (view === 'studio' && !!missing)}
+            phone={shellMode === 'sheet'}
+            character={view === 'studio' ? activeChar : null}
+            characters={allCharacters}
+            words={allWords}
+            onReview={() => setShowReview(true)}
+            onToday={() => setView('today')}
+            onOpenHomophones={() => activeChar && setHomophoneFor(activeChar.hanzi)}
+          />
+        </Suspense>
       )}
 
       {/* Search Modal */}

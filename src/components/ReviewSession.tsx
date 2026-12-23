@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react'
 import { X, Volume2 } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
 import type { BundleCharacter, Word } from '../core'
@@ -13,6 +13,11 @@ import { wordPairs } from '../learn-ui/text'
 import { Mnemonic, PartsLine } from '../learn-ui/Insight'
 import { haptic } from '../utils/haptic'
 import { prefersReducedMotion, useSwipe, type SwipeDir } from '../hooks/useSwipe'
+import { inkBurst } from '../motion/fx'
+import { sfx } from '../motion/sfx'
+import { useCountUp } from '../motion/useCountUp'
+import { Finale } from '../mascot/Finale'
+import { markFor } from '../mascot/SealMark'
 
 interface ReviewSessionProps {
   characters: BundleCharacter[]
@@ -49,6 +54,8 @@ interface UndoRec {
   token: GradeUndo | null
   addedForgotten: boolean
   addedRequeue: boolean
+  /** The run of "Nhớ" before this answer. */
+  run: number
   /** false for the practice-only re-show of a forgotten review card: it touched neither the schedule nor the good/bad counters. */
   counted: boolean
 }
@@ -76,6 +83,11 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
   indexRef.current = index
   // One level of undo: the last answer, shown as a toast for UNDO_MS.
   const [undo, setUndo] = useState<UndoRec | null>(null)
+  // "Nhớ" in a row, shown from 3 up. A miss just takes the number away.
+  const [run, setRun] = useState(0)
+  const runRef = useRef(0)
+  runRef.current = run
+  const yesRef = useRef<HTMLButtonElement>(null)
   const startRound = (next: string[], asPractice: boolean) => {
     requeued.current = new Set()
     reviewRequeued.current = new Set()
@@ -86,6 +98,7 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
     setRevealed(false)
     setGood(0)
     setBad(0)
+    setRun(0)
     setForgotten([])
     setPractice(asPractice)
   }
@@ -136,6 +149,7 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
   const revealedAt = useRef(0)
   const reveal = useCallback(() => {
     revealedAt.current = Date.now()
+    sfx.paper()
     setRevealed(true)
     if (hanzi && reading?.pinyin) speakChinese(hanzi, 1, reading.pinyin)
   }, [hanzi, reading?.pinyin])
@@ -144,8 +158,15 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
       if (!hanzi) return
       const addedForgotten = g === 1 && !forgottenRef.current.includes(hanzi)
       if (addedForgotten) setForgotten((f) => [...f, hanzi])
-      const rec = (token: GradeUndo | null, addedRequeue: boolean, counted = true) =>
-        setUndo({ id: ++undoSeq, hanzi, g, index: indexRef.current, token, addedForgotten, addedRequeue, counted })
+      // Every answer that lands goes through here: remember how to undo it, and let the learner hear it.
+      const rec = (token: GradeUndo | null, addedRequeue: boolean, counted = true) => {
+        setUndo({ id: ++undoSeq, hanzi, g, index: indexRef.current, token, addedForgotten, addedRequeue, counted, run: runRef.current })
+        const next = g === 2 ? runRef.current + 1 : 0
+        setRun(next)
+        if (g === 1) return sfx.wrong()
+        sfx.right(next)
+        if (yesRef.current) inkBurst(yesRef.current, { count: 6, spread: 52 })
+      }
       // The requeued re-show of a forgotten review card is practice only: grading it again would count a
       // second review (and a "Nhớ" would advance a card that was just lapsed).
       if (!practice && indexRef.current >= baseLen.current && reviewRequeued.current.has(hanzi)) {
@@ -207,6 +228,7 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
       if (u.g === 2) setGood((n) => Math.max(0, n - 1))
       else setBad((n) => Math.max(0, n - 1))
     }
+    setRun(u.run)
     if (u.addedForgotten) setForgotten((f) => f.filter((x) => x !== u.hanzi))
     if (u.addedRequeue) {
       requeued.current.delete(u.hanzi)
@@ -230,6 +252,16 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
   const swipedAt = useRef(0)
   const flyTimer = useRef(0)
   useEffect(() => () => window.clearTimeout(flyTimer.current), [])
+  // The hand's speed (px/ms) when it lets go, so a flung card keeps it.
+  const hand = useRef({ x: 0, t: 0, v: 0 })
+  const flight = useRef({ ms: 240, ease: 'var(--ease-in)', far: 0 })
+  const track = (e: ReactPointerEvent<HTMLElement>) => {
+    const h = hand.current
+    const dt = e.timeStamp - h.t
+    if (dt <= 0) return
+    const v = (e.clientX - h.x) / dt
+    hand.current = { x: e.clientX, t: e.timeStamp, v: dt < 100 ? 0.6 * v + 0.4 * h.v : 0 }
+  }
   const onSwipe = (dir: SwipeDir) => {
 swipedAt.current = Date.now()
     if (done || fly) return
@@ -238,17 +270,23 @@ swipedAt.current = Date.now()
     const side = dir === 'left' ? 'left' : 'right'
     if (side === 'right') haptic.tap(); else haptic.error()
     const at = indexRef.current
+    // Far enough to clear the dialog; the curve starts at the hand's speed and only then settles.
+    const far = (dialogRef.current?.offsetWidth ?? 400) + 80
+    const speed = Math.max(1.4, Math.min(4, Math.abs(hand.current.v)))
+    const ms = Math.round(Math.max(180, Math.min(300, far / speed)))
+    const slope = Math.min(3, (speed * ms) / far)
+    flight.current = { ms, far, ease: `cubic-bezier(0.25, ${(0.25 * slope).toFixed(2)}, 0.6, 1)` }
     setFly(side)
     flyTimer.current = window.setTimeout(() => {
       setFly(null)
       if (indexRef.current === at) answer(side === 'right' ? 2 : 1)
-    }, prefersReducedMotion() ? 120 : 240)
+    }, prefersReducedMotion() ? 120 : ms)
   }
   const swipe = useSwipe({ axis: 'x', threshold: 80, enabled: !done && !fly, onSwipe })
   const dragX = revealed && swipe.dragging ? swipe.offset : 0
   const dragP = Math.min(1, Math.abs(dragX) / 80)
   const cardStyle: CSSProperties = fly
-    ? ({ '--rv-p': 1, translate: `${fly === 'right' ? 130 : -130}vw 0`, rotate: `${fly === 'right' ? 6 : -6}deg` } as CSSProperties)
+    ? ({ '--rv-p': 1, '--rv-ms': `${flight.current.ms}ms`, '--rv-ease': flight.current.ease, translate: `${fly === 'right' ? flight.current.far : -flight.current.far}px 0`, rotate: `${fly === 'right' ? 8 : -8}deg` } as CSSProperties)
     : ({ '--rv-p': dragP, translate: dragX ? `${dragX}px 0` : undefined, rotate: dragX ? `${Math.max(-12, Math.min(12, dragX / 16))}deg` : undefined } as CSSProperties)
   const han = (
     <div className={`rv-han${isWord ? ` rv-han-word${Array.from(hanzi ?? '').length > 3 ? ' rv-han-long' : ''}` : ''}`} lang="zh">
@@ -334,6 +372,16 @@ swipedAt.current = Date.now()
     return () => window.removeEventListener('keydown', onKey, { capture: true })
   }, [])
 
+  // The seal grades a real session; a handful of cards is just "done". Numbers count up once it has landed.
+  const [landed, setLanded] = useState(false)
+  useEffect(() => {
+    if (!done) setLanded(false)
+  }, [done])
+  const goodShown = useCountUp(landed ? good : 0, { duration: 600 })
+  const badShown = useCountUp(landed ? bad : 0, { duration: 600 })
+  const graded = good + bad
+  const mark = baseLen.current >= 5 && graded > 0 ? markFor(Math.floor((good * 100) / graded)) : 'done'
+
   const next = learn ? nextDueAt(learn) : null
   const hasCards = !!learn && Object.keys(learn.cards).length > 0
   const remaining = learn ? buildQueue(learn) : []
@@ -351,6 +399,9 @@ swipedAt.current = Date.now()
               {practice && 'Ôn lại · '}
               {index + 1} / {queue.length}
             </span>
+          )}
+          {!done && run >= 3 && (
+            <span key={run} className="rv-run pl-pop" data-testid="review-run">{run} liền</span>
           )}
           <div className="pm-header-actions">
             <button type="button" className="pm-icon-btn pm-close" onClick={onClose} aria-label="Đóng" title="Đóng (Esc)">
@@ -400,14 +451,15 @@ swipedAt.current = Date.now()
               )
             ) : (
               <>
+                <Finale kind={mark} onLand={() => setLanded(true)} />
                 <p className="rv-lead">{practice ? 'Xong lượt ôn lại' : 'Xong phiên ôn'}</p>
                 <div className="rv-counts">
                   <div className="rv-count">
-                    <span className="rv-count-n">{good}</span>
+                    <span className="rv-count-n">{goodShown}</span>
                     <span className="label">Nhớ</span>
                   </div>
                   <div className="rv-count">
-                    <span className="rv-count-n">{bad}</span>
+                    <span className="rv-count-n">{badShown}</span>
                     <span className="label">Quên</span>
                   </div>
                 </div>
@@ -466,6 +518,19 @@ swipedAt.current = Date.now()
               <div
                 key={index}
                 {...swipe.bind}
+                onPointerDown={(e) => {
+                  hand.current = { x: e.clientX, t: e.timeStamp, v: 0 }
+                  swipe.bind.onPointerDown(e)
+                }}
+                onPointerMove={(e) => {
+                  track(e)
+                  swipe.bind.onPointerMove(e)
+                }}
+                onPointerUp={(e) => {
+                  // Held still before letting go: nothing to carry over.
+                  if (e.timeStamp - hand.current.t > 80) hand.current.v = 0
+                  swipe.bind.onPointerUp(e)
+                }}
                 className={`rv-card${revealed ? ' rv-card-back' : ''}${swipe.dragging ? ' is-dragging' : ''}${fly ? ' is-flying' : ''}${side ? ` rv-side-${side}` : ''}`}
                 style={cardStyle}
                 onClick={() => { if (!revealed && Date.now() - swipedAt.current > 300) reveal() }}
@@ -491,7 +556,7 @@ swipedAt.current = Date.now()
                   <button type="button" className="pm-btn pm-btn-accent rv-forget press" onClick={() => tapAnswer(1)}>
                     Quên <kbd>1</kbd>
                   </button>
-                  <button type="button" className="pm-btn pm-btn-primary press" onClick={() => tapAnswer(2)}>
+                  <button type="button" ref={yesRef} className="pm-btn pm-btn-primary press" onClick={() => tapAnswer(2)}>
                     Nhớ <kbd>2</kbd>
                   </button>
                 </>

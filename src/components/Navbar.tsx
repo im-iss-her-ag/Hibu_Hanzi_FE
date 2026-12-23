@@ -2,9 +2,11 @@ import { useState, useRef, useEffect, useCallback } from 'react'
 import { ReviewEntry } from './ReviewEntry'
 import { TodayEntry } from '../today/TodayEntry'
 import { Collapse } from './Collapse'
+import { setPlayPrefs, usePlayPrefs } from '../motion/prefs'
+import { sfx } from '../motion/sfx'
 import type { BundleCharacter } from '../core'
 import type { AppMode } from '../flashcard/engine/types'
-import { BarChart3, BookMarked,DatabaseBackup, Moon, Sun, Search, MoreHorizontal, Keyboard, ChevronDown, LayoutGrid } from 'lucide-react'
+import { BarChart3, BookMarked, DatabaseBackup, Moon, Sun, Search, MoreHorizontal, Keyboard, ChevronDown, LayoutGrid, Volume2, VolumeX } from 'lucide-react'
 
 interface NavbarProps {
   displayMode: 'modern' | 'components'
@@ -84,6 +86,11 @@ export function Navbar({
 }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [showShortcuts, setShowShortcuts] = useState(false)
+  const play = usePlayPrefs()
+  const toggleSound = () => {
+    setPlayPrefs({ sound: !play.sound })
+    if (!play.sound) sfx.right(1) // let the learner hear what was just turned on
+  }
   const menuRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const popoverRef = useRef<HTMLDivElement>(null)
@@ -206,6 +213,17 @@ export function Navbar({
 
       <div className="sh-actions">
         {flash ? (
+          <>
+          <button
+            type="button"
+            className="sh-icon-btn"
+            aria-pressed={play.sound}
+            onClick={toggleSound}
+            title={play.sound ? 'Tắt âm thanh hiệu ứng' : 'Bật âm thanh hiệu ứng'}
+            aria-label="Âm thanh hiệu ứng"
+          >
+            {play.sound ? <Volume2 size={18} aria-hidden="true" /> : <VolumeX size={18} aria-hidden="true" />}
+          </button>
           <button
             type="button"
             className="sh-icon-btn"
@@ -215,6 +233,7 @@ export function Navbar({
           >
             {isDarkMode ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
           </button>
+          </>
         ) : (<>
         <button
           type="button"
@@ -333,6 +352,25 @@ export function Navbar({
               <button type="button" className="sh-menu-item" data-menu-close onClick={onToggleDarkMode}>
                 {isDarkMode ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
                 <span>{isDarkMode ? 'Giao diện sáng' : 'Giao diện tối'}</span>
+              </button>
+            </div>
+
+            <div className="sh-menu-section">
+              <button
+                type="button"
+                className="sh-menu-item"
+                role="switch"
+                aria-checked={play.sound}
+                onClick={toggleSound}
+              >
+                <span className="sh-glyph" lang="zh" aria-hidden="true">音</span>
+                <span>Âm thanh hiệu ứng</span>
+                <span className="sh-switch" aria-hidden="true" />
+              </button>
+              <button type="button" className="sh-menu-item" role="switch" aria-checked={play.mascot} onClick={() => setPlayPrefs({ mascot: !play.mascot })}>
+                <span className="sh-glyph" lang="zh" aria-hidden="true">墨</span>
+                <span>Mực đồng hành</span>
+                <span className="sh-switch" aria-hidden="true" />
               </button>
             </div>
 

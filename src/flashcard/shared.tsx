@@ -91,6 +91,13 @@ export function useOptionKeys(n: number, enabled: boolean, pick: (i: number) => 
   }, [n, enabled])
 }
 
+/** The verdict on one option of a pick-one question, with its movement: pop, "no", or a late pop for the answer. */
+export function optionClass(done: boolean, isAnswer: boolean, isPicked: boolean): string {
+  if (!done) return ''
+  if (isAnswer) return isPicked ? ' is-correct pl-pop' : ' is-correct is-shown'
+  return isPicked ? ' is-wrong pl-no' : ' is-dim'
+}
+
 /** Props shared by every question component. */
 export interface QuestionProps<Q> {
   q: Q

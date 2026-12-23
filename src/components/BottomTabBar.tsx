@@ -1,7 +1,8 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { BookOpen, LayoutGrid, RotateCcw, Target } from 'lucide-react'
 import { dueCount, useLearnSelector } from '../learn/srs'
 import { useSlidingIndicator } from '../hooks/useSlidingIndicator'
+import { prefersReducedMotion } from '../hooks/useSwipe'
 
 export type TabKey = 'today' | 'studio' | 'review' | 'library'
 
@@ -20,6 +21,13 @@ export function BottomTabBar({ active, onToday, onStudio, onReview, onLibrary }:
   const due = useLearnSelector(dueCountOf)
   const navRef = useRef<HTMLElement>(null)
   useSlidingIndicator(navRef, active)
+  // The count pops once when it goes up (a card was just added or came due).
+  const badge = useRef<HTMLSpanElement>(null)
+  const before = useRef(due)
+  useEffect(() => {
+    if (due > before.current && !prefersReducedMotion()) badge.current?.animate([{ scale: 1 }, { scale: 1.35, offset: 0.4 }, { scale: 1 }], { duration: 360, easing: 'ease-out' })
+    before.current = due
+  }, [due])
   const tab = (key: TabKey, label: string, icon: React.ReactNode, onClick: () => void, extra?: React.ReactNode, aria?: Record<string, unknown>) => (
     <button
       type="button"
@@ -41,7 +49,7 @@ export function BottomTabBar({ active, onToday, onStudio, onReview, onLibrary }:
         'Ôn tập',
         <RotateCcw size={22} aria-hidden="true" />,
         onReview,
-        due > 0 ? <span className="tb-badge" aria-hidden="true">{due > 99 ? '99+' : due}</span> : undefined,
+        due > 0 ? <span ref={badge} className="tb-badge" aria-hidden="true">{due > 99 ? '99+' : due}</span> : undefined,
         { 'aria-label': `Ôn tập${due ? ` (${due} thẻ đến hạn)` : ''}` },
       )}
       {tab('library', 'Kho chữ', <LayoutGrid size={22} aria-hidden="true" />, onLibrary)}

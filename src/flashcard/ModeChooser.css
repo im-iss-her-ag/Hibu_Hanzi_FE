@@ -15,7 +15,9 @@
 .mc-btn-primary:hover { background: color-mix(in srgb, var(--seal) 90%, var(--ink)); }
 .mc-note { color: var(--ink-3); font-size: var(--text-md); }
 
-.mc-try { grid-area: try; display: grid; justify-items: center; gap: var(--space-3); }
+.mc-try { grid-area: try; position: relative; display: grid; justify-items: center; gap: var(--space-3); }
+/* Mực sits on the top edge of the tiles and never takes their taps. */
+.mc-muc { position: absolute; right: var(--space-5); bottom: calc(100% - 12px); z-index: 1; --muc-h: 92px; pointer-events: none; }
 .mc-word { display: grid; grid-template-columns: 1fr 1fr; width: 100%; border-radius: var(--radius-lg); background: var(--sheet); box-shadow: var(--e2); overflow: hidden; animation: mc-in var(--dur-4) var(--ease-out); }
 @keyframes mc-in { from { opacity: 0; translate: 0 8px; } }
 .mc-tile { position: relative; display: grid; grid-template-rows: auto 52px; padding: 0 0 var(--space-3); border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer; transition: background-color var(--dur-1) var(--ease); }
@@ -37,6 +39,7 @@
   .mc-page { padding-top: var(--space-4); }
   .mc-wrap { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'brand' 'try' 'lead'; gap: var(--space-4); max-width: 460px; }
   .mc-try { gap: var(--space-1); }
+  .mc-muc { right: var(--space-3); --muc-h: 64px; }
   .mc-word { width: min(100%, 44dvh); }
   .mc-han { font-size: clamp(72px, 24vw, 120px); }
   .mc-lead { gap: var(--space-3); }

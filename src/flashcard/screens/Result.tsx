@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { addManyToReview } from '../../learn/srs'
 import { TonePinyin } from '../../components/TonePinyin'
 import { speakChinese } from '../../utils/speech'
+import { Finale } from '../../mascot/Finale'
+import { markFor } from '../../mascot/SealMark'
+import { useCountUp } from '../../motion/useCountUp'
 import type { PointResult, Word } from '../engine/types'
 import { scorePercent } from '../engine/store'
 import { shortMeaning } from '../engine/questions'
@@ -33,6 +36,9 @@ export function Result({ kind, points, total, wrong, hasNext, onReviewWrong, onR
   const added = useRef<number | null>(null)
   const [addedN, setAddedN] = useState<number | null>(null)
   const head = useRef<HTMLHeadingElement>(null)
+  // The score counts up from the moment the seal lands.
+  const [landed, setLanded] = useState(false)
+  const shown = useCountUp(landed ? right : 0)
 
   useEffect(() => {
     if (added.current === null) added.current = wrong.length ? addManyToReview(wrong.map((w) => w.word)) : 0
@@ -43,10 +49,11 @@ export function Result({ kind, points, total, wrong, hasNext, onReviewWrong, onR
   return (
     <div className="fc-wrap">
       <div className="fc-score">
-        <h1 className="fc-score-num" ref={head} tabIndex={-1}>
-          {right}/{total}
+        <Finale kind={markFor(pct)} onLand={() => setLanded(true)} />
+        <h1 className="fc-score-line" ref={head} tabIndex={-1} aria-label={`Đúng ${right} trên ${total}, ${pct}%`}>
+          <span className="fc-score-num" aria-hidden="true">{shown}/{total}</span>
+          <span className="fc-score-pct" aria-hidden="true">{pct}%</span>
         </h1>
-        <div className="fc-score-pct">{pct}%</div>
         <p className="fc-score-msg">{comment(pct)}</p>
       </div>
 

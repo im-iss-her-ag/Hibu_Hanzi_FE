@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react'
 
 export interface OverlayLayer {
   id: string
@@ -6,25 +6,59 @@ export interface OverlayLayer {
   close: () => void
 }
 
+// Dialogs that live inside a view (not in App) register themselves here, so Back closes them too.
+let nested: readonly OverlayLayer[] = []
+const nestedListeners = new Set<() => void>()
+const setNested = (next: readonly OverlayLayer[]) => {
+  nested = next
+  nestedListeners.forEach((l) => l())
+}
+const subscribeNested = (l: () => void) => {
+  nestedListeners.add(l)
+  return () => void nestedListeners.delete(l)
+}
+
+/** For a dialog owned by a child component: while `open`, the browser / Android Back button calls `close`. */
+export function useOverlayLayer(id: string, open: boolean, close: () => void): void {
+  const closeRef = useRef(close)
+  closeRef.current = close
+  useEffect(() => {
+    if (!open) return
+    const layer: OverlayLayer = { id, open: true, close: () => closeRef.current() }
+    setNested([...nested, layer])
+    return () => setNested(nested.filter((l) => l !== layer))
+  }, [id, open])
+}
+
 interface Entry {
   id: string
   tok: string
 }
+
+// Tokens are `id:serial`; the serial only ever grows (also across reloads), so any two entries can be put in order.
+let lastSerial = 0
+const newToken = (id: string) => `${id}:${(lastSerial = Math.max(lastSerial + 1, Date.now()))}`
+const serial = (tok: string | undefined) => Number(tok?.split(':')[1]) || 0
 
 /**
  * Gives every open overlay (dialog, drawer, bottom sheet) its own history entry so the browser /
  * Android Back button closes exactly one layer instead of leaving the app.
  *
  * - open  -> pushState({...state, ovd: depth, ovt: token}) on the same URL
- * - Back  -> popstate lands below the overlay's depth: close the layers above it ("consumed")
+ * - Back  -> popstate lands on an older entry than the overlay's: close the layers above it ("consumed")
  * - close by button / Esc -> a controlled history.go(-n) removes the entries; that popstate is ignored
+ * - one overlay replaced by another in the same step (Học chữ mới -> Ôn tập) -> the new one takes the entry over
  *
  * `consumePop` must be called first in the app's own popstate handler; it returns true when the event
  * belonged to an overlay and must not be treated as character navigation.
  */
-export function useOverlayHistory(layers: OverlayLayer[]): { consumePop: (e: PopStateEvent) => boolean; releaseTop: () => { ovd?: number; ovt?: string } | null } {
-  const layersRef = useRef(layers)
-  layersRef.current = layers
+export function useOverlayHistory(own: OverlayLayer[]): { consumePop: (e: PopStateEvent) => boolean; releaseTop: () => { ovd?: number; ovt?: string } | null } {
+  const inner = useSyncExternalStore(subscribeNested, () => nested, () => nested)
+  const layers = [...own, ...inner]
+  const ownRef = useRef(own)
+  ownRef.current = own
+  // Read live: a nested dialog that closed in this very commit is already gone here, but not yet from `inner`.
+  const live = () => [...ownRef.current, ...nested]
   const stackRef = useRef<Entry[]>([])
   const ignoreRef = useRef(0)
   const syncRef = useRef<() => void>(() => {})
@@ -36,18 +70,27 @@ export function useOverlayHistory(layers: OverlayLayer[]): { consumePop: (e: Pop
     if (!st || (st.ovd === undefined && st.ovt === undefined)) return
     const tok = typeof st.ovt === 'string' ? st.ovt : ''
     const id = tok.split(':')[0]
-    if (layersRef.current.some((l) => l.id === id && l.open)) {
+    if (live().some((l) => l.id === id && l.open)) {
       if (!stackRef.current.some((e) => e.tok === tok)) stackRef.current.push({ id, tok })
       return
     }
     const { ovd: _d, ovt: _t, ...rest } = st
     window.history.replaceState(rest, '')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  const push = ({ id }: OverlayLayer) => {
+    const tok = newToken(id)
+    stackRef.current.push({ id, tok })
+    window.history.pushState({ ...(window.history.state as object | null), ovd: stackRef.current.length, ovt: tok }, '')
+  }
 
   syncRef.current = () => {
     if (ignoreRef.current > 0) return // a controlled traversal is still in flight
     const stack = stackRef.current
-    const openIds = new Set(layersRef.current.filter((l) => l.open).map((l) => l.id))
+    const open = live().filter((l) => l.open)
+    const openIds = new Set(open.map((l) => l.id))
+    const opening = open.filter((l) => !stack.some((e) => e.id === l.id))
 
     const firstClosed = stack.findIndex((e) => !openIds.has(e.id))
     if (firstClosed >= 0) {
@@ -56,6 +99,15 @@ export function useOverlayHistory(layers: OverlayLayer[]): { consumePop: (e: Pop
       const top = stack[stack.length - 1]
       const st = window.history.state as { ovt?: string } | null
       if (allClosed && st?.ovt === top.tok) {
+        if (dropped.length === 1 && opening.length > 0) {
+          const next: Entry = { id: opening[0].id, tok: newToken(opening[0].id) }
+          stack[firstClosed] = next
+          const url = new URL(window.location.href)
+          if (top.id === 'review') url.searchParams.delete('mode') // the entry's ?mode=review went with the review
+          window.history.replaceState({ ...st, ovt: next.tok }, '', url)
+          opening.slice(1).forEach(push)
+          return
+        }
         stack.length = firstClosed
         ignoreRef.current = 1
         window.history.go(-dropped.length)
@@ -66,14 +118,7 @@ export function useOverlayHistory(layers: OverlayLayer[]): { consumePop: (e: Pop
       stackRef.current = stack.filter((e) => openIds.has(e.id))
     }
 
-    const st0 = window.history.state as Record<string, unknown> | null
-    for (const l of layersRef.current) {
-      if (!l.open || stackRef.current.some((e) => e.id === l.id)) continue
-      const tok = `${l.id}:${Date.now()}:${stackRef.current.length}`
-      stackRef.current.push({ id: l.id, tok })
-      const base = (window.history.state ?? st0 ?? {}) as Record<string, unknown>
-      window.history.pushState({ ...base, ovd: stackRef.current.length, ovt: tok }, '')
-    }
+    opening.forEach(push)
   }
 
   const openKey = layers.filter((l) => l.open).map((l) => l.id).join('|')
@@ -87,16 +132,17 @@ export function useOverlayHistory(layers: OverlayLayer[]): { consumePop: (e: Pop
       if (ignoreRef.current === 0) queueMicrotask(() => syncRef.current())
       return true
     }
-    const depth = (e.state as { ovd?: number } | null)?.ovd ?? 0
+    // By age, not by depth: an entry left behind by a closed overlay may sit in between.
+    const at = serial((e.state as { ovt?: string } | null)?.ovt)
     const stack = stackRef.current
-    if (depth < stack.length) {
-      while (stack.length > depth) {
-        const top = stack.pop()!
-        layersRef.current.find((l) => l.id === top.id)?.close()
-      }
-      return true
+    let consumed = false
+    while (stack.length && serial(stack[stack.length - 1].tok) > at) {
+      const top = stack.pop()!
+      live().find((l) => l.id === top.id)?.close()
+      consumed = true
     }
-    return false
+    return consumed
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   // A character was picked while the top overlay owns the current entry: the caller replaces that entry

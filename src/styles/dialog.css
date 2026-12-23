@@ -12,8 +12,8 @@
 
    Placement: desktop/tablet = top-anchored at --dlg-top (height changes between states only move the bottom
    edge, never the header). Phones (<768) = full screen; `.pm-sheet` = bottom sheet for small contextual panels.
-   Both phone forms have square corners and no drag handle (nothing is draggable); the dialog itself pads the
-   bottom safe area once, so footers must not add env(safe-area-inset-bottom) again.
+   The bottom sheet has a drag handle: its header drags it shut (utils/useModalA11y.ts). The dialog itself pads
+   the bottom safe area once, so footers must not add env(safe-area-inset-bottom) again.
    Short landscape (height ≤520): 8px margins, 44px header, tighter footer.
    ========================================================================== */
 
@@ -320,6 +320,9 @@
     animation: pmSheetIn 260ms var(--ease-enter) backwards;
   }
   .pm-host[data-state='exit'] .pm-dialog.pm-sheet { animation: pmSheetOut 160ms var(--ease-exit) both; }
+  /* The header is the handle (drag down to close); the homophone sheet (.hp-panel) has one too. */
+  .pm-sheet > .pm-header, .hp-panel > .pm-header { position: relative; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .hp-panel > .pm-header::before,
   .pm-backdrop .pm-dialog.pm-sheet::before {
     content: '';
     position: absolute;

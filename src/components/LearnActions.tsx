@@ -1,11 +1,27 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { Check, CalendarPlus, CalendarCheck, ListPlus } from 'lucide-react'
 import { haptic } from '../utils/haptic'
+import { flyGlyph } from '../motion/fx'
 import { Presence } from './Presence'
 import { addManyToReview, addToReview, getLearnData, isInReview, isKnown, isWordKey, removeFromReview, toggleKnown, useLearnSelector } from '../learn/srs'
 
 const DAY = 86_400_000
+
+const onScreen = (el: Element | null | undefined): el is Element => {
+  if (!el) return false
+  const r = el.getBoundingClientRect()
+  const y = r.top + r.height / 2
+  return r.width > 0 && y > 0 && y < window.innerHeight
+}
+
+/** Show where a character goes when it joins review: into the tab bar on phones, the header button on wider screens. */
+function flyToReview(text: string, button: Element) {
+  const target = [...document.querySelectorAll('.tabbar .tb-item:nth-child(3) .tb-icon, button.rv-entry[aria-label^="Ôn tập"]')].find(onScreen)
+  if (!target) return
+  const glyph = button.closest('.st-word') ? button.closest('.st-word')!.querySelector('.st-word-han') : document.querySelector('.st-tianzige')
+  flyGlyph(text, onScreen(glyph) ? glyph : button, target, { size: isWordKey(text) ? 32 : 72 })
+}
 
 /**
  * "Đã thuộc" toggle + "Thêm vào ôn tập" for the current character (StudioCenter meta row).
@@ -42,13 +58,14 @@ export function LearnActions({ hanzi, hskWords, noData = false }: { hanzi: strin
     const days = due ? Math.max(1, Math.round((due - Date.now()) / DAY)) : 30
     say(`Đã thuộc ${hanzi} — ôn lại sau ${days} ngày`)
   }
-  const onReview = () => {
+  const onReview = (e: MouseEvent<HTMLButtonElement>) => {
     if (inReview) {
       removeFromReview(hanzi)
       say(`Đã bỏ ${hanzi} khỏi danh sách ôn tập`)
     } else {
       addToReview(hanzi)
       haptic.tap()
+      flyToReview(hanzi, e.currentTarget)
       setPop('review')
       say(`Đã thêm ${hanzi} vào ôn tập — mở “Ôn tập” để học`)
     }

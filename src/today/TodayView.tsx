@@ -1,20 +1,31 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, BarChart3, Check, ChevronDown, Flame, Sprout } from 'lucide-react'
+import { ArrowRight, BarChart3, ChevronDown, Flame, Sprout } from 'lucide-react'
 import type { BundleCharacter, Component, HskLevel, Word } from '../core'
 import { primaryReading } from '../core/lookup'
 import { TonePinyin } from '../components/TonePinyin'
-import { isWordKey, nextDueAt, useLearnData } from '../learn/srs'
+import { dayKey, isWordKey, nextDueAt, useLearnData } from '../learn/srs'
 import {
   GOAL_OPTIONS,
   buildTodayPlan,
   computeStreak,
+  isActive,
   newCandidates,
   updateDaily,
   useDaily,
   useNow,
   type DailyGoal,
 } from '../learn/daily'
+import { Muc } from '../mascot/Muc'
+import { dayNumber, daysAway, todayLines } from '../mascot/companion/lines'
+import { useSeen } from '../mascot/companion/useSeen'
+import { inkBurst } from '../motion/fx'
+import { usePlayPrefs } from '../motion/prefs'
+import { sfx } from '../motion/sfx'
+import { prefersReducedMotion } from '../hooks/useSwipe'
+import { useOverlayLayer } from '../hooks/useOverlayHistory'
 import { LearnStep } from './LearnStep'
+import { ReadableStat } from './ReadableStat'
+import { WeekSeals } from './WeekSeals'
 import '../styles/today.css'
 
 export interface TodayViewProps {
@@ -31,8 +42,6 @@ export interface TodayViewProps {
   onLearnOpenChange?: (open: boolean) => void
 }
 
-const RING_R = 54
-const RING_C = 2 * Math.PI * RING_R
 const LEVELS: HskLevel[] = [1, 2, 3, 4, 5, 6]
 
 function relDue(t: number, now: number): string {
@@ -53,6 +62,7 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
   const streak = useMemo(() => computeStreak(daily.days, now), [daily.days, now])
   const [learnQueue, setLearnQueue] = useState<string[] | null>(null)
   const learnOpen = learnQueue !== null
+  useOverlayLayer('learn', learnOpen, () => setLearnQueue(null)) // Back closes the session; every answer is already saved
 
   const cbRef = useRef(onLearnOpenChange)
   cbRef.current = onLearnOpenChange
@@ -81,18 +91,11 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
     return set.size
   }, [learn.cards, learn.known])
 
-  // Ring = new characters today (same measure as "Còn N chữ"); reviews live in the review card only.
+  // Mực fills with new characters only (same measure as "Còn N chữ"); reviews live in the review card.
   const doneN = Math.min(plan.newDone, plan.goal)
   const total = doneN + plan.newQueue.length
-  const ringProgress = total > 0 ? doneN / total : 0
-  const pct = Math.round(ringProgress * 100)
-  // Ring animates from empty on mount, and from its previous value afterwards: paint at the old/full-offset value first, apply the new one two frames later.
-  const [ringShown, setRingShown] = useState(0)
-  useEffect(() => {
-    let id2 = 0
-    const id1 = requestAnimationFrame(() => { id2 = requestAnimationFrame(() => setRingShown(ringProgress)) })
-    return () => { cancelAnimationFrame(id1); cancelAnimationFrame(id2) }
-  }, [ringProgress])
+  const ink = plan.newQueue.length === 0 ? 1 : doneN / total
+  const pct = Math.round(ink * 100)
   const complete = plan.newQueue.length === 0 && doneN > 0
   const nextChar = plan.newQueue[0]
   const hasDue = plan.dueLeft > 0
@@ -123,6 +126,73 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
   const dateLabel = new Date(now).toLocaleDateString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric' })
 
   const startLearn = () => setLearnQueue(plan.newQueue)
+
+  // Mực, the week seals and the celebration follow what the learner can see: nothing plays behind a dialog.
+  const today = dayKey(now)
+  const seen = useSeen(`today:${today}`, { ink, complete, active: streak.todayActive })
+  const mucRef = useRef<HTMLDivElement>(null)
+  const [cheer, setCheer] = useState(false)
+  const wasComplete = useRef(seen.complete)
+  useEffect(() => {
+    if (wasComplete.current === seen.complete) return
+    wasComplete.current = seen.complete
+    if (!seen.complete) return
+    // after the ink has climbed most of the way (mascot.css: 900ms)
+    const on = window.setTimeout(() => {
+      setCheer(true)
+      if (mucRef.current) inkBurst(mucRef.current, { count: 20, spread: 120 })
+    }, 650)
+    const off = window.setTimeout(() => setCheer(false), 2650)
+    return () => {
+      window.clearTimeout(on)
+      window.clearTimeout(off)
+      setCheer(false)
+    }
+  }, [seen.complete])
+  const [stamp, setStamp] = useState(false)
+  const wasActive = useRef(seen.active)
+  useEffect(() => {
+    if (wasActive.current === seen.active) return
+    wasActive.current = seen.active
+    setStamp(seen.active)
+    if (!seen.active) return
+    const t = window.setTimeout(sfx.stamp, 120)
+    return () => window.clearTimeout(t)
+  }, [seen.active])
+
+  const { mascot } = usePlayPrefs()
+  const lines = todayLines({
+    firstVisit: fresh,
+    due: reviewFirst ? plan.dueLeft : 0,
+    streak: streak.current,
+    atRisk: streak.atRisk,
+    daysAway: daysAway(Object.keys(daily.days).filter((k) => isActive(daily.days[k])), today),
+    hour: new Date(now).getHours(),
+    day: dayNumber(today),
+    done: doneN,
+    left: plan.newQueue.length,
+  })
+  const [tap, setTap] = useState(0)
+  const headline = lines[0].text
+  useEffect(() => setTap(0), [headline])
+  const line = lines[tap % lines.length]
+  const [hop, setHop] = useState(false)
+  const hopTimer = useRef(0)
+  useEffect(() => () => window.clearTimeout(hopTimer.current), [])
+  const poke = () => {
+    setTap((n) => n + 1)
+    setHop(true)
+    window.clearTimeout(hopTimer.current)
+    hopTimer.current = window.setTimeout(() => setHop(false), 1400)
+    sfx.right(1)
+    if (!prefersReducedMotion()) {
+      mucRef.current?.animate(
+        [{ translate: '0 0' }, { translate: '0 -12px', offset: 0.35 }, { translate: '0 0', offset: 0.68 }, { translate: '0 -3px', offset: 0.84 }, { translate: '0 0' }],
+        { duration: 460, easing: 'ease-out' },
+      )
+    }
+  }
+  const mood = cheer ? 'cheer' : hop ? 'happy' : ((mascot ? line.mood : undefined) ?? (seen.ink >= 1 ? 'happy' : 'idle'))
 
   const sourceValue = daily.track === 'hanviet' ? 'hanviet' : `hsk-${daily.level}`
   const onSource = (v: string) => {
@@ -208,8 +278,10 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
     <div className="td" data-testid="today-view">
       <div className="pg">
         <header className="pg-head">
-          <h1 className="pg-title">{complete && !hasDue ? 'Hôm nay xong rồi' : 'Hôm nay'}</h1>
-          <p className="pg-sub td-date">{dateLabel}</p>
+          <div className="td-heading">
+            <h1 className="pg-title">{complete && !hasDue ? 'Hôm nay xong rồi' : 'Hôm nay'}</h1>
+            <p className="pg-sub td-date">{dateLabel}</p>
+          </div>
           <button type="button" className="td-iconbtn" onClick={onOpenStats} aria-label="Thống kê" title="Thống kê" data-testid="today-stats">
             <BarChart3 size={20} aria-hidden="true" />
           </button>
@@ -235,41 +307,26 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
             )}
 
             <section className="td-card td-hero" aria-label="Tiến độ hôm nay">
-              <div className="td-hero-top">
-                <div
-                  className="td-ring"
-                  role="progressbar"
-                  aria-label="Tiến độ hôm nay"
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={pct}
-                  aria-valuetext={total > 0 ? `Đã học ${doneN} trên ${total} chữ mới` : 'Không còn chữ mới'}
-                  data-testid="today-ring"
-                >
-                  <svg viewBox="0 0 120 120" aria-hidden="true">
-                    <circle className="td-ring-track" cx="60" cy="60" r={RING_R} />
-                    <circle
-                      className="td-ring-bar"
-                      cx="60"
-                      cy="60"
-                      r={RING_R}
-                      strokeDasharray={RING_C}
-                      strokeDashoffset={RING_C * (1 - ringShown)}
-                      transform="rotate(-90 60 60)"
-                    />
-                  </svg>
-                  <div className="td-ring-text" aria-hidden="true">
-                    {complete ? (
-                      <Check size={34} strokeWidth={2.25} />
-                    ) : total === 0 ? (
-                      <span className="td-ring-n">–</span>
-                    ) : (
-                      <>
-                        <span className="td-ring-n">{doneN}</span>
-                        <span className="td-ring-of">/ {total}</span>
-                      </>
-                    )}
+              <div className={`td-hero-top${mascot ? ' has-says' : ''}`}>
+                {mascot && (
+                  <div className="td-says">
+                    <p key={line.text} className="td-says-text">{line.text}</p>
                   </div>
+                )}
+                <div className="td-muc" ref={mucRef}>
+                  <div
+                    role="progressbar"
+                    aria-label="Tiến độ hôm nay"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={pct}
+                    aria-valuetext={total > 0 ? `Đã học ${doneN} trên ${total} chữ mới` : 'Không còn chữ mới'}
+                    data-testid="today-ring"
+                  >
+                    <Muc still={learnOpen} mood={mood} ink={seen.ink} />
+                  </div>
+                  {/* A sibling, not a child: a progressbar hides whatever is inside it from screen readers. */}
+                  {mascot && <button type="button" className="td-muc-tap" onClick={poke} aria-label="Trò chuyện với Mực" />}
                 </div>
                 <div className="td-hero-text">
                   <p className="td-big" data-testid="today-new-count">
@@ -281,8 +338,9 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
                       'Hết chữ mới'
                     )}
                   </p>
-                  <p className="td-sub">{plan.newDone > 0 ? `Đã học ${Math.min(plan.newDone, plan.goal)}/${plan.goal} chữ mới` : `Mục tiêu ${plan.goal} chữ mới`}</p>
+                  <p className="td-sub">{total > 0 ? `Đã học ${doneN}/${total} chữ mới` : `Mục tiêu ${plan.goal} chữ mới`}</p>
                 </div>
+                <span className="sr-only" role="status">{mascot && tap > 0 ? line.text : ''}</span>
               </div>
 
               {nextChar && (
@@ -354,28 +412,32 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
           <div className="td-secondary">
             {!fresh && (
               <div className="td-stats" data-testid="today-streak">
-                <section className="td-card td-stat" aria-label="Chuỗi ngày học">
-                  <Flame className={`td-stat-icon${streak.current > 0 ? '' : ' off'}`} size={20} aria-hidden="true" />
-                  {streak.current > 0 ? (
-                    <p className="td-stat-n"><b>{streak.current}</b> ngày</p>
-                  ) : (
-                    <p className="td-stat-n td-stat-off">Chuỗi đã dừng</p>
-                  )}
-                  <p className="td-sub">
-                    {streak.atRisk
-                      ? 'Học hôm nay để giữ chuỗi'
-                      : streak.current > 0
-                        ? streak.todayActive
-                          ? 'Hôm nay đã tính'
-                          : 'Chuỗi học liên tục'
-                        : 'Học hôm nay để bắt đầu lại'}
-                  </p>
+                <section className="td-card td-stat td-streak" aria-label="Chuỗi ngày học">
+                  <div className="td-streak-head">
+                    <Flame className={`td-stat-icon${streak.current > 0 ? '' : ' off'}`} size={20} aria-hidden="true" />
+                    {streak.current > 0 ? (
+                      <p className="td-stat-n"><b>{streak.current}</b> ngày</p>
+                    ) : (
+                      <p className="td-stat-n td-stat-off">Chuỗi đã dừng</p>
+                    )}
+                    <p className="td-sub">
+                      {streak.atRisk
+                        ? 'Học hôm nay để giữ chuỗi'
+                        : streak.current > 0
+                          ? streak.todayActive
+                            ? 'Hôm nay đã tính'
+                            : 'Chuỗi học liên tục'
+                          : 'Học hôm nay để bắt đầu lại'}
+                    </p>
+                  </div>
+                  <WeekSeals days={daily.days} now={now} todayActive={seen.active} stamp={stamp} />
                 </section>
                 <section className="td-card td-stat" aria-label="Số chữ đã học">
                   <Sprout className="td-stat-icon td-stat-leaf" size={20} aria-hidden="true" />
                   <p className="td-stat-n"><b>{learnedCount}</b> chữ</p>
                   <p className="td-sub">Đã học</p>
                 </section>
+                <ReadableStat characters={characters} words={words} onOpenCharacter={onOpenCharacter} />
               </div>
             )}
             {settings}
