@@ -40,6 +40,10 @@ export function createApi(baseUrl?: string) {
   }
 
   return {
+    // Unlike getBundle this reports failures: the cache layer needs to tell them apart.
+    fetchBundle: (since?: string): Promise<Bundle> =>
+      get<Bundle>(since ? `/bundle?since=${encodeURIComponent(since)}` : '/bundle'),
+
     getVersion: async (): Promise<{ version: string }> => {
       try {
         if (url) return await get<{ version: string }>('/version')
@@ -58,14 +62,17 @@ export function createApi(baseUrl?: string) {
       return { ...getLocalBundle(), offline: true }
     },
 
+    // Falls back to the built-in sample. Otherwise the real failure is passed on, so callers can tell
+    // "no such character" (ApiError 404) from offline, rate limit or server errors.
     getCharacter: async (hanzi: string): Promise<CharacterDetail> => {
+      let failure: unknown = new ApiError(404, 'not_found')
       try {
         if (url) return await get<CharacterDetail>(`/characters/${encodeURIComponent(hanzi)}`)
-      } catch {
-        // ignore and fallback
+      } catch (error) {
+        failure = error
       }
       const local = getLocalCharacterDetail(hanzi)
-      if (!local) throw new ApiError(404, 'not_found')
+      if (!local) throw failure
       return local
     },
 

@@ -3,6 +3,7 @@ import { mergeSnapshots, sanitizeSnapshot, snapshotOf, snapshotsEqual } from './
 import type { SyncSnapshot } from './merge'
 import { getLearnData, replaceLearnData } from './srs'
 import { getDaily, replaceDaily } from './daily'
+import { flashProgress, mergeFlash } from '../flashcard/engine/live'
 import { isBigDrop, saveSnapshot } from './safety'
 import type { DropInfo } from './safety'
 import {
@@ -157,7 +158,7 @@ function readFavoritesFromStorage(): string[] {
 }
 
 /** Local data as a snapshot (what a sync would upload). */
-export const localSnapshot = () => snapshotOf(getLearnData(), currentFavorites(), getDaily())
+export const localSnapshot = () => snapshotOf(getLearnData(), currentFavorites(), getDaily(), flashProgress())
 
 /** True when this device has changes the server copy does not have yet. */
 export function hasUnsyncedChanges(): boolean {
@@ -180,7 +181,8 @@ function applyLocal(snap: SyncSnapshot): SyncSnapshot {
   })
   favorites?.set(snap.favorites)
   if (snap.daily && !snapshotsEqual({ ...snap, daily: getDaily() }, snap)) replaceDaily(snap.daily)
-  return snapshotOf(getLearnData(), snap.favorites, getDaily())
+  mergeFlash(snap.flash)
+  return snapshotOf(getLearnData(), snap.favorites, getDaily(), flashProgress())
 }
 
 // ---------- API ----------
@@ -228,6 +230,7 @@ export const MSG = {
   notFound: 'Không tìm thấy dữ liệu đồng bộ cho mã này. Kiểm tra lại mã, hoặc bật đồng bộ trên thiết bị gốc trước.',
   secure: 'Đồng bộ cần kết nối an toàn (https). Hãy mở ứng dụng bằng địa chỉ https.',
   storage: 'Trình duyệt không cho lưu trạng thái đồng bộ (bộ nhớ đầy hoặc bị chặn).',
+  tooBig: 'Dữ liệu học quá lớn để đồng bộ. Hãy dùng file sao lưu.',
   unexpected: 'Đồng bộ không thành công. Thử lại sau.',
   parse: {
     empty: 'Hãy nhập mã đồng bộ.',
@@ -238,7 +241,7 @@ export const MSG = {
 } as const
 
 const fail = (status: number): { phase: SyncPhase; message: string } =>
-  status === 429 ? { phase: 'offline', message: MSG.busy } : status >= 500 ? { phase: 'offline', message: MSG.server } : { phase: 'error', message: MSG.unexpected }
+  status === 413 ? { phase: 'error', message: MSG.tooBig } : status === 429 ? { phase: 'offline', message: MSG.busy } : status >= 500 ? { phase: 'offline', message: MSG.server } : { phase: 'error', message: MSG.unexpected }
 
 // ---------- the sync itself ----------
 
@@ -358,11 +361,28 @@ async function runSync(): Promise<Outcome> {
   }
 }
 
+/** The server rejects a longer blob (BE/src/sync.ts MAX_DATA_CHARS). */
+export const MAX_SYNC_CHARS = 1_500_000
+
+/**
+ * Encodes a snapshot within the server limit. Only history is ever left out of the upload (old review log, then
+ * flashcard word counts): both merge as a union, so no device loses them. Cards and known marks are never cut.
+ */
+export async function encodeForServer(snap: SyncSnapshot, encode: (s: SyncSnapshot) => Promise<string>): Promise<string> {
+  const revlog = snap.revlog.slice(-500)
+  const steps: SyncSnapshot[] = [snap, { ...snap, revlog }, { ...snap, revlog, ...(snap.flash ? { flash: { ...snap.flash, words: {} } } : {}) }]
+  for (const s of steps) {
+    const data = await encode(s)
+    if (data.length <= MAX_SYNC_CHARS) return data
+  }
+  throw new HttpError(413)
+}
+
 type Push = { kind: 'saved'; version: number; snap: SyncSnapshot } | { kind: 'conflict'; remote: ApiResult }
 
 /** Uploads `snap` on top of `base` (0 = create). A 409 hands back the server's current copy. */
 async function push(keys: SyncKeys, snap: SyncSnapshot, base: number): Promise<Push> {
-  const data = await encryptSnapshot(snap, keys.key)
+  const data = await encodeForServer(snap, (s) => encryptSnapshot(s, keys.key))
   const res = await call('PUT', keys.id, { base, data })
   if (res.status === 200 && typeof res.body?.version === 'number') return { kind: 'saved', version: res.body.version, snap }
   if (res.status === 409) return { kind: 'conflict', remote: { status: 200, body: res.body } }

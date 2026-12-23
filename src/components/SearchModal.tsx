@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect, useRef } from 'react'
 import { posSummary, POS_LABEL, isPosCode } from '../lib/wordSenses'
-import { Search, X, Volume2, History, CalendarPlus, CalendarCheck } from 'lucide-react'
+import { Search, X, CircleX, Volume2, History, CalendarPlus, CalendarCheck } from 'lucide-react'
 import type { BundleCharacter, RadicalFamily, Word } from '../core'
 import { RADICAL_CHARACTERS } from '../core'
 import { speakChinese } from '../utils/speech'
@@ -271,7 +271,7 @@ export function SearchModal({
           <div className="pm-header-actions">
             {query && (
               <button type="button" className="pm-icon-btn sm-clear" tabIndex={-1} onClick={() => setQuery('')} aria-label="Xóa nội dung" title="Xóa">
-                <X size={16} />
+                <CircleX size={18} aria-hidden="true" />
               </button>
             )}
             <button type="button" className="pm-icon-btn pm-close" onClick={onClose} aria-label="Đóng" title="Đóng (Esc)">

@@ -20,7 +20,22 @@ export function saveAppMode(m: AppMode): void {
   }
 }
 
-/** `?m=` wins (and is saved, then dropped from the URL); otherwise the stored value; otherwise null (chooser). */
+const CHARACTER_PATH = /^\/(?:c|hanzi)\/[^/]+\/?$/
+
+/**
+ * A link to one character opens that character, not the welcome page and not Flashcard. `?c=` alone does not
+ * move a Flashcard learner: the app leaves it in the address bar, so it says nothing about what they opened.
+ */
+export function modeForLink(url: Pick<URL, 'pathname' | 'searchParams'>, stored: AppMode | null): AppMode | null {
+  if (CHARACTER_PATH.test(url.pathname)) return 'classic'
+  if (stored === null && (url.searchParams.get('c') || url.searchParams.get('hanzi'))) return 'classic'
+  return stored
+}
+
+/**
+ * `?m=` wins (and is saved, then dropped from the URL); then a link to a character (this visit only, not saved);
+ * then the stored value; otherwise null (chooser).
+ */
 export function initialAppMode(): AppMode | null {
   if (typeof window === 'undefined') return null
   try {
@@ -37,5 +52,5 @@ export function initialAppMode(): AppMode | null {
   } catch {
     /* ignore a malformed URL */
   }
-  return readAppMode()
+  return modeForLink(new URL(window.location.href), readAppMode())
 }

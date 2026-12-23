@@ -5,8 +5,10 @@ import type { BundleCharacter, CharacterDetail, LevelFilter, Word } from '../cor
 import type { HistoryEntry } from '../App'
 import { HanziWriterCanvas } from './HanziWriterCanvas'
 import { LearnActions } from './LearnActions'
+import { ChietTu } from './ChietTu'
+import { useMediaQuery } from '../hooks/useMediaQuery'
 import { speakChinese, prefetchChinese } from '../utils/speech'
-import { pinyinSyllables } from '../utils/tone'
+import { pinyinGap, pinyinSyllables } from '../utils/tone'
 import { HomophonePanel } from './HomophonePanel'
 import { findHomophones } from '../utils/homophones'
 import { useSwipe, prefersReducedMotion } from '../hooks/useSwipe'
@@ -33,7 +35,7 @@ function Pinyin({ text }: { text: string }) {
     <>
       {pinyinSyllables(text).map((s, i) => (
         <span key={i} className={`py t${s.tone}`}>
-          {i > 0 ? ' ' : ''}
+          {i > 0 ? pinyinGap(s) : ''}
           {s.text}
         </span>
       ))}
@@ -73,6 +75,8 @@ interface StudioCenterProps {
   onHomophoneOpenChange?: (open: boolean) => void
   /** Opens the tone trainer ("Nói thử") for the current character / word. */
   onOpenToneTrainer?: () => void
+  /** Opens a component from the chiết tự equation (defaults to onSelectHomophone, the same navigation). */
+  onSelectPart?: (hanzi: string) => void
 }
 
 const norm = (s?: string | null) => (s ?? '').trim().toLowerCase()
@@ -101,7 +105,10 @@ export function StudioCenter({
   homophoneOpen,
   onHomophoneOpenChange,
   onOpenToneTrainer,
+  onSelectPart = onSelectHomophone,
 }: StudioCenterProps) {
+  // Phones put the actions under the meaning so the first screen belongs to the character itself.
+  const phone = useMediaQuery('(max-width: 767px)')
   const readings = character.readings || []
   const primary = readings.find((r) => r.isPrimary) ?? readings[0]
   // Keyed by hanzi so the panel closes when the character changes.
@@ -192,6 +199,27 @@ export function StudioCenter({
     ? { transform: `translateX(${swipe.offset * 0.4}px)`, opacity: 1 - Math.min(Math.abs(swipe.offset) / 600, 0.25), transition: 'none' }
     : { transition: prefersReducedMotion() ? 'none' : 'transform .35s cubic-bezier(.2,.9,.3,1.2), opacity .25s' }
 
+  const actions = (
+    <div className="st-actions">
+      <button
+        type="button"
+        className={`st-icon-btn la-btn st-star${isFavorite ? ' saved on' : ''}${starPop ? ' la-pop' : ''}`}
+        onClick={() => { setStarPop(!isFavorite); onToggleFavorite() }}
+        onAnimationEnd={(e) => { if ((e.target as HTMLElement).classList.contains('la-ic')) setStarPop(false) }}
+        title={isFavorite ? `Bỏ lưu chữ ${character.hanzi} khỏi sổ tay (G)` : `Lưu chữ ${character.hanzi} vào sổ tay (G)`}
+        aria-label={`Lưu chữ ${character.hanzi} vào sổ tay`}
+        aria-pressed={isFavorite}
+      >
+        <span className="la-ic">
+          <Star className="la-ic-off" size={16} fill="none" aria-hidden="true" />
+          <Star className="la-ic-on" size={16} fill="currentColor" aria-hidden="true" />
+        </span>
+        <span className="la-label" aria-hidden="true">{isFavorite ? 'Đã lưu' : 'Lưu'}</span>
+      </button>
+      <LearnActions hanzi={character.hanzi} hskWords={hskWords} noData={isStub} />
+    </div>
+  )
+
   return (
     <section className="st" aria-label="Chi tiết chữ">
       {/* Screen readers: a page title for the character, and a polite announcement whenever it changes. */}
@@ -277,24 +305,7 @@ export function StudioCenter({
             ))}
           </nav>
         )}
-        <div className="st-actions">
-          <button
-            type="button"
-            className={`st-icon-btn la-btn st-star${isFavorite ? ' saved on' : ''}${starPop ? ' la-pop' : ''}`}
-            onClick={() => { setStarPop(!isFavorite); onToggleFavorite() }}
-            onAnimationEnd={(e) => { if ((e.target as HTMLElement).classList.contains('la-ic')) setStarPop(false) }}
-            title={isFavorite ? `Bỏ lưu chữ ${character.hanzi} khỏi sổ tay (G)` : `Lưu chữ ${character.hanzi} vào sổ tay (G)`}
-            aria-label={`Lưu chữ ${character.hanzi} vào sổ tay`}
-            aria-pressed={isFavorite}
-          >
-            <span className="la-ic">
-              <Star className="la-ic-off" size={16} fill="none" aria-hidden="true" />
-              <Star className="la-ic-on" size={16} fill="currentColor" aria-hidden="true" />
-            </span>
-            <span className="la-label" aria-hidden="true">{isFavorite ? 'Đã lưu' : 'Lưu'}</span>
-          </button>
-          <LearnActions hanzi={character.hanzi} hskWords={hskWords} noData={isStub} />
-        </div>
+        {!phone && actions}
       </div>
 
       <div className="st-hero" {...swipe.bind}>
@@ -303,11 +314,12 @@ export function StudioCenter({
         <div className="st-info" key={character.hanzi}>
           {/* Hán Việt leads: it is what sets this app apart, so it is the first thing read after the glyph. */}
           <div className="st-hv-block">
-            <span className="label">Hán Việt</span>
             <div className="st-hv-line">
               <span className="st-hv">
+                <span className="sr-only">Hán Việt: </span>
                 {primary?.hanViet ? primary.hanViet.toUpperCase() : <span className="st-muted">—</span>}
               </span>
+              <span className="st-hv-cap" aria-hidden="true">Hán Việt</span>
               {homophoneCount > 0 && (
                 <button
                   type="button"
@@ -357,9 +369,13 @@ export function StudioCenter({
 
           <p className="st-meaning">{meaning || <span className="st-muted">{isStub ? 'Chữ này chưa có Hán Việt và nghĩa trong dữ liệu.' : 'Chưa có nghĩa tiếng Việt.'}</span>}</p>
 
+          {phone && actions}
+
+          <ChietTu character={character} detail={detail} characters={allCharacters} calligraphy={displayMode === 'components'} onSelectHanzi={onSelectPart} />
+
           {others.length > 0 && (
             <div className="st-others">
-              <div className="sec-head"><h2 className="label">Cách đọc khác</h2></div>
+              <h2 className="st-others-head">Cách đọc khác</h2>
               <ul>
                 {others.map((r, i) => {
                   const m = r.meaningVi?.trim()

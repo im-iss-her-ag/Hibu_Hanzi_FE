@@ -2,6 +2,7 @@ import type { LearnData, RevlogEntry, SrsCard } from './srs'
 import { TOMB_TTL_MS, cardTomb, knownTomb, normalize } from './srs'
 import { mergeDaily, normalizeDaily } from './daily'
 import type { DailyData } from './daily'
+import { mergeProgress, sanitizeProgress, type FlashProgress } from '../flashcard/engine/progress'
 
 /**
  * Conflict-safe merge of learning data from two devices (cross-device sync) — pure, no storage.
@@ -22,6 +23,7 @@ import type { DailyData } from './daily'
  *                  an item survives only if its own time (card m / known time) is > its tombstone, so an
  *                  older file or a stale device cannot resurrect it, while a later re-add still works
  *   daily          hibu_daily_v1 (daily.ts mergeDaily): activity per day max, newest settings win
+ *   flash          flashcard progress (progress.ts mergeProgress): a union, larger counters / best score win
  */
 
 export interface SyncSnapshot {
@@ -36,6 +38,8 @@ export interface SyncSnapshot {
   nd?: Record<string, Record<string, number>>
   /** "Học hôm nay" store; absent in snapshots written before it existed. */
   daily?: DailyData
+  /** Flashcard progress; absent in snapshots from older clients (which never removes the local copy). */
+  flash?: FlashProgress
 }
 
 const REVLOG_MAX = 5000
@@ -155,7 +159,8 @@ export function mergeSnapshots(local: SyncSnapshot, remote: SyncSnapshot, base: 
     seen.add(id)
     revlog.push(e)
   }
-  revlog.sort((a, b) => a.t - b.t)
+  // Same instant: order by character, so both devices end up with the identical list.
+  revlog.sort((a, b) => a.t - b.t || (a.h < b.h ? -1 : a.h > b.h ? 1 : 0))
 
   const newIntroduced: Record<string, number> = { ...local.newIntroduced }
   for (const [d, n] of Object.entries(remote.newIntroduced)) newIntroduced[d] = Math.max(newIntroduced[d] ?? 0, n)
@@ -171,6 +176,8 @@ export function mergeSnapshots(local: SyncSnapshot, remote: SyncSnapshot, base: 
   if (nd) out.nd = nd
   const daily = local.daily && remote.daily ? mergeDaily(local.daily, remote.daily) : (local.daily ?? remote.daily)
   if (daily) out.daily = daily
+  const flash = local.flash && remote.flash ? mergeProgress(local.flash, remote.flash) : (local.flash ?? remote.flash)
+  if (flash) out.flash = flash
   return out
 }
 
@@ -185,14 +192,17 @@ export function sanitizeSnapshot(raw: unknown): SyncSnapshot {
   if (d.del) out.del = d.del
   if (d.nd) out.nd = d.nd
   if (r.daily && typeof r.daily === 'object' && !Array.isArray(r.daily)) out.daily = normalizeDaily(r.daily)
+  const flash = sanitizeProgress(r.flash)
+  if (flash) out.flash = flash
   return out
 }
 
-export function snapshotOf(d: LearnData, favorites: string[], daily?: DailyData): SyncSnapshot {
+export function snapshotOf(d: LearnData, favorites: string[], daily?: DailyData, flash?: FlashProgress): SyncSnapshot {
   const out: SyncSnapshot = { cards: d.cards, known: d.known, revlog: d.revlog, newIntroduced: d.newIntroduced, favorites: [...favorites] }
   if (d.del) out.del = d.del
   if (d.nd) out.nd = d.nd
   if (daily) out.daily = daily
+  if (flash) out.flash = flash
   return out
 }
 

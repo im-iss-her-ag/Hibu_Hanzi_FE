@@ -6,6 +6,7 @@ import { MAX_BACKUP_BYTES, applyBackup, downloadBackup, parseBackup, requestPers
 import type { BackupFile } from '../learn/backup'
 import { SyncSection } from './SyncSection'
 import { useSyncStatus } from '../learn/sync'
+import { useFlash } from '../flashcard/engine/live'
 import { getPrevSnapshot, restorePrevSnapshot } from '../learn/safety'
 
 interface BackupModalProps {
@@ -85,11 +86,13 @@ export function BackupModal({ favorites, onFavoritesChange, onClose }: BackupMod
 
   const nKnown = Object.keys(d.known).length
   const nReview = Object.keys(d.cards).length
-  const stat = (known: number, review: number, fav: number) => (
+  const nFlash = Object.keys(useFlash().words).length
+  const stat = (known: number, review: number, fav: number, flash = 0) => (
     <span className="bk-counts">
       <span><b>{known}</b> đã thuộc</span>
       <span><b>{review}</b> trong ôn tập</span>
       <span><b>{fav}</b> đã lưu</span>
+      {flash > 0 && <span><b>{flash}</b> từ flashcard</span>}
     </span>
   )
 
@@ -119,7 +122,7 @@ export function BackupModal({ favorites, onFavoritesChange, onClose }: BackupMod
         <div className="pm-body pm-stack bk-body">
           <section className="pm-section" aria-label="Dữ liệu hiện có">
             <h3 className="pm-section-title">Dữ liệu hiện có</h3>
-            {stat(nKnown, nReview, favorites.length)}
+            {stat(nKnown, nReview, favorites.length, nFlash)}
             <p className="bk-meta">
               {d.lastBackup ? `Sao lưu lần cuối: ${new Date(d.lastBackup).toLocaleString('vi-VN')}` : 'Chưa sao lưu'}
               {persist === false ? '. Trình duyệt có thể xoá dữ liệu khi thiếu dung lượng' : ''}
@@ -142,7 +145,7 @@ export function BackupModal({ favorites, onFavoritesChange, onClose }: BackupMod
             {pending && (
               <div className="bk-preview">
                 <div className="bk-meta">File chứa:</div>
-                {stat(Object.keys(pending.known).length, Object.keys(pending.srs.cards).length, pending.favorites.length)}
+                {stat(Object.keys(pending.known).length, Object.keys(pending.srs.cards).length, pending.favorites.length, Object.keys(pending.flash?.words ?? {}).length)}
                 {pending.exportedAt > 0 && <div className="bk-meta">Tạo lúc {new Date(pending.exportedAt).toLocaleString('vi-VN')}</div>}
                 {confirmOver ? (
                   <div

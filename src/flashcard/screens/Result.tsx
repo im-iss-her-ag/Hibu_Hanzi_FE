@@ -56,16 +56,16 @@ export function Result({ kind, points, total, wrong, hasNext, onReviewWrong, onR
         )}
         {kind !== 'wrong' && hasNext && (
           <button type="button" className={`fc-btn ${wrong.length ? '' : 'fc-btn-primary'}`} onClick={onNext}>
-            {kind === 'random' ? 'Bộ ngẫu nhiên mới' : 'Phase tiếp theo'}
+            {kind === 'random' ? 'Bộ ngẫu nhiên mới' : 'Chặng tiếp theo'}
           </button>
         )}
         {kind === 'random' && !hasNext && (
           <button type="button" className="fc-btn" onClick={onNext}>Bộ ngẫu nhiên mới</button>
         )}
         <button type="button" className="fc-btn" onClick={onRetry}>
-          {kind === 'phase' ? 'Làm lại phase' : kind === 'random' ? 'Làm lại bộ này' : 'Làm lại lượt này'}
+          {kind === 'phase' ? 'Làm lại chặng' : kind === 'random' ? 'Làm lại bộ này' : 'Làm lại lượt này'}
         </button>
-        <button type="button" className="fc-btn fc-btn-ghost" onClick={onHome}>Về danh sách phase</button>
+        <button type="button" className="fc-btn fc-btn-ghost" onClick={onHome}>Về danh sách chặng</button>
       </div>
 
       {wrong.length > 0 && addedN !== null && (

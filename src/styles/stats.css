@@ -5,7 +5,10 @@
 
 /* Stat tiles: no card chrome, a rule above each (a KPI row, not four boxes). Figures use the ring's type (.sv-num in today.css). */
 .sv-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
-.sv-num { font-size: var(--text-2xl); }
+/* Five tiles in two columns: the last one takes the whole row instead of leaving a hole. */
+.sv-tiles > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.sv-num { font-size: var(--text-2xl); order: -1; } /* figure first, so figures line up however the label wraps */
+.sv-tile > .label { font-size: var(--text-sm); letter-spacing: 0; text-transform: none; line-height: 1.4; color: var(--ink-2); }
 .sv-tile { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface-1); box-shadow: var(--e1); }
 .sv-num small { font-family: var(--font-ui); font-size: var(--text-md); font-weight: 500; color: var(--ink-3); }
 .sv-sub { font-size: var(--text-sm); color: var(--ink-3); line-height: 1.4; }
@@ -106,6 +109,7 @@
 }
 @media (min-width: 768px) {
   .sv-tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .sv-tiles > :last-child:nth-child(odd) { grid-column: auto; }
   .sv-hard-item { border-radius: var(--radius-md); }
 }
 @media (max-width: 767px) {

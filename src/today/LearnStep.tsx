@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Volume2, X } from 'lucide-react'
-import type { BundleCharacter } from '../core'
+import type { BundleCharacter, Component, Word } from '../core'
 import { primaryReading } from '../core/lookup'
 import { useModalDialog } from '../utils/useModalA11y'
 import { haptic } from '../utils/haptic'
@@ -9,10 +9,15 @@ import { buildQueue, getLearnData, setKnown } from '../learn/srs'
 import { getDaily, learnNewToday, newCandidates } from '../learn/daily'
 import { TonePinyin } from '../components/TonePinyin'
 import { HanziWriterCanvas } from '../components/HanziWriterCanvas'
+import { knownWords } from '../learn/knownWords'
+import { useInsight, usePrefetchInsight } from '../learn-ui/insight'
+import { Mnemonic, PartsEquation } from '../learn-ui/Insight'
 
 export interface LearnStepProps {
   queue: string[]
   characters: BundleCharacter[]
+  words?: readonly Word[]
+  components?: readonly Component[]
   onClose: () => void
   onFinished: () => void
   onOpenCharacter: (h: string) => void
@@ -20,8 +25,8 @@ export interface LearnStepProps {
 
 const GUARD_MS = 280
 
-/** Short guided step per new character: see it, hear it, watch the strokes, then decide how to review it. */
-export function LearnStep({ queue, characters, onClose, onFinished, onOpenCharacter }: LearnStepProps) {
+/** One new character: see it, Hán Việt, why it looks like this, memory aid, meaning and strokes; then decide how to review it. */
+export function LearnStep({ queue, characters, words, components, onClose, onFinished, onOpenCharacter }: LearnStepProps) {
   const { ref: dialogRef, titleId, dialogProps } = useModalDialog<HTMLDivElement>(onClose)
   const byHanzi = useMemo(() => new Map(characters.map((c) => [c.hanzi, c])), [characters])
 
@@ -40,6 +45,10 @@ export function LearnStep({ queue, characters, onClose, onFinished, onOpenCharac
     const c = n ? byHanzi.get(n) : undefined
     return c ? primaryReading(c) : null
   })()
+
+  const insight = useInsight(hanzi, characters, components)
+  usePrefetchInsight(list[index + 1])
+  const already = useMemo(() => (hanzi ? knownWords(hanzi, words ?? [], reading?.hanViet) : []), [hanzi, words, reading?.hanViet])
 
   const shownAt = useRef(0)
   const addRef = useRef<HTMLButtonElement>(null)
@@ -184,28 +193,42 @@ export function LearnStep({ queue, characters, onClose, onFinished, onOpenCharac
           </>
         ) : (
           <>
-            <div className="pm-body ls-body">
-              <div className="ls-info">
-                <div className="ls-glyph" lang="zh" data-testid="learn-char">{hanzi}</div>
-                <div className="ls-text">
-                  {reading?.hanViet && <div className="ls-hv">{reading.hanViet.toUpperCase()}</div>}
-                  {reading?.pinyin && (
-                    <div className="ls-py">
-                      <TonePinyin pinyin={reading.pinyin} />
-                      <button type="button" className="pm-icon-btn ls-speak" onClick={play} aria-label="Nghe phát âm" title="Nghe phát âm">
-                        <Volume2 size={18} />
-                      </button>
-                    </div>
-                  )}
-                  {reading?.meaningVi && <div className="ls-mean">{reading.meaningVi}</div>}
-                  {!reading && <div className="ls-mean">Chưa có dữ liệu cho chữ này.</div>}
+            <div key={hanzi} className="pm-body ls-body">
+              <div className="ls-main">
+                <div className="ls-head">
+                  <div className="ls-glyph" lang="zh" data-testid="learn-char">{hanzi}</div>
+                  <div className="ls-head-text">
+                    {reading?.hanViet && <div className="ls-hv">{reading.hanViet.toUpperCase()}</div>}
+                    {reading?.pinyin && (
+                      <div className="ls-py">
+                        <TonePinyin pinyin={reading.pinyin} />
+                        <button type="button" className="pm-icon-btn ls-speak" onClick={play} aria-label="Nghe phát âm" title="Nghe phát âm">
+                          <Volume2 size={18} />
+                        </button>
+                      </div>
+                    )}
+                  </div>
                   <button type="button" className="pm-btn pm-btn-ghost ls-known" onClick={markKnown} data-testid="learn-known" aria-label={`Biết rồi: bỏ qua chữ ${hanzi}, chỉ nhắc lại thỉnh thoảng`}>
                     Biết rồi
                   </button>
                 </div>
+                <PartsEquation parts={insight.parts} result={{ glyph: hanzi!, hanViet: reading?.hanViet, meaning: reading?.meaningVi }} />
+                <Mnemonic text={insight.mnemonic} loading={insight.loading} />
+                {reading?.meaningVi && <p className="ls-mean">{reading.meaningVi}</p>}
+                {!reading && <p className="ls-mean">Chưa có dữ liệu cho chữ này.</p>}
+                {already.length > 0 && (
+                  <div className="ls-already" data-testid="learn-already">
+                    <span className="ls-already-lead">Bạn đã biết</span>
+                    {already.map((w) => (
+                      <button key={w.word} type="button" className="ls-word" onClick={() => speakChinese(w.word, 1, w.pinyin)} title={`Nghe ${w.word}`}>
+                        <span lang="zh" className="ls-word-han">{w.word}</span>
+                        <span>{w.hanViet}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
-              <div className="ls-stroke">
-                <span className="label ls-stroke-label">Thứ tự nét</span>
+              <div className="ls-stroke" role="group" aria-label="Thứ tự nét">
                 <HanziWriterCanvas key={hanzi} hanzi={hanzi!} defaultMode="animate" />
               </div>
             </div>

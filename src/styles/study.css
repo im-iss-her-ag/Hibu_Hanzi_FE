@@ -19,9 +19,9 @@
 }
 
 /* ---------- Meta row ----------
-   One rule, two layouts, switched only by the sheet's own width (container st):
-   >= 800  one row: meta line | history | actions
-   <  800  row 1: meta line | history; row 2: the actions, spread evenly (same for 好 and 爱). */
+   >= 800 (sheet width)  one row: meta line | history | actions
+   <  800                row 1: meta line | history; row 2: the actions
+   Phones render the actions under the meaning instead (StudioCenter), so row 1 is all there is. */
 .st-meta {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -33,12 +33,14 @@
 .st-meta-line {
   grid-column: 1;
   display: flex;
-  align-items: center;
+  align-items: baseline;
+  align-content: center;
   flex-wrap: wrap;
-  gap: 0 var(--space-2);
+  gap: var(--space-1) var(--space-2);
   min-width: 0;
   min-height: var(--h-sm);
   font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
   color: var(--ink-3);
   line-height: 1;
   white-space: nowrap;
@@ -46,17 +48,12 @@
 .st-dot { color: var(--ink-3); }
 .st-zh { font-family: var(--font-han); font-size: var(--text-md); color: var(--ink-2); }
 .st-trail { grid-column: 2; justify-self: end; display: flex; align-items: center; gap: var(--space-1); }
-.st-actions { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--space-2); }
-.st-actions .la-btn { flex: 1 1 0; min-width: 0; }
-@container st (min-width: 560px) and (max-width: 799px) {
-  .st-actions { margin-left: calc(var(--space-2) * -1); }
-  .st-actions .la-btn { flex: none; }
-}
+.st-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.st-actions .la-btn { flex: none; }
 @container st (min-width: 800px) {
   .st-meta { grid-template-columns: minmax(0, 1fr) auto auto; }
   /* Always the last track, so the row ends flush with the sheet's content edge whether or not the history trail is shown. */
-  .st-actions { grid-column: -2 / -1; justify-content: flex-end; }
-  .st-actions .la-btn { flex: none; }
+  .st-meta > .st-actions { grid-column: -2 / -1; justify-content: flex-end; }
 }
 
 .st-icon-btn, .st-chip, .st-sq, .st-tiny, .st-ctl, .st-segmented button {
@@ -115,25 +112,22 @@
 /* Stage: tianzige + switch + controls, all exactly --box wide */
 .st-stage { position: relative; width: var(--box); display: flex; flex-direction: column; gap: var(--space-2); }
 
-/* Book-page hero: no frame. Hairline guides on bare paper, a soft seal-red glow behind the glyph (visible in dark). */
+/* The practice square: the vở tập viết motif. A hairline frame says where to write. */
 .st-tianzige {
   position: relative;
   width: var(--box);
   aspect-ratio: 1;
   background: transparent;
-  border: 0;
-  border-radius: var(--radius-0);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-md);
   box-sizing: border-box;
   isolation: isolate;
 }
-.st-tianzige::before {
-  content: ''; position: absolute; inset: -18%; z-index: -1; pointer-events: none;
-  background: var(--glow-seal);
-}
 .st-tianzige-grid { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.st-tianzige-grid line { stroke: var(--grid); stroke-width: 1; stroke-dasharray: 2 5; opacity: 0.5; }
+.st-tianzige-grid line { stroke: var(--grid); stroke-width: 1; stroke-dasharray: 2 5; opacity: 0.65; }
 .st-drag { position: absolute; inset: 0; will-change: auto; }
 .st-glyph, .st-writer { position: absolute; inset: 0; }
+.st-glyph.is-waiting { color: var(--ink-3); opacity: 0.6; } /* stroke data on its way: a quiet stand-in */
 .st-glyph[hidden], .st-writer[hidden] { display: none; }
 .st-glyph {
   display: grid; place-items: center;
@@ -158,7 +152,7 @@
 .st-segmented {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
   box-sizing: border-box;
-  width: min(100%, 280px); align-self: center;
+  width: min(max(100%, 240px), 280px); align-self: center;
   height: calc(var(--h) + 8px); padding: 4px;
   border-radius: var(--radius-pill);
   background: var(--surface-sunken);
@@ -208,12 +202,15 @@
 .st-stroke-status b { color: var(--ink); font-weight: 600; }
 .st-ok { color: var(--tone-2); vertical-align: -2px; }
 
+/* Stroke data did not arrive: a note with a retry along the foot of the square, at every width. */
+.st-controls.is-msg .st-stroke-status { flex: 0 1 auto; text-align: center; }
+.st-controls.is-msg .st-retry { color: var(--seal); }
+
 /* ---------- Info column ----------
    Rhythm: label -> value --space-1; groups (Hán Việt / pinyin / meaning / readings) --space-4. */
 .st-info {
   width: 100%; max-width: 480px; min-width: 0;
   display: flex; flex-direction: column; align-items: center; gap: var(--space-4);
-  animation: st-in var(--dur-2) var(--ease) both;
 }
 @keyframes st-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
@@ -242,8 +239,7 @@
 .st-sq.st-sq-wide { display: inline-flex; align-items: center; gap: var(--space-1); width: auto; padding: 0 var(--space-4); font-size: var(--text-sm); font-weight: 500; border-radius: var(--radius-pill); }
 
 .st-hv-block { display: flex; flex-direction: column; align-items: inherit; gap: var(--space-1); }
-.st-hv-block > .label { line-height: 1; }
-/* Value + the Đồng âm trigger share one line, so the trigger is a companion of the word, not a stray box. */
+/* Value, caption and the Đồng âm trigger share one line, so the trigger is a companion of the word, not a stray box. */
 .st-hv-line { display: flex; align-items: center; justify-content: inherit; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
 .st-hv-line .hp-trigger { height: var(--h-sm); background: var(--seal-soft); color: var(--seal); border: 0; border-radius: var(--radius-pill); font-weight: 600; }
 /* The signature line: Hán Việt is what this app has that others don't, so it outranks pinyin. */
@@ -255,6 +251,8 @@
   padding-top: var(--space-1); /* room for stacked marks on capitals (Ễ, Ẫ) */
   overflow-wrap: anywhere;
 }
+/* Names the big word; the screen-reader text carries it where the caption is hidden. */
+.st-hv-cap { display: none; font-size: var(--text-sm); color: var(--ink-3); }
 .st-meaning {
   margin: 0; font-size: var(--text-xl); line-height: 1.4; color: var(--ink-2);
   min-height: 1.4em; /* one line reserved; longer meanings simply wrap */
@@ -263,7 +261,8 @@
 }
 
 /* Other readings: a section like Chiết tự (label + rule), rows always left-aligned. */
-.st-others { width: 100%; display: flex; flex-direction: column; gap: var(--space-2); text-align: left; margin-top: var(--space-3); }
+.st-others { width: 100%; display: flex; flex-direction: column; gap: var(--space-1); text-align: left; }
+.st-others-head { margin: 0; font-size: var(--text-md); font-weight: 600; line-height: 1.4; color: var(--ink); }
 .st-others ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .st-others li {
   display: flex; align-items: center; flex-wrap: wrap;
@@ -283,8 +282,9 @@
 .st-tiny:hover { background: var(--hover); color: var(--ink); }
 
 /* ---------- Wide: glyph left, info right ----------
-   The info column is top-aligned with the tianzige's top edge (deterministic for every character). */
-@container st (min-width: 720px) {
+   From tablet portrait up. The info column is top-aligned with the tianzige's top edge. */
+@media (min-width: 768px) {
+@container st (min-width: 640px) {
   .st-hero {
     --box: clamp(220px, min(44cqw, 50vh), 420px);
     grid-template-columns: var(--box) minmax(0, 1fr);
@@ -293,17 +293,20 @@
     gap: var(--space-6);
     text-align: left;
   }
-  .st-info { max-width: none; align-items: flex-start; align-self: start; }
+  .st-info { max-width: none; align-items: flex-start; align-self: start; gap: var(--space-3); }
   .st-pinyin-row { justify-content: flex-start; }
   .st-pinyin { font-size: 34px; }
-  .st-hv { font-size: clamp(56px, 8cqw, 80px); }
+  .st-hv { font-size: clamp(52px, 7cqw, 72px); }
+  .st-hv-cap { display: inline; }
   .st-hv-block { align-items: flex-start; }
   .st-o-mean { flex: 0 1 auto; }
   .st-meaning { min-height: 0; text-wrap: pretty; }
 }
+}
 
-@container st (max-width: 460px) {
-  .st-chip:nth-of-type(n+4) { display: none; }
+/* Narrow sheets keep only "back": the chips would push the meta line onto a second row. */
+@container st (max-width: 560px) {
+  .st-chip { display: none; }
 }
 
 /* Touch / phones: visible size follows the tokens; small ghost targets grow an invisible hit area to 44. */
@@ -312,33 +315,74 @@
 }
 
 /* Touch / phones: the stroke controls leave the grid (so they never cover the writing area) and sit under the
-   Chữ|Nét|Viết switch as real 44px targets; the status line takes its own row above them and wraps. */
+   Chữ|Nét|Viết switch as one row of real 44px targets, the status wrapping beside them. The row is always
+   reserved, so switching modes never moves what is below. */
 @media (pointer: coarse), (max-width: 767px) {
   .st-controls {
-    position: static; height: auto; padding: var(--space-1) 0 0;
-    flex-wrap: wrap; justify-content: center; gap: 0; /* 5 x 44 = 220 = the smallest landscape box */
-    background: transparent; border-top: 0;
-    /* Always reserves its space (status row 20 + 44 buttons + top pad) so switching Chữ / Nét / Viết never moves what is below. */
-    display: flex; align-content: flex-start; min-height: calc(var(--space-1) + 24px + 44px);
+    position: static; align-self: center; height: auto; min-height: var(--touch);
+    width: min(360px, 100cqw); padding: 0; justify-content: center; gap: 0;
+    background: transparent; border-top: 0; border-radius: 0;
     pointer-events: none;
   }
   .st-controls.on { visibility: visible; pointer-events: auto; }
-  .st-segmented { height: 52px; } /* 44 buttons inside 4px padding */
-  .st-ctl { min-width: 44px; height: 44px; }
+  .st-segmented { height: 48px; padding: 2px; --ind-inset-y: 2px; } /* 44px buttons */
+  .st-ctl { min-width: var(--touch); height: var(--touch); }
   .st-ctl-text { padding: 0 var(--space-2); }
   .st-controls .st-stroke-status {
-    order: -1; flex: 1 0 100%; margin: 0; padding: 0 0 var(--space-1);
+    flex: 0 1 auto; min-width: 0; margin: 0 0 0 var(--space-2);
     white-space: normal; overflow: visible; text-overflow: clip;
-    text-align: center; line-height: 1.3;
+    text-align: left; line-height: 1.3; font-variant-numeric: tabular-nums;
   }
+  .st-controls .st-nodata { margin: 0; }
 }
 
+/* ---------- Phones: the first screen is glyph, Hán Việt, pinyin + sound, meaning ----------
+   The square gives up height before the words do: 460px is header + prev/next row + tab bar + the rows
+   around and below the square. */
 @media (max-width: 767px) {
-  /* Clear the floating prev/next row + tab bar at the end of the scroll so the last line is never clipped under it. */
-  .st { padding-bottom: var(--space-5); }
+  .st-meta { margin-bottom: var(--space-2); gap: var(--space-2); }
+  .st-meta-line { min-height: 36px; }
+  .st-hero { --box: min(100vw - 136px, 300px, max(176px, 100dvh - 434px)); gap: var(--space-2); }
+  .st-stage { gap: var(--space-2); }
+  /* The stroke controls flank the square (the margins are free on a phone), so no strip is reserved under
+     the switch and no mode change moves anything. */
+  .st-controls {
+    position: absolute; left: -52px; right: -52px; top: 0; width: auto; height: var(--box); min-height: 0;
+    display: flex; flex-direction: column; flex-wrap: wrap; justify-content: center; align-content: space-between; gap: var(--space-1);
+  }
+  .st-controls .st-ctl { width: var(--touch); min-width: var(--touch); padding: 0; flex-direction: column; justify-content: center; line-height: 1.1; background: var(--surface-sunken); }
+  .st-controls .st-ctl.is-l { order: 1; }
+  .st-controls .st-ctl.is-r { order: 3; }
+  /* Column break between the left and right stacks. */
+  .st-controls::after { content: ''; order: 2; flex-basis: 100%; width: 0; }
+  .st-controls .st-ctl-text { font-size: var(--text-xs); gap: 0; }
+  /* The status sits in the square's top margin, above where strokes are drawn. */
+  .st-controls .st-stroke-status {
+    position: absolute; top: var(--space-1); left: 56px; right: 56px; margin: 0; padding: 0; text-align: center;
+    font-size: var(--text-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .st-controls.is-msg {
+    left: var(--space-2); right: var(--space-2); top: auto; bottom: calc(100% - var(--box) + var(--space-2)); height: auto;
+    flex-direction: row; flex-wrap: nowrap; justify-content: center; align-items: center; gap: var(--space-2);
+    background: var(--surface-sunken); border-radius: var(--radius-pill);
+  }
+  .st-controls.is-msg::after { content: none; }
+  .st-controls.is-msg .st-stroke-status { position: static; white-space: normal; font-size: var(--text-sm); }
+  .st-controls.is-msg .st-ctl { width: auto; flex: none; padding: 0 var(--space-3); background: transparent; font-size: var(--text-sm); }
+  .st-info { gap: var(--space-2); }
+  .st-hv { font-size: clamp(44px, min(14vw, 7.5dvh), 60px); }
+  .st-pinyin { font-size: 28px; }
+  .st-pinyin-row { gap: var(--space-2); row-gap: 0; }
+  .st-audio { gap: var(--space-2); }
+  .st-sq.st-sq-wide { padding: 0 var(--space-3); }
+  .st-meaning { font-size: var(--text-lg); line-height: 1.5; }
+  /* Actions: one even row under the meaning. */
+  .st-info > .st-actions { width: 100%; justify-content: center; flex-wrap: nowrap; gap: var(--space-2); margin-top: var(--space-1); }
+  .st-info > .st-actions .la-btn { flex: 1 1 auto; min-width: 0; height: var(--touch); padding: 0 var(--space-1); }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .st-glyph, .st-info { animation: none; }
+  .st-glyph { animation: none; }
   .st-drag { transition: none !important; }
 }
 

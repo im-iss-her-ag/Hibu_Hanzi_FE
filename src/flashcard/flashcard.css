@@ -6,7 +6,6 @@
 }
 .fc-root:focus { outline: none; }
 .fc-wrap { width: 100%; max-width: 680px; margin: 0 auto; min-width: 0; }
-.fc-wrap.fc-wide { max-width: 980px; }
 .fc-root button { font-family: var(--font-ui); }
 .fc-root button:focus-visible, .fc-root [tabindex]:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
 .fc-root [tabindex='-1']:focus { outline: none; }
@@ -45,33 +44,43 @@
 .fc-levels { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--radius-pill); background: var(--surface-sunken); }
 .fc-level { min-height: var(--touch); padding: 0 var(--space-4); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--ink-2); font-size: var(--text-md); font-weight: 500; cursor: pointer; }
 .fc-level[aria-pressed='true'] { background: var(--surface-1); box-shadow: var(--e1); color: var(--ink); font-weight: 600; }
-.fc-random {
-  display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 64px; padding: var(--space-3) var(--space-4);
-  border: 0; border-radius: var(--radius-lg); background: var(--seal); box-shadow: var(--e-seal); color: var(--seal-ink);
-  text-align: left; cursor: pointer; transition: scale var(--press-dur, 90ms) var(--ease);
+.fc-levels-name { align-self: center; padding: 0 var(--space-2) 0 var(--space-3); color: var(--ink-3); font-size: var(--text-sm); font-weight: 600; }
+.fc-progress .fc-sub { margin: 0; }
+.fc-progress .fc-sub b { color: var(--ink); font-size: var(--text-xl); }
+.fc-progress .fc-bar { margin-bottom: var(--space-4); }
+.fc-home-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-4); }
+.fc-home-actions .fc-btn { flex: 1 1 200px; min-height: 48px; }
+
+/* The path: numbered stops on one line, the next one raised. */
+.fc-stretch > summary { display: flex; align-items: center; gap: var(--space-3); min-height: 48px; padding: 0 var(--space-3); cursor: pointer; font-weight: 600; list-style: none; border-top: 1px solid var(--rule); }
+.fc-stretch > summary::-webkit-details-marker { display: none; }
+.fc-stretch > summary:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px; }
+.fc-stretch-count { margin-left: auto; color: var(--ink-3); font-size: var(--text-sm); font-weight: 400; font-variant-numeric: tabular-nums; }
+.fc-stretch > summary svg { flex: none; color: var(--ink-3); transition: rotate var(--dur-2) var(--ease); }
+.fc-stretch[open] > summary svg { rotate: 180deg; }
+.fc-path { list-style: none; margin: 0; padding: 0 0 var(--space-2); }
+.fc-step { position: relative; }
+.fc-step:not(:last-child)::before { content: ''; position: absolute; left: calc(var(--space-3) + 17px); top: 50%; bottom: -50%; width: 2px; background: var(--rule-strong); }
+.fc-step.is-passed:not(:last-child)::before { background: var(--tone-2); }
+.fc-step > button {
+  display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 64px; padding: var(--space-2) var(--space-3);
+  border: 0; border-radius: var(--radius-md); background: transparent; color: var(--ink); text-align: left; cursor: pointer;
+  transition: background-color var(--dur-1) var(--ease), scale var(--press-dur, 90ms) var(--ease);
 }
-.fc-random:active { scale: var(--press-scale-lg); }
-.fc-random:disabled { background: var(--surface-sunken); box-shadow: none; color: var(--ink-4); cursor: not-allowed; }
-.fc-random-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.fc-random-text strong { font-size: var(--text-lg); }
-.fc-random-text small { font-size: var(--text-sm); opacity: 0.85; }
-.fc-random:focus-visible { outline-color: var(--ink); }
-.fc-phase-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: var(--space-3); }
-.fc-phase-grid li { min-width: 0; }
-.fc-phase {
-  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 88px;
-  padding: var(--space-3); border: 0; border-radius: var(--radius-md); background: var(--surface-1);
-  box-shadow: var(--e1), inset 0 0 0 2px transparent; color: var(--ink); text-align: left; cursor: pointer;
-  transition: box-shadow var(--dur-2) var(--ease), scale var(--press-dur, 90ms) var(--ease);
+.fc-step > button:hover { background: var(--hover); }
+.fc-step > button:active { scale: var(--press-scale-lg); }
+.fc-step.is-current > button { background: var(--surface-1); box-shadow: var(--e1), inset 0 0 0 2px var(--seal); }
+.fc-node {
+  position: relative; flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-round);
+  background: var(--surface-sunken); color: var(--ink-2); font-size: var(--text-md); font-weight: 600; font-variant-numeric: tabular-nums;
 }
-.fc-phase:hover { background: var(--hover); }
-.fc-phase:active { scale: var(--press-scale-lg); }
-.fc-phase.is-suggested { box-shadow: var(--e1), inset 0 0 0 2px var(--seal); }
-.fc-phase-name { font-weight: 600; font-size: var(--text-md); }
-.fc-phase-count { color: var(--ink-3); font-size: var(--text-sm); }
-.fc-phase-state { display: inline-flex; align-items: center; gap: 4px; margin-top: auto; font-size: var(--text-sm); color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.fc-phase.is-passed .fc-phase-state { color: var(--tone-2); font-weight: 600; }
-.fc-phase-tag { position: absolute; top: var(--space-2); right: var(--space-2); padding: 0 8px; border-radius: var(--radius-pill); background: var(--seal-soft); color: var(--seal); font-size: var(--text-xs); font-weight: 600; line-height: 20px; }
+.fc-step.is-passed .fc-node { background: var(--tone-2-soft); color: var(--tone-2); }
+.fc-step.is-current .fc-node { background: var(--seal); color: var(--seal-ink); }
+.fc-step-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.fc-step-name { font-weight: 600; font-size: var(--text-md); }
+.fc-step-words { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-family: var(--font-han); font-size: var(--text-lg); color: var(--ink-3); }
+.fc-step-score { flex: none; color: var(--ink-3); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.fc-step.is-passed .fc-step-score { color: var(--tone-2); font-weight: 600; }
 
 /* ---- top bar / progress ---- */
 .fc-topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
@@ -111,6 +120,10 @@
 .fc-btn-flip { grid-column: 1 / -1; }
 .fc-keys { display: flex; align-items: center; justify-content: center; gap: var(--space-1); margin: var(--space-3) 0 0; color: var(--ink-3); font-size: var(--text-sm); }
 @media (hover: none), (pointer: coarse) { .fc-keys, .fc-num { display: none; } }
+
+/* Parts and memory aid on the back of a character card. */
+.fc-back .ins-line { justify-content: flex-start; }
+.fc-tip.ins-tip { font-size: var(--text-md); color: var(--ink-2); }
 
 /* ---- test ---- */
 .fc-test-body { outline: none; }
@@ -203,20 +216,20 @@
   .fc-card { min-height: 380px; }
   .fc-cell-h { font-size: 20px; }
   .fc-cell { padding: var(--space-1); min-height: 52px; }
-  .fc-phase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fc-level { padding: 0; min-width: var(--touch); }
+  .fc-levels { width: 100%; justify-content: space-between; }
   .fc-topbar .fc-btn { padding: 0 var(--space-2); font-size: var(--text-sm); }
 }
 @media (min-width: 768px) {
   .fc-root { padding-top: var(--space-5); }
   .fc-wrap { max-width: 720px; }
-  .fc-wrap.fc-wide { max-width: 980px; }
   .fc-result-actions { flex-direction: row; flex-wrap: wrap; }
   .fc-result-actions .fc-btn { flex: 1 1 auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fc-face, .fc-bar > span, .fc-btn, .fc-option, .fc-phase, .fc-random { transition: none; }
+  .fc-face, .fc-bar > span, .fc-btn, .fc-option, .fc-step > button, .fc-stretch > summary svg { transition: none; }
   .fc-card.is-flipped .fc-front, .fc-card:not(.is-flipped) .fc-back { visibility: hidden; }
   .fc-cell.is-shake { animation: none; }
   .fc-skeleton { animation: none; }
-  .fc-btn:active, .fc-option:active, .fc-phase:active, .fc-random:active, .fc-speak:active { scale: 1; }
+  .fc-btn:active, .fc-option:active, .fc-step > button:active, .fc-speak:active { scale: 1; }
 }

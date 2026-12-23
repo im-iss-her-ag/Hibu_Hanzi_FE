@@ -13,9 +13,9 @@ export const APP_MODE_KEY = 'hibu_app_mode_v1'
 
 // ---------------------------------------------------------------- levels and phases (phases.ts)
 
-/** Flashcard covers HSK 3.0 levels 1–3 only (Word.hsk3Level). */
-export type FlashLevel = 1 | 2 | 3
-export const FLASH_LEVELS: readonly FlashLevel[] = [1, 2, 3]
+/** Flashcard covers HSK 3.0 levels 1–6 (Word.hsk3Level; the 7–9 band is left out). */
+export type FlashLevel = 1 | 2 | 3 | 4 | 5 | 6
+export const FLASH_LEVELS: readonly FlashLevel[] = [1, 2, 3, 4, 5, 6]
 export const PHASE_SIZE = 20
 
 /**
@@ -31,7 +31,7 @@ export const PHASE_SIZE = 20
  */
 export interface Phase {
   level: FlashLevel
-  /** 1-based, shown as "Phase 3". */
+  /** 1-based, shown as "Chặng 3". */
   index: number
   key: string
   words: Word[]

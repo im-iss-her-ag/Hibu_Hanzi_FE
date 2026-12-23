@@ -19,6 +19,9 @@ export function toneOf(syllable: string): Tone {
   return 5
 }
 
+/** Erhua is written onto the syllable before it: wán + r reads "wánr", not "wán r". */
+export const pinyinGap = (next: { text: string } | undefined): string => (!next || next.text === 'r' ? '' : ' ')
+
 /** Split "yín háng" into syllables with tones, for <span className={`py t${tone}`}>. */
 export function pinyinSyllables(pinyin: string): { text: string; tone: Tone }[] {
   return pinyin

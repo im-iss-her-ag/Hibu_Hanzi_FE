@@ -1,0 +1,154 @@
+/* Error pages. Each one is a character on practice paper that behaves like what it means. Tokens only. */
+
+.er {
+  position: relative; isolation: isolate;
+  min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto;
+  background: var(--paper); color: var(--ink);
+  padding: 0 max(var(--space-4), env(safe-area-inset-right)) env(safe-area-inset-bottom) max(var(--space-4), env(safe-area-inset-left));
+}
+.er h1 {
+  margin: 0; font-family: var(--font-display); font-weight: 700; font-size: clamp(var(--text-2xl), 5vw, var(--text-3xl));
+  line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance;
+}
+.er p { margin: 0; }
+.er-han { font-family: var(--font-han); }
+
+.er-top { height: var(--header-h); display: flex; align-items: center; }
+.er-brand {
+  display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--touch);
+  font-family: var(--font-display); font-weight: 700; font-size: var(--text-lg); color: var(--ink); text-decoration: none; border-radius: var(--radius-sm);
+}
+.er-logo {
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: var(--radius-xs);
+  background: var(--seal); color: var(--seal-ink); font-family: var(--font-han); font-size: 18px; line-height: 1;
+}
+
+.er-main {
+  width: 100%; max-width: 980px; margin: auto; padding: var(--space-5) 0 var(--space-7);
+  display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: var(--space-8); align-items: center;
+}
+.er-stage { width: 100%; }
+.er-text { display: grid; gap: var(--space-4); justify-items: start; }
+.er-body { display: grid; gap: var(--space-2); max-width: 46ch; font-size: var(--text-lg); line-height: 1.6; color: var(--ink-2); }
+.er-count { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink); }
+.er-code { padding: var(--space-3) 0; font-size: var(--text-sm); color: var(--ink-3); }
+
+.er-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-1); }
+.er-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: var(--touch); padding: 0 var(--space-5);
+  border: 0; border-radius: var(--radius-pill); background: var(--surface-1); box-shadow: var(--e1); color: var(--ink);
+  font: 600 var(--text-md) / 1 var(--font-ui); text-decoration: none; cursor: pointer;
+  transition: background-color var(--dur-1) var(--ease), opacity var(--dur-1) var(--ease), scale var(--press-dur) var(--ease);
+}
+.er-btn:hover { background: color-mix(in srgb, var(--surface-1) 93%, var(--ink)); }
+.er-btn:active { scale: var(--press-scale); }
+.er-btn-primary { background: var(--seal); color: var(--seal-ink); }
+.er-btn-primary:hover { background: color-mix(in srgb, var(--seal) 90%, var(--ink)); }
+.er-btn:disabled { opacity: 0.45; cursor: default; }
+.er-link {
+  padding: var(--space-1) 0; border: 0; background: none; color: var(--ink-2); font: 500 var(--text-md) / 1.5 var(--font-ui);
+  text-align: left; text-decoration: underline; text-decoration-color: var(--rule-strong); text-underline-offset: 4px; cursor: pointer;
+}
+.er-link:hover { color: var(--ink); text-decoration-color: var(--seal); }
+
+/* The lesson: a quiet entry, like the note under a dictionary headword. */
+.er-lesson { display: grid; gap: var(--space-1); max-width: 46ch; margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--rule); }
+.er-lesson-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--space-3); }
+.er-lesson-hv { font-family: var(--font-display); font-weight: 700; font-size: var(--text-xl); text-transform: uppercase; color: var(--seal); letter-spacing: 0.02em; }
+.er-lesson-py { color: var(--ink-2); font-size: var(--text-lg); }
+.er-lesson-mean { color: var(--ink-3); font-size: var(--text-md); }
+.er-lesson-story { font-family: var(--font-display); font-weight: 500; font-size: var(--text-lg); line-height: 1.65; color: var(--ink); }
+.er-lesson .er-link { justify-self: start; }
+
+/* ---------- practice paper ---------- */
+.er-paper { position: relative; aspect-ratio: 1; width: 100%; border-radius: var(--radius-lg); background: var(--sheet); box-shadow: var(--e1); overflow: hidden; }
+.er-grid { position: absolute; inset: 0; width: 100%; height: 100%; }
+.er-grid path { fill: none; stroke: var(--grid); stroke-width: 1; stroke-dasharray: 2 5; opacity: 0.8; }
+.er-glyph { position: absolute; inset: 7%; width: 86%; height: 86%; overflow: visible; }
+.er-glyph path { fill: var(--ink); }
+
+/* 坏 falls once the page is up; 乱 is already in a heap and tidies on request. y grows upwards here. */
+.er-stroke { transform-box: fill-box; transform-origin: center; translate: var(--x) var(--y); rotate: var(--r); }
+.er-server .er-stroke { animation: er-fall 620ms cubic-bezier(0.5, 0, 0.9, 0.6) calc(500ms + var(--i) * 70ms) backwards; }
+@keyframes er-fall { from { translate: 0 0; rotate: 0deg; } }
+.er-crash .er-stroke { transition: translate 600ms var(--ease-out), rotate 600ms var(--ease-out); transition-delay: calc(var(--i) * 12ms); }
+.er-crash [data-tidy] .er-stroke { translate: 0 0; rotate: 0deg; }
+
+/* 断: two halves pull apart along the cut, and close when the network is back. */
+.er-half { transition: translate 700ms var(--ease-out); }
+.er-half-a { translate: -34px 44px; }
+.er-half-b { translate: 34px -44px; }
+[data-joined] .er-half { translate: 0 0; }
+.er-half { animation: er-cut 520ms var(--ease-out) 450ms backwards; }
+@keyframes er-cut { from { translate: 0 0; } }
+
+/* 慢 新: written stroke by stroke. */
+.er-glyph .er-guide { fill: color-mix(in srgb, var(--ink) 9%, transparent); }
+.er-ink { fill: none; stroke: var(--ink); stroke-width: 210; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1.02; opacity: 0; }
+.er-ink[data-on] { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 480ms var(--ease); }
+.er-busy .er-ink[data-on] { transition-duration: 1600ms; }
+
+/* ---------- 404: the rice field ---------- */
+.er-404 { overflow: hidden; height: 100dvh; min-height: 560px; }
+.er-field { position: absolute; inset: 0; z-index: -1; display: grid; grid-auto-rows: 64px; font-family: var(--font-han); color: color-mix(in srgb, var(--ink) 26%, var(--paper)); user-select: none; -webkit-user-select: none; }
+.er-field span { display: grid; place-items: center; font-size: 34px; line-height: 1; cursor: pointer; animation: er-sprout 420ms var(--ease-out) backwards; transition: opacity var(--dur-3) var(--ease), scale var(--dur-3) var(--ease), color var(--dur-2) var(--ease); }
+@keyframes er-sprout { from { opacity: 0; translate: 0 10px; } }
+@media (hover: hover) { .er-field span:hover { color: var(--ink-2); } }
+.er-field span[data-trodden] { opacity: 0.28; scale: 1 0.45; }
+[data-found] .er-field span { opacity: 0.35; }
+[data-found] .er-field span[data-target] { opacity: 1; color: var(--seal); scale: 1.7; }
+.er-panel {
+  align-self: center; justify-self: center; width: 100%; max-width: 480px; display: grid; gap: var(--space-4); justify-items: start;
+  padding: var(--space-6); border-radius: var(--radius-xl); background: var(--sheet); box-shadow: var(--e3);
+}
+.er-404 .er-brand, .er-404 .er-code { width: fit-content; background: var(--paper); border-radius: var(--radius-pill); padding-inline: var(--space-2) var(--space-3); }
+@media (min-width: 768px) { .er-404 .er-brand { margin-left: calc(var(--space-2) * -1); } }
+.er-404 .er-code { padding-block: var(--space-1); margin-bottom: var(--space-3); }
+
+@media (max-width: 767px) {
+  .er-main { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); padding: 0 0 var(--space-5); align-content: start; }
+  .er-stage { max-width: min(62vw, 34dvh); }
+  .er-body { font-size: 15px; }
+  .er-field { grid-auto-rows: 48px; }
+  .er-field span { font-size: 26px; }
+  .er-404 .er-code { margin-top: var(--space-2); }
+  .er-panel { align-self: end; padding: var(--space-5); gap: var(--space-3); border-radius: var(--radius-lg); }
+  .er-panel .er-lesson { margin-top: 0; padding-top: var(--space-3); }
+  .er-lesson-story { font-size: 15px; }
+}
+@media (max-width: 767px) and (max-height: 700px) { .er-404 .er-lesson .er-link { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .er-stroke, .er-half, .er-field span { animation: none !important; }
+}
+
+/* ---------- inside the app: the same paper, small ---------- */
+.sheet.er-inline { display: grid; justify-items: center; align-content: center; gap: var(--space-3); min-height: min(60dvh, 460px); padding: var(--space-5) var(--space-4); text-align: center; }
+.sheet.er-inline > * { width: auto; margin-inline: 0; justify-self: center; }
+.sheet.er-inline > .er-paper { width: 148px; border-radius: var(--radius-md); }
+.er-inline-han { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-han); font-size: 92px; line-height: 1; color: var(--ink); }
+.er-inline[data-state='missing'] .er-inline-han { color: transparent; -webkit-text-stroke: 1.2px var(--ink-3); }
+.er-inline[data-state='offline'] .er-inline-han:nth-of-type(1) { clip-path: polygon(0 0, 100% 0, 100% 40%, 0 62%); translate: -4px -5px; }
+.er-inline[data-state='offline'] .er-inline-han:nth-of-type(2) { clip-path: polygon(0 62%, 100% 40%, 100% 100%, 0 100%); translate: 4px 5px; }
+.er-inline h2 { margin: var(--space-2) 0 0; font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; line-height: 1.35; text-wrap: balance; }
+.sheet.er-inline > p { margin: 0; max-width: 44ch; color: var(--ink-2); font-size: var(--text-lg); line-height: 1.6; text-wrap: pretty; }
+.er-inline .er-actions { justify-content: center; }
+
+/* New version ready: one quiet line above the navigation. */
+.er-toast {
+  position: fixed; z-index: var(--z-toast); left: 50%; bottom: calc(var(--space-4) + env(safe-area-inset-bottom)); translate: -50% 0;
+  display: flex; align-items: center; gap: var(--space-2); max-width: calc(100vw - var(--space-5)); padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
+  border-radius: var(--radius-pill); background: var(--ink); color: var(--paper); box-shadow: var(--e3); font-size: var(--text-md); white-space: nowrap;
+  animation: er-toast var(--dur-3) var(--ease-out);
+}
+@keyframes er-toast { from { opacity: 0; translate: -50% 12px; } }
+.er-toast button { min-height: 40px; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-pill); background: none; color: inherit; font: 600 var(--text-md) / 1 var(--font-ui); cursor: pointer; }
+.er-toast button:hover { background: color-mix(in srgb, var(--paper) 16%, transparent); }
+@media (max-width: 767px) { .er-toast { bottom: calc(var(--tabbar-space) + var(--space-7) + var(--space-3)); } }
+
+/* /admin gate */
+.er-form { display: grid; gap: var(--space-3); width: 100%; max-width: 360px; }
+.er-form label { display: grid; gap: var(--space-1); font-size: var(--text-md); font-weight: 600; }
+.er-form input { min-height: var(--touch); padding: 0 var(--space-4); border: 1px solid var(--rule-strong); border-radius: var(--radius-pill); background: var(--sheet); color: var(--ink); font: inherit; font-weight: 400; }
+.er-form input:focus-visible { outline-offset: 1px; }
+.er-form-error { color: var(--seal); font-size: var(--text-md); }

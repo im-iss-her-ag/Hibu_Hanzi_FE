@@ -132,10 +132,10 @@
 .tt-calib-steps { display: flex; gap: var(--space-2); }
 .tt-calib-step {
   flex: 1; text-align: center; padding: var(--space-2) 0; border-radius: var(--radius-pill); background: var(--surface-sunken);
-  font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; color: var(--ink-4);
+  font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; color: var(--ink-3);
 }
 .tt-calib-step.is-now { color: var(--tt-tone); background: var(--surface-1); box-shadow: var(--e1), inset 0 0 0 2px var(--tt-tone); }
-.tt-calib-step.is-done { color: var(--ink-3); background: var(--surface-sunken); }
+.tt-calib-step.is-done { color: var(--tt-tone); background: var(--surface-sunken); }
 
 /* intro / error: the shared .pm-empty block, with readable body text and a button row */
 .tt-state { padding-block: var(--space-5); }
@@ -160,7 +160,7 @@
 .tt-mic:hover { background: var(--hover); }
 .tt-mic:active, .tt-mic[data-pressed] { scale: var(--press-scale); }
 .tt-mic.is-on { background: var(--seal); box-shadow: var(--e-seal); color: var(--seal-ink); }
-.tt-dialog .pm-btn kbd, .tt-keys kbd { font: inherit; font-size: var(--text-xs); padding: 0 4px; border: 1px solid currentColor; border-radius: var(--radius-sm); opacity: 0.7; }
+.tt-dialog .pm-btn kbd, .tt-keys kbd { font: inherit; font-size: var(--text-xs); padding: 0 4px; border: 1px solid currentColor; border-radius: var(--radius-sm); }
 .tt-recal { height: var(--control-h); white-space: nowrap; }  /* same height as the close button next to it */
 
 /* caption under the footer: privacy line · device check · keyboard hints */

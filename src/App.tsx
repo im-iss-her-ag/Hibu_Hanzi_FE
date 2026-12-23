@@ -1,37 +1,36 @@
 import { useState, useEffect, useLayoutEffect, useMemo, useCallback, useRef, lazy, Suspense, type ReactNode } from 'react'
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import type { BundleCharacter, HskLevel, LevelFilter } from './core'
 import {
+  ApiError,
   charactersWithRadical,
   containedForms,
   findFamily,
-  getLocalBundle,
   frequencyRank,
   pickRandom,
   RADICAL_CHARACTERS,
   radicalFamilies,
 } from './core'
 import { api } from './api'
+import { useBundle } from './data/useBundle'
+import { preloadable } from './data/preloadable'
 import { Navbar } from './components/Navbar'
 import { TodayView } from './today/TodayView'
-import { StatsView } from './today/StatsView'
+import './styles/stats.css'
 import { ensureDailyDefaults } from './learn/daily'
 import { LeftSidebar } from './components/LeftSidebar'
 import { StudioCenter } from './components/StudioCenter'
 import { RightBreakdown } from './components/RightBreakdown'
-import { SearchModal } from './components/SearchModal'
-import { HanVietQuiz } from './components/HanVietQuiz'
+import './styles/quiz.css'
 import type { QuizScope } from './learn/hanVietQuiz'
-import { FavoritesModal } from './components/FavoritesModal'
-import { PinyinChartModal } from './components/PinyinChartModal'
-import { PronunciationModal } from './components/PronunciationModal'
-import { ToneTrainer } from './components/ToneTrainer'
+import './styles/device-check.css'
+import './styles/tone-trainer.css'
 import { getFinalSampleSyllable, parsePinyin } from './utils/pinyinData'
 import { PipWidget } from './components/PipWidget'
 import { Rail } from './components/Rail'
 import { useOverlayHistory, currentOverlayFields } from './hooks/useOverlayHistory'
-import { ReviewSession } from './components/ReviewSession'
-import { BackupModal } from './components/BackupModal'
+import './learn-ui/insight.css'
+import './styles/learn-sync.css'
 import { BackupReminder } from './components/BackupReminder'
 import { useAutoSync } from './learn/useAutoSync'
 import { toggleKnown } from './learn/srs'
@@ -41,7 +40,7 @@ import { Presence } from './components/Presence'
 import { BottomTabBar } from './components/BottomTabBar'
 import './styles/tabbar.css'
 import './styles/transitions.css'
-import { EmptyState, ErrorState, RailSkeleton, SheetSkeleton } from './components/ShellStates'
+import { EmptyState, ErrorState, MissingCharacter, RailSkeleton, SheetSkeleton } from './components/ShellStates'
 import { useShellMode } from './components/useShellMode'
 import { orderRadicalFamilies } from './utils/radicalOrder'
 import { buildCharacterUrl, getSavedLevelFallback, parseRouteFromUrl } from './utils/routing'
@@ -51,6 +50,18 @@ import type { AppMode } from './flashcard/engine/types'
 
 // Flashcard mode (and its CSS) is a separate chunk: classic mode never downloads it.
 const FlashcardApp = lazy(() => import('./flashcard/FlashcardApp'))
+
+// What the first screen does not need: separate chunks, prefetched when the browser is idle.
+const SearchModal = preloadable(() => import('./components/SearchModal').then((m) => m.SearchModal))
+const ReviewSession = preloadable(() => import('./components/ReviewSession').then((m) => m.ReviewSession))
+const StatsView = preloadable(() => import('./today/StatsView').then((m) => m.StatsView))
+const FavoritesModal = preloadable(() => import('./components/FavoritesModal').then((m) => m.FavoritesModal))
+const BackupModal = preloadable(() => import('./components/BackupModal').then((m) => m.BackupModal))
+const HanVietQuiz = preloadable(() => import('./components/HanVietQuiz').then((m) => m.HanVietQuiz))
+const PinyinChartModal = preloadable(() => import('./components/PinyinChartModal').then((m) => m.PinyinChartModal))
+const PronunciationModal = preloadable(() => import('./components/PronunciationModal').then((m) => m.PronunciationModal))
+const ToneTrainer = preloadable(() => import('./components/ToneTrainer').then((m) => m.ToneTrainer))
+const PREFETCH = [SearchModal, ReviewSession, StatsView, FavoritesModal, BackupModal, HanVietQuiz, PinyinChartModal, PronunciationModal, ToneTrainer]
 
 /** Last non-null value: an exiting dialog keeps rendering the data it closed with. */
 function useLast<T>(v: T | null): T | null {
@@ -81,7 +92,9 @@ function Overlay({ show, children }: { show: boolean; children: ReactNode }) {
   const gen = useOpenGen(show)
   return (
     <Presence show={show} exit={window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 20 : 105}>
-      <div className="pm-host" key={gen}>{children}</div>
+      <div className="pm-host" key={gen}>
+        <Suspense fallback={null}>{children}</Suspense>
+      </div>
     </Presence>
   )
 }
@@ -133,17 +146,19 @@ export function App() {
     saveAppMode(m)
     setAppMode(m)
   }, [])
-  // Query full bundle (server or local offline dataset)
-  const bundle = useQuery({
-    queryKey: ['bundle'],
-    queryFn: () => api.getBundle(),
-    // Render immediately from the built-in dataset while the server copy loads. placeholderData (not
-    // initialData): it never enters the cache, so with staleTime: Infinity the real fetch still runs.
-    placeholderData: () => getLocalBundle(),
-    // getBundle() swallows network errors (rate limit, offline) and returns the sample with
-    // offline: true. Keep retrying in the background so the real data replaces it on its own.
-    refetchInterval: (query) => (query.state.data?.offline ? 15_000 : false),
+  // Queries must run while offline too: the service worker and the built-in sample answer them.
+  const queryClient = useQueryClient()
+  useState(() => {
+    const defaults = queryClient.getDefaultOptions()
+    queryClient.setDefaultOptions({ ...defaults, queries: { ...defaults.queries, networkMode: 'always' } })
   })
+  useEffect(() => {
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 2000))
+    idle(() => PREFETCH.forEach((view) => view.preload()), { timeout: 8000 })
+  }, [])
+
+  // Dictionary bundle: the cached copy at once, updated from the server in the background.
+  const bundle = useBundle()
   const usingSample = bundle.data?.offline === true
 
   // Each HSK level is studied most-frequent-first (的 了 我 是 你 …), not in database id order. Every
@@ -341,6 +356,9 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDarkMode)
+    // The browser / installed-app title bar follows the theme switch, not only the system setting.
+    const paper = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()
+    if (paper) document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', paper))
   }, [isDarkMode])
 
   // With no stored choice, keep following the system theme (live)
@@ -847,7 +865,22 @@ export function App() {
     queryKey: ['detail', activeChar?.hanzi],
     queryFn: () => (activeChar ? api.getCharacter(activeChar.hanzi) : null),
     enabled: Boolean(activeChar),
+    // "No such character" is an answer, not a failure worth repeating.
+    retry: (failures, error) => !(error instanceof ApiError && error.status === 404) && failures < 1,
   })
+
+  // A character the library does not have (?c=龘): known only once the full bundle is in and the
+  // server has said 404. Offline or rate-limited lookups do not count.
+  const unlisted = useMemo(() => {
+    const h = activeChar?.hanzi
+    if (!h || bundle.isPlaceholderData || !bundle.data || bundle.data.offline) return false
+    return !(
+      allCharacters.some((c) => c.hanzi === h || c.traditional === h) ||
+      RADICAL_CHARACTERS.some((c) => c.hanzi === h) ||
+      bundle.data.components.some((c) => c.form === h)
+    )
+  }, [activeChar?.hanzi, allCharacters, bundle.data, bundle.isPlaceholderData])
+  const missing = unlisted && detailQuery.error instanceof ApiError && detailQuery.error.status === 404
 
   const toggleDisplayMode = useCallback(() => {
     setDisplayMode((prev) => {
@@ -992,6 +1025,7 @@ export function App() {
       actions.t = () => setView('today')
       // Today / Stats cover the studio: only the global shortcuts act, never the hidden character.
       if (view !== 'studio' && !['f', 'r', 'p', 'v', 't', 'l'].includes(key)) return
+      if (view === 'studio' && missing && ['g', 'k', 'm', 'v'].includes(key)) return
 
       const action = actions[key]
       if (!action || (key === 'Tab' && e.shiftKey)) return
@@ -1025,6 +1059,7 @@ export function App() {
     setShowReview,
     view,
     setView,
+    missing,
   ])
 
   // A new character starts at the top of the page.
@@ -1221,10 +1256,12 @@ export function App() {
             {waitingForData ? (
               <SheetSkeleton />
             ) : bundle.isError ? (
-              <ErrorState message={String(bundle.error)} onRetry={() => bundle.refetch()} />
+              <ErrorState error={bundle.error} onRetry={() => bundle.refetch()} />
             ) : view === 'today' ? (
               <TodayView
                 characters={allCharacters}
+                words={allWords}
+                components={bundle.data?.components}
                 onStartReview={() => setShowReview(true)}
                 onOpenStats={() => setView('stats')}
                 onOpenStudio={() => setView('studio')}
@@ -1232,7 +1269,17 @@ export function App() {
                 onLearnOpenChange={setLearnOpen}
               />
             ) : view === 'stats' ? (
-              <StatsView characters={allCharacters} onOpenCharacter={handleSelectHanzi} onBack={() => setView('today')} />
+              <Suspense fallback={null}>
+                <StatsView characters={allCharacters} onOpenCharacter={handleSelectHanzi} onBack={() => setView('today')} />
+              </Suspense>
+            ) : missing && activeChar ? (
+              <MissingCharacter
+                hanzi={activeChar.hanzi}
+                onSearch={() => setShowSearch(true)}
+                onHome={() => setView('today')}
+              />
+            ) : unlisted && detailQuery.isLoading ? (
+              <SheetSkeleton />
             ) : activeChar ? (
               <div className="sheet" ref={sheetRef}>
                 <StudioCenter
@@ -1294,7 +1341,7 @@ export function App() {
             )}
           </main>
 
-          {view === 'studio' && <StudyNav
+          {view === 'studio' && !missing && <StudyNav
             onPrev={handlePrev}
             onNext={handleNext}
             onRandom={pickNextRandom}

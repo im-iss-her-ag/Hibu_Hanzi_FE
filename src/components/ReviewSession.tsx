@@ -8,6 +8,9 @@ import { useModalDialog } from '../utils/useModalA11y'
 import { speakChinese, prefetchChinese } from '../utils/speech'
 import { buildQueue, dayKey, grade, isKnown, undoGrade, type GradeUndo, getLearnData, isLeech, isWordKey, NEW_PER_DAY, nextDueAt, SESSION_SIZE, useLearnSelector } from '../learn/srs'
 import { TonePinyin } from './TonePinyin'
+import { useInsight, usePrefetchInsight } from '../learn-ui/insight'
+import { wordPairs } from '../learn-ui/text'
+import { Mnemonic, PartsLine } from '../learn-ui/Insight'
 import { haptic } from '../utils/haptic'
 import { prefersReducedMotion, useSwipe, type SwipeDir } from '../hooks/useSwipe'
 
@@ -124,13 +127,10 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
   const leech = isLeech(card)
   // Already marked known: it comes back only as a gentle reminder, not a test.
   const knownCard = useLearnSelector((d) => (hanzi ? isKnown(hanzi, d) : false))
-  // Mnemonic / etymology live in the detail endpoint; fetch only for leeches.
-  const leechDetail = useQuery({
-    queryKey: ['detail', hanzi],
-    queryFn: () => api.getCharacter(hanzi!),
-    enabled: Boolean(leech && hanzi && !isWord),
-  })
-  const leechChar = leechDetail.data?.character
+  // Parts and memory aid: asked for while the front is shown (and for the next card), rendered only after the flip.
+  const insight = useInsight(hanzi && !isWord ? hanzi : null, characters)
+  usePrefetchInsight(queue[index + 1])
+  const pairs = isWord && wordEntry ? wordPairs(wordEntry) : null
 
   // Flipping the card also says the character or word: hearing it is half of remembering it.
   const revealedAt = useRef(0)
@@ -255,8 +255,8 @@ swipedAt.current = Date.now()
       {hanzi}
     </div>
   )
-  const renderAnswer = (ghost: boolean) => (
-    <div className={`rv-answer${ghost ? ' rv-ghost' : ''}`} aria-live={ghost ? undefined : 'polite'} aria-hidden={ghost || undefined}>
+  const answerBlock = (
+    <div className="rv-answer" aria-live="polite">
       {reading?.hanViet && <div className={`rv-hv${isWord ? ' rv-hv-word' : ''}`}>{reading.hanViet.toUpperCase()}</div>}
       {reading?.pinyin && (
         <div className="rv-py">
@@ -277,12 +277,15 @@ swipedAt.current = Date.now()
           {isWord && wordFallback.isFetching ? 'Đang tải…' : isWord ? 'Chưa có dữ liệu cho từ này.' : 'Chưa có dữ liệu cho chữ này.'}
         </div>
       )}
-      {leech && (
+      <PartsLine terms={isWord ? (pairs ?? []) : insight.parts} />
+      {leech ? (
         <div className="rv-leech">
           <span className="label">{isWord ? 'Từ hay quên' : 'Chữ hay quên'}</span>
-          {leechChar?.mnemonicVi && <p>{leechChar.mnemonicVi}</p>}
-          {leechChar?.chietTu && <p>{leechChar.chietTu}</p>}
+          {insight.mnemonic && <p>{insight.mnemonic}</p>}
+          {insight.chietTu && <p>{insight.chietTu}</p>}
         </div>
+      ) : (
+        <Mnemonic className="rv-tip" text={insight.mnemonic} loading={insight.loading} />
       )}
       {(isWord ? onOpenWord : onOpenCharacter) && (
         <button type="button" className="rv-link" onClick={() => (isWord ? onOpenWord!(hanzi!) : onOpenCharacter!(hanzi!))}>
@@ -473,11 +476,10 @@ swipedAt.current = Date.now()
                 <div className="rv-flip">
                   <div className="rv-face rv-front" aria-hidden={revealed || undefined}>
                     {han}
-                    {renderAnswer(true)}
                   </div>
                   <div className="rv-face rv-back" aria-hidden={!revealed || undefined}>
                     {han}
-                    {revealed && renderAnswer(false)}
+                    {revealed && answerBlock}
                   </div>
                 </div>
               </div>

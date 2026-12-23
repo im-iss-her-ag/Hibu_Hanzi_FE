@@ -3,6 +3,9 @@ import { ArrowLeft, ArrowRight, Check, RotateCcw, X } from 'lucide-react'
 import { TonePinyin } from '../../components/TonePinyin'
 import { useSwipe } from '../../hooks/useSwipe'
 import { haptic } from '../../utils/haptic'
+import { useInsight, usePrefetchInsight } from '../../learn-ui/insight'
+import { wordPairs } from '../../learn-ui/text'
+import { Mnemonic, PartsLine } from '../../learn-ui/Insight'
 import type { Word, WordExample } from '../engine/types'
 import { Meanings, SpeakBtn } from '../shared'
 
@@ -59,6 +62,11 @@ export function CardDeck({ words, examples, onFinish, onExit }: Props) {
   }, [flip, answer])
 
   const swipe = useSwipe({ axis: 'x', onSwipe: (d) => answer(d === 'right') })
+  // A single character gets its parts and memory aid; both are asked for while the front is shown.
+  const single = card && Array.from(card.word).length === 1 ? card.word : null
+  const insight = useInsight(single)
+  usePrefetchInsight(queue[1]?.word)
+  const pairs = card ? wordPairs(card) : null
 
   if (!card) return null
   const ex = examples?.get(card.word)?.[0]
@@ -95,8 +103,10 @@ export function CardDeck({ words, examples, onFinish, onExit }: Props) {
             <SpeakBtn text={card.word} pinyin={card.pinyin} />
           </div>
           <div className="fc-back-py"><TonePinyin pinyin={card.pinyin} /></div>
-          {card.hanViet && <div className="fc-back-hv">{card.hanViet}</div>}
+          {pairs ? <PartsLine terms={pairs} /> : card.hanViet && <div className="fc-back-hv">{card.hanViet}</div>}
           <Meanings word={card} />
+          {single && <PartsLine terms={insight.parts} />}
+          {single && <Mnemonic className="fc-tip" text={insight.mnemonic} loading={insight.loading} />}
           {ex && (
             <div className="fc-back-ex">
               <div className="fc-sent-row">

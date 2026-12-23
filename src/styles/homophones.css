@@ -114,4 +114,4 @@
   .hp-trigger, .st-hv-line .hp-trigger { height: var(--touch, 44px); min-height: var(--touch, 44px); }
   .hp-trigger::after { content: none; }
 }
-.hp-tabs .hp-tab-empty:not(.active) { color: var(--ink-4); }
+.hp-tabs .hp-tab-empty:not(.active) { color: var(--ink-3); font-weight: 500; }

@@ -47,7 +47,7 @@ async function copyText(text: string): Promise<boolean> {
 const PRIVACY = (
   <>
     <p className="pm-note">
-      Dùng cùng một <b>mã đồng bộ</b> trên nhiều thiết bị để giữ chung thẻ ôn tập, chữ đã thuộc, lịch sử ôn và sổ tay (không gồm cài đặt giao diện). Không cần tài khoản.
+      Dùng cùng một <b>mã đồng bộ</b> trên nhiều thiết bị để giữ chung thẻ ôn tập, chữ đã thuộc, lịch sử ôn, sổ tay và tiến độ flashcard (không gồm cài đặt giao diện). Không cần tài khoản.
     </p>
     <ul className="sy-points">
       <li>Dữ liệu được mã hoá ngay trên máy bạn trước khi gửi; máy chủ chỉ giữ bản đã mã hoá và không đọc được.</li>

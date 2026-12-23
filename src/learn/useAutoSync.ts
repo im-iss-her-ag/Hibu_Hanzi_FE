@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { bindFavorites, hasUnsyncedChanges, isSyncEnabled, subscribeSync, syncNow } from './sync'
 import { subscribeLearnData } from './srs'
 import { subscribeDaily } from './daily'
+import { subscribeFlash } from '../flashcard/engine/live'
 
 /**
  * Keeps this device in sync while the app is open (only does anything once sync is turned on).
@@ -70,6 +71,7 @@ export function useAutoSync(favorites: string[], setFavorites: (next: string[]) 
     const poll = setInterval(() => void run(false), POLL_MS)
     const offLearn = subscribeLearnData(schedule)
     const offDaily = subscribeDaily(schedule) // goal / level changes, activity log
+    const offFlash = subscribeFlash(schedule)
     // Turning sync on from the UI must not wait for a trigger, but must not double-run either.
     const offSync = subscribeSync(() => {
       if (!isSyncEnabled()) clearTimeout(timer)
@@ -83,6 +85,7 @@ export function useAutoSync(favorites: string[], setFavorites: (next: string[]) 
       clearInterval(poll)
       offLearn()
       offDaily()
+      offFlash()
       offSync()
       window.removeEventListener('focus', onReturn)
       window.removeEventListener('online', onReturn)

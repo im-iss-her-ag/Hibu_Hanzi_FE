@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '../api'
-import type { FlashLevel, FlashStore, Phase, PointResult, Word, WordExample } from './engine/types'
+import type { FlashLevel, Phase, PointResult, Word, WordExample } from './engine/types'
 import { PHASE_SIZE } from './engine/types'
 import { buildPhases, levelWords } from './engine/phases'
 import { pickRandomSet } from './engine/pick'
-import { applyOutcome, loadStore, saveStore, wrongWords } from './engine/store'
+import { applyOutcome, wrongWords } from './engine/store'
+import { commitFlash, getFlash, useFlash } from './engine/live'
 import { Home } from './screens/Home'
 import { CardDeck } from './screens/CardDeck'
 import { Test } from './screens/Test'
@@ -34,20 +35,11 @@ type ExState = { status: 'loading' | 'ready' | 'failed'; map: Map<string, WordEx
 const FETCH_TIMEOUT_MS = 10_000
 
 export function FlashcardApp({ words, waiting }: { words: Word[]; waiting: boolean }) {
-  const [store, setStore] = useState<FlashStore>(() => loadStore())
+  const store = useFlash()
   const [screen, setScreen] = useState<Screen>({ name: 'home' })
   const [ex, setEx] = useState<ExState>({ status: 'ready', map: null })
   const cache = useRef(new Map<string, WordExample[]>())
   const runId = useRef(0)
-  const storeRef = useRef(store)
-  storeRef.current = store
-
-  const commit = useCallback((next: FlashStore) => {
-    storeRef.current = next
-    setStore(next)
-    saveStore(next)
-  }, [])
-
   const pool = useMemo(() => levelWords(words, store.level), [words, store.level])
   const phases = useMemo(() => buildPhases(words, store.level), [words, store.level])
 
@@ -83,12 +75,12 @@ export function FlashcardApp({ words, waiting }: { words: Word[]; waiting: boole
   const startRandom = () => start('random', store.level, null, pickRandomSet(pool, store.words, Math.random, PHASE_SIZE), 'deck')
 
   const finish = (session: Session, points: PointResult[], total: number) => {
-    commit(applyOutcome(storeRef.current, { level: session.level, phase: session.phase, points }))
+    commitFlash(applyOutcome(getFlash(), { level: session.level, phase: session.phase, points }))
     setScreen({ name: 'result', session, points, total })
   }
 
   const home = () => setScreen({ name: 'home' })
-  const setLevel = (level: FlashLevel) => commit({ ...store, level })
+  const setLevel = (level: FlashLevel) => commitFlash({ ...getFlash(), level })
 
   // Leaving the screen mid-fetch must not leave a stale "loading" for the next session.
   useEffect(() => () => { runId.current++ }, [])

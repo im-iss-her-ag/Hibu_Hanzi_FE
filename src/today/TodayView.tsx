@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, BarChart3, Check, ChevronDown, Flame, Sprout } from 'lucide-react'
-import type { BundleCharacter, HskLevel } from '../core'
+import type { BundleCharacter, Component, HskLevel, Word } from '../core'
 import { primaryReading } from '../core/lookup'
 import { TonePinyin } from '../components/TonePinyin'
 import { isWordKey, nextDueAt, useLearnData } from '../learn/srs'
@@ -19,6 +19,9 @@ import '../styles/today.css'
 
 export interface TodayViewProps {
   characters: BundleCharacter[]
+  /** For the Hán Việt / chiết tự help in the learn step (both come with the bundle, no request needed). */
+  words?: Word[]
+  components?: Component[]
   onStartReview: () => void
   onOpenStats: () => void
   /** @deprecated no longer used by Hôm nay */
@@ -42,7 +45,7 @@ function relDue(t: number, now: number): string {
   return d <= 1 ? 'ngày mai' : `sau ${d} ngày`
 }
 
-export function TodayView({ characters, onStartReview, onOpenStats, onOpenCharacter, onLearnOpenChange }: TodayViewProps) {
+export function TodayView({ characters, words, components, onStartReview, onOpenStats, onOpenCharacter, onLearnOpenChange }: TodayViewProps) {
   const learn = useLearnData()
   const daily = useDaily()
   const now = useNow()
@@ -384,6 +387,8 @@ export function TodayView({ characters, onStartReview, onOpenStats, onOpenCharac
         <LearnStep
           queue={learnQueue}
           characters={characters}
+          words={words}
+          components={components}
           onClose={() => setLearnQueue(null)}
           onFinished={() => {
             setLearnQueue(null)

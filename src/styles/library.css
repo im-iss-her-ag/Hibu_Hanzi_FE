@@ -163,6 +163,7 @@
 /* Radical mode extras */
 .lib-note { font-size: var(--text-sm); color: var(--ink-2); }
 .lib-note summary { cursor: pointer; color: var(--ink-3); }
+@media (pointer: coarse) { .lib-note summary { line-height: var(--touch); } }
 .lib-note summary:hover { color: var(--ink); }
 .lib-note p { margin: var(--space-1) 0 0; line-height: 1.5; }
 .lib-focus {
@@ -397,7 +398,7 @@
 .sm-py-col { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sm-py { font-size: var(--text-md); font-weight: 500; }
 .sm-hv { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-display); font-size: var(--text-sm); font-weight: 700; letter-spacing: 0.06em; color: var(--ink); }
-.sm-mean { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-md); color: var(--ink-2); }
+.sm-mean { min-width: 0; overflow-wrap: anywhere; line-height: 1.4; font-size: var(--text-md); color: var(--ink-2); }
 .sm-tag { justify-self: end; }
 .sm-mark { background: var(--seal-soft); color: inherit; border-radius: var(--radius-xs); padding: 0 2px; margin: 0 -2px; }
 .sm-row-word {
@@ -741,25 +742,20 @@
 .lib-pagev .lib-filter-input:focus { box-shadow: 0 0 0 2px var(--seal), var(--e1); }
 .lib-pagev .lib-filter-clear { width: 48px; }
 
-/* Level / saved chips: one horizontally scrolling row, bleeding to the screen edges */
+/* Level / saved chips: an even grid, so no chip is ever cut off at the screen edge */
 .lib-chips {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(76px, 1fr));
   gap: var(--space-2);
-  margin: 0 calc(var(--space-4) * -1);
-  padding: 2px var(--space-4) var(--space-2);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-  scroll-padding: 0 var(--space-4);
 }
-.lib-chips::-webkit-scrollbar { display: none; }
 .lib-pill {
   flex: none;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-1);
   height: var(--touch);
-  padding: 0 var(--space-4);
+  padding: 0 var(--space-2);
   border: 0;
   border-radius: var(--radius-pill);
   background: var(--surface-1);

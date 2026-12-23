@@ -3,17 +3,74 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Hibu Hanzi - Ứng dụng học thụ động chữ Hán qua âm Hán Việt, chiết tự, bộ thủ và nét viết động cho người Việt." />
-    <meta name="theme-color" content="#c2410c" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <title>Hibu Hanzi – Học chữ Hán</title>
+    <meta name="description" content="Hibu Hanzi: học chữ Hán qua âm Hán Việt, chiết tự, bộ thủ và nét viết động cho người Việt." />
+    <!-- --paper of each theme; App keeps both in step with the theme switch. -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f0e6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0c0a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hibu Hanzi" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:title" content="Hibu Hanzi – Nhớ chữ Hán bằng âm Hán Việt" />
+    <meta property="og:description" content="Chiết tự từng bộ phận, mẹo nhớ, nét viết động và ôn tập mỗi ngày." />
+    <!-- Absolute when the build sets VITE_SITE_URL (chat apps need that). -->
+    <meta property="og:image" content="__SITE_URL__/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="__SITE_URL__/og.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <!-- First paint, before any script or stylesheet. Colours are --paper, --seal, --seal-ink and
+         --ink from styles/tokens.css. Every rule is scoped to #boot, so none outlives it. -->
+    <style>
+      html:has(#boot) { background: #f5f0e6; color-scheme: light; }
+      html.dark:has(#boot) { background: #0e0c0a; color-scheme: dark; }
+      #boot { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; font: 15px/1.6 'Be Vietnam Pro', system-ui, sans-serif; color: #1d1a16; }
+      #boot svg { width: 64px; height: 64px; border-radius: 16px; background: #b8322a; fill: #fffaf2; }
+      #boot h1 { margin: 8px 0 0; font-size: 20px; }
+      #boot p { margin: 0; max-width: 34ch; }
+      #boot button { min-height: 44px; padding: 0 24px; border: 0; border-radius: 999px; background: #b8322a; color: #fffaf2; font: 600 14px system-ui, sans-serif; cursor: pointer; }
+      html.dark #boot { color: #f1ebdf; }
+      html.dark #boot svg, html.dark #boot button { background: #ea6a5f; }
+      html.dark #boot svg { fill: #1a0f0d; }
+      html.dark #boot button { color: #1a0f0d; }
+    </style>
+    <script>
+      // The saved theme, before the first paint.
+      ;(function () {
+        var saved = null
+        try {
+          saved = localStorage.getItem('hibu_theme')
+        } catch (e) {}
+        if (saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark')
+      })()
+      // The app's script (or one it imports) did not load: say so instead of staying blank.
+      addEventListener(
+        'error',
+        function (event) {
+          var boot = document.getElementById('boot')
+          if (!boot || !event.target || event.target.tagName !== 'SCRIPT') return
+          boot.setAttribute('role', 'alert')
+          boot.innerHTML =
+            '<h1>Chưa mở được trang</h1><p>Hãy kiểm tra kết nối mạng rồi tải lại. Bài học của bạn vẫn được lưu trên máy này.</p><button type="button">Tải lại trang</button>'
+          boot.querySelector('button').onclick = function () {
+            location.reload()
+          }
+        },
+        true,
+      )
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="boot">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9.39 24.25Q9.66 24.25 9.79 24.17Q9.92 24.1 10.14 23.72Q10.29 23.44 10.45 23.16Q10.6 22.89 10.86 22.32Q11.13 21.75 11.64 20.64Q12.16 19.53 13.05 17.61Q13.95 15.68 15.34 12.63L15.71 12.75Q15.44 13.68 15.06 14.84Q14.68 16 14.3 17.24Q13.92 18.47 13.57 19.6Q13.22 20.72 12.97 21.58Q12.71 22.43 12.61 22.84Q12.46 23.47 12.34 24.11Q12.21 24.75 12.24 25.23Q12.26 25.74 12.42 26.19Q12.59 26.64 12.78 27.15Q12.97 27.65 13.11 28.27Q13.24 28.89 13.22 29.72Q13.19 30.68 12.61 31.26Q12.03 31.84 11.13 31.84Q10.7 31.84 10.32 31.53Q9.94 31.23 9.79 30.53Q10.02 29.19 10.05 28.03Q10.09 26.87 9.97 26.1Q9.84 25.33 9.54 25.13Q9.29 24.93 8.96 24.84Q8.63 24.75 8.23 24.73V24.25Q8.23 24.25 8.45 24.25Q8.68 24.25 8.97 24.25Q9.26 24.25 9.39 24.25ZM9.49 8.47Q11.2 8.59 12.21 9.03Q13.22 9.47 13.67 10.07Q14.13 10.66 14.11 11.24Q14.1 11.82 13.76 12.21Q13.42 12.6 12.87 12.69Q12.31 12.78 11.63 12.37Q11.48 11.69 11.08 11Q10.67 10.31 10.21 9.69Q9.74 9.07 9.29 8.62ZM8.2 14.04Q9.82 14.26 10.75 14.73Q11.68 15.2 12.05 15.78Q12.41 16.36 12.36 16.91Q12.31 17.47 11.95 17.83Q11.58 18.2 11.03 18.22Q10.47 18.25 9.84 17.82Q9.74 16.84 9.18 15.85Q8.63 14.87 8 14.19ZM15.44 22.36H26.61L28.04 20.59Q28.04 20.59 28.48 20.93Q28.92 21.27 29.54 21.75Q30.16 22.23 30.66 22.66Q30.59 23.06 30.01 23.06H15.64ZM14.45 25.23H27.44L28.95 23.32Q28.95 23.32 29.24 23.53Q29.53 23.74 29.97 24.08Q30.41 24.42 30.88 24.82Q31.34 25.21 31.75 25.53Q31.65 25.94 31.04 25.94H14.66ZM17.58 19.41H28.22V20.14H17.58ZM27.11 15.73H26.86L28.09 14.39L30.79 16.36Q30.66 16.48 30.45 16.61Q30.24 16.74 29.91 16.81V20.34Q29.91 20.42 29.49 20.57Q29.08 20.72 28.55 20.86Q28.02 21 27.59 21H27.11ZM21.26 13.23H24.08V21.12Q24.08 22.56 23.88 23.89Q23.68 25.23 23.08 26.4Q22.47 27.58 21.31 28.58Q20.15 29.59 18.26 30.4Q16.37 31.21 13.57 31.79L13.42 31.51Q15.92 30.58 17.45 29.5Q18.99 28.43 19.82 27.17Q20.66 25.91 20.96 24.41Q21.26 22.91 21.26 21.17ZM23.81 25.23Q24.54 26.24 25.82 26.97Q27.11 27.7 28.72 28.12Q30.34 28.53 32 28.68L31.97 28.94Q30.26 29.47 29.88 31.71Q27.41 30.85 25.9 29.33Q24.39 27.8 23.53 25.36ZM15.87 15.73V14.64L18.64 15.73H27.99V16.43H18.49V20.74Q18.49 20.87 18.15 21.07Q17.81 21.27 17.29 21.41Q16.77 21.55 16.24 21.55H15.87ZM19.6 13.23H25.57V13.94H19.6ZM14.63 10.84H28.07L29.4 9.05Q29.4 9.05 29.83 9.39Q30.26 9.73 30.82 10.22Q31.37 10.71 31.82 11.16Q31.72 11.57 31.17 11.57H14.83ZM18.46 8.16 22.02 8.47Q21.97 8.72 21.78 8.91Q21.59 9.1 21.08 9.17V13.96Q21.08 14.04 20.76 14.14Q20.43 14.24 19.95 14.32Q19.47 14.39 18.97 14.39H18.46ZM24.29 8.16 27.89 8.47Q27.87 8.72 27.66 8.91Q27.46 9.1 26.98 9.17V13.84Q26.98 13.91 26.66 14.01Q26.33 14.11 25.82 14.19Q25.32 14.26 24.79 14.26H24.29Z"/></svg>
+        <noscript><p>Hibu Hanzi cần JavaScript. Hãy bật JavaScript rồi tải lại trang.</p></noscript>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

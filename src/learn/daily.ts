@@ -12,6 +12,7 @@ import {
   subscribeLearnData,
   type LearnData,
 } from './srs'
+import { onStarterPath, STARTER_HSK1 } from './starter'
 
 /**
  * "Học hôm nay": daily goal, onboarding answers and a per-day activity log (streak, stats).
@@ -347,7 +348,7 @@ function startOfDay(now: number) {
   return d.getTime()
 }
 
-/** Candidate new characters for a track, most frequent first, skipping anything known or in review. */
+/** Candidate new characters for a track (HSK 1: the starter list, then most frequent first), skipping anything known or in review. */
 export function newCandidates(learn: LearnData, d: DailyData, characters: BundleCharacter[], limit: number): string[] {
   if (limit <= 0) return []
   const out: string[] = []
@@ -364,13 +365,17 @@ export function newCandidates(learn: LearnData, d: DailyData, characters: Bundle
     .sort((a, b) => a[1].added - b[1].added)
     .forEach(([h]) => push(h))
   if (out.length >= limit) return out
-  // 2) The track's list in frequency order.
+  // 2) The track's list in frequency order (a new HSK 1 learner starts with the curated list).
   const free = (c: BundleCharacter) => !Object.hasOwn(learn.cards, c.hanzi) && !Object.hasOwn(learn.known, c.hanzi)
   const byFreq = (a: BundleCharacter, b: BundleCharacter) => frequencyRank(a.hanzi) - frequencyRank(b.hanzi)
   if (d.track === 'hanviet') {
     const pool = characters.filter((c) => c.hsk3Level !== null && free(c) && primaryReading(c)?.hanViet).sort(byFreq)
     for (const c of pool) push(c.hanzi)
     return out
+  }
+  if (d.level === 1 && onStarterPath(learn)) {
+    const starters = new Map(characters.filter((c) => c.hsk3Level === 1 && free(c)).map((c) => [c.hanzi, c]))
+    for (const h of STARTER_HSK1) if (starters.has(h)) push(h)
   }
   for (let lvl = d.level; lvl <= 6 && out.length < limit; lvl++) {
     const pool = characters.filter((c) => c.hsk3Level === lvl && free(c)).sort(byFreq)

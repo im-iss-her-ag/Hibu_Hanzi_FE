@@ -1,6 +1,6 @@
 # Hibu Hanzi — Hệ thiết kế "Mực & Giấy"
 
-> Thay thế hoàn toàn UI-SPEC cũ. Token nằm ở `src/styles/tokens.css`. File này là nguồn sự thật cho giao diện; DESIGN.md là tài liệu sản phẩm/kiến trúc.
+> Token nằm ở `src/styles/tokens.css` (nạp đầu tiên, không khai báo lại biến ở file khác). File này là nguồn sự thật cho giao diện; DESIGN.md là tài liệu sản phẩm/kiến trúc.
 
 ## 1. Ý tưởng
 
@@ -8,121 +8,116 @@ Người Việt học chữ Hán bằng **vở tập viết ô mễ tự, mực 
 
 - **Giấy dó** làm nền (ấm, không trắng chói), **mực** cho chữ, **son đỏ** chỉ dùng cho dấu ấn: thương hiệu, âm Hán Việt của chữ đang học, hành động chính, thứ đang được chọn.
 - **Ô mễ tự** là motif chủ đạo: khung chữ lớn, và lặp lại tinh tế ở ô thành phần, ô trong danh sách.
-- **Chiết tự là ngôi sao**, không phải một panel phụ bên phải. Phép cộng 女 + 子 → 好 được trình bày to, đẹp, như một trang sách giáo khoa hay.
+- **Chiết tự là ngôi sao.** Phép cộng 女 + 子 = 好 nằm ngay cạnh (hoặc ngay dưới) chữ, không phải một panel phụ.
+- **Mẹo nhớ là câu người ta nhớ nhất**, được dàn như một đoạn văn trong sách: serif, cỡ đọc, dòng ngắn, không đóng hộp.
 - **Pinyin tô màu theo thanh điệu** (xanh dương/lục/hổ phách/tím/xám). Đây là trợ giúp học thật, không phải trang trí.
-- **Hán Việt là điểm khác biệt của sản phẩm**, nên ở màn học nó là dòng nổi nhất sau chữ Hán: đứng **trên** pinyin, serif (Noto Serif) đậm, in hoa, 48–64px, màu son. Pinyin là dòng phụ bên dưới. Ở danh sách, tìm kiếm, từ ghép thì Hán Việt dùng serif in hoa màu mực.
+- **Hán Việt là điểm khác biệt của sản phẩm**, nên ở màn học nó là dòng nổi nhất sau chữ Hán: đứng **trên** pinyin, serif (Noto Serif) đậm, in hoa, màu son. Ở danh sách, tìm kiếm, từ ghép thì Hán Việt dùng serif in hoa màu mực.
 
-Cảm giác cần đạt: yên tĩnh, có chủ đích, như một cuốn từ điển in đẹp kết hợp sự nhanh nhạy của Linear. Không gradient, không glow, không hình viên thuốc, không card lồng card, không emoji.
+Cảm giác cần đạt: yên tĩnh, có chủ đích, như một cuốn từ điển in đẹp. Không gradient trang trí, không glow, không card lồng card, không viền màu một bên, không nhãn nhỏ đội đầu tiêu đề, không emoji.
 
 ## 2. Token (tóm tắt, chi tiết ở tokens.css)
 
 | Nhóm | Token |
 |---|---|
-| Nền | `--paper` (nền app), `--paper-2` (vùng lõm: rail), `--sheet` (bề mặt nổi: trang học, modal) |
-| Chữ | `--ink`, `--ink-2`, `--ink-3` (label/meta), `--ink-4` (placeholder) |
-| Kẻ | `--rule` (hairline), `--rule-strong` (viền input, khung ô chữ), `--grid` (đường kẻ ô mễ tự màu son nhạt) |
+| Nền | `--paper` (app), `--paper-2` / `--surface-sunken` (vùng lõm), `--sheet` / `--surface-1` (trang, modal), `--surface-2` (menu, thanh nổi) |
+| Chữ | `--ink`, `--ink-2`, `--ink-3` (meta, ≥4.5:1 trên mọi nền), `--ink-4` (disabled, placeholder) |
+| Kẻ | `--rule` (hairline, khung ô chữ), `--rule-strong` (viền input), `--grid` (đường kẻ ô mễ tự) |
 | Nhấn | `--seal`, `--seal-soft`, `--seal-line`, `--seal-ink` |
-| Thanh điệu | `--tone-1..5`; class `.py.t1..t5`; dùng `pinyinSyllables()` / `toneOf()` trong `src/utils/tone.ts` |
-| Ngữ nghĩa | `--etymology` (nguồn gốc thật), `--mnemonic` (mẹo nhớ) |
+| Thanh điệu | `--tone-1..5` + `--tone-1-soft..5-soft`; class `.py.t1..t5`; dùng `pinyinSyllables()` / `toneOf()` trong `src/utils/tone.ts` |
+| Ngữ nghĩa | `--etymology` (nguồn gốc), `--mnemonic` (mẹo nhớ) |
 | Font | `--font-ui` Be Vietnam Pro · `--font-display` Noto Serif · `--font-han` Noto Serif SC · `--font-han-brush` Ma Shan Zheng |
 | Cỡ chữ | `--text-xs` 11 · `sm` 12.5 · `md` 14 · `lg` 16 · `xl` 20 · `2xl` 28 · `3xl` 40 |
 | Khoảng cách | `--space-1..8` = 4 8 12 16 24 32 48 64 |
-| Bo góc | cấu trúc (panel, trang, ô chữ) **0**; control `--radius-md` 3px; tag 2px; `--radius-round` chỉ cho chấm |
-| Chiều cao | `--control-h` 36, `--control-h-sm` 30, `--touch` 44 |
-| Bóng | `--shadow-float` CHỈ cho thứ nổi (popover, modal, drawer). Trang học dùng `--shadow-sheet` rất nhẹ hoặc chỉ viền |
-| Chuyển động | `--ease`, `--dur-1` 120 (hover), `--dur-2` 200 (đổi chữ crossfade), `--dur-3` 320 (drawer) |
-| Layout | `--header-h` 56, `--rail-w` 300, `--content-max` 980, `--nav-h` 64 |
+| Bo góc | hình dạng nói lên vai trò: `--radius-lg` 24 / `xl` 28 (trang, dialog) · `md` 16 (card, ô chữ, ô thành phần, menu) · `sm` 10 · `xs` 6 (tag, kbd) · `pill` (nút, chip, segmented, tab bar) · `round` (nút icon tròn) |
+| Chiều cao | `--control-h` 36, `--control-h-sm` 30, `--touch` 44 (con trỏ thô tự nâng lên 44/36) |
+| Độ nổi | `--e1` (trang, card) · `--e2` (hover) · `--e3` = `--shadow-float` (chỉ cho thứ nổi: popover, modal, drawer, tab bar). Tách lớp bằng bóng HOẶC viền, không cả hai |
+| Chuyển động | `--ease`, `--ease-out`, `--dur-1` 120 · `--dur-2` 200 · `--dur-3` 320 · `--dur-4` 450 (trần) |
+| Layout | `--header-h` 56 (điện thoại 52), `--rail-w` 300, `--content-max` 980, `--nav-h` 64, `--tabbar-h` 60 + `--tabbar-gap` 8 = `--tabbar-space` |
 
-Tiện ích có sẵn: `.label` (nhãn nhỏ in hoa), `.py.tN` (màu thanh), `kbd`/`.kbd` (gợi ý phím).
+Tiện ích: `.label` (nhãn nhóm nhỏ in hoa, chỉ khi nó chính là tiêu đề), `.py.tN`, `kbd`/`.kbd`.
 
 ## 3. Bố cục và responsive
 
-Ba mốc: **Desktop ≥ 1200**, **Tablet 768–1199**, **Mobile < 768**. Phải đẹp ở *mọi* độ rộng giữa các mốc (thử 1440, 1280, 1100, 900, 768, 600, 390, 360), không chỉ đúng tại mốc.
+Ba mốc: **Desktop ≥ 1200**, **Tablet 768–1199**, **Mobile < 768** (điện thoại nằm ngang dùng vỏ điện thoại). Phải đẹp ở *mọi* độ rộng giữa các mốc (thử 1440, 1280, 1100, 900, 768, 600, 390, 360), cao 900 → 640.
 
 ### Desktop ≥ 1200
 ```
-┌ Header 56 ─────────────────────────────────────────────────────────────────┐
-│ ■漢 Hibu Hanzi      [⌕ Tìm chữ, pinyin, Hán Việt, nghĩa…        Ctrl K]   ☆ 拼 ⋯ ◐ │
-├ Rail 300 (paper-2) ┬ Main (scroll, paper) ──────────────────────────────────┤
-│ HSK  1 2 3 4 5 6 ▾ │  ┌ Sheet (max 980, sheet bg, hairline) ─────────────┐  │
-│ [lọc trong cấp…]  │  │ HSK 1 · 81/300 · 6 nét · Phồn 好      ☆  ← 狗 话 │  │
-│ ┌──┬──┬──┬──┐     │  │ ┌──────────┐  hǎo  🔊 🐢                        │  │
-│ │好│明│休│行│     │  │ │   好     │  HẢO          (serif, tracked)     │  │
-│ ├──┼──┼──┼──┤     │  │ │  (ô mễ)  │  tốt, hay                          │  │
-│ │..│..│..│..│     │  │ └──────────┘  Cách đọc khác: hào · HIẾU · thích │  │
-│ (lưới ô vuông      │  │ [Chữ | Nét | Viết]                                │  │
-│  liền, kẻ mảnh)    │  │ ── CHIẾT TỰ ─────────────────────────────────────  │  │
-│                    │  │   ┌──┐     ┌──┐     ┌──┐                          │  │
-│                    │  │   │女│  +  │子│  =  │好│                          │  │
-│                    │  │   └──┘     └──┘     └──┘                          │  │
-│                    │  │   NỮ nǚ    TỬ zǐ                                   │  │
-│                    │  │   phụ nữ   con                                     │  │
-│                    │  │ ┌ NGUỒN GỐC ─────────┐┌ MẸO NHỚ ────────────────┐ │  │
-│                    │  │ │ …                   ││ …                      │ │  │
-│                    │  │ ── TỪ GHÉP ───────────────────────────────────── │  │
-│                    │  └──────────────────────────────────────────────────┘  │
-│                    │  ┌ Nav (sticky đáy main, 64) ‹ Trước  [⤮ Ngẫu nhiên ␣]  Tiếp › ┐ │
-└────────────────────┴───────────────────────────────────────────────────────┘
+┌ Header 56 ──────────────────────────────────────────────────────────────────┐
+│ ■漢 Hibu Hanzi  [Truyền thống|Flashcard]  [⌕ Tìm…  Ctrl K]   Hôm nay  Ôn tập  Sổ tay  ⋯ │
+├ Rail 300 ─────────┬ Main (cuộn) ────────────────────────────────────────────┤
+│ Kho chữ           │  ┌ Sheet (max 980) ─────────────────────────────────┐   │
+│ HSK 1..6  Bộ thủ  │  │ HSK 1 · 17/300 · 6 nét      Lưu · Đã thuộc · Ôn tập │   │
+│ [lọc trong cấp…]  │  │ ┌──────────┐  HẢO   Hán Việt   [Đồng âm]         │   │
+│ lưới ô chữ        │  │ │    好    │  hǎo  🔊  Chậm  Nói thử             │   │
+│                   │  │ │  (ô mễ)  │  tốt, hay                           │   │
+│                   │  │ └──────────┘  Chiết tự   [女] + [子] = [好]        │   │
+│                   │  │ [Chữ|Nét|Viết] Cách đọc khác: hào HIẾU …          │   │
+│                   │  │ Mẹo nhớ (1.2fr)            Nguồn gốc (1fr)        │   │
+│                   │  │ Cách dùng · Từ ghép                               │   │
+│                   │  └───────────────────────────────────────────────────┘   │
+│                   │        ‹ Trước   ⤮ Ngẫu nhiên (Space)   Tiếp ›           │
+└───────────────────┴──────────────────────────────────────────────────────────┘
 ```
-- **Không còn cột phải.** Chiết tự, nguồn gốc, mẹo nhớ, từ ghép nằm trong cùng một "trang" (sheet) dưới phần chữ, cuộn cùng nhau. Một luồng đọc duy nhất từ trên xuống.
-- Rail bên trái nền `--paper-2`, ngăn bằng 1px `--rule`. Có thể thu gọn (nút ở header rail, phím `L`); trạng thái nhớ trong localStorage.
-- Thanh điều hướng dính đáy cột Main, luôn nhìn thấy, căn giữa theo sheet.
+- **Không có cột phải.** Một luồng đọc từ trên xuống.
+- Ở 1440×900, chữ + Hán Việt + pinyin + nghĩa + phép chiết tự nằm trọn trên màn hình đầu.
+- Phép cộng xuống dòng theo cặp "dấu + ô" khi có 4–5 thành phần.
 
 ### Tablet 768–1199
-- Rail thành **drawer trượt từ trái** (overlay + scrim), mở bằng nút "Danh sách" ở đầu header (icon lưới + chữ) hoặc phím `L`. Đóng: Esc, bấm scrim, chọn một chữ.
-- Main full width, sheet max 980 căn giữa, padding ngang 24.
-- Hero: ô chữ bên trái + thông tin bên phải khi đủ chỗ (≥ 720px nội dung); hẹp hơn thì xếp dọc, căn giữa.
+- Rail thành **drawer trượt từ trái** (scrim; Esc, bấm ngoài, chọn chữ để đóng; phím `L`).
+- Sheet một cột khi < 720px nội dung, hai cột (chữ | thông tin) khi rộng hơn.
 
 ### Mobile < 768
-- Header 52: logo nhỏ · (khoảng trống) · ⌕ · ☆ · ⋯. Theme nằm trong ⋯.
-- Sheet bỏ viền, full-bleed, padding ngang 16.
-- Hero xếp dọc **căn giữa**: meta · ô chữ (min(72vw, 300px)) · mode switch rộng bằng ô chữ · pinyin + loa · HÁN VIỆT · nghĩa. Mọi thứ cùng một trục giữa.
-- Chiết tự: phép cộng vẫn nằm ngang nếu ≤ 3 thành phần (ô 64px), nhiều hơn thì xuống dòng gọn gàng.
-- Nguồn gốc / Mẹo nhớ xếp dọc.
-- **Bottom nav cố định** 64 + safe-area: 4 ô cùng kích thước, cùng kiểu: Danh sách · Trước · Ngẫu nhiên (primary) · Tiếp. Danh sách mở bottom sheet (90vh, có tay nắm, kéo xuống/Esc/scrim để đóng).
-- Không bao giờ có thanh cuộn ngang. Vùng chạm ≥ 44px.
+- Header 52: logo · [Truyền thống|Flashcard] · ⌕ · ⋯.
+- **Tab bar nổi** ở đáy: Hôm nay · Học · Ôn tập · Kho chữ (danh sách chữ là tab Kho chữ, không phải bottom sheet).
+- Màn chữ có thêm hàng nhỏ ‹ · vị trí · ⤮ · › trên tab bar, ngăn bằng một đường kẻ: nội dung cuộn **dưới** đường đó.
+- Thứ tự: meta · ô chữ · Chữ|Nét|Viết · HÁN VIỆT · pinyin + loa · nghĩa · hành động (Lưu, Đã thuộc, Ôn tập, Từ HSK) · chiết tự · cách đọc khác · mẹo nhớ · nguồn gốc · cách dùng · từ ghép.
+- **Màn đầu thuộc về chữ:** ô chữ co theo chiều cao (`min(100vw - 136px, 300px, 100dvh - 434px)`, tối thiểu 176) để ở 390×700 thấy trọn chữ, Hán Việt, pinyin, nghĩa; ở 360×640 cũng vậy.
+- Nút điều khiển nét (chế độ Nét/Viết) đứng **hai bên ô chữ**, trạng thái nằm trong mép trên của ô: không chừa dải trống, đổi chế độ không làm nội dung nhảy.
+- Không bao giờ có thanh cuộn ngang; chip cấp độ xếp lưới, không cắt. Vùng chạm ≥ 44px.
 
 ## 4. Thành phần
 
 ### Nút
-- `primary`: nền `--seal`, chữ `--seal-ink`, cao 36 (mobile 44), radius 3, weight 600. **Tối đa một nút primary trên màn hình** (Ngẫu nhiên).
-- `secondary`: nền `--sheet`, viền 1px `--rule-strong`, hover `--hover`.
-- `ghost`: không nền/viền, hover `--hover`.
-- `icon`: vuông 36 (mobile 44), ghost, có `aria-label` + `title` kèm phím tắt.
-- Trạng thái: hover nền, active `--press`, focus-visible outline son 2px, disabled `--ink-4`.
-- Nút cùng hàng phải **cùng chiều cao, cùng baseline**. Không trộn nút có viền và nút không viền trong cùng một nhóm điều khiển ngang hàng (trừ primary).
+- Dạng viên (`--radius-pill`); nút chỉ có icon dạng tròn.
+- Chính: nền `--seal`, chữ `--seal-ink`, `--e-seal`. **Tối đa một nút chính trên màn hình** (màn chữ: Tiếp).
+- Phụ: nền `--surface-1` + `--e1`, hoặc nền lõm `--surface-sunken`. Ghost: không nền, hover `--hover`.
+- Icon: 36 (chạm 44), có `aria-label` + `title` kèm phím tắt.
+- Trạng thái: hover đổi nền, nhấn co `--press-scale` (0.96), focus-visible viền son 2px, disabled `--ink-4`.
+- Không dùng `transition: all`; chỉ chuyển màu, nền, viền, bóng, opacity, transform/scale.
+- Nút cùng hàng cùng chiều cao.
 
 ### Segmented control
-- Khung viền 1px `--rule-strong`, radius 3, các ô dính nhau ngăn bởi 1px. Ô active: nền `--ink` chữ `--sheet` (đảo màu, giống con dấu mực). Cao 32.
-
-### Input / ô tìm kiếm
-- Cao 36, nền `--sheet`, viền 1px `--rule-strong`, radius 3, icon trái 16px, gợi ý `kbd` phải. Focus: viền `--seal`, không glow.
+- Rãnh viên nền lõm, ô đang chọn là miếng nổi (`--surface-1` + `--e1`) trượt theo lựa chọn.
 
 ### Ô chữ (tianzige)
-- Hình vuông, viền 1px `--rule-strong`, nền `--sheet`, đường kẻ chéo + chữ thập nét đứt `--grid`. Radius 0. Chữ bằng `--font-han` (hoặc brush khi người dùng chọn).
-- Ô nhỏ (thành phần, danh sách) dùng cùng ngôn ngữ nhưng chỉ có chữ thập mờ.
+- Vuông, viền 1px `--rule`, bo `--radius-md`, đường chéo + chữ thập nét đứt `--grid`. Chữ bằng `--font-han` (brush khi chọn "Thành phần").
 
-### Tag
-- Cao 18–20, radius 2, chữ 11px weight 600, nền `--seal-soft`/`--hover`, không viền nét đứt.
+### Ô thành phần (chiết tự)
+- Ô nền lõm bo 16, chữ 48px, Hán Việt serif đậm, pinyin, nghĩa; vai trò ("Bộ thủ", "gợi nghĩa", "gợi âm") là chữ nhỏ có màu, không đóng viên. Ô kết quả nền `--seal-soft`.
 
 ### Modal / drawer / popover
-- Nền `--sheet`, radius 4, `--shadow-float`, scrim `--scrim`. Header 52: tiêu đề + nút đóng (icon). Esc, bấm scrim, trả focus về chỗ cũ. Mobile: modal thành full-screen sheet.
+- Nền `--sheet`, `--radius-lg`, `--shadow-float`, scrim `--scrim`. Header 52: tiêu đề + nút đóng. Esc, bấm scrim, trả focus. Điện thoại: thành sheet từ đáy hoặc toàn màn hình.
+
+### Lỗi và trạng thái rỗng
+- `src/errors` và `ShellStates.tsx`: một chữ Hán nói lên chuyện gì xảy ra, lời của mình, một hành động. Không để lộ lỗi hệ thống.
 
 ## 5. Chuyển động
-- Đổi chữ: glyph và phần thông tin crossfade 200ms (opacity, có thể kèm translateY 4px). Không nhảy layout: các ô có chiều cao ổn định.
-- Hover: 120ms, chỉ màu/nền.
-- Drawer/bottom sheet: 320ms `--ease`.
+- **Một khoảnh khắc khi mở chữ mới:** trang trượt nhẹ theo hướng đi, phép chiết tự ghép lại từ trái sang phải (50ms mỗi ô), xong trong ≤ 450ms, không đổi layout.
+- Hover 120ms; drawer 240ms; không nảy.
 - Tôn trọng `prefers-reduced-motion`.
 
-## 6. Ngôn từ
-- Tiếng Việt ngắn, viết hoa chữ đầu câu: "Danh sách", "Ngẫu nhiên", "Xem nét", "Tập viết", "Cách đọc khác", "Chiết tự", "Nguồn gốc", "Mẹo nhớ", "Từ ghép".
-- Tooltip ghi phím: "Ngẫu nhiên (Space)".
-- Trạng thái rỗng có câu hướng dẫn và một hành động, không chỉ "Không có dữ liệu".
+## 6. Bề mặt trình duyệt
+Selection màu son nhạt, caret và checkbox màu son, thanh cuộn mảnh `--rule-strong`, số đếm dùng `tabular-nums`.
 
-## 7. Chất lượng: tiêu chí nghiệm thu mỗi component
-1. Đúng token, không hard-code màu/cỡ/khoảng cách ngoài thang.
-2. Đẹp ở 1440, 1280, 1100, 900, 768, 600, 390, 360 rộng; cao 900, 768, 650. Không tràn, không cắt chữ, không thanh cuộn ngang, không phần tử lệch trục.
-3. Sáng và tối đều đạt (tương phản chữ ≥ 4.5:1).
-4. Dữ liệu khó: chữ đa âm (好 行 了 长), nghĩa rất dài, Hán Việt dài, chữ có 4+ thành phần, chữ không có chiết tự / không có từ ghép, danh sách rỗng khi lọc.
-5. Bàn phím: Tab đi đúng thứ tự, focus nhìn thấy, mọi phím tắt cũ vẫn chạy.
-6. Không lỗi console, `npx tsc --noEmit` sạch.
+## 7. Ngôn từ
+- Tiếng Việt ngắn, viết hoa chữ đầu câu: "Kho chữ", "Ngẫu nhiên", "Cách đọc khác", "Chiết tự", "Nguồn gốc", "Mẹo nhớ", "Từ ghép".
+- Tooltip ghi phím: "Ngẫu nhiên (Space)".
+- Trạng thái rỗng có câu hướng dẫn và một hành động.
+
+## 8. Tiêu chí nghiệm thu
+1. Đúng token, không hard-code màu/bo góc/khoảng cách ngoài thang.
+2. Đẹp ở mọi cỡ ở mục 3; không tràn, không cắt chữ, không phần tử lệch trục. Kiểm trên **bản build production**, không chỉ dev.
+3. Sáng và tối đều đạt tương phản ≥ 4.5:1.
+4. Dữ liệu khó: chữ đa âm (着 得 行 长), nghĩa rất dài, chữ 0/1/4/5 thành phần, không từ ghép, danh sách rỗng khi lọc.
+5. Bàn phím: Tab đúng thứ tự, focus thấy được, phím tắt cũ vẫn chạy.
+6. Không lỗi console, `npx tsc --noEmit` sạch, `npm test` qua.

@@ -269,6 +269,10 @@ html.dark .sh-search {
   flex: none;
 }
 .sh-search-short { display: none; }
+/* Narrow tablets: the seal mark stands for the brand so the search field keeps its words. */
+@media (max-width: 899px) {
+  .sh-header .sh-brand-name { display: none; }
+}
 @media (max-width: 1023px) {
   .sh-search-long { display: none; }
   .sh-search-short { display: inline; }
@@ -872,7 +876,7 @@ html.dark .sh-search {
 }
 
 /* ==========================================================================
-   Loading / error / empty
+   Loading (error and empty states: src/errors)
    ========================================================================== */
 @keyframes sk-pulse {
   50% { opacity: 0.55; }
@@ -895,7 +899,7 @@ html.dark .sh-search {
 }
 .sk-meta-line { width: 40%; max-width: 220px; height: 12px; }
 .sk-hero {
-  --box: min(72cqw, 300px, 46vh);
+  --box: min(88cqw, 340px, 44vh); /* same formulas as .st-hero (study.css) */
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
@@ -912,9 +916,8 @@ html.dark .sh-search {
   width: var(--box);
   aspect-ratio: 1;
   border: 0;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   background: var(--surface-sunken);
-  box-shadow: var(--e1);
   box-sizing: border-box;
   opacity: 0.8;
   animation: sk-pulse 1.6s var(--ease) infinite;
@@ -929,13 +932,13 @@ html.dark .sh-search {
   align-items: center;
   gap: var(--space-4);
 }
-.sk-info .sk-label { width: 72px; height: 11px; }
+.sk-info .sk-label { display: none; }
 .sk-info .sk-hv { width: 40%; height: 48px; }
 .sk-info .sk-pinyin { width: 56%; height: var(--control-h); }
 .sk-info .sk-meaning { width: 70%; height: 28px; }
-@container sheet (min-width: 720px) {
+@container sheet (min-width: 690px) {
   .sk-hero {
-    --box: clamp(220px, min(40cqw, 46vh), 360px);
+    --box: clamp(220px, min(44cqw, 50vh), 420px);
     grid-template-columns: var(--box) minmax(0, 1fr);
     justify-items: stretch;
     align-items: start;
@@ -987,45 +990,6 @@ html.dark .sh-search {
   background: var(--surface-sunken);
   opacity: 0.6;
   animation: sk-pulse 1.6s var(--ease) infinite;
-}
-
-.sheet-state {
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-3);
-  min-height: calc(var(--space-8) * 5);
-  text-align: center;
-  color: var(--ink-2);
-}
-.sheet-state h2 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  line-height: 1.4;
-  color: var(--ink);
-}
-.sheet-state p {
-  max-width: 44ch;
-  margin: 0;
-  font-size: var(--text-md);
-  line-height: var(--leading);
-  overflow-wrap: anywhere;
-}
-.sheet-state .sheet-state-detail {
-  font-size: var(--text-sm);
-  color: var(--ink-3);
-}
-.sheet-state svg {
-  color: var(--seal);
-}
-.sheet-state .sh-btn {
-  margin-top: var(--space-2);
-}
-.sheet-state-glyph {
-  font-family: var(--font-han);
-  font-size: var(--space-8);
-  line-height: 1;
-  color: var(--ink-4);
 }
 
 /* ==========================================================================
@@ -1117,6 +1081,9 @@ html.dark .sh-search {
     border-radius: 0;
     box-shadow: none;
   }
+  /* Character page: every pixel above the glyph is a pixel taken from the meaning below it. */
+  .sheet:has(> .st) { padding-top: var(--space-1); }
+  html.dark .sheet { box-shadow: none; }
 
   .study-nav {
     scrollbar-gutter: auto;
@@ -1181,9 +1148,10 @@ html.dark .sh-search {
   .sk-info .sk-pinyin {
     height: var(--touch);
   }
-  .sheet-state .sh-btn {
-    height: var(--touch);
-  }
+  .sk-meta { min-height: 36px; }
+  .sk-body { gap: var(--space-2); }
+  .sk-hero { --box: min(100vw - 136px, 300px, max(176px, 100dvh - 434px)); gap: var(--space-2); }
+  .sk-info { gap: var(--space-2); }
 }
 
 @media (prefers-reduced-motion: reduce) {

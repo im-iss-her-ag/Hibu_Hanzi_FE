@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
 import type { BundleCharacter } from '../core'
 import { findHomophones, type HomophoneHit, type HomophoneMode } from '../utils/homophones'
+import { firstPart, shortSense } from '../learn-ui/text'
 import { TonePinyin } from './TonePinyin'
 import { useModalDialog } from '../utils/useModalA11y'
 
@@ -159,7 +160,7 @@ export function HomophonePanel({ characters, character, onSelect, onClose }: Pro
                 <div key={h.c.hanzi} className={`hp-diff-cell${i === 0 ? ' self' : ''}`}>
                   <span className="hp-diff-han" lang="zh">{h.c.hanzi}</span>
                   {h.c.radical && h.c.radical !== h.c.hanzi && <span className="hp-diff-rad">bộ {h.c.radical}</span>}
-                  <span className="hp-diff-mean">{h.meaningVi.split(/[;,]/)[0]}</span>
+                  <span className="hp-diff-mean">{firstPart(shortSense(h.meaningVi), ',')}</span>
                 </div>
               ))}
             </div>

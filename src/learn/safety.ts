@@ -1,10 +1,13 @@
 import { getLearnData, normalize, replaceLearnData } from './srs'
 import type { LearnData } from './srs'
+import { flashProgress, replaceFlash } from '../flashcard/engine/live'
+import { sanitizeProgress, type FlashProgress } from '../flashcard/engine/progress'
 
 /**
  * Safety net for destructive operations: one local snapshot (hibu_srs_v1_prev) taken right before an
  * import "Ghi đè" or a sync merge that would drop more than DROP_RATIO of cards / known entries.
  * Only one slot (the newest). Never synced and not part of backups; hibu_daily_v1 is not included.
+ * Flashcard progress is kept alongside, because "Ghi đè" replaces it too.
  */
 
 export const PREV_KEY = 'hibu_srs_v1_prev'
@@ -20,6 +23,7 @@ interface Stored {
   reason: SnapshotReason
   srs: LearnData
   favorites: string[]
+  flash?: FlashProgress
 }
 
 export interface PrevSnapshot {
@@ -33,9 +37,10 @@ export interface PrevSnapshot {
 /** Saves the current learn data. Returns false when it could not be stored (quota / blocked). Empty data is not saved (returns true: nothing to lose). */
 export function saveSnapshot(reason: SnapshotReason, favorites: string[], now = Date.now()): boolean {
   const srs = getLearnData()
-  if (!Object.keys(srs.cards).length && !Object.keys(srs.known).length) return true
+  const flash = flashProgress()
+  if (!Object.keys(srs.cards).length && !Object.keys(srs.known).length && !flash) return true
   try {
-    const s: Stored = { t: now, reason, srs, favorites: [...favorites] }
+    const s: Stored = { t: now, reason, srs, favorites: [...favorites], ...(flash ? { flash } : {}) }
     localStorage.setItem(PREV_KEY, JSON.stringify(s))
     return true
   } catch {
@@ -53,7 +58,8 @@ function read(): Stored | null {
     if (typeof r.t !== 'number' || !Number.isFinite(r.t)) return null
     const reason: SnapshotReason = r.reason === 'sync' || r.reason === 'restore' ? r.reason : 'overwrite'
     const favorites = Array.isArray(r.favorites) ? r.favorites.filter((x): x is string => typeof x === 'string') : []
-    return { t: r.t, reason, srs: normalize(r.srs), favorites }
+    const flash = sanitizeProgress(r.flash)
+    return { t: r.t, reason, srs: normalize(r.srs), favorites, ...(flash ? { flash } : {}) }
   } catch {
     return null
   }
@@ -77,6 +83,7 @@ export function restorePrevSnapshot(currentFavorites: string[], now = Date.now()
   const cur = getLearnData()
   if (!saveSnapshot('restore', currentFavorites, now)) return null
   replaceLearnData({ ...s.srs, lastBackup: cur.lastBackup })
+  replaceFlash(s.flash)
   return s.favorites
 }
 

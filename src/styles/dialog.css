@@ -218,7 +218,8 @@
 .pm-btn-accent:hover:not(:disabled) { background: var(--seal-soft); }
 .pm-btn-danger { background: var(--seal); box-shadow: var(--e-seal); color: var(--seal-ink); }
 .pm-btn-danger:hover:not(:disabled) { background: var(--seal); filter: brightness(1.08); }
-.pm-btn .kbd, .pm-btn kbd { opacity: 0.75; }
+/* Key hints inside buttons take the button's own colours, so they stay readable on the seal button. */
+.pm-btn .kbd, .pm-btn kbd { color: inherit; background: transparent; border-color: currentColor; }
 .pm-tag {
   display: inline-flex;
   align-items: center;

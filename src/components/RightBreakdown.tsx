@@ -1,13 +1,12 @@
-import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { Fragment, useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { ChevronDown, Volume2 } from 'lucide-react'
-import type { BundleCharacter, CharacterDetail, PartInfo, RadicalFamily, Word } from '../core'
-import { charactersWithRadical, findFamily, partPinyin } from '../core'
-import { parseChietTuRoles, type ComponentRole } from '../lib/chietTuRoles'
+import type { BundleCharacter, CharacterDetail, RadicalFamily, Word } from '../core'
+import { charactersWithRadical, findFamily } from '../core'
 import { speakChinese } from '../utils/speech'
 import { WordExamples } from './WordExamples'
 import { Collapse } from './Collapse'
-import { pinyinSyllables } from '../utils/tone'
-import { POS_LABEL, posSummary, senseGroups } from '../lib/wordSenses'
+import { Py } from './ChietTu'
+import { POS_LABEL, senseGroups } from '../lib/wordSenses'
 
 const WORDS_PREVIEW = 8
 const FAMILY_PREVIEW = 24
@@ -33,16 +32,6 @@ interface RightBreakdownProps {
   onQuizWords?: (hanzi: string) => void
 }
 
-function Py({ text }: { text: string }) {
-  return (
-    <span className="anat-py">
-      {pinyinSyllables(text).map((s, i) => (
-        <span key={i} className={`py t${s.tone}`}>{s.text}{' '}</span>
-      ))}
-    </span>
-  )
-}
-
 // Han runs inside prose are set in the Han face so component glyphs read as glyphs.
 function Prose({ text }: { text: string }) {
   return (
@@ -54,36 +43,9 @@ function Prose({ text }: { text: string }) {
   )
 }
 
-// Labels under a component glyph: Hán Việt (serif), pinyin, meaning, role chip. Absent data renders nothing.
-const ROLE_LABEL: Record<ComponentRole, string> = { semantic: 'gợi nghĩa', phonetic: 'gợi âm' }
-
-function CompLabels({ hanViet, pinyin, meaning, radical, role }: { hanViet: string | null; pinyin: string | null; meaning: string | null; radical?: boolean; role?: ComponentRole | null }) {
-  return (
-    <span className="anat-c-text">
-      {hanViet && <span className="anat-c-hv">{hanViet}</span>}
-      {pinyin && <Py text={pinyin} />}
-      {meaning && <span className="anat-c-mean">{meaning}</span>}
-      {(radical || role) && (
-        <span className="anat-c-roles">
-          {radical && <span className="anat-c-role is-radical">Bộ thủ</span>}
-          {role && <span className={`anat-c-role is-${role}`}>{ROLE_LABEL[role]}</span>}
-        </span>
-      )}
-    </span>
-  )
-}
-
 function Skeleton() {
   return (
-    <div className="anat anat-skel" role="status" aria-busy="true" aria-label="Đang tải chiết tự">
-      <section className="anat-sec">
-        <div className="sec-head"><span className="label">Chiết tự</span></div>
-        <div className="anat-skel-bars">
-          <span className="skel-line" style={{ width: '60%', height: 14 }} />
-          <span className="skel-line" style={{ width: '85%', height: 14 }} />
-          <span className="skel-line" style={{ width: '40%', height: 14 }} />
-        </div>
-      </section>
+    <div className="anat anat-skel" role="status" aria-busy="true" aria-label="Đang tải ghi chú và từ ghép">
       <div className="anat-cols">
         {[0, 1].map((i) => (
           <div key={i} className="anat-col">
@@ -116,7 +78,6 @@ export function RightBreakdown({
   detail,
   isLoading,
   onSelectHanzi,
-  displayMode = 'modern',
   characters,
   families = [],
   onBrowseRadical,
@@ -124,7 +85,6 @@ export function RightBreakdown({
   onSelectWord,
   onQuizWords,
 }: RightBreakdownProps) {
-  const isComponents = displayMode === 'components'
   const [showAllWords, setShowAllWords] = useState(false)
   const [showAllFamily, setShowAllFamily] = useState(false)
   const hanzi = detail?.character?.hanzi
@@ -156,15 +116,10 @@ export function RightBreakdown({
   if (!detail) return null
 
   const { character, radical, parts = [] } = detail
-  const pinyinOf = (p: PartInfo) => p.pinyin ?? partPinyin(p.part, characters)
-  const primary = character.readings.find((r) => r.isPrimary) ?? character.readings[0]
-  const decomposed = parts.length > 0
   // chietTuType says what the chietTu text is: a real origin, or a folk memory aid.
   const chietTuIsMnemonic = character.chietTuType === 'mnemonic'
-  // An undecomposed character still shows which radical it is filed under.
-  const shownParts = decomposed ? parts : radical && radical.part !== character.hanzi ? [radical] : []
-  const many = parts.length >= 4
-  const roles = chietTuIsMnemonic ? new Map<string, ComponentRole>() : parseChietTuRoles(character.chietTu, shownParts.map((p) => p.part))
+  // The equation itself sits in the hero (ChietTu); here only the "same radical" shortcuts remain.
+  const shownParts = parts.length > 0 ? parts : radical && radical.part !== character.hanzi ? [radical] : []
   const browsable = shownParts
     .filter((p) => p.kind === 'radical')
     .map((p) => findFamily(families, p.part))
@@ -177,55 +132,10 @@ export function RightBreakdown({
 
   const shownWords = showAllWords ? words : words.slice(0, WORDS_PREVIEW)
   const shownWordKeys = shownWords.map((x) => x.word)
-  const glyphFont = isComponents ? 'font-calligraphy' : ''
   const shownFamily = showAllFamily ? familyChars : familyChars.slice(0, FAMILY_PREVIEW)
 
   return (
     <div className="anat" key={character.hanzi}>
-      {shownParts.length > 0 && (
-        <section className="anat-sec" aria-labelledby="anat-h-parts">
-          <div className="sec-head">
-            <h2 id="anat-h-parts" className="label">Chiết tự</h2>
-          </div>
-          {!decomposed && <p className="anat-note">Chữ độc thể, không tách nhỏ hơn. Thuộc bộ:</p>}
-          <div className={`anat-eq${many ? ' many' : ''}`} role="group" aria-label={`Các thành phần của ${character.hanzi}`}>
-            {shownParts.map((p, i) => (
-              <span key={i} className="anat-step" style={{ '--i': i } as CSSProperties}>
-                {decomposed && i > 0 && <span className="anat-op" aria-hidden="true">+</span>}
-                <button
-                  type="button"
-                  className={`anat-item anat-part kind-${p.kind}`}
-                  onClick={() => onSelectHanzi(p.part)}
-                  title={`Tra "${p.part}"`}
-                  aria-label={`Tra ${p.part}${p.hanViet ? `, ${p.hanViet}` : ''}${p.meaningVi ? `, ${p.meaningVi}` : ''}${p.kind === 'radical' ? ', bộ thủ' : ''}${roles.has(p.part) ? `, ${ROLE_LABEL[roles.get(p.part)!]}` : ''}`}
-                >
-                  <span className={`anat-glyph ${glyphFont}`} lang="zh" aria-hidden="true">{p.part}</span>
-                  <CompLabels hanViet={p.hanViet} pinyin={pinyinOf(p)} meaning={p.meaningVi} radical={p.kind === 'radical'} role={roles.get(p.part) ?? null} />
-                </button>
-              </span>
-            ))}
-            {decomposed && (
-              <span className="anat-step" style={{ '--i': shownParts.length } as CSSProperties}>
-                <span className="anat-op" aria-hidden="true">=</span>
-                <span className="anat-item anat-result" role="group" aria-label={`Kết quả ${character.hanzi}`}>
-                  <span className={`anat-glyph ${glyphFont}`} lang="zh">{character.hanzi}</span>
-                  <CompLabels hanViet={primary?.hanViet ?? null} pinyin={primary?.pinyin ?? null} meaning={primary?.meaningVi ?? null} />
-                </span>
-              </span>
-            )}
-          </div>
-          {browsable.length > 0 && onBrowseRadical && (
-            <div className="anat-browse">
-              {browsable.map((f) => (
-                <button key={f.key} type="button" className="anat-link" onClick={() => onBrowseRadical(f.key)}>
-                  {f.count} chữ cùng bộ <span lang="zh" className="anat-han">{f.display}</span> ({f.info.hanViet ?? f.key})
-                </button>
-              ))}
-            </div>
-          )}
-        </section>
-      )}
-
       {ownFamily && familyChars.length > 0 && (
         <section className="anat-sec" aria-labelledby="anat-h-family">
           <div className="sec-head">
@@ -255,14 +165,6 @@ export function RightBreakdown({
 
       {(origin || mnemonics.length > 0) && (
         <div className="anat-cols">
-          {origin && (
-            <section className="anat-col is-origin" aria-labelledby="anat-h-origin">
-              <div className="sec-head">
-                <h2 id="anat-h-origin" className="label">Nguồn gốc</h2>
-              </div>
-              <p className="anat-text"><Prose text={origin} /></p>
-            </section>
-          )}
           {mnemonics.length > 0 && (
             <section className="anat-col is-mnemonic" aria-labelledby="anat-h-mnemonic">
               <div className="sec-head">
@@ -273,6 +175,24 @@ export function RightBreakdown({
               ))}
             </section>
           )}
+          {origin && (
+            <section className="anat-col is-origin" aria-labelledby="anat-h-origin">
+              <div className="sec-head">
+                <h2 id="anat-h-origin" className="label">Nguồn gốc</h2>
+              </div>
+              <p className="anat-text"><Prose text={origin} /></p>
+            </section>
+          )}
+        </div>
+      )}
+
+      {browsable.length > 0 && onBrowseRadical && (
+        <div className="anat-browse">
+          {browsable.map((f) => (
+            <button key={f.key} type="button" className="anat-link" onClick={() => onBrowseRadical(f.key)}>
+              {f.count} chữ cùng bộ <span lang="zh" className="anat-han">{f.display}</span> ({f.info.hanViet ?? f.key})
+            </button>
+          ))}
         </div>
       )}
 
@@ -333,7 +253,7 @@ function SenseList({ meaning, pos }: { meaning: string; pos: string | null | und
   )
 }
 
-// One "Từ ghép" row. The meaning is clamped to 2 lines; "Ví dụ" un-clamps it and shows usage + example sentences.
+// One "Từ ghép" row: the whole meaning, then "Ví dụ" opens usage + example sentences.
 function WordRow({ w, current, onSelectHanzi, onSelectWord, siblings, reveal }: {
   reveal: number
   w: Word
@@ -344,31 +264,9 @@ function WordRow({ w, current, onSelectHanzi, onSelectWord, siblings, reveal }: 
 }) {
   const [expanded, setExpanded] = useState(false)
   const panelId = `wx-${w.id}`
-  const meanRef = useRef<HTMLSpanElement>(null)
-  const prevMeanH = useRef<number | null>(null)
-  const toggle = () => {
-    prevMeanH.current = meanRef.current?.getBoundingClientRect().height ?? null
-    setExpanded((v) => !v)
-  }
-  // Line-clamp cannot transition: pin the old height, then ease to the new one (200ms, then release).
-  useLayoutEffect(() => {
-    const el = meanRef.current
-    const from = prevMeanH.current
-    prevMeanH.current = null
-    if (!el || from == null || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const to = el.getBoundingClientRect().height
-    if (Math.abs(to - from) < 2) return
-    el.style.transition = 'none'
-    el.style.height = `${from}px`
-    el.style.overflow = 'hidden'
-    void el.offsetHeight
-    el.style.transition = 'height 200ms var(--ease-enter)'
-    el.style.height = `${to}px`
-    const t = window.setTimeout(() => { el.style.transition = ''; el.style.height = ''; el.style.overflow = '' }, 240)
-    return () => { window.clearTimeout(t); el.style.transition = ''; el.style.height = ''; el.style.overflow = '' }
-  }, [expanded])
+  const toggle = () => setExpanded((v) => !v)
   return (
-    <li className={`anat-word${onSelectWord ? ' is-link' : ''}${expanded ? ' is-open' : ''}${reveal >= 0 ? ' anat-reveal' : ''}`} style={reveal >= 0 ? revealStyle(reveal) : undefined} title={expanded ? undefined : (posSummary(w.pos) ? `${posSummary(w.pos)}: ${w.meaningVi}` : w.meaningVi)} onClick={onSelectWord ? () => onSelectWord(w.word) : undefined}
+    <li className={`anat-word${onSelectWord ? ' is-link' : ''}${expanded ? ' is-open' : ''}${reveal >= 0 ? ' anat-reveal' : ''}`} style={reveal >= 0 ? revealStyle(reveal) : undefined} onClick={onSelectWord ? () => onSelectWord(w.word) : undefined}
       tabIndex={onSelectWord ? 0 : undefined}
       onKeyDown={onSelectWord ? (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onSelectWord(w.word) } } : undefined}>
       <span className="anat-word-zh" lang="zh">
@@ -387,7 +285,7 @@ function WordRow({ w, current, onSelectHanzi, onSelectWord, siblings, reveal }: 
           <Py text={w.pinyin} />
           {w.hanViet && <span className="anat-hv">{w.hanViet}</span>}
         </span>
-        <span ref={meanRef} className={`anat-word-mean${expanded ? ' is-open' : ''}`}><SenseList meaning={w.meaningVi} pos={w.pos} /></span>
+        <span className="anat-word-mean"><SenseList meaning={w.meaningVi} pos={w.pos} /></span>
         <button type="button" className="anat-expand" aria-expanded={expanded} aria-controls={panelId}
           onClick={(e) => { e.stopPropagation(); toggle() }}
           onKeyDown={(e) => e.stopPropagation()}>

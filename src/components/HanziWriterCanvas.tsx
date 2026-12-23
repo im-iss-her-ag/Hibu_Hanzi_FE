@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
-import HanziWriter from 'hanzi-writer'
+import type HanziWriter from 'hanzi-writer'
 import { createWriter } from '../utils/hanziWriter'
 import { Play, Pause, RotateCcw, CheckCircle, ChevronLeft, ChevronRight } from 'lucide-react'
 import { loadStrokeTypes, getStrokeName } from '../utils/strokeNames'
 import { useSlidingIndicator } from '../hooks/useSlidingIndicator'
+import { useStrokeData } from '../hooks/useStrokeData'
 
 type Mode = 'display' | 'animate' | 'quiz'
 
@@ -56,10 +57,7 @@ export function HanziWriterCanvas({
   const [quizResult, setQuizResult] = useState<{ mistakes: number } | null>(null)
   const [boxPx, setBoxPx] = useState(size ?? 0)
 
-  const [charData, setCharData] = useState<{ strokes: string[]; medians: number[][][] } | null>(null)
   const [currentStrokeIndex, setCurrentStrokeIndex] = useState<number>(0)
-  // Which hanzi charData belongs to: stroke names are keyed by it so the previous character's name never flashes.
-  const [dataHanzi, setDataHanzi] = useState<string | null>(null)
   const [strokeTypes, setStrokeTypes] = useState<Record<string, string> | null>(null)
 
   const dark = useDarkFlag()
@@ -70,26 +68,17 @@ export function HanziWriterCanvas({
     return () => onBusyChange?.(false)
   }, [busy, onBusyChange])
 
-  // Some characters (e.g. rare radicals) have no stroke data: probe once per character
-  const [noData, setNoData] = useState(false)
+  // Stroke data arrives from a CDN. Until it is here the plain glyph holds the square; "missing" (some rare
+  // radicals) and "failed" (slow or no network, with a retry) are different things and say so.
+  const { status, data: charData, retry } = useStrokeData(hanzi)
+  const noData = status === 'missing'
   useEffect(() => {
-    let alive = true
-    setNoData(false)
-    HanziWriter.loadCharacterData(hanzi)
-      .then((d) => {
-        if (alive && !d) setNoData(true)
-      })
-      .catch(() => {
-        if (alive) {
-          setNoData(true)
-          setMode('display')
-        }
-      })
-    return () => {
-      alive = false
-    }
-  }, [hanzi])
-  const showStatic = noData || (mode === 'display' && displayMode !== 'components')
+    if (noData) setMode('display')
+  }, [noData])
+  const needsWriter = mode !== 'display' || displayMode === 'components'
+  const useWriter = needsWriter && !!charData
+  const showStatic = !useWriter
+  const waiting = mode !== 'display' && !charData && !noData
 
   // Measure the box so the writer canvas fills it exactly
   useEffect(() => {
@@ -146,17 +135,16 @@ export function HanziWriterCanvas({
   }, [])
 
   // Canonical stroke type (null until the data is loaded, or when it does not cover this char / stroke count).
-  const strokeInfo = charData && dataHanzi === hanzi ? getStrokeName(strokeTypes, hanzi, currentStrokeIndex, charData.strokes.length) : null
+  const strokeInfo = charData ? getStrokeName(strokeTypes, hanzi, currentStrokeIndex, charData.strokes.length) : null
 
   // Initialize or reload HanziWriter
   useEffect(() => {
     const host = containerRef.current
-    if (!host || boxPx <= 0 || noData) return
+    if (!host || boxPx <= 0) return
 
     host.innerHTML = ''
-    if (showStatic) {
+    if (!useWriter || !charData) {
       writerRef.current = null
-      setCharData(null)
       return
     }
     setQuizResult(null)
@@ -164,7 +152,6 @@ export function HanziWriterCanvas({
     setIsPaused(false)
     setCurrentStrokeIndex(0)
 
-    let isSubscribed = true
     const ink = cssVar(host, '--ink', '#1d1a16')
 
     const { writer, release } = createWriter(host, hanzi, {
@@ -180,16 +167,7 @@ export function HanziWriterCanvas({
       drawingColor: ink,
       highlightColor: cssVar(host, '--seal', '#b8322a'),
       showCharacter: mode === 'animate' || displayMode === 'components',
-      onLoadCharDataError: () => {
-        if (!isSubscribed) return
-        setNoData(true)
-        setMode('display')
-      },
-      onLoadCharDataSuccess: (data: any) => {
-        if (!isSubscribed) return
-        setCharData(data)
-        setDataHanzi(hanzi)
-      },
+      charDataLoader: (_, onLoad) => onLoad(charData),
     })
     writerRef.current = writer
 
@@ -208,11 +186,10 @@ export function HanziWriterCanvas({
     }
 
     return () => {
-      isSubscribed = false
       writerRef.current = null
       release()
     }
-  }, [hanzi, mode, speed, boxPx, dark, onCompleteQuiz, displayMode, showStatic, noData])
+  }, [hanzi, mode, speed, boxPx, dark, onCompleteQuiz, displayMode, useWriter, charData])
 
   const handleStartAnimate = useCallback(() => {
     if (mode === 'animate' && writerRef.current) {
@@ -303,7 +280,7 @@ export function HanziWriterCanvas({
         <div
           key={hanzi}
           ref={glyphRef}
-          className="st-glyph"
+          className={`st-glyph${waiting ? ' is-waiting' : ''}`}
           style={fit ? ({ ['--fit' as string]: fit.s, ['--dx' as string]: fit.dx, ['--dy' as string]: fit.dy } as React.CSSProperties) : undefined}
           lang="zh"
           onClick={handleStartAnimate}
@@ -329,23 +306,30 @@ export function HanziWriterCanvas({
         </button>
       </div>
 
-      <div className={`st-controls${mode === 'display' && !noData ? '' : ' on'}`} aria-live="polite" aria-hidden={mode === 'display' && !noData ? true : undefined} {...(mode === 'display' && !noData ? { inert: true } : {})}>
-        {noData && <span className="st-stroke-status st-nodata" title="Chưa có dữ liệu nét viết cho chữ này">Chưa có dữ liệu nét</span>}
-        {!noData && mode === 'animate' && (
+      <div className={`st-controls${mode === 'display' && !noData ? '' : ' on'}${waiting && status === 'failed' ? ' is-msg' : ''}`} aria-live="polite" aria-hidden={mode === 'display' && !noData ? true : undefined} {...(mode === 'display' && !noData ? { inert: true } : {})}>
+        {waiting && status === 'loading' && <span className="st-stroke-status">Đang tải nét…</span>}
+        {waiting && status === 'failed' && (
           <>
-            <button type="button" className="st-ctl" onClick={handlePrevStroke} title="Nét trước" aria-label="Nét trước">
+            <span className="st-stroke-status">Chưa tải được nét</span>
+            <button type="button" className="st-ctl st-ctl-text st-retry" onClick={retry}>Thử lại</button>
+          </>
+        )}
+        {noData && <span className="st-stroke-status st-nodata" title="Chưa có dữ liệu nét viết cho chữ này">Chưa có dữ liệu nét</span>}
+        {!!charData && mode === 'animate' && (
+          <>
+            <button type="button" className="st-ctl is-l" onClick={handlePrevStroke} title="Nét trước" aria-label="Nét trước">
               <ChevronLeft size={16} />
             </button>
-            <button type="button" className="st-ctl" onClick={handleTogglePause} title={isPaused ? 'Tiếp tục' : 'Tạm dừng'} aria-label={isPaused ? 'Tiếp tục' : 'Tạm dừng'}>
+            <button type="button" className="st-ctl is-l" onClick={handleTogglePause} title={isPaused ? 'Tiếp tục' : 'Tạm dừng'} aria-label={isPaused ? 'Tiếp tục' : 'Tạm dừng'}>
               {isPaused ? <Play size={14} fill="currentColor" /> : <Pause size={14} fill="currentColor" />}
             </button>
-            <button type="button" className="st-ctl" onClick={handleNextStroke} title="Nét tiếp" aria-label="Nét tiếp">
+            <button type="button" className="st-ctl is-r" onClick={handleNextStroke} title="Nét tiếp" aria-label="Nét tiếp">
               <ChevronRight size={16} />
             </button>
-            <button type="button" className="st-ctl st-ctl-text" onClick={toggleSpeed} title="Tốc độ nét bút" aria-label={`Tốc độ ${speed}x`}>
+            <button type="button" className="st-ctl st-ctl-text is-l" onClick={toggleSpeed} title="Tốc độ nét bút" aria-label={`Tốc độ ${speed}x`}>
               {speed}x
             </button>
-            <button type="button" className="st-ctl" onClick={handleStartAnimate} title="Phát lại" aria-label="Phát lại">
+            <button type="button" className="st-ctl is-r" onClick={handleStartAnimate} title="Phát lại" aria-label="Phát lại">
               <RotateCcw size={14} />
             </button>
             <span className="st-stroke-status">
@@ -354,7 +338,7 @@ export function HanziWriterCanvas({
             </span>
           </>
         )}
-        {!noData && mode === 'quiz' && (
+        {!!charData && mode === 'quiz' && (
           <>
             {quizResult ? (
               <>
@@ -362,16 +346,16 @@ export function HanziWriterCanvas({
                   <CheckCircle size={13} className="st-ok" /> Hoàn thành
                   {quizResult.mistakes > 0 ? ` · sai ${quizResult.mistakes}` : ''}
                 </span>
-                <button type="button" className="st-ctl st-ctl-text" onClick={handleStartQuiz} title="Xóa và viết lại">
-                  <RotateCcw size={13} />Viết lại
+                <button type="button" className="st-ctl st-ctl-text is-r" onClick={handleStartQuiz} title="Xóa và viết lại" aria-label="Viết lại">
+                  <RotateCcw size={13} /><span>Viết lại</span>
                 </button>
               </>
             ) : (
               <>
-                <button type="button" className="st-ctl" onClick={handleStartQuiz} title="Xóa và viết lại" aria-label="Viết lại">
+                <button type="button" className="st-ctl is-l" onClick={handleStartQuiz} title="Xóa và viết lại" aria-label="Viết lại">
                   <RotateCcw size={14} />
                 </button>
-                <button type="button" className="st-ctl st-ctl-text" onClick={() => writerRef.current?.highlightStroke(currentStrokeIndex)} title="Gợi ý nét tiếp theo">
+                <button type="button" className="st-ctl st-ctl-text is-r" onClick={() => writerRef.current?.highlightStroke(currentStrokeIndex)} title="Gợi ý nét tiếp theo">
                   Gợi ý
                 </button>
                 <span className="st-stroke-status">

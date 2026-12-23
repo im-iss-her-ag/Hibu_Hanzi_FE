@@ -25,9 +25,11 @@ function parseStore(raw: string): FlashStore | null {
   const data: unknown = JSON.parse(raw)
   if (!isObj(data) || data.v !== FLASH_STORE_VERSION) return null
   if (data.level !== 1 && data.level !== 2 && data.level !== 3) return null
+  // Levels 4–6 live in `lv`: an older build rejects any `level` above 3 and would reset all progress.
+  const lv = data.lv === 4 || data.lv === 5 || data.lv === 6 ? (data.lv as FlashLevel) : data.level
   if (!isObj(data.phases) || !isObj(data.words)) return null
   const out = emptyStore()
-  out.level = data.level
+  out.level = lv
   for (const [k, r] of Object.entries(data.phases)) {
     if (k === '__proto__') return null
     if (!isObj(r) || !isNum(r.best) || !isNum(r.last) || !isNum(r.at)) return null
@@ -58,8 +60,9 @@ export function loadStore(storage?: KVStorage | null): FlashStore {
 export function saveStore(store: FlashStore, storage?: KVStorage | null): void {
   const st = storage === undefined ? defaultStorage() : storage
   if (!st) return
+  const raw = store.level > 3 ? { ...store, level: 3, lv: store.level } : store
   try {
-    st.setItem(FLASH_STORE_KEY, JSON.stringify(store))
+    st.setItem(FLASH_STORE_KEY, JSON.stringify(raw))
   } catch {
     /* quota exceeded or storage disabled */
   }

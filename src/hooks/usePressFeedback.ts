@@ -27,16 +27,16 @@ export function installPressFeedback(): void {
   let downAt = 0
   let startX = 0
   let startY = 0
-  let clearTimer = 0
 
   const clear = () => {
     const el = pressed
     if (!el) return
     pressed = null
     const wait = Math.max(0, MIN_VISIBLE_MS - (performance.now() - downAt))
-    window.clearTimeout(clearTimer)
     if (wait === 0) el.removeAttribute('data-pressed')
-    else clearTimer = window.setTimeout(() => el.removeAttribute('data-pressed'), wait)
+    // Not cancelled by the next press: a second button tapped within MIN_VISIBLE_MS used to leave this one
+    // stuck looking pressed. Only a new press of the SAME element keeps the mark.
+    else window.setTimeout(() => { if (pressed !== el) el.removeAttribute('data-pressed') }, wait)
   }
 
   document.addEventListener('pointerdown', (e) => {
@@ -44,7 +44,6 @@ export function installPressFeedback(): void {
     if (el) lastInteraction = { el, t: performance.now() }
     if (pressed) { pressed.removeAttribute('data-pressed'); pressed = null }
     if (!el || (el as HTMLButtonElement).disabled || el.getAttribute('aria-disabled') === 'true') return
-    window.clearTimeout(clearTimer)
     pressed = el
     downAt = performance.now()
     startX = e.clientX

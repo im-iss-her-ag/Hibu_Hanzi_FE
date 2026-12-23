@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import type { BundleCharacter } from '../core'
 import { normalizeFolded } from '../utils/search'
-import { pinyinSyllables } from '../utils/tone'
+import { pinyinGap, pinyinSyllables } from '../utils/tone'
 
 /** Wrap the part of `text` matching `query` (ignoring case, tone marks and Vietnamese diacritics) in <mark>. */
 export function highlight(text: string, query: string): ReactNode {
@@ -28,7 +28,7 @@ export function TonePinyin({ pinyin }: { pinyin: string }) {
   return (
     <span className="sm-py">
       {pinyinSyllables(pinyin).map((s, i) => (
-        <span key={i} className={`py t${s.tone}`}>{i > 0 ? ' ' : ''}{s.text}</span>
+        <span key={i} className={`py t${s.tone}`}>{i > 0 ? pinyinGap(s) : ''}{s.text}</span>
       ))}
     </span>
   )

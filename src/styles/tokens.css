@@ -10,7 +10,7 @@
   --sheet: #fffcf5;          /* raised surface: the study sheet, modals */
   --ink: #1d1a16;            /* primary text, the glyph itself */
   --ink-2: #4a443b;          /* secondary text */
-  --ink-3: #6e665a;          /* meta, labels (≥4.5:1 on paper, paper-2 and sheet) */
+  --ink-3: #675f53;          /* meta, labels (≥4.5:1 on paper, paper-2, sheet and pressed wells) */
   --ink-4: #b4ab9b;          /* disabled, placeholders */
   --rule: #e2d9c7;           /* hairlines */
   --rule-strong: #cfc3ad;    /* input borders, tianzige frame */
@@ -25,15 +25,16 @@
   --seal-line: rgba(184, 50, 42, 0.35);
 
   /* Tone colours: pinyin syllables, tone dots, and soft accent surfaces (see --tone-N-soft). */
-  --tone-1: #2f6db5;  /* ā  high level  — blue   */
-  --tone-2: #237a4b;  /* á  rising      — green  */
-  --tone-3: #94600c;  /* ǎ  dip         — amber  */
-  --tone-4: #8a4bc0;  /* à  falling     — violet */
-  --tone-5: #706859;  /* neutral        — grey   */
+  /* Each is ≥4.5:1 on the sheet, the sunken wells and its own soft fill. */
+  --tone-1: #2a64a8;  /* ā  high level  — blue   */
+  --tone-2: #1e6c43;  /* á  rising      — green  */
+  --tone-3: #855607;  /* ǎ  dip         — amber  */
+  --tone-4: #7d3eb2;  /* à  falling     — violet */
+  --tone-5: #665f50;  /* neutral        — grey   */
 
   /* Semantic labels (small marks only, never big fills) */
-  --etymology: #2f6db5;   /* "Nguồn gốc" — real origin */
-  --mnemonic: #94600c;    /* "Mẹo nhớ"  — folk mnemonic */
+  --etymology: #2a64a8;   /* "Nguồn gốc" — real origin */
+  --mnemonic: #855607;    /* "Mẹo nhớ"  — folk mnemonic */
 
   /* Type */
   --font-ui: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -126,8 +127,8 @@
   /* z-index scale (one place): content < tabbar < banner < header (+ its menu) < scrim/drawer < toast < sheets < dialogs */
   --z-sticky: 30; --z-tabbar: 35; --z-banner: 36; --z-header: 40; --z-popover: 50;
   --z-scrim: 60; --z-drawer: 61; --z-toast: 70; --z-sheet: 90; --z-dialog: 100; --z-skip: 1000;
-  --tabbar-h: 64px;                                     /* phone floating bottom tab bar */
-  --tabbar-gap: 12px;                                   /* distance from screen bottom */
+  --tabbar-h: 60px;                                     /* phone floating bottom tab bar */
+  --tabbar-gap: 8px;                                    /* distance from screen bottom */
   --tabbar-space: calc(var(--tabbar-h) + var(--tabbar-gap) * 2 + env(safe-area-inset-bottom, 0px)); /* content padding below */
   --content-max: 980px;
   --nav-h: 64px;
@@ -171,7 +172,7 @@ html.dark {
   --tone-2: #5fc08a;
   --tone-3: #e0aa52;
   --tone-4: #b98ae6;
-  --tone-5: #8f8676;
+  --tone-5: #9d9484;
   --etymology: #6ea8ec;
   --mnemonic: #e0aa52;
 
@@ -224,13 +225,27 @@ body {
   font-family: var(--font-ui);
   font-size: var(--text-md);
   line-height: var(--leading);
+  font-variant-numeric: tabular-nums; /* counters and timers never jiggle */
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
+/* The parts the browser draws: selection, caret, checkboxes, scrollbars, tap flash. */
 ::selection {
-  background: var(--seal-soft);
+  background: color-mix(in srgb, var(--seal) 24%, transparent);
   color: var(--ink);
+}
+
+:root {
+  caret-color: var(--seal);
+  accent-color: var(--seal);
+  scrollbar-color: var(--rule-strong) transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Inherited by nothing: each scroller needs its own. */
+* {
+  scrollbar-width: thin;
 }
 
 :focus-visible {

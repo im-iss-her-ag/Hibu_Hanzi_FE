@@ -4,6 +4,8 @@ import type { LearnData, RevlogEntry, SrsCard } from './srs'
 import { mergeSnapshots, snapshotOf } from './merge'
 import { getDaily, mergeDaily, normalizeDaily, replaceDaily } from './daily'
 import type { DailyData } from './daily'
+import { flashProgress, mergeFlash, replaceFlash } from '../flashcard/engine/live'
+import { sanitizeProgress, type FlashProgress } from '../flashcard/engine/progress'
 
 export const SETTING_KEYS = ['hibu_theme', 'hibu_display_mode', 'hibu_rail_collapsed'] as const
 export const SETTINGS_RESTORED_EVENT = 'hibu:settings-restored'
@@ -25,6 +27,8 @@ export interface BackupFile {
   settings: Record<string, string>
   /** "Học hôm nay" store (hibu_daily_v1). Optional: older files lack it and older builds ignore it. */
   daily?: DailyData
+  /** Flashcard progress. Optional: older files lack it, and applying one never erases local progress. */
+  flash?: FlashProgress
 }
 
 function readSettings(): Record<string, string> {
@@ -51,6 +55,7 @@ export function buildBackup(favorites: string[]): BackupFile {
     favorites: [...favorites],
     settings: readSettings(),
     daily: getDaily(),
+    ...(flashProgress() ? { flash: flashProgress() } : {}),
   }
 }
 
@@ -149,6 +154,7 @@ export function parseBackup(text: string): BackupFile {
     settings,
     // normalizeDaily keeps only valid goal/track/level/minutes and yyyy-mm-dd counters.
     ...(isObj(raw.daily) ? { daily: normalizeDaily(raw.daily) } : {}),
+    ...(sanitizeProgress(raw.flash) ? { flash: sanitizeProgress(raw.flash) } : {}),
   }
 }
 
@@ -159,6 +165,7 @@ export function applyBackup(file: BackupFile, mode: 'merge' | 'overwrite', curre
   const f = normalize({ cards: keyed, known: file.known, revlog: file.srs.revlog, newIntroduced: file.srs.newIntroduced, del: file.srs.del, nd: file.srs.nd })
   file = { ...file, srs: { cards: f.cards, revlog: f.revlog, newIntroduced: f.newIntroduced, del: f.del, nd: f.nd }, known: f.known }
   const favs = [...new Set((file.favorites ?? []).filter((x): x is string => typeof x === 'string'))]
+  const flash = sanitizeProgress(file.flash)
   if (mode === 'overwrite') {
     // Safety net: keep the replaced data restorable (BackupModal "Khôi phục bản trước"). If it cannot
     // be saved (storage full), do not overwrite: the user can download a backup first.
@@ -175,6 +182,7 @@ export function applyBackup(file: BackupFile, mode: 'merge' | 'overwrite', curre
     })
     replaceLearnData(next)
     if (file.daily) replaceDaily(file.daily)
+    replaceFlash(flash)
     for (const [k, v] of Object.entries(file.settings)) {
       if ((SETTING_KEYS as readonly string[]).includes(k)) {
         try {
@@ -210,6 +218,7 @@ export function applyBackup(file: BackupFile, mode: 'merge' | 'overwrite', curre
     lastBackup: local.lastBackup,
   })
   if (file.daily) replaceDaily(mergeDaily(getDaily(), normalizeDaily(file.daily)))
+  mergeFlash(flash)
   return merged.favorites
 }
 

@@ -3,19 +3,18 @@ import type {
   BuildTestInput, ClozeQuestion, ListenQuestion, MatchQuestion, MeaningQuestion, OrderQuestion, OrderTile,
   Question, Rng, TestPlan, Word, WordExample,
 } from './types'
+import { firstPart, shortSense } from '../../learn-ui/text'
 import { shuffle } from './pick'
 import { orderTiles } from './segment'
 
 const HAN = /\p{Script=Han}/u
 
-/** Short meaning for the match column: first sense group, first ";" part, first comma part when long. */
+/** Short meaning for the match column: first sense group, first ";" part; when long, without brackets, then its first comma part. */
 export function shortMeaning(w: Word): string {
   const first = senseGroups(w.meaningVi, w.pos)[0]?.text ?? w.meaningVi
-  let t = first.split(';')[0].trim()
-  if (Array.from(t).length > 16) {
-    const part = t.split(/[,，]/)[0].trim()
-    if (part) t = part
-  }
+  let t = firstPart(first, ';')
+  if (Array.from(t).length > 16) t = shortSense(t)
+  if (Array.from(t).length > 16) t = firstPart(t, ',，') || t
   return t || w.meaningVi.trim()
 }
 

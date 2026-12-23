@@ -1,0 +1,24 @@
+/* Shared "why it looks like this" blocks (Learn step, Review, Flashcard). Tokens only. */
+.ins-eq { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-2) 0; max-width: 100%; }
+.ins-term { display: flex; align-items: flex-start; min-width: 0; }
+.ins-op { flex: none; width: 24px; line-height: 40px; text-align: center; font-size: var(--text-xl); color: var(--ink-3); }
+.ins-body { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 48px; max-width: 96px; text-align: center; }
+.ins-glyph { font-family: var(--font-han); font-size: 32px; line-height: 40px; color: var(--ink); }
+.ins-result .ins-glyph { color: var(--seal); }
+.ins-hv { font-family: var(--font-display); font-size: var(--text-sm); font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.3; }
+.ins-mean { font-size: var(--text-sm); line-height: 1.35; color: var(--ink-3); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+
+.ins-line { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: var(--space-1) 0; }
+.ins-line-term { display: inline-flex; align-items: baseline; gap: var(--space-1); white-space: nowrap; }
+.ins-line-op { margin: 0 var(--space-2); color: var(--ink-3); }
+.ins-line-glyph { font-family: var(--font-han); font-size: var(--text-xl); }
+.ins-line-hv { font-size: var(--text-md); color: var(--ink-2); }
+
+/* Memory aid: a quiet label over the sentence, on the page itself (no box, no side stripe). */
+.ins-tip { margin: 0; font-size: var(--text-lg); line-height: 1.5; color: var(--ink); text-align: left; text-wrap: pretty; }
+.ins-tip b { display: block; margin-bottom: 2px; font-size: var(--text-sm); line-height: 1.4; font-weight: 600; color: var(--mnemonic); }
+/* Waiting: the label is already there, two soft lines stand where the sentence will be. */
+.ins-tip-line { display: block; height: 0.75em; margin: 0.375em 0; border-radius: var(--radius-pill, 999px); background: var(--surface-sunken); animation: insWait 1.4s ease-in-out infinite; }
+.ins-tip-line + .ins-tip-line { width: 62%; }
+@keyframes insWait { 50% { opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) { .ins-tip-line { animation: none; } }

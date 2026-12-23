@@ -4,6 +4,10 @@ import { AdminError, adminApi, tokenStore } from './api'
 import { FilterBar } from './FilterBar'
 import { ReviewList } from './ReviewList'
 import { useFilters } from './useFilters'
+import { ErrorPage } from '../errors/ErrorPage'
+import { Paper, WrittenGlyph } from '../errors/Glyph'
+import type { Lesson } from '../errors/lessons'
+import jin from '../errors/strokes/jin.json'
 import './admin.css'
 
 // Entry for /admin, loaded lazily from main.tsx so learners never download it.
@@ -43,6 +47,9 @@ function AdminShell({ onSignOut }: { onSignOut: () => void }) {
   )
 }
 
+// Copied from the reviewed library, like src/errors/lessons.ts.
+const LESSON: Lesson = { hanzi: '禁', hanViet: 'cấm', pinyin: 'jìn', meaning: 'cấm', level: 4, mnemonic: 'Khu rừng 林 có bàn thờ thần 示, ai cũng bị cấm bước vào.' }
+
 function TokenGate({ onSignedIn }: { onSignedIn: () => void }) {
   const [value, setValue] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -61,10 +68,10 @@ function TokenGate({ onSignedIn }: { onSignedIn: () => void }) {
         err instanceof AdminError && err.status === 401
           ? 'Mã không đúng.'
           : err instanceof AdminError && err.status === 503
-            ? 'Server chưa bật trang quản trị (thiếu ADMIN_TOKEN trong BE/.env).'
+            ? 'Trang quản trị chưa được bật trên máy chủ.'
             : /[^\x20-\x7e]/.test(value.trim())
               ? 'Mã chỉ gồm ký tự ASCII (không dấu, không ký tự đặc biệt).'
-              : 'Không kết nối được server.',
+              : 'Không kết nối được máy chủ.',
       )
     } finally {
       setChecking(false)
@@ -72,22 +79,28 @@ function TokenGate({ onSignedIn }: { onSignedIn: () => void }) {
   }
 
   return (
-    <div className="adm adm-gate">
-      <form onSubmit={submit} className="adm-gate-form">
-        <h1>Duyệt dữ liệu</h1>
-        <label>
-          Mã quản trị
-          <input type="password" value={value} onChange={(e) => setValue(e.target.value)} autoFocus autoComplete="current-password" />
-        </label>
-        {error && (
-          <p className="adm-error" role="alert">
-            {error}
-          </p>
-        )}
-        <button type="submit" className="adm-btn adm-btn-primary" disabled={!value.trim() || checking}>
-          {checking ? 'Đang kiểm tra…' : 'Vào'}
-        </button>
-      </form>
-    </div>
+    <ErrorPage
+      kind="gate"
+      title="Khu vực biên tập"
+      lesson={LESSON}
+      stage={<Paper><WrittenGlyph data={jin} done={jin.strokes.length} /></Paper>}
+      actions={
+        <form onSubmit={submit} className="er-form">
+          <label>
+            Mã quản trị
+            <input type="password" value={value} onChange={(e) => setValue(e.target.value)} autoFocus autoComplete="current-password" aria-invalid={error ? true : undefined} />
+          </label>
+          {error && <p className="er-form-error" role="alert">{error}</p>}
+          <div className="er-actions">
+            <button type="submit" className="er-btn er-btn-primary" disabled={!value.trim() || checking}>
+              {checking ? 'Đang kiểm tra…' : 'Vào'}
+            </button>
+            <a className="er-btn" href="/">Về trang chủ</a>
+          </div>
+        </form>
+      }
+    >
+      <p>Trang này dành cho nhóm duyệt nội dung.</p>
+    </ErrorPage>
   )
 }

@@ -453,8 +453,14 @@ function warmHttpCache() {
   const start = () => { next(); next() }
   const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback
   const later = () => (idle ? idle(start, { timeout: 5000 }) : setTimeout(start, 3000))
-  if (document.readyState === 'complete') setTimeout(later, 2000)
-  else window.addEventListener('load', () => setTimeout(later, 2000), { once: true })
+  // Only for someone who is using the app: opening the page alone never costs 2 MB.
+  const arm = () => {
+    window.removeEventListener('pointerdown', arm)
+    window.removeEventListener('keydown', arm)
+    setTimeout(later, 2000)
+  }
+  window.addEventListener('pointerdown', arm)
+  window.addEventListener('keydown', arm)
 }
 warmHttpCache()
 
