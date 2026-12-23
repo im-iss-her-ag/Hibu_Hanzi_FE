@@ -12,39 +12,22 @@
 .cp[data-side='left'] .cp-actor { --cp-from: -40px; --cp-lean: 10px; }
 @keyframes cp-in { from { opacity: 0; transform: translateX(var(--cp-from)); } }
 .cp[data-hidden] .cp-actor { opacity: 0; visibility: hidden; transition: opacity var(--dur-1) var(--ease), visibility 0s linear var(--dur-1); }
-.cp.is-dragging .cp-actor { transition: none; }
 
-.cp-muc {
-  position: relative;
-  display: block;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-lg);
-  background: none;
-  pointer-events: auto;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-touch-callout: none;
-  -webkit-tap-highlight-color: transparent;
-}
-.cp.is-dragging .cp-muc { cursor: grabbing; }
-.cp.is-dragging .muc-body { animation: none; }
-.cp-pose { display: block; transition: rotate var(--dur-soft) var(--spring-soft); }
+.cp-pose { display: block; height: 100%; transition: rotate var(--dur-soft) var(--spring-soft); }
+.cp-muc { width: 100%; height: 100%; pointer-events: auto; }
+/* A scolding wags for a few beats and then holds the pose: longer and it stops being funny. */
+.cp .muc-nag :is(.muc-arm-r, .rig-tut) { animation-iteration-count: 7; }
+.cp:has([data-away]) .cp-actor { transition: none; } /* he is out: the empty seat is simply where he will land */
 /* Peeking: Mực leans in sideways, so only the forehead and eyes show, with a 44px target and nothing more. */
 .cp.is-peek[data-side='right'] .cp-pose { rotate: -66deg; }
 .cp.is-peek[data-side='left'] .cp-pose { rotate: 66deg; }
+.cp.is-peek[data-dry] .cp-pose { rotate: none; }
 .cp.is-peek .cp-muc::after { content: ''; position: absolute; top: 0; bottom: 0; width: 44px; }
 .cp.is-peek[data-side='right'] .cp-muc::after { left: -14px; }
 .cp.is-peek[data-side='left'] .cp-muc::after { right: -14px; }
-.cp.is-dragging[data-side] .cp-pose { rotate: 0deg; } /* carried upright; the lean is set while moving */
 /* A keyboard user must see what has focus: step fully out. */
-.cp.is-peek .cp-muc { transition: translate var(--dur-2) var(--ease-out); }
-.cp.is-peek .cp-muc:focus-visible { translate: var(--cp-out) 0; }
-.cp.is-peek .cp-muc:focus-visible .cp-pose { rotate: none; }
+.cp.is-peek .cp-pose { transition: translate var(--dur-2) var(--ease-out), rotate var(--dur-soft) var(--spring-soft); }
+.cp.is-peek .cp-pose:has(:focus-visible) { translate: var(--cp-out) 0; rotate: none; }
 
 /* The bubble: a fixed-width lane above Mực (or beside it on an empty row); the card only takes what the words need. */
 .cp-bubble { position: absolute; bottom: calc(100% + var(--space-2)); display: flex; animation: cp-say var(--dur-3) var(--ease-out) var(--dur-1) backwards; }
@@ -89,7 +72,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cp-actor, .cp-pose, .cp.is-peek .cp-muc { transition: none; }
+  .cp-actor, .cp-pose, .cp.is-peek .cp-pose { transition: none; }
   .cp-actor { animation: none; }
   .cp-bubble { animation-name: cp-fade; }
   @keyframes cp-fade { from { opacity: 0; } }

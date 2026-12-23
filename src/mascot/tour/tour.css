@@ -1,0 +1,73 @@
+/* Mực shows the way. Above the page, below his own layers (ink 1980, the squid 1990); the bubble is on top. */
+.tour-dim { position: fixed; inset: 0; z-index: 1970; background: var(--scrim); animation: tour-fade var(--dur-3) var(--ease-out); }
+.tour-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1970;
+  border: 2px solid var(--seal);
+  pointer-events: none;
+  animation: tour-ring var(--dur-4) var(--ease-out) 300ms backwards;
+}
+/* On a walk it only edges the hole, which the dark theme would otherwise barely show. */
+.tour-ring.is-walk { border-color: var(--seal-line); animation: tour-fade var(--dur-3) var(--ease-out); }
+.tour-arrow { position: fixed; left: 0; top: 0; z-index: 1971; height: 24px; transform-origin: 0 50%; pointer-events: none; clip-path: inset(-4px 100% -4px 0); }
+.tour-arrow svg { display: block; width: 100%; height: 100%; fill: var(--muc-ink); stroke: var(--sheet); stroke-width: 3; paint-order: stroke; stroke-linejoin: round; overflow: visible; }
+.tour-arrow.is-shot { clip-path: inset(-4px -4px -4px 0); transition: clip-path 240ms var(--ease-out) 80ms; }
+
+.tour-bubble { position: fixed; left: 0; top: 0; z-index: 1995; width: min(17rem, calc(100vw - 112px)); }
+/* Narrow enough to sit beside him above the seat. */
+:is(html[data-mtour='offer'], html[data-mtour='bye']) .tour-bubble { width: min(14.5rem, calc(100vw - 112px)); }
+.tour-card {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  box-shadow: var(--e3);
+  color: var(--ink);
+  font-size: var(--text-md);
+  line-height: 1.45;
+  transform-origin: var(--tail, 50%) 0;
+  animation: tour-say var(--dur-soft) var(--spring-soft) 160ms backwards;
+}
+.tour-card p { margin: 0; text-wrap: pretty; }
+.tour-card::after { content: ''; position: absolute; width: 12px; height: 12px; background: inherit; rotate: 45deg; border-radius: 3px 0 0; }
+.tour-bubble[data-tail='up'] .tour-card::after { top: -5px; left: calc(var(--tail) - 6px); }
+.tour-bubble[data-tail='down'] .tour-card { transform-origin: var(--tail, 50%) 100%; }
+.tour-bubble[data-tail='down'] .tour-card::after { bottom: -5px; left: calc(var(--tail) - 6px); rotate: 225deg; }
+.tour-bubble[data-tail='left'] .tour-card { transform-origin: 0 var(--tail, 50%); }
+.tour-bubble[data-tail='left'] .tour-card::after { left: -5px; top: calc(var(--tail) - 6px); rotate: -45deg; }
+.tour-bubble[data-tail='right'] .tour-card { transform-origin: 100% var(--tail, 50%); }
+.tour-bubble[data-tail='right'] .tour-card::after { right: -5px; top: calc(var(--tail) - 6px); rotate: 135deg; }
+
+.tour-row { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-1); }
+.tour-count { margin-right: auto; padding-left: var(--space-1); color: var(--ink-3); font-size: var(--text-sm); }
+.tour-row button {
+  min-height: var(--control-h-sm);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  font: 600 var(--text-sm) / 1 var(--font-ui);
+}
+.tour-row button:active { scale: var(--press-scale); }
+.tour-quiet { background: none; color: var(--ink-3); }
+.tour-quiet:hover { background: var(--hover); color: var(--ink); }
+.tour-main { background: var(--ink); color: var(--sheet); }
+@media (pointer: coarse) {
+  .tour-row button { min-height: var(--touch); }
+}
+
+/* His line beside the seat would be a second voice while he is out talking. */
+html[data-mtour] .td-says { visibility: hidden; }
+
+@keyframes tour-fade { from { opacity: 0; } }
+@keyframes tour-say { from { opacity: 0; scale: 0.82; } }
+@keyframes tour-ring { from { opacity: 0; scale: 1.18; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-card, .tour-ring { animation-name: tour-fade; animation-delay: 0s; }
+  .tour-arrow, .tour-arrow.is-shot { clip-path: none; transition: none; }
+}

@@ -1,18 +1,24 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { ChevronDown } from 'lucide-react'
 import type { BundleCharacter, Word } from '../../core'
 import { primaryReading } from '../../core/lookup'
-import { computeStreak, getDaily, retention } from '../../learn/daily'
+import { buildTodayPlan, computeStreak, getDaily, isActive, retention, useDaily, useNow } from '../../learn/daily'
 import { knownWords } from '../../learn/knownWords'
-import { dayKey, dueCount, getLearnData, isKnown } from '../../learn/srs'
+import { dayKey, dueCount, getLearnData, isKnown, useLearnData } from '../../learn/srs'
 import { prefersReducedMotion } from '../../hooks/useSwipe'
 import { sfx } from '../../motion/sfx'
 import { findHomophones } from '../../utils/homophones'
 import { cachedStrokeData } from '../../utils/strokeData'
 import { isModalOpen } from '../../utils/useModalA11y'
-import { Muc, type MucMood } from '../Muc'
-import { dayNumber, type Line } from './lines'
+import { MucSeat, type Poke } from '../seat'
+import { onMuc } from '../bus'
+import { getSoul } from '../seats'
+import { DWELL } from '../soul/brain'
+import type { SoulMood } from '../soul/rig'
+import { dayNumber, daysAway, todayInk, type Line } from './lines'
+import { createBrowseWatch, dwellLine } from './reactions'
 import { libraryLines, statsLines, studyLines, unsaid } from './screenLines'
+import { useMind } from './useMind'
 import './companion.css'
 
 export interface CompanionProps {
@@ -37,12 +43,22 @@ const SIDE_KEY = 'hibu_companion_v1'
 const SAID_KEY = 'hibu_companion_said'
 const ARRIVE_MS = 1500
 const BUBBLE_MS = 7000
-const SLEEP_MS = 60_000
+/** A passing remark is shorter than an answer to a question. */
+const REMARK_MS = 5000
+/** How long a peeking Mực comes out to show what he thinks. */
+const LEAN_MS = 2800
+/** Flicking through characters is remarked on once the pressing pauses. */
+const BROWSE_PAUSE_MS = 900
+/** Faces over which a line may put its own. */
+const CALM: readonly SoulMood[] = ['idle', 'happy', 'proud']
 const EVERY_N_CHARS = 8
+/** Peeking: he leans in sideways, so only the forehead and eyes show (same angle in companion.css). */
+const PEEK_TILT = 66
 
 // Screen visits remount this component, so the pacing lives outside it.
 let sinceSpoke = EVERY_N_CHARS
 let lastHanzi = ''
+const browsing = createBrowseWatch()
 
 function savedSide(): Side {
   try {
@@ -86,7 +102,7 @@ function linesFor({ view, character, characters, words }: CompanionProps): Line[
       hanViet,
       known: word?.hanViet ? { word: word.word, hanViet: word.hanViet } : null,
       homophones: reading && hanViet ? findHomophones(characters, character, 'hv', reading).length : 0,
-      strokes: character.strokeCount ?? cachedStrokeData(character.hanzi)?.strokes.length ?? null,
+      strokes: strokesOf(character),
       due: dueCount(learn),
       day: dayNumber(dayKey()),
     })
@@ -109,6 +125,8 @@ function linesFor({ view, character, characters, words }: CompanionProps): Line[
     retention: r.pct !== null && r.total >= 10 ? Math.round(r.pct * 100) : null,
   })
 }
+
+const strokesOf = (c: BundleCharacter | null) => (c ? (c.strokeCount ?? cachedStrokeData(c.hanzi)?.strokes.length ?? null) : null)
 
 /** The column Mực lives in, and whether there is free paper beside the content for a whole squid. */
 interface Geo {
@@ -161,19 +179,6 @@ function measure(view: CompanionProps['view'], phone: boolean, side: Side): Geo 
 
 const sameGeo = (a: Geo | null, b: Geo | null) => JSON.stringify(a) === JSON.stringify(b)
 
-interface Drag {
-  id: number
-  x: number
-  y: number
-  fromX: number
-  fromY: number
-  lastX: number
-  lastT: number
-  vx: number
-  at: { x: number; y: number }
-  moved: boolean
-}
-
 /** Mực in the corner: speaks a little, peeks when space is tight, can be carried to the other side. */
 export default function Companion(props: CompanionProps) {
   const { view, hidden, phone, character } = props
@@ -182,29 +187,100 @@ export default function Companion(props: CompanionProps) {
   const [side, setSide] = useState<Side>(savedSide)
   /** Pushed past the edge (or "Thu gọn"): only peeks until the next screen. */
   const [tucked, setTucked] = useState(false)
-  const [bubble, setBubble] = useState<{ line: Line; asked: boolean } | null>(null)
+  const [bubble, setBubble] = useState<{ line: Line; asked: boolean; remark?: boolean } | null>(null)
   const [held, setHeld] = useState(false)
   const [geo, setGeo] = useState<Geo | null>(null)
-  const [dragging, setDragging] = useState(false)
-  const [reacting, setReacting] = useState(false)
-  const [asleep, setAsleep] = useState(false)
+  /** Peeking, but out for a moment to show his face. */
+  const [leaning, setLeaning] = useState(false)
   const [away, setAway] = useState(() => document.hidden)
   const [look, setLook] = useState({ x: 0, y: 0 })
   const actor = useRef<HTMLDivElement>(null)
   const button = useRef<HTMLButtonElement>(null)
   const pose = useRef<HTMLSpanElement>(null)
-  const drag = useRef<Drag | null>(null)
-  const dragged = useRef(false)
   const asked = useRef(0)
-  const reactTimer = useRef(0)
+  const leanTimer = useRef(0)
+  /** Something he has to say but may not put over the page: told on the next tap. */
+  const pending = useRef<string | null>(null)
+  /** Just pushed past the edge: no remarks, or he would come straight out again. */
+  const putAway = useRef(false)
+
+  // The same creature as on Hôm nay: today's ink, the same clothes and habits.
+  const learn = useLearnData()
+  const daily = useDaily()
+  const now = useNow()
+  const plan = useMemo(() => buildTodayPlan(learn, daily, props.characters, now), [learn, daily, props.characters, now])
+  const { done, ink } = todayInk(plan)
+  const hanzi = character?.hanzi ?? null
+  const mind = useMind({
+    view,
+    ink,
+    done,
+    daysAway: daysAway(Object.keys(daily.days).filter((k) => isActive(daily.days[k])), dayKey(now)),
+    firstVisit: !Object.keys(learn.cards).length && !Object.keys(learn.known).length && !Object.keys(daily.days).length,
+    subject: hanzi,
+    paused: hidden,
+    talking: !!bubble || leaning,
+    say: (text, byTap) => {
+      if (byTap || !putAway.current) setBubble({ line: { text }, asked: byTap, remark: true })
+    },
+    onHop: () => {
+      if (!prefersReducedMotion()) pose.current?.animate([{ translate: '0 0' }, { translate: '0 -12px' }, { translate: '0 0' }], { duration: 360, easing: 'ease-out' })
+    },
+  })
+
+  // Mounted behind an open session (a link straight to a review): his seat is in there, so none is offered here yet.
+  const [met, setMet] = useState(!hidden)
+  if (!hidden && !met) setMet(true)
 
   const roomy = !!geo?.roomy && !tucked
-  const out = !!bubble || roomy
-  const state = useRef({ roomy, hidden, bubble: false })
-  state.current = { roomy, hidden, bubble: !!bubble }
+  const out = !!bubble || roomy || leaning
+  const state = useRef({ roomy, hidden, tucked, bubble: false, calm: true })
+  state.current = { roomy, hidden, tucked, bubble: !!bubble, calm: CALM.includes(mind.mood) }
+
+  const lean = () => {
+    if (state.current.roomy || state.current.tucked || prefersReducedMotion()) return
+    setLeaning(true)
+    window.clearTimeout(leanTimer.current)
+    leanTimer.current = window.setTimeout(() => setLeaning(false), LEAN_MS)
+  }
+  useEffect(() => () => window.clearTimeout(leanTimer.current), [])
+
+  /** A line nobody asked for: spoken where there is room, otherwise only a face until he is tapped. */
+  const volunteer = (text: string) => {
+    const s = state.current
+    if (s.hidden || s.bubble || getSoul()?.flyer.busy || document.hidden || isModalOpen()) return
+    if (s.roomy) return setBubble({ line: { text }, asked: false })
+    pending.current = text
+    lean()
+  }
+  const speakUp = useRef(volunteer)
+  speakUp.current = volunteer
+
+  // Staring at one character: bored, then a word about it, then he turns away.
+  useEffect(() => {
+    if (mind.dwell < DWELL.bored || mind.dwell >= DWELL.nap) return
+    if (mind.dwell === DWELL.scorn) speakUp.current(dwellLine(strokesOf(latest.current.character), mind.dwellSeconds()))
+    else lean()
+  }, [mind.dwell])
+
+  useEffect(() => {
+    let timer = 0
+    const off = onMuc((e) => {
+      if (e.type !== 'browse') return
+      browsing.push(e.how, Date.now())
+      window.clearTimeout(timer)
+      timer = window.setTimeout(() => {
+        const line = browsing.line(Date.now())
+        if (line) speakUp.current(line)
+      }, BROWSE_PAUSE_MS)
+    })
+    return () => {
+      off()
+      window.clearTimeout(timer)
+    }
+  }, [])
 
   // Follow the column: screen changes, the rail folding, the window, late content.
-  const hanzi = character?.hanzi ?? null
   useLayoutEffect(() => {
     const update = () => {
       const next = measure(view, phone, side)
@@ -226,7 +302,9 @@ export default function Companion(props: CompanionProps) {
   // A new screen or character: the old words are stale. Then, at most one line of its own accord.
   useEffect(() => {
     setBubble(null)
+    setLeaning(false)
     asked.current = 0
+    pending.current = null
     if (view === 'studio') {
       if (!hanzi) return
       if (hanzi !== lastHanzi) sinceSpoke++
@@ -234,7 +312,7 @@ export default function Companion(props: CompanionProps) {
     }
     const t = window.setTimeout(() => {
       const s = state.current
-      if (s.hidden || s.bubble || drag.current || document.hidden || isModalOpen()) return
+      if (s.hidden || s.bubble || !s.calm || getSoul()?.flyer.busy || document.hidden || isModalOpen()) return
       if (view === 'studio' && sinceSpoke < EVERY_N_CHARS) return
       const line = unsaid(linesFor(latest.current), saidLines())
       if (!line) return
@@ -274,7 +352,7 @@ export default function Companion(props: CompanionProps) {
       e.preventDefault()
       close()
     }
-    const t = held ? 0 : window.setTimeout(close, BUBBLE_MS)
+    const t = held ? 0 : window.setTimeout(close, bubble.remark ? REMARK_MS : BUBBLE_MS)
     document.addEventListener('pointerdown', outside, true)
     window.addEventListener('keydown', esc)
     return () => {
@@ -284,46 +362,14 @@ export default function Companion(props: CompanionProps) {
     }
   }, [bubble, held])
 
-  // Dozes off after a minute without any input; nothing runs while the tab is hidden.
+  // Nothing runs while the tab is hidden.
   useEffect(() => {
-    let last = Date.now()
-    let dozing = false
-    let timer = 0
-    const wait = (ms: number) => {
-      window.clearTimeout(timer)
-      timer = window.setTimeout(() => {
-        const idle = Date.now() - last
-        if (idle < SLEEP_MS) return wait(SLEEP_MS - idle)
-        dozing = true
-        setAsleep(true)
-      }, ms)
-    }
-    const input = () => {
-      last = Date.now()
-      if (!dozing) return
-      dozing = false
-      setAsleep(false)
-      wait(SLEEP_MS)
-    }
     const visibility = () => {
       setAway(document.hidden)
-      if (document.hidden) {
-        window.clearTimeout(timer)
-        setBubble(null)
-      } else {
-        input()
-        wait(SLEEP_MS)
-      }
+      if (document.hidden) setBubble(null)
     }
-    const events = ['pointerdown', 'pointermove', 'keydown', 'wheel', 'scroll'] as const
-    events.forEach((e) => window.addEventListener(e, input, { capture: true, passive: true }))
     document.addEventListener('visibilitychange', visibility)
-    wait(SLEEP_MS)
-    return () => {
-      window.clearTimeout(timer)
-      events.forEach((e) => window.removeEventListener(e, input, { capture: true }))
-      document.removeEventListener('visibilitychange', visibility)
-    }
+    return () => document.removeEventListener('visibilitychange', visibility)
   }, [])
 
   // Eyes: follow a mouse (one update per frame, only while it moves); glance at a finger's last tap.
@@ -364,18 +410,12 @@ export default function Companion(props: CompanionProps) {
       window.removeEventListener('pointerdown', tap, { capture: true })
     }
   }, [hidden])
-  useEffect(() => () => window.clearTimeout(reactTimer.current), [])
-
-  const react = () => {
-    setReacting(true)
-    window.clearTimeout(reactTimer.current)
-    reactTimer.current = window.setTimeout(() => setReacting(false), 1200)
-  }
-
   const speak = () => {
-    const lines = linesFor(latest.current)
-    sfx.right(1)
-    react()
+    // What is on his mind comes first: the line he held back, or how long this has gone on.
+    const own = pending.current ?? (mind.dwell >= DWELL.bored ? dwellLine(strokesOf(latest.current.character), mind.dwellSeconds()) : null)
+    pending.current = null
+    if (own && bubble?.line.text !== own) asked.current = 0
+    const lines: Line[] = [...(own ? [{ text: own }] : []), ...linesFor(latest.current)]
     if (!lines.length) return
     if (bubble && lines.length === 1) return close()
     let line = lines[asked.current++ % lines.length]
@@ -405,57 +445,38 @@ export default function Companion(props: CompanionProps) {
 
   const w = (geo.size * 120) / 130
   const peekShows = phone ? 30 : 34
+  // A lantern or an envelope sticks out past his right side: at the right edge he steps in to make room for it.
+  const propRoom = mind.prop && side === 'right' ? Math.round(w * 0.16) : 0
+  // Dried on its line he cannot lean: at the edge he just hangs there, half in view.
+  const dry = mind.mood === 'dry'
   const restAt = (at: Side, fully: boolean) =>
     fully
-      ? { x: at === 'right' ? geo.width - w - geo.gap : geo.gap, y: geo.floor - geo.size - 6 }
+      ? { x: at === 'right' ? geo.width - w - geo.gap - propRoom : geo.gap, y: geo.floor - geo.size - 6 }
       : { x: at === 'right' ? geo.width - peekShows : peekShows - w, y: geo.floor - geo.size - 14 }
   const home = restAt(side, out)
-  const shownAt = (dragging && drag.current?.at) || home
+  const tilt = out || dry ? 0 : side === 'right' ? -PEEK_TILT : PEEK_TILT
 
-  const onPointerDown = (e: React.PointerEvent) => {
-    dragged.current = false
-    if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return
-    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, fromX: home.x, fromY: home.y, lastX: e.clientX, lastT: e.timeStamp, vx: 0, at: home, moved: false }
-    e.currentTarget.setPointerCapture(e.pointerId)
+  /** Put down: he moves to that side of the screen; right at the edge he tucks himself away. A throw changes nothing. */
+  const onDrop = ({ x }: { x: number }, thrown: boolean) => {
+    if (thrown) return
+    const at = x - geo.left
+    moveTo(at < geo.width / 2 ? 'left' : 'right')
+    const edge = Math.min(at, geo.width - at) < 28
+    setTucked(edge)
+    putAway.current = edge
+    if (edge) setBubble(null)
   }
-  const onPointerMove = (e: React.PointerEvent) => {
-    const d = drag.current
-    if (!d || d.id !== e.pointerId) return
-    const dx = e.clientX - d.x
-    const dy = e.clientY - d.y
-    if (!d.moved) {
-      if (Math.hypot(dx, dy) < 8) return
-      d.moved = true
-      setBubble(null)
-      setDragging(true)
-    }
-    const dt = e.timeStamp - d.lastT
-    if (dt > 0) d.vx = d.vx * 0.4 + ((e.clientX - d.lastX) / dt) * 0.6
-    d.lastX = e.clientX
-    d.lastT = e.timeStamp
-    d.at = { x: Math.max(-w * 0.7, Math.min(geo.width - w * 0.3, d.fromX + dx)), y: Math.max(8, Math.min(geo.floor - geo.size, d.fromY + dy)) }
-    actor.current!.style.translate = `${d.at.x}px ${d.at.y}px`
-    if (!prefersReducedMotion()) pose.current!.style.rotate = `${Math.max(-20, Math.min(20, d.vx * 16))}deg`
+  const onPoke = (how: Poke) => {
+    putAway.current = false
+    const remarked = mind.poke(how)
+    if (how !== 'tap') return
+    sfx.right(1)
+    if (!remarked) speak()
   }
-  const onPointerEnd = (e: React.PointerEvent) => {
-    const d = drag.current
-    if (!d || d.id !== e.pointerId) return
-    drag.current = null
-    if (!d.moved) return
-    dragged.current = true
-    setDragging(false)
-    pose.current!.style.rotate = ''
-    const centre = d.at.x + w / 2
-    const next: Side = centre < geo.width / 2 ? 'left' : 'right'
-    const toEdge = next === 'right' ? geo.width - centre : centre
-    const outward = next === 'right' ? d.vx : -d.vx
-    const flung = e.type === 'pointerup' && (toEdge < 12 || (outward > 1.1 && toEdge < 110 && e.timeStamp - d.lastT < 80))
-    setTucked(flung)
-    moveTo(next)
-    // Glide home now. React's last written style may already equal the new home, so it would not write it again.
-    actor.current!.parentElement!.classList.remove('is-dragging')
-    const { x, y } = restAt(next, geo.roomy && !flung)
-    actor.current!.style.translate = `${x}px ${y}px`
+  const onGrab = () => {
+    putAway.current = false
+    setLeaning(false)
+    mind.grab()
   }
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -467,42 +488,43 @@ export default function Companion(props: CompanionProps) {
     e.stopPropagation()
   }
 
-  const mood: MucMood = dragging ? 'cheer' : asleep && !bubble ? 'sleep' : reacting ? 'happy' : (bubble?.line.mood ?? 'idle')
+  const mood: SoulMood = (!mind.acting && CALM.includes(mind.mood) ? bubble?.line.mood : undefined) ?? mind.mood
+  // Judging a character: he looks over at it.
+  const eyes = mind.look ?? (mind.dwell >= DWELL.bored ? { x: side === 'right' ? -1 : 1, y: -0.6 } : look)
   const stage: CSSProperties = { left: geo.left, top: geo.top, width: geo.width, height: geo.height }
 
   return (
-    <div className={`cp${out ? ' is-out' : ' is-peek'}${dragging ? ' is-dragging' : ''}`} data-side={side} data-testid="companion" style={stage} data-hidden={hidden || undefined} inert={hidden || undefined}>
+    <div className={`cp${out ? ' is-out' : ' is-peek'}`} data-side={side} data-dry={dry || undefined} data-testid="companion" style={stage} data-hidden={hidden || undefined} inert={hidden || undefined}>
       <div
         ref={actor}
         className="cp-actor"
-        style={{ translate: `${shownAt.x}px ${shownAt.y}px`, width: w, height: geo.size, '--cp-out': `${(side === 'right' ? -1 : 1) * (w - peekShows + geo.gap)}px` } as CSSProperties}
+        style={{ translate: `${home.x}px ${home.y}px`, width: w, height: geo.size, '--cp-out': `${(side === 'right' ? -1 : 1) * (w - peekShows + geo.gap)}px` } as CSSProperties}
         onPointerEnter={() => setHeld(true)}
         onPointerLeave={() => setHeld(false)}
         onFocus={() => setHeld(true)}
         onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setHeld(false)}
       >
-        <button
-          ref={button}
-          type="button"
-          className="cp-muc"
-          aria-label="Trò chuyện với Mực"
-          aria-expanded={!!bubble}
-          title="Mực (kéo để đổi chỗ)"
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerEnd}
-          onPointerCancel={onPointerEnd}
-          onClick={(e) => {
-            if (e.detail !== 0 && dragged.current) return
-            speak()
-          }}
-          onKeyDown={onKeyDown}
-        >
-          <span ref={pose} className="cp-pose">
-            <Muc mood={mood} size={geo.size} look={look} still={hidden || away} />
-          </span>
-        </button>
-        {bubble && !dragging && (
+        <span ref={pose} className="cp-pose">
+          {met && <MucSeat
+            seatRef={button}
+            className="cp-muc"
+            mood={mood}
+            wear={mind.wear}
+            prop={mind.prop}
+            ink={ink}
+            size={geo.size}
+            look={eyes}
+            still={hidden || away}
+            tilt={tilt}
+            rect={() => ({ left: geo.left + home.x, top: geo.top + home.y, width: w, height: geo.size })}
+            onDrop={onDrop}
+            onPoke={onPoke}
+            onGrab={onGrab}
+            onLand={mind.land}
+            button={{ 'aria-label': 'Trò chuyện với Mực', 'aria-expanded': !!bubble, title: 'Mực (kéo, ném thử xem)', onKeyDown }}
+          />}
+        </span>
+        {bubble && (
           <div key={bubble.line.text} className={`cp-bubble${geo.beside && roomy ? ' is-beside' : ''}`} style={{ width: geo.bubble }}>
             <div className="cp-card">
               <p>{bubble.line.text}</p>

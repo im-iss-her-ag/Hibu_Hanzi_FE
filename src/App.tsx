@@ -33,7 +33,7 @@ import './learn-ui/insight.css'
 import './styles/learn-sync.css'
 import { BackupReminder } from './components/BackupReminder'
 import { useAutoSync } from './learn/useAutoSync'
-import { toggleKnown } from './learn/srs'
+import { toggleKnown, useLearnSelector } from './learn/srs'
 import { SETTINGS_RESTORED_EVENT } from './learn/backup'
 import { StudyNav } from './components/StudyNav'
 import { Presence } from './components/Presence'
@@ -51,11 +51,14 @@ import { getRecentTrigger } from './hooks/usePressFeedback'
 import { morphGlyph } from './motion/fx'
 import { usePlayPrefs } from './motion/prefs'
 import { useAppBadge } from './mascot/companion/useAppBadge'
+import { loadSoul } from './mascot/seats'
+import { tellMuc } from './mascot/bus'
 import './motion/play.css'
 
 // Flashcard mode (and its CSS) is a separate chunk: classic mode never downloads it.
 const FlashcardApp = lazy(() => import('./flashcard/FlashcardApp'))
 // Mực in the corner: never part of the first load, mounted once the browser is idle.
+const Tour = lazy(() => import('./mascot/tour/Tour').catch(() => ({ default: () => null })))
 const Companion = lazy(() => import('./mascot/companion/Companion').catch(() => ({ default: () => null })))
 
 // What the first screen does not need: separate chunks, prefetched when the browser is idle.
@@ -820,6 +823,7 @@ export function App() {
     const others = navPool.filter((c) => c.hanzi !== activeChar?.hanzi)
     const picked = pickRandom(others.length > 0 ? others : navPool)
     if (picked) {
+      tellMuc({ type: 'browse', how: 'random' })
       navigateTo(picked.hanzi, selectedLevel, 'push')
     }
   }, [navPool, navIndex, activeChar, selectedLevel, navigateTo])
@@ -828,6 +832,7 @@ export function App() {
   const handleNext = useCallback(() => {
     const n = navPool.length
     if (n === 0) return
+    tellMuc({ type: 'browse', how: 'step' })
     const nextIdx = navIndex >= 0 ? (navIndex + 1) % n : Math.min(lastNavIndexRef.current, n - 1)
     navigateTo(navPool[nextIdx].hanzi, selectedLevel, 'push')
   }, [navPool, navIndex, selectedLevel, navigateTo])
@@ -835,6 +840,7 @@ export function App() {
   const handlePrev = useCallback(() => {
     const n = navPool.length
     if (n === 0) return
+    tellMuc({ type: 'browse', how: 'step' })
     const prevIdx = navIndex >= 0 ? (navIndex - 1 + n) % n : (Math.min(lastNavIndexRef.current, n) - 1 + n) % n
     navigateTo(navPool[prevIdx].hanzi, selectedLevel, 'push')
   }, [navPool, navIndex, selectedLevel, navigateTo])
@@ -939,12 +945,20 @@ export function App() {
   const modalOpen = quizScope !== null || showSearch || showFavorites || showPinyinChart || pronounceTarget !== null || showReview || showBackup || toneTrainer !== null || learnOpen
 
   const { mascot } = usePlayPrefs()
+  const hasStudied = useLearnSelector((d) => Object.keys(d.cards).length > 0 || Object.keys(d.known).length > 0)
   useAppBadge()
   const [idleReady, setIdleReady] = useState(false)
   useEffect(() => {
     const t = window.setTimeout(() => setIdleReady(true), 2500)
     return () => window.clearTimeout(t)
   }, [])
+
+  // Mực's faces and flight come after the page is usable.
+  useEffect(() => {
+    if (!mascot) return
+    const t = window.setTimeout(loadSoul, 900)
+    return () => window.clearTimeout(t)
+  }, [mascot])
 
   useEffect(() => setHomophoneFor(null), [activeChar?.hanzi])
   // Back / Android Back closes the top-most overlay (one layer per press) instead of leaving the app.
@@ -1160,6 +1174,12 @@ export function App() {
     <RailSkeleton />
   )
 
+  const tour = mascot && idleReady && appMode !== null && (
+    <Suspense fallback={null}>
+      <Tour screen={appMode === 'flash' ? 'flash' : view} phone={shellMode === 'sheet'} busy={modalOpen || !loaded} fresh={!hasStudied} />
+    </Suspense>
+  )
+
   if (appMode === null) return <ModeChooser onChoose={changeAppMode} />
   if (appMode === 'flash') {
     return (
@@ -1179,6 +1199,7 @@ export function App() {
         <Suspense fallback={<div className="fc-boot" role="status">Đang tải Flashcard…</div>}>
           <FlashcardApp words={allWords} waiting={waitingForData} />
         </Suspense>
+        {tour}
       </div>
     )
   }
@@ -1401,6 +1422,8 @@ export function App() {
           />
         </Suspense>
       )}
+
+      {tour}
 
       {/* Search Modal */}
       <Overlay show={showSearch}>

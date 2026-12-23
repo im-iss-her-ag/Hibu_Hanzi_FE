@@ -16,6 +16,8 @@ import { prefersReducedMotion, useSwipe, type SwipeDir } from '../hooks/useSwipe
 import { inkBurst } from '../motion/fx'
 import { sfx } from '../motion/sfx'
 import { useCountUp } from '../motion/useCountUp'
+import { tellMuc } from '../mascot/bus'
+import { SessionMuc } from '../mascot/session/SessionMuc'
 import { Finale } from '../mascot/Finale'
 import { markFor } from '../mascot/SealMark'
 
@@ -88,9 +90,11 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
   const runRef = useRef(0)
   runRef.current = run
   const yesRef = useRef<HTMLButtonElement>(null)
+  const toldMuc = useRef(false)
   const startRound = (next: string[], asPractice: boolean) => {
     requeued.current = new Set()
     reviewRequeued.current = new Set()
+    toldMuc.current = false
     baseLen.current = next.length
     setUndo(null)
     setQueue(next)
@@ -163,6 +167,7 @@ export function ReviewSession({ characters, onClose, onOpenCharacter, words, onO
         setUndo({ id: ++undoSeq, hanzi, g, index: indexRef.current, token, addedForgotten, addedRequeue, counted, run: runRef.current })
         const next = g === 2 ? runRef.current + 1 : 0
         setRun(next)
+        tellMuc({ type: 'answer', where: 'review', right: g === 2 })
         if (g === 1) return sfx.wrong()
         sfx.right(next)
         if (yesRef.current) inkBurst(yesRef.current, { count: 6, spread: 52 })
@@ -372,6 +377,13 @@ swipedAt.current = Date.now()
     return () => window.removeEventListener('keydown', onKey, { capture: true })
   }, [])
 
+  // Once per round, and not for the practice replay.
+  useEffect(() => {
+    if (!done || practice || toldMuc.current || good + bad === 0) return
+    toldMuc.current = true
+    tellMuc({ type: 'session', where: 'review', right: good, total: good + bad })
+  }, [done, practice, good, bad])
+
   // The seal grades a real session; a handful of cards is just "done". Numbers count up once it has landed.
   const [landed, setLanded] = useState(false)
   useEffect(() => {
@@ -403,6 +415,7 @@ swipedAt.current = Date.now()
           {!done && run >= 3 && (
             <span key={run} className="rv-run pl-pop" data-testid="review-run">{run} liền</span>
           )}
+          {!done && <SessionMuc where="review" noun="thẻ" card={index} left={queue.length - index} />}
           <div className="pm-header-actions">
             <button type="button" className="pm-icon-btn pm-close" onClick={onClose} aria-label="Đóng" title="Đóng (Esc)">
               <X size={18} />

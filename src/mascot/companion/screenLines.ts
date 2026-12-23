@@ -23,7 +23,7 @@ export function studyLines(c: StudyCtx): Line[] {
     const hv = c.known.hanViet.toLowerCase()
     out.push({ text: pick([`Bạn biết từ “${hv}” rồi đấy, viết ra là ${c.known.word}.`, `Chữ này nằm trong ${c.known.word}, chính là “${hv}”.`], c.day), mood: 'happy' })
   }
-  if (c.due > 0) out.push({ text: `Có ${c.due} thẻ đang đợi ôn.`, action: { label: 'Ôn ngay', to: 'review' } })
+  if (c.due > 0) out.push({ text: c.due >= 30 ? `${c.due} thẻ chờ ôn. Bạn nuôi thẻ làm cảnh à?` : `Có ${c.due} thẻ đang đợi ôn.`, action: { label: 'Ôn ngay', to: 'review' } })
   if (c.hanViet && c.homophones > 0) {
     out.push({
       text: `Còn ${c.homophones} chữ khác cũng đọc là ${c.hanViet.toUpperCase()}.`,
@@ -49,7 +49,7 @@ export function libraryLines(c: LibraryCtx): Line[] {
   if (!c.known) return [{ text: `HSK\u00a0${c.level} có ${c.total} chữ. Mình học cùng từ chữ đầu nhé.`, action: toToday, mood: 'wave' }]
   return [
     { text: `Bạn đã biết ${c.known}/${c.total} chữ HSK\u00a0${c.level} rồi.`, mood: 'happy' },
-    { text: 'Muốn thêm chữ mới thì sang Hôm nay với mình nhé.', action: toToday },
+    { text: 'Ngắm kho thì chưa thuộc được đâu. Sang Hôm nay nhé.', action: toToday },
   ]
 }
 
@@ -62,7 +62,7 @@ export interface StatsCtx {
 
 export function statsLines(c: StatsCtx): Line[] {
   const out: Line[] = []
-  if (c.streak > 1) out.push({ text: `Chuỗi ${c.streak} ngày rồi, mình vui lắm.`, mood: 'happy' })
+  if (c.streak > 1) out.push({ text: `Chuỗi ${c.streak} ngày. Mình bắt đầu nể bạn rồi đấy.`, mood: 'happy' })
   if (c.learned > 0) out.push({ text: `Bạn đã học ${c.learned} chữ. Chữ nào cũng là công của bạn.`, mood: 'happy' })
   if (c.retention !== null) out.push({ text: `30 ngày qua bạn nhớ được ${c.retention}% số lần ôn.` })
   if (!out.length) out.push({ text: 'Học chữ đầu tiên là trang này có số ngay.', action: { label: 'Mở Hôm nay', to: 'today' } })

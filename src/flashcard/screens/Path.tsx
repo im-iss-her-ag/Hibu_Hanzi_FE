@@ -1,6 +1,9 @@
-import { useEffect, useMemo, useRef, type CSSProperties, type RefObject } from 'react'
-import { Muc } from '../../mascot/Muc'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from 'react'
+import { MucSeat, type Poke } from '../../mascot/seat'
+import { getSoul } from '../../mascot/seats'
 import { markFor, SealMark } from '../../mascot/SealMark'
+import { nightWear } from '../../mascot/session/session'
+import { useDress } from '../../mascot/session/useDress'
 import { inkBurst } from '../../motion/fx'
 import { sfx } from '../../motion/sfx'
 import { haptic } from '../../utils/haptic'
@@ -27,8 +30,33 @@ interface Props {
 const PREVIEW = 4
 /** The stroke reaches the next node, and Mực with it, after the seal has landed. */
 const STAMP_DELAY = 200
+/** How long a poke shows on his face. */
+const REACT_MS = 1200
 /** Matches the son-stamp keyframes: the print touches the paper at 37% of 900ms. */
 const LAND_MS = 333
+
+/** Mực waiting at the current stop. A button of his own, beside the stop's, so tapping the stop still starts it. */
+function PathMuc({ lookX }: { lookX: number }) {
+  const [react, setReact] = useState<'happy' | 'shy' | 'pout' | null>(null)
+  const look = useMemo(() => ({ x: lookX, y: 0.3 }), [lookX])
+  const mask = nightWear(new Date().getHours())
+  const { ink, wear } = useDress(mask ? [mask] : undefined)
+  useEffect(() => {
+    if (!react) return
+    const t = window.setTimeout(() => setReact(null), REACT_MS)
+    return () => window.clearTimeout(t)
+  }, [react])
+  const poke = (how: Poke) => {
+    const temper = getSoul()?.temper
+    const mood = how === 'tap' ? temper?.add('poke') : temper?.mood()
+    setReact(how === 'pet' ? 'shy' : how === 'tap' && mood && mood !== 'fun' ? 'pout' : 'happy')
+  }
+  return (
+    <div className="fc-muc">
+      <MucSeat size={84} mood={react ?? 'idle'} wear={wear} ink={ink} look={look} onPoke={poke} button={{ 'aria-label': 'Mực', 'data-testid': 'path-muc' }} />
+    </div>
+  )
+}
 
 export function Path({ list, store, current, fresh, amp, wide, mascot, currentRef, onStart }: Props) {
   const at = list.findIndex((p) => p.index === current)
@@ -37,7 +65,6 @@ export function Path({ list, store, current, fresh, amp, wide, mascot, currentRe
   const passed = list.map((p) => phasePassed(store.phases[p.key]))
   // A chặng just passed: its stroke to the next stop draws after the seal lands.
   const newStroke = list.findIndex((p) => fresh.has(p.key))
-  const arriving = fresh.size > 0 && at >= 0
 
   const shape = `${amp}:${at}:${list.length}`
   const strokes = useMemo(
@@ -109,11 +136,6 @@ export function Path({ list, store, current, fresh, amp, wide, mascot, currentRe
                     p.index
                   )}
                 </span>
-                {isCurrent && mascot && (
-                  <span className={`fc-muc${arriving ? ' is-arriving' : ''}`} aria-hidden="true">
-                    <Muc size={84} look={{ x: (side === 'left') === inner ? -0.8 : 0.8, y: 0.3 }} />
-                  </span>
-                )}
                 <span className="fc-step-text">
                   <span className="fc-step-name">
                     Chặng {p.index}
@@ -124,6 +146,7 @@ export function Path({ list, store, current, fresh, amp, wide, mascot, currentRe
                   </span>
                 </span>
               </button>
+              {isCurrent && mascot && <PathMuc lookX={(side === 'left') === inner ? -0.8 : 0.8} />}
             </li>
           )
         })}

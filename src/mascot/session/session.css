@@ -1,0 +1,35 @@
+/* session.css: Mực in a session's header row (session/SessionMuc.tsx), standing on the progress line under it. */
+.smuc { position: relative; z-index: 3; flex: none; align-self: flex-end; margin-left: auto; transform-origin: 50% 100%; }
+.pm-header .smuc + .pm-header-actions { margin-left: 0; }
+/* The drawing has a little room under his feet: sit him down on the line. */
+.smuc-seat { width: var(--touch); height: var(--touch); margin-bottom: -3px; }
+.smuc .muc { --muc-h: var(--touch); margin-inline: auto; }
+.smuc .seat-pose { transition: rotate var(--dur-2) var(--ease-out); }
+.smuc[data-tilt] .seat-pose { rotate: 11deg; }
+.smuc .seat:focus-visible { outline: 2px solid var(--seal); outline-offset: -2px; }
+
+/* His few words, over the title and never over the card. A press goes straight through. */
+.smuc-say {
+  position: absolute; right: calc(100% + var(--space-2)); bottom: var(--space-2);
+  width: max-content; padding: var(--space-1) var(--space-3); border-radius: var(--radius-md);
+  background: var(--surface-1); box-shadow: var(--e2); color: var(--ink);
+  font-family: var(--font-ui); font-size: var(--text-sm); font-weight: 500; line-height: 1.6; white-space: nowrap;
+  pointer-events: none; animation: smuc-say var(--dur-2) var(--ease-out);
+}
+html.dark .smuc-say { background: var(--surface-2); }
+/* The tail: one turned corner of the same paper, on his side. */
+.smuc-say::after { content: ''; position: absolute; right: -3px; top: calc(50% - 4px); width: 8px; height: 8px; background: inherit; rotate: 45deg; }
+@keyframes smuc-say { from { opacity: 0; translate: 6px 0; } }
+
+@media (min-width: 768px) and (min-height: 521px) {
+  .smuc-seat { width: 50px; height: 50px; }
+  .smuc .muc { --muc-h: 50px; }
+}
+@media (max-height: 520px) {
+  .smuc-seat { width: 40px; height: 40px; }
+  .smuc .muc { --muc-h: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .smuc .seat-pose { transition: none; }
+  .smuc-say { animation: none; }
+}

@@ -115,10 +115,18 @@ Hiệu ứng gọi bằng code nằm ở `src/motion/fx.ts`: `inkBurst` (tia m�
 - Âm thanh ở `src/motion/sfx.ts`: tổng hợp, không tải file, không phát trước lần chạm đầu, tắt được trong menu ⋯ (`src/motion/prefs.ts`).
 
 ## 5b. Nhân vật (`src/mascot`)
-- **Mực** (`Muc.tsx`): con mực, cũng là mực viết. `ink` 0..1 là mức mực trong thân, dùng làm **thanh tiến độ ngày**. Giao diện tối thì Mực đổi sang màu sáng.
-- **Son** (`Son.tsx`): con dấu, chỉ xuất hiện khi **xong một việc**, qua `<Finale kind>`. Lời phê ở `marks.ts`: 满分, 优, 良, 加油, 完, luôn kèm âm Hán Việt.
-- Một màn hình một Mực. Không che chữ, nút, hay vùng đang đọc. Tự nói tối đa một câu mỗi lần vào màn hình.
-- Giọng: xưng "mình", gọi "bạn", ngắn, ấm. Không trách, không dọa mất chuỗi, không khen điều không có thật.
+Kế hoạch đầy đủ: `docs/ke-hoach-muc-song.md`.
+
+**Mực** là con mực hoạt hình, cũng là mực viết, và là điểm nhấn của sản phẩm. **Son** là con dấu, chỉ xuất hiện khi xong một việc, qua `<Finale kind>` (lời phê ở `marks.ts`, luôn kèm âm Hán Việt).
+
+- **Một hình gốc** (`shape.ts`). Biểu cảm chỉ thay mắt, mí, mày, miệng, tay. Không vẽ lại thân, không làm cho giống mực thật. Đồ đội và đồ cầm: mảng phẳng, tối đa ba màu, đọc được ở 60px.
+- **Một con duy nhất.** Màn hình nào cần Mực thì đặt một *chỗ ngồi* (`<MucSeat>`), không vẽ `<Muc>` trực tiếp. Chỗ ngồi mới nhất có Mực; đổi chỗ thì nó tự bơi sang.
+- `ink` 0..1 là mức mực trong thân, là **thanh tiến độ ngày**, giống nhau ở mọi màn hình. Giao diện tối thì Mực đổi sang màu sáng.
+- Hai mức tải: `Muc.tsx`, `seat.tsx`, `seats.ts`, `bus.ts` nằm trong lần tải đầu; mọi thứ trong `soul/` tải sau. File của lần tải đầu chỉ được `import type` từ `soul/`.
+- Không che chữ, nút, hay vùng đang đọc. Khi đang bay thì không nhận chạm, trừ lúc có thể chụp lại.
+- **Diễn:** nhún lấy đà, giãn khi bay, bẹp khi chạm, khựng một nhịp rồi mới phản ứng. Trò nào lặp quá nhiều là hết vui: phải giới hạn tần suất.
+- **Giọng:** xưng "mình", gọi "bạn", ngắn, đanh đá mà thương. Ghẹo thói quen (học ít, học khuya, ngắm một chữ quá lâu), không ghẹo năng lực, ngoại hình, tiền bạc. Số nào nói ra cũng là số thật. Ghẹo xong có lối ra. Trả lời sai thì Mực đứng về phía người học. Không dọa mất chuỗi.
+- App báo chuyện vừa xảy ra bằng `tellMuc()` (`bus.ts`); không phần nào của app phụ thuộc vào việc Mực có nghe hay không.
 
 ## 6. Bề mặt trình duyệt
 Selection màu son nhạt, caret và checkbox màu son, thanh cuộn mảnh `--rule-strong`, số đếm dùng `tabular-nums`.

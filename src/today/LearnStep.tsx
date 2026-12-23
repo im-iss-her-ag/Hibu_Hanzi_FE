@@ -8,7 +8,9 @@ import { prefetchChinese, speakChinese, stopChinese } from '../utils/speech'
 import { prefersReducedMotion, useSwipe, type SwipeDir } from '../hooks/useSwipe'
 import { flyGlyph } from '../motion/fx'
 import { sfx } from '../motion/sfx'
+import { tellMuc } from '../mascot/bus'
 import type { FinaleProps } from '../mascot/Finale'
+import type { SessionMucProps } from '../mascot/session/SessionMuc'
 import { preloadable } from '../data/preloadable'
 import { buildQueue, getLearnData, setKnown } from '../learn/srs'
 import { getDaily, learnNewToday, newCandidates } from '../learn/daily'
@@ -41,6 +43,9 @@ const Finale = preloadable<FinaleProps>(() =>
     },
   ),
 )
+
+// Mực in the header: his own chunk. If it cannot load, the lesson goes on without him.
+const SessionMuc = preloadable<SessionMucProps>(() => import('../mascot/session/SessionMuc').then((m) => m.SessionMuc, () => () => null))
 
 const GUARD_MS = 280
 const TILE_MAX = 6
@@ -198,6 +203,9 @@ export function LearnStep({ queue, characters, words, components, onClose, onFin
       shownAt.current = Date.now()
       sendOff(swiped)
       learnNewToday(hanzi, remembered)
+      // Putting it on the review pile is not a verdict: only "Đã nhớ" counts as a right answer.
+      tellMuc({ type: 'learned', hanzi })
+      if (remembered) tellMuc({ type: 'answer', where: 'learn', right: true })
       setLearned((l) => (l.includes(hanzi) ? l : [...l, hanzi]))
       setIndex((i) => i + 1)
       return true
@@ -292,6 +300,11 @@ export function LearnStep({ queue, characters, words, components, onClose, onFin
             <span ref={counterRef} className="pm-meta ls-progress" aria-live="polite" data-testid="learn-progress">
               {position} / {totalShown}
             </span>
+          )}
+          {!done && (
+            <Suspense fallback={null}>
+              <SessionMuc where="learn" noun="chữ" card={index} left={list.length - index} />
+            </Suspense>
           )}
           <div className="pm-header-actions">
             <button type="button" className="pm-icon-btn pm-close" onClick={onClose} aria-label="Đóng" title="Đóng (Esc)">

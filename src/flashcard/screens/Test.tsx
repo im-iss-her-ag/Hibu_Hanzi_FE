@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useModalDialog } from '../../utils/useModalA11y'
-import { Muc } from '../../mascot/Muc'
+import { tellMuc } from '../../mascot/bus'
+import { SessionMuc } from '../../mascot/session/SessionMuc'
 import { inkBurst } from '../../motion/fx'
-import { usePlayPrefs } from '../../motion/prefs'
 import { sfx } from '../../motion/sfx'
 import { prefersReducedMotion } from '../../hooks/useSwipe'
 import { haptic } from '../../utils/haptic'
@@ -27,8 +27,8 @@ interface Props {
 }
 
 const AUTO_MS = 900
-/** Height the result bar and Mực's head take at the bottom of the screen. */
-const BAR_ROOM = 124
+/** Height the result bar takes at the bottom of the screen. */
+const BAR_ROOM = 88
 /** Right answers in a row before the bar says so. */
 const STREAK_SHOWN = 3
 
@@ -75,7 +75,6 @@ export function Test({ words, examples, pool, onFinish, onExit }: Props) {
   const hush = useRef(() => {})
   useEffect(() => () => hush.current(), [])
   const [streak, setStreak] = useState(0)
-  const { mascot } = usePlayPrefs()
   const nextRef = useRef<HTMLButtonElement>(null)
 
   const q = plan.questions[idx]
@@ -89,6 +88,7 @@ export function Test({ words, examples, pool, onFinish, onExit }: Props) {
     setPoints(pointsRef.current)
     setResolved(pts)
     const ok = pts.every((p) => p.correct)
+    tellMuc({ type: 'answer', where: 'flash', right: ok })
     streakRef.current = ok ? streakRef.current + 1 : 0
     setStreak(streakRef.current)
     // The match question sounds each triple as it goes.
@@ -103,8 +103,10 @@ export function Test({ words, examples, pool, onFinish, onExit }: Props) {
     if (!resolvedRef.current) return
     resolvedRef.current = null
     setResolved(null)
-    if (idx + 1 >= plan.questions.length) onFinish(pointsRef.current, plan.total)
-    else {
+    if (idx + 1 >= plan.questions.length) {
+      tellMuc({ type: 'session', where: 'flash', right: pointsRef.current.filter((p) => p.correct).length, total: plan.total })
+      onFinish(pointsRef.current, plan.total)
+    } else {
       sendOff(headRef.current?.firstElementChild ?? null, exitRef.current)
       headRef.current?.closest('.fc-root')?.scrollTo(0, 0)
       setIdx(idx + 1)
@@ -150,8 +152,6 @@ export function Test({ words, examples, pool, onFinish, onExit }: Props) {
     return () => window.removeEventListener('keydown', onKey)
   }, [resolved, confirming, next])
 
-  const mood = !allRight ? 'oops' : streak === 5 || streak === 10 ? 'cheer' : 'happy'
-
   const exit = () => (answered >= 1 ? setConfirming(true) : onExit())
 
   const common = { paused: confirming, onResolve }
@@ -172,6 +172,7 @@ export function Test({ words, examples, pool, onFinish, onExit }: Props) {
           <ArrowLeft size={18} aria-hidden="true" /> Thoát
         </button>
         <span className="fc-progress-label" aria-label={`Đã trả lời ${answered} trên ${plan.total} điểm`}>{answered}/{plan.total}</span>
+        <SessionMuc where="flash" noun="câu" card={idx} left={plan.questions.length - idx} />
       </div>
       <div className="fc-bar fc-bar-spring" aria-hidden="true"><span style={{ transform: `scaleX(${answered / plan.total})` }} /></div>
       {plan.offline && <p className="fc-notice">Không tải được câu ví dụ nên bài kiểm tra chỉ gồm câu hỏi về từ.</p>}
@@ -191,12 +192,7 @@ export function Test({ words, examples, pool, onFinish, onExit }: Props) {
       </div>
 
       {resolved && (
-        <div className={`fc-result-bar ${allRight ? 'is-correct' : 'is-wrong'}${mascot ? ' has-muc' : ''}`}>
-          {mascot && (
-            <span className="fc-peek" aria-hidden="true">
-              <Muc mood={mood} size={56} look={{ x: -0.7, y: 0.6 }} />
-            </span>
-          )}
+        <div className={`fc-result-bar ${allRight ? 'is-correct' : 'is-wrong'}`}>
           <strong>{allRight ? 'Đúng' : 'Chưa đúng'}</strong>
           {allRight && streak >= STREAK_SHOWN && <span className="fc-streak pl-pop" aria-hidden="true">{streak} câu liền</span>}
           <button ref={nextRef} type="button" className="fc-btn fc-btn-primary" onClick={next}>

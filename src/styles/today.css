@@ -73,9 +73,12 @@
 .td-hero-top { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'muc text'; align-items: center; column-gap: var(--space-4); row-gap: var(--space-3); }
 .td-hero-top.has-says { grid-template-areas: 'says says' 'muc text'; }
 .td-muc { grid-area: muc; position: relative; --muc-h: 116px; }
+/* A lantern or a lucky envelope is held out past his side: the numbers make room. */
+.td-muc.has-prop { margin-right: var(--space-3); }
+/* A scolding wags for a few beats and then holds the pose: longer and it stops being funny. */
+.td-muc .muc-nag :is(.muc-arm-r, .rig-tut) { animation-iteration-count: 7; }
 /* The day's progress deserves to be watched: slower than the mascot default, and not front-loaded. */
 .td-muc .muc-surf { transition: translate 1100ms var(--ease); }
-.td-muc-tap { position: absolute; inset: 0; border: 0; border-radius: var(--radius-lg); background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .td-hero-text { grid-area: text; display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
 .td-big { margin: 0; font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; line-height: 1.15; color: var(--ink); }
 .td-big b { font-size: var(--text-3xl); color: var(--seal); }

@@ -97,15 +97,13 @@ html.dark .fc-stroke-faint { fill: var(--rule-strong); }
 /* Until the seal touches down, a just-passed stop keeps its old face. */
 .fc-node-seal.is-fresh::before { content: ''; position: absolute; inset: 0; border-radius: var(--radius-round); background: var(--surface-sunken); box-shadow: inset 0 0 0 2px var(--rule-strong); animation: fc-gone 1ms 530ms forwards; content: attr(data-n); display: grid; place-items: center; z-index: 1; }
 @keyframes fc-gone { to { opacity: 0; } }
-.fc-muc { position: absolute; top: 50%; margin-top: -46px; --muc-w: 78px; width: var(--muc-w); pointer-events: none; animation: fc-hop 640ms var(--ease) 450ms; }
-.fc-muc.is-arriving { animation: fc-arrive var(--dur-pop) var(--spring-pop) 1350ms backwards; }
+.fc-muc { position: absolute; top: 50%; margin-top: -46px; --muc-w: 78px; width: var(--muc-w); animation: fc-hop 640ms var(--ease) 450ms; }
 @keyframes fc-hop { 0%, 100% { translate: 0; scale: 1; } 18% { translate: 0 2px; scale: 1.08 0.9; } 50% { translate: 0 -18px; scale: 0.95 1.07; } 80% { translate: 0; scale: 1.06 0.93; } }
-@keyframes fc-arrive { from { opacity: 0; translate: 0 -28px; scale: 0.6; } }
 /* Outer side of the node (away from the label), or between node and label when the node leans too far. */
-.fc-step.is-left > button .fc-muc { left: calc(50% + var(--x) + var(--r) + 2px); }
-.fc-step.is-right > button .fc-muc { left: calc(50% + var(--x) - var(--r) - 2px - var(--muc-w)); }
-.fc-step.is-left.is-inner > button .fc-muc { left: calc(50% + var(--x) - var(--r) - 2px - var(--muc-w)); }
-.fc-step.is-right.is-inner > button .fc-muc { left: calc(50% + var(--x) + var(--r) + 2px); }
+.fc-step.is-left > .fc-muc { left: calc(50% + var(--x) + var(--r) + 2px); }
+.fc-step.is-right > .fc-muc { left: calc(50% + var(--x) - var(--r) - 2px - var(--muc-w)); }
+.fc-step.is-left.is-inner > .fc-muc { left: calc(50% + var(--x) - var(--r) - 2px - var(--muc-w)); }
+.fc-step.is-right.is-inner > .fc-muc { left: calc(50% + var(--x) + var(--r) + 2px); }
 .fc-step-text { position: absolute; top: 50%; translate: 0 -50%; display: flex; flex-direction: column; gap: 2px; min-width: 0; --gap: calc(var(--r) + 12px); }
 .fc-step.is-right .fc-step-text { left: calc(50% + var(--x) + var(--gap)); right: 0; text-align: left; }
 .fc-step.is-left .fc-step-text { left: 0; right: calc(50% - var(--x) + var(--gap)); text-align: right; align-items: flex-end; }
@@ -120,6 +118,12 @@ html.dark .fc-stroke-faint { fill: var(--rule-strong); }
 /* ---- top bar / progress ---- */
 .fc-topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
 .fc-progress-label { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink-2); }
+.fc-topbar-end { display: flex; align-items: center; gap: var(--space-1); }
+/* Mực stands on the progress bar just below the row. */
+.fc-topbar .smuc { margin-bottom: calc(-1 * var(--space-2)); }
+/* Beside him is a button here: his words hang below, over the empty top of the card. */
+.fc-topbar-end .smuc-say { right: 0; bottom: auto; top: calc(100% + var(--space-4)); }
+.fc-topbar-end .smuc-say::after { right: 18px; top: -3px; }
 .fc-bar { height: 6px; margin: var(--space-2) 0 var(--space-4); border-radius: var(--radius-pill); background: var(--surface-sunken); overflow: hidden; }
 .fc-bar > span { display: block; height: 100%; width: 100%; transform-origin: left; background: var(--seal); transition: transform 250ms var(--ease-out); }
 .fc-bar-spring > span { transition: transform var(--dur-soft) var(--spring-soft); }
@@ -269,19 +273,12 @@ body > .fc-ghost { z-index: 1900; }
 
 .fc-result-bar { position: sticky; bottom: calc(-1 * var(--space-5)); z-index: 1; display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-4); padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); background: var(--surface-1); box-shadow: var(--e2); animation: fc-bar-up var(--dur-soft) var(--spring-soft); }
 @keyframes fc-bar-up { from { translate: 0 100%; opacity: 0; } }
-.fc-result-bar.has-muc { margin-top: var(--space-7); }
 .fc-result-bar > .fc-btn { margin-left: auto; }
 .fc-result-bar.is-correct { box-shadow: var(--e2), inset 0 0 0 2px var(--tone-2); }
 .fc-result-bar.is-correct strong { color: var(--tone-2); }
 .fc-result-bar.is-wrong { box-shadow: var(--e2), inset 0 0 0 2px var(--seal); }
 .fc-result-bar.is-wrong strong { color: var(--seal); }
 .fc-streak { color: var(--ink-2); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; }
-/* Mực looks over the top edge of the bar; the rest of the body stays hidden behind it. Set in from the right edge,
-   where sentence speakers sit. */
-.fc-peek { position: absolute; right: 96px; bottom: 100%; width: 52px; height: 40px; clip-path: inset(-32px -16px 0 -16px); pointer-events: none; }
-.fc-peek .muc { animation: fc-peek var(--dur-pop) var(--spring-pop) 90ms backwards; }
-@keyframes fc-peek { from { translate: 0 100%; } }
-
 /* One question leaves to the left, the next arrives from the right. */
 .fc-stage { position: relative; }
 .fc-exit { position: absolute; inset: 0 0 auto; pointer-events: none; }
@@ -322,13 +319,13 @@ body > .fc-ghost { z-index: 1900; }
 @media (prefers-reduced-motion: reduce) {
   .fc-bar > span, .fc-btn, .fc-option, .fc-node, .fc-stretch > summary svg { transition: none; }
   .fc-node-seal.is-fresh::before { content: none; }
-  .fc-muc, .fc-muc.is-arriving, .fc-stroke-ink path, .fc-stroke-ink.is-new path { animation: none; }
+  .fc-muc, .fc-stroke-ink path, .fc-stroke-ink.is-new path { animation: none; }
   .fc-turn, .fc-card, .fc-deck-actions .fc-btn, .fc-bar-spring > span { transition: none; }
   .fc-under, .fc-card.is-dealt { animation: none; }
   .fc-card.is-flipped .fc-front, .fc-card:not(.is-flipped) .fc-back { visibility: hidden; }
   .fc-cell { transition: none; }
   .fc-cell.is-selected { translate: none; }
-  .fc-cell.is-locked::after, .fc-result-bar, .fc-peek .muc, .fc-test-body > .fc-q, .fc-option.is-shown { animation: none; }
+  .fc-cell.is-locked::after, .fc-result-bar, .fc-test-body > .fc-q, .fc-option.is-shown { animation: none; }
   .fc-skeleton { animation: none; }
   .fc-btn:active, .fc-option:active, .fc-step > button:hover .fc-node, .fc-step > button:active .fc-node, .fc-speak:active { scale: 1; }
 }

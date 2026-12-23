@@ -7,6 +7,9 @@
 }
 
 .hq-scope { align-self: stretch; }
+/* The count keeps its width beside Mực; on a small phone the long title gives way. */
+.hq-playing .pm-meta { flex: none; }
+@media (max-width: 400px) { .hq-playing .pm-title { font-size: var(--text-md); } }
 .hq-scope-count { color: var(--ink-3); font-size: var(--text-sm); }
 .hq-hint { height: var(--control-h); font-weight: 500; color: var(--ink-2); }
 .hq-hint[aria-pressed='true'] { background: var(--seal-soft); box-shadow: inset 0 0 0 1px var(--seal-line); color: var(--seal); }

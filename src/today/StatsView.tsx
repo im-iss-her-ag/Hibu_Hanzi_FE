@@ -337,7 +337,7 @@ export function StatsView({ characters, onOpenCharacter, onBack }: StatsViewProp
         </div>
         <div className="sv-tile">
           <span className="label">Tỉ lệ nhớ 30 ngày</span>
-          <span className="sv-num" data-testid="stats-retention">{retOk ? <><Figure value={Math.round(ret.pct! * 100)} />%</> : '—'}</span>
+          <span className="sv-num" data-testid="stats-retention" data-ok={retOk || undefined}>{retOk ? <><Figure value={Math.round(ret.pct! * 100)} />%</> : '—'}</span>
           <span className="sv-sub">
             {ret.total} lượt ôn{retOk ? '' : ' · cần ít nhất 10 lượt để tính'}
           </span>

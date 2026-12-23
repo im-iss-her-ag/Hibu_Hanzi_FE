@@ -4,9 +4,10 @@ import { TodayEntry } from '../today/TodayEntry'
 import { Collapse } from './Collapse'
 import { setPlayPrefs, usePlayPrefs } from '../motion/prefs'
 import { sfx } from '../motion/sfx'
+import { startTour } from '../mascot/tour/start'
 import type { BundleCharacter } from '../core'
 import type { AppMode } from '../flashcard/engine/types'
-import { BarChart3, BookMarked, DatabaseBackup, Moon, Sun, Search, MoreHorizontal, Keyboard, ChevronDown, LayoutGrid, Volume2, VolumeX } from 'lucide-react'
+import { BarChart3, BookMarked, DatabaseBackup, Moon, Sun, Search, MoreHorizontal, Keyboard, ChevronDown, LayoutGrid, Volume2, VolumeX, Signpost } from 'lucide-react'
 
 interface NavbarProps {
   displayMode: 'modern' | 'components'
@@ -214,6 +215,11 @@ export function Navbar({
       <div className="sh-actions">
         {flash ? (
           <>
+          {play.mascot && (
+            <button type="button" className="sh-icon-btn" onClick={startTour} title="Mực dẫn đường" aria-label="Mực dẫn đường">
+              <Signpost size={18} aria-hidden="true" />
+            </button>
+          )}
           <button
             type="button"
             className="sh-icon-btn"
@@ -372,6 +378,20 @@ export function Navbar({
                 <span>Mực đồng hành</span>
                 <span className="sh-switch" aria-hidden="true" />
               </button>
+              {play.mascot && (
+                <button
+                  type="button"
+                  className="sh-menu-item"
+                  onClick={() => {
+                    // Focus back on ⋯ first: that is where it returns when the walk ends.
+                    closeMenu(true)
+                    startTour()
+                  }}
+                >
+                  <Signpost size={16} aria-hidden="true" />
+                  <span>Mực dẫn đường</span>
+                </button>
+              )}
             </div>
 
             {onOpenStats && (

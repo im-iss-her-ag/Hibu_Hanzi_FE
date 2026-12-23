@@ -70,11 +70,12 @@ function brush(at: number, len: number, freq: number, level: number) {
   src.stop(t + len)
 }
 
-function thump(at: number, from: number, to: number, len: number, level: number) {
+function thump(at: number, from: number, to: number, len: number, level: number, type: OscillatorType = 'sine') {
   if (!ctx || !out) return
   const t = ctx.currentTime + at
   const o = ctx.createOscillator()
   const g = ctx.createGain()
+  o.type = type
   o.frequency.setValueAtTime(from, t)
   o.frequency.exponentialRampToValueAtTime(to, t + len)
   g.gain.setValueAtTime(level, t)
@@ -115,5 +116,25 @@ export const sfx = {
     pluck(739.99, 0.1, 0.7)
     pluck(880, 0.2, 0.7)
     pluck(1174.66, 0.32, 0.6, 0.7)
+  }),
+  // Mực: rubbery, small, never sharp.
+  /** Picked up. */
+  squeak: play(() => thump(0, 420, 980, 0.12, 0.35, 'triangle')),
+  /** Bounces. */
+  boing: play(() => thump(0, 170, 340, 0.13, 0.7, 'triangle')),
+  /** Flat against something. */
+  splat: play(() => {
+    thump(0, 190, 60, 0.13, 1.1)
+    brush(0, 0.12, 900, 0.9)
+    brush(0.05, 0.1, 380, 0.7)
+  }),
+  /** Ink leaves. */
+  squirt: play(() => {
+    brush(0, 0.16, 1700, 0.7)
+    thump(0, 620, 180, 0.16, 0.3, 'triangle')
+  }),
+  yawn: play(() => {
+    thump(0, 300, 430, 0.24, 0.16, 'triangle')
+    thump(0.22, 430, 190, 0.5, 0.16, 'triangle')
   }),
 }

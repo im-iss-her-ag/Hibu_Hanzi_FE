@@ -3,12 +3,19 @@ import { haptic } from '../utils/haptic'
 import { inkBurst } from '../motion/fx'
 import { sfx } from '../motion/sfx'
 import { prefersReducedMotion } from '../hooks/useSwipe'
+import { usePlayPrefs } from '../motion/prefs'
 import { Muc, type MucMood } from './Muc'
+import { MucSeat } from './seat'
+import { PLAIN } from './seats'
+import { useDress } from './session/useDress'
+import type { SoulMood } from './soul/rig'
 import { Son } from './Son'
 import { MARKS, SealMark, type MarkKind } from './SealMark'
 
 /** When the seal touches the paper: 37% of the 900ms son-stamp / seal-in keyframes. */
 const LAND_MS = 333
+
+const FULL_MARKS = ['band'] as const
 
 export interface FinaleProps {
   kind: MarkKind
@@ -49,12 +56,18 @@ export function Finale({ kind, onLand, className = '' }: FinaleProps) {
     return () => timers.forEach((t) => window.clearTimeout(t))
   }, [calm, good])
 
-  const mood: MucMood = !landed ? 'idle' : !good ? 'wave' : settled ? 'happy' : 'cheer'
+  const { mascot } = usePlayPrefs()
+  // A hard session: he yawns first, like you, then waves you on.
+  const mood: SoulMood = !landed ? 'idle' : !good ? (settled ? 'sleepy' : 'yawn') : settled ? (kind === 'full' ? 'proud' : 'happy') : 'cheer'
+  const look = { x: 0.8, y: landed ? 0.4 : -0.6 }
+  const { ink, wear } = useDress(kind === 'full' && landed ? FULL_MARKS : undefined)
   const m = MARKS[kind]
   return (
     <div className={`finale ${className}`}>
       <div className="finale-stage">
-        <Muc mood={mood} className="finale-muc" look={{ x: 0.8, y: landed ? 0.4 : -0.6 }} />
+        {mascot
+          ? <MucSeat mood={mood} wear={wear} ink={ink} className="finale-muc" look={look} button={{ 'aria-label': 'Mực', tabIndex: -1 }} />
+          : <Muc mood={PLAIN[mood] ?? (mood as MucMood)} className="finale-muc" look={look} />}
         <span className="finale-print" ref={print}>
           <SealMark kind={kind} size={84} animate={!calm} />
           <Son mood={landed ? 'proud' : 'stamp'} className={calm ? 'finale-son is-parked' : 'finale-son'} />

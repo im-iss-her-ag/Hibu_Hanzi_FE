@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, BarChart3, ChevronDown, Flame, Sprout } from 'lucide-react'
 import type { BundleCharacter, Component, HskLevel, Word } from '../core'
 import { primaryReading } from '../core/lookup'
@@ -16,17 +16,23 @@ import {
   type DailyGoal,
 } from '../learn/daily'
 import { Muc } from '../mascot/Muc'
-import { dayNumber, daysAway, todayLines } from '../mascot/companion/lines'
+import { MucSeat, type Poke } from '../mascot/seat'
+import { useSoul } from '../mascot/seats'
+import { lastSession } from '../mascot/bus'
+import { badSession, dayNumber, daysAway, todayInk, todayLines } from '../mascot/companion/lines'
+import type { TodayFace, TodayHands } from '../mascot/companion/TodayMind'
 import { useSeen } from '../mascot/companion/useSeen'
 import { inkBurst } from '../motion/fx'
 import { usePlayPrefs } from '../motion/prefs'
 import { sfx } from '../motion/sfx'
-import { prefersReducedMotion } from '../hooks/useSwipe'
 import { useOverlayLayer } from '../hooks/useOverlayHistory'
 import { LearnStep } from './LearnStep'
 import { ReadableStat } from './ReadableStat'
 import { WeekSeals } from './WeekSeals'
 import '../styles/today.css'
+
+// The rest of him comes later: without it (not loaded yet, offline) he sits there with the plain moods.
+const TodayMind = lazy(() => import('../mascot/companion/TodayMind').catch(() => ({ default: () => null })))
 
 export interface TodayViewProps {
   characters: BundleCharacter[]
@@ -92,9 +98,8 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
   }, [learn.cards, learn.known])
 
   // Mực fills with new characters only (same measure as "Còn N chữ"); reviews live in the review card.
-  const doneN = Math.min(plan.newDone, plan.goal)
+  const { done: doneN, ink } = todayInk(plan)
   const total = doneN + plan.newQueue.length
-  const ink = plan.newQueue.length === 0 ? 1 : doneN / total
   const pct = Math.round(ink * 100)
   const complete = plan.newQueue.length === 0 && doneN > 0
   const nextChar = plan.newQueue[0]
@@ -129,7 +134,8 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
 
   // Mực, the week seals and the celebration follow what the learner can see: nothing plays behind a dialog.
   const today = dayKey(now)
-  const seen = useSeen(`today:${today}`, { ink, complete, active: streak.todayActive })
+  const gone = daysAway(Object.keys(daily.days).filter((k) => isActive(daily.days[k])), today)
+  const seen = useSeen(`today:${today}`, { ink, complete, active: streak.todayActive, done: doneN, away: gone })
   const mucRef = useRef<HTMLDivElement>(null)
   const [cheer, setCheer] = useState(false)
   const wasComplete = useRef(seen.complete)
@@ -166,11 +172,13 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
     due: reviewFirst ? plan.dueLeft : 0,
     streak: streak.current,
     atRisk: streak.atRisk,
-    daysAway: daysAway(Object.keys(daily.days).filter((k) => isActive(daily.days[k])), today),
+    daysAway: gone,
     hour: new Date(now).getHours(),
     day: dayNumber(today),
     done: doneN,
     left: plan.newQueue.length,
+    reviewed: plan.reviewedToday,
+    forgot: badSession(lastSession, now),
   })
   const [tap, setTap] = useState(0)
   const headline = lines[0].text
@@ -179,20 +187,23 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
   const [hop, setHop] = useState(false)
   const hopTimer = useRef(0)
   useEffect(() => () => window.clearTimeout(hopTimer.current), [])
-  const poke = () => {
+
+  const soul = useSoul()
+  const hands = useRef<TodayHands>(null)
+  const [face, setFace] = useState<TodayFace | null>(null)
+  const said = mascot ? (face?.said ?? null) : null
+  const poke = (how: Poke) => {
+    const remarked = hands.current?.poke(how)
+    if (how !== 'tap') return
+    sfx.right(1)
+    if (remarked) return
     setTap((n) => n + 1)
     setHop(true)
     window.clearTimeout(hopTimer.current)
     hopTimer.current = window.setTimeout(() => setHop(false), 1400)
-    sfx.right(1)
-    if (!prefersReducedMotion()) {
-      mucRef.current?.animate(
-        [{ translate: '0 0' }, { translate: '0 -12px', offset: 0.35 }, { translate: '0 0', offset: 0.68 }, { translate: '0 -3px', offset: 0.84 }, { translate: '0 0' }],
-        { duration: 460, easing: 'ease-out' },
-      )
-    }
   }
-  const mood = cheer ? 'cheer' : hop ? 'happy' : ((mascot ? line.mood : undefined) ?? (seen.ink >= 1 ? 'happy' : 'idle'))
+  const plain = hop ? 'happy' : ((mascot ? line.mood : undefined) ?? (seen.ink >= 1 ? 'happy' : 'idle'))
+  const mood = cheer ? 'cheer' : ((mascot ? face?.mood : undefined) ?? plain)
 
   const sourceValue = daily.track === 'hanviet' ? 'hanviet' : `hsk-${daily.level}`
   const onSource = (v: string) => {
@@ -310,11 +321,12 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
               <div className={`td-hero-top${mascot ? ' has-says' : ''}`}>
                 {mascot && (
                   <div className="td-says">
-                    <p key={line.text} className="td-says-text">{line.text}</p>
+                    <p key={said?.text ?? line.text} className="td-says-text">{said?.text ?? line.text}</p>
                   </div>
                 )}
-                <div className="td-muc" ref={mucRef}>
+                <div className={`td-muc${mascot && face?.prop ? ' has-prop' : ''}`} ref={mucRef}>
                   <div
+                    className={mascot ? 'sr-only' : undefined}
                     role="progressbar"
                     aria-label="Tiến độ hôm nay"
                     aria-valuemin={0}
@@ -323,10 +335,24 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
                     aria-valuetext={total > 0 ? `Đã học ${doneN} trên ${total} chữ mới` : 'Không còn chữ mới'}
                     data-testid="today-ring"
                   >
-                    <Muc still={learnOpen} mood={mood} ink={seen.ink} />
+                    {!mascot && <Muc still={learnOpen} mood={cheer ? 'cheer' : plain} ink={seen.ink} />}
                   </div>
                   {/* A sibling, not a child: a progressbar hides whatever is inside it from screen readers. */}
-                  {mascot && <button type="button" className="td-muc-tap" onClick={poke} aria-label="Trò chuyện với Mực" />}
+                  {mascot && (
+                    <MucSeat
+                      still={learnOpen}
+                      mood={mood}
+                      wear={face?.wear}
+                      prop={face?.prop}
+                      look={face?.look}
+                      // Live, not `seen`: he was already darkening in the lesson he now swims back from.
+                      ink={ink}
+                      onPoke={poke}
+                      onGrab={() => hands.current?.grab()}
+                      onLand={(trip) => hands.current?.land(trip)}
+                      button={{ 'aria-label': 'Trò chuyện với Mực' }}
+                    />
+                  )}
                 </div>
                 <div className="td-hero-text">
                   <p className="td-big" data-testid="today-new-count">
@@ -340,7 +366,7 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
                   </p>
                   <p className="td-sub">{total > 0 ? `Đã học ${doneN}/${total} chữ mới` : `Mục tiêu ${plan.goal} chữ mới`}</p>
                 </div>
-                <span className="sr-only" role="status">{mascot && tap > 0 ? line.text : ''}</span>
+                <span className="sr-only" role="status">{said ? (said.asked ? said.text : '') : mascot && tap > 0 ? line.text : ''}</span>
               </div>
 
               {nextChar && (
@@ -444,6 +470,21 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
           </div>
         </div>
       </div>
+
+      {mascot && soul && (
+        <Suspense fallback={null}>
+          <TodayMind
+            ref={hands}
+            seat={mucRef}
+            onFace={setFace}
+            ink={seen.ink}
+            done={seen.done}
+            daysAway={seen.away}
+            firstVisit={fresh}
+            paused={learnOpen}
+          />
+        </Suspense>
+      )}
 
       {learnQueue && (
         <LearnStep

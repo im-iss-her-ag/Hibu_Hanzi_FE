@@ -6,7 +6,7 @@ import { prefersReducedMotion } from '../hooks/useSwipe'
 export type Spot = Element | { x: number; y: number }
 
 let layer: HTMLDivElement | null = null
-function getLayer(): HTMLDivElement {
+export function getLayer(): HTMLDivElement {
   if (!layer) {
     layer = document.createElement('div')
     layer.className = 'fx-layer'
@@ -22,10 +22,10 @@ function centre(spot: Spot): { x: number; y: number } {
   return { x: r.left + r.width / 2, y: r.top + r.height / 2 }
 }
 
-const skip = () => typeof document === 'undefined' || document.hidden || prefersReducedMotion() || !('animate' in Element.prototype)
+export const skip = () => typeof document === 'undefined' || document.hidden || prefersReducedMotion() || !('animate' in Element.prototype)
 
 /** Remove the node when its animation ends, however it ends. */
-const cleanUp = (node: Element, a: Animation) => {
+export const cleanUp = (node: Element, a: Animation) => {
   a.finished.then(() => node.remove(), () => node.remove())
 }
 

@@ -32,6 +32,7 @@ export function BottomTabBar({ active, onToday, onStudio, onReview, onLibrary }:
     <button
       type="button"
       className={`tb-item${active === key ? ' is-active' : ''}`}
+      data-tour={`tab-${key}`}
       aria-current={active === key ? 'page' : undefined}
       onClick={onClick}
       {...aria}

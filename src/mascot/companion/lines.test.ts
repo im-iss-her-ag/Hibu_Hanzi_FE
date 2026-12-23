@@ -1,48 +1,55 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { daysAway, todayLine, todayLines, type TodayCtx } from './lines'
+import { badSession, daysAway, todayInk, todayLine, todayLines, type TodayCtx } from './lines'
 import { libraryLines, statsLines, studyLines, unsaid, type StudyCtx } from './screenLines'
 
-const ctx = (patch: Partial<TodayCtx> = {}): TodayCtx => ({ firstVisit: false, due: 0, streak: 3, atRisk: false, daysAway: 1, hour: 9, day: 0, done: 0, left: 10, ...patch })
+const ctx = (patch: Partial<TodayCtx> = {}): TodayCtx => ({ firstVisit: false, due: 0, streak: 3, atRisk: false, daysAway: 1, hour: 9, day: 0, done: 0, left: 10, reviewed: 0, forgot: false, ...patch })
 const first = (patch: Partial<TodayCtx>) => todayLine(ctx(patch)).text
 
-test('Hôm nay: the most urgent case wins, in the plan order', () => {
-  const everything: Partial<TodayCtx> = { firstVisit: true, due: 4, atRisk: true, daysAway: 5, hour: 23, done: 6, left: 4 }
+test('Hôm nay: the most urgent case wins, in order', () => {
+  const everything: Partial<TodayCtx> = { firstVisit: true, due: 40, atRisk: true, daysAway: 5, hour: 23, done: 6, left: 4 }
   assert.match(first(everything), /mình là Mực/)
-  assert.match(first({ ...everything, firstVisit: false }), /chữ cũ/)
-  assert.match(first({ ...everything, firstVisit: false, due: 0 }), /Chuỗi 3 ngày/)
-  assert.match(first({ ...everything, firstVisit: false, due: 0, atRisk: false }), /Lâu rồi mới gặp/)
-  const night = todayLine(ctx({ hour: 23, done: 6, left: 4 }))
-  assert.equal(night.mood, 'sleep')
-  assert.match(night.text, /Khuya rồi/)
-  assert.match(first({ done: 6, left: 4 }), /nửa/)
-  assert.match(first({ done: 10, left: 0 }), /đầy mực/)
-  assert.match(first({}), /sáng/)
+  assert.match(first({ ...everything, firstVisit: false }), /vắng 5 ngày.*mực khô/i)
+  const here = { ...everything, firstVisit: false, daysAway: 0 }
+  assert.match(first(here), /chuỗi 3 ngày/i)
+  assert.equal(todayLine(ctx({ ...here, atRisk: false })).mood, 'sleep')
+  assert.match(first({ ...here, atRisk: false, hour: 9 }), /^40 thẻ/)
+  assert.match(first({ due: 29 }), /Chữ cũ/)
+  assert.match(first({ done: 10, left: 0, hour: 22 }), /No mực/)
+  assert.match(first({ done: 6, left: 4, hour: 22 }), /Hơn 10 giờ/)
+  assert.match(first({ done: 6, left: 4, forgot: true }), /y như mình/)
+})
+
+test('Hôm nay: how much was learned decides how he talks about himself', () => {
+  assert.equal(first({ hour: 19 }), 'Hôm nay 0 chữ. Mình nhạt như nước ốc.')
+  assert.match(first({ hour: 19, reviewed: 12 }), /chữ mới vẫn 0/)
+  assert.doesNotMatch(first({ hour: 17 }), /0 chữ/)
+  assert.equal(first({ done: 2, left: 8 }), 'Có 2 chữ thôi á? Mình mới đậm được cái chân.')
+  assert.match(first({ done: 4, left: 6 }), /4 chữ.*cái bụng/)
+  assert.match(first({ done: 5, left: 5 }), /nửa người/)
+  assert.match(first({ done: 10, left: 0 }), /No mực/)
 })
 
 test('Hôm nay: the streak is only mentioned at risk after 18:00, night runs 23:00–4:59', () => {
-  assert.doesNotMatch(first({ atRisk: true, hour: 17 }), /Chuỗi/)
+  assert.doesNotMatch(first({ atRisk: true, hour: 17 }), /huỗi/)
   assert.match(first({ atRisk: true, hour: 18 }), /Chuỗi 3 ngày/)
   assert.equal(todayLine(ctx({ hour: 4 })).mood, 'sleep')
   assert.equal(todayLine(ctx({ hour: 5 })).mood, undefined)
 })
 
-test('Hôm nay: never repeats the big numbers, stable within a day, varies across days', () => {
-  for (let day = 0; day < 4; day++) {
-    for (const l of todayLines(ctx({ day, done: 6, left: 4, due: 7 }))) assert.doesNotMatch(l.text, /\b[47]\b/)
-  }
+test('Hôm nay: stable within a day, varies across days', () => {
   assert.equal(first({ day: 2 }), first({ day: 2 }))
   assert.notEqual(first({ day: 0 }), first({ day: 1 }))
 })
 
-test('Hôm nay: no threats, at most one exclamation mark, short enough for two lines', () => {
-  const cases: Partial<TodayCtx>[] = [{}, { firstVisit: true }, { due: 1 }, { due: 1, left: 0 }, { atRisk: true, hour: 20, streak: 123 }, { daysAway: 9 }, { hour: 0 }, { hour: 0, done: 10, left: 0 }, { done: 5, left: 5 }, { done: 10, left: 0 }, { left: 0 }, { hour: 12 }, { hour: 15 }, { hour: 20 }]
+test('Hôm nay: teases habits, never ability; no threats; short enough for two lines', () => {
+  const cases: Partial<TodayCtx>[] = [{}, { firstVisit: true }, { due: 1 }, { due: 1, left: 0 }, { due: 9999 }, { atRisk: true, hour: 20, streak: 365 }, { atRisk: true, hour: 20, left: 0 }, { daysAway: 800 }, { hour: 0 }, { hour: 0, done: 10, left: 0 }, { done: 2, left: 18 }, { done: 9, left: 11 }, { done: 10, left: 10 }, { done: 10, left: 0 }, { left: 0 }, { hour: 12 }, { hour: 13 }, { hour: 15 }, { hour: 19 }, { hour: 19, reviewed: 3 }, { hour: 22 }, { forgot: true }]
   for (const c of cases) {
     for (let day = 0; day < 2; day++) {
       for (const l of todayLines(ctx({ ...c, day }))) {
         assert.ok(l.text.length <= 62, `${l.text.length}: ${l.text}`)
         assert.ok((l.text.match(/!/g) ?? []).length <= 1)
-        assert.doesNotMatch(l.text, /buồn lắm|mất chuỗi|đừng/i)
+        assert.doesNotMatch(l.text, /buồn lắm|mất chuỗi|ngốc|dốt|chậm hiểu|kém|đần|béo|nghèo|xấu/i)
       }
     }
   }
@@ -52,6 +59,21 @@ test('days away counts from the last active day', () => {
   assert.equal(daysAway(['2026-12-20', '2026-12-18'], '2026-12-23'), 3)
   assert.equal(daysAway(['2026-12-23', '2026-12-18'], '2026-12-23'), 0)
   assert.equal(daysAway([], '2026-12-23'), 0)
+})
+
+test('ink is the share of today’s new characters; full when none are left', () => {
+  assert.deepEqual(todayInk({ newDone: 2, goal: 10, newQueue: Array(8).fill('好') }), { done: 2, ink: 0.2 })
+  assert.deepEqual(todayInk({ newDone: 14, goal: 10, newQueue: [] }), { done: 10, ink: 1 })
+  assert.deepEqual(todayInk({ newDone: 0, goal: 10, newQueue: [] }), { done: 0, ink: 1 })
+})
+
+test('a bad session is under 60 % and fresh', () => {
+  const at = 1_000_000
+  assert.equal(badSession({ right: 5, total: 10, at }, at + 60_000), true)
+  assert.equal(badSession({ right: 6, total: 10, at }, at), false)
+  assert.equal(badSession({ right: 1, total: 10, at }, at + 600_000), false)
+  assert.equal(badSession({ right: 0, total: 0, at }, at), false)
+  assert.equal(badSession(null), false)
 })
 
 const study = (patch: Partial<StudyCtx> = {}): StudyCtx => ({ hanViet: null, known: null, homophones: 0, strokes: null, due: 0, day: 0, ...patch })
@@ -67,6 +89,7 @@ test('study view: each line is built from its own fact, with its action', () => 
   assert.deepEqual(lines.map((l) => l.action?.to), [undefined, 'review', 'homophones', undefined])
   assert.match(lines[2].text, /2 chữ khác.*HỌC/)
   assert.match(lines[3].text, /8 nét/)
+  assert.match(studyLines(study({ due: 42 }))[0].text, /^42 thẻ.*làm cảnh/)
 })
 
 test('library and stats speak about real numbers only', () => {

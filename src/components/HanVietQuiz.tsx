@@ -19,6 +19,8 @@ import { inkBurst } from '../motion/fx'
 import { sfx } from '../motion/sfx'
 import { Finale } from '../mascot/Finale'
 import { markFor } from '../mascot/SealMark'
+import { tellMuc } from '../mascot/bus'
+import { SessionMuc } from '../mascot/session/SessionMuc'
 import '../styles/quiz.css'
 
 interface HanVietQuizProps {
@@ -149,6 +151,7 @@ export function HanVietQuiz({
         sfx.wrong()
       }
       setResults((r) => [...r, correct])
+      tellMuc({ type: 'answer', where: 'quiz', right: correct })
       recordAnswer(q.word.word, correct)
     },
     [q, picked, results],
@@ -236,6 +239,13 @@ export function HanVietQuiz({
   }, [session])
 
   const correctCount = results.filter(Boolean).length
+  // Once per round.
+  const told = useRef<QuizQuestion[] | null>(null)
+  useEffect(() => {
+    if (!done || !session || told.current === session) return
+    told.current = session
+    tellMuc({ type: 'session', where: 'quiz', right: correctCount, total: session.length })
+  }, [done, session, correctCount])
   const mistakes = session ? session.filter((_, i) => results[i] === false) : []
   const total = session?.length ?? 0
 
@@ -266,6 +276,7 @@ export function HanVietQuiz({
               {index + 1}/{total}
             </span>
           )}
+          {q && <SessionMuc where="quiz" noun="câu" card={index} left={total - index} />}
           <div className="pm-header-actions">
             <button type="button" className="pm-icon-btn pm-close" onClick={onClose} aria-label="Đóng" title="Đóng (Esc)">
               <X size={18} />
