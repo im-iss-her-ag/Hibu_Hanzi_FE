@@ -1,0 +1,73 @@
+/* Realm 1, Nhà (r1.tsx). Loops stop with the rest under .muc-still and reduced motion (mascot.css). */
+.r1-hand { fill: none; stroke: var(--muc-ink-3); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.r1-edge { stroke: var(--cast-edge); stroke-width: 2.4; stroke-linejoin: round; }
+.r1-thin { stroke-width: 3.5; }
+.r1-fold { fill: none; stroke: var(--rig-cream-2); stroke-width: 3; stroke-linecap: round; }
+.r1-square { fill: none; stroke: var(--son-1); stroke-width: 1.4; opacity: 0.6; }
+.r1-stroke { fill: none; stroke: var(--son-1); stroke-width: 3; stroke-linecap: round; }
+.r1-blue-line { fill: none; stroke: var(--tone-1); stroke-width: 4; stroke-linecap: round; }
+.r1-dip { opacity: 0.92; }
+.r1-crows { stroke-width: 3; }
+.r1-tie { fill: none; stroke: var(--son-1); stroke-width: 6; stroke-linecap: round; }
+.r1-strings { stroke-width: 4.5; }
+.r1-fingers { fill: none; stroke: var(--son-1); stroke-width: 3.6; stroke-linecap: round; }
+.r1-doodle { fill: none; stroke: #2e2823; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.r1-eyes { fill: none; stroke: #2e2823; stroke-width: 4.5; stroke-linecap: round; }
+.r1-dots { fill: none; stroke: var(--rig-cream); stroke-width: 4.5; stroke-linecap: round; }
+.r1-sticker { stroke: var(--rig-cream); stroke-width: 2.2; }
+.r1-gloss { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: 0.35; }
+.r1-denim { fill: var(--tone-1); stroke: var(--tone-1); stroke-width: 2; stroke-linejoin: round; }
+.r1-denim-2 { fill: var(--tone-1); filter: brightness(0.74); }
+.r1-palms { fill: var(--muc-ink-3); }
+.r1-seam { fill: none; stroke: #000; stroke-opacity: 0.24; stroke-width: 3; stroke-linecap: round; }
+html.dark .r1-denim { fill: #3f6ea6; stroke: #5b8cc4; }
+.r1-clip { fill: none; stroke: var(--rig-gold); stroke-width: 3.6; stroke-linecap: round; }
+.r1-band { fill: none; stroke: var(--rig-gold); stroke-width: 6; stroke-linecap: round; }
+.r1-shackle { fill: none; stroke: var(--cast-edge); stroke-width: 3; }
+.r1-cord { fill: none; stroke: var(--son-1); stroke-width: 4.5; stroke-linecap: round; }
+.r1-ring { fill: none; stroke: var(--rig-gold); stroke-width: 6; }
+.r1-shank { fill: none; stroke: var(--rig-gold); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.r1-bow-ring { fill: none; stroke: var(--rig-gold); stroke-width: 4; }
+.r1-blank { fill: none; stroke: var(--son-1); stroke-width: 2.2; stroke-dasharray: 4 4; }
+
+.r1-sway { animation: r1-sway 4.2s ease-in-out infinite; transform-origin: 0 0; }
+.r1-whip { animation: r1-whip 380ms ease-in-out infinite; transform-origin: 60px 90px; }
+.r1-snore { animation: r1-snore 3.2s ease-in-out infinite; transform-origin: 60px 90px; }
+.r1-gum { animation: r1-gum 1.7s ease-in-out infinite; transform-origin: 60px 85px; }
+.r1-flare { animation: r1-flare 420ms ease-in-out infinite; transform-origin: 60px 99px; }
+.r1-knot { animation: r1-sway 2.6s ease-in-out infinite; transform-origin: 93px 99px; }
+.r1-hop { animation: r1-hop 520ms ease-in-out infinite; }
+.r1-bow { animation: r1-sway 3s ease-in-out infinite; }
+.r1-perk .r1-bow { animation: r1-perk 520ms ease-in-out infinite; }
+.r1-limp .r1-bow { animation: none; transform: rotate(-24deg) scale(0.92); }
+.r1-sulk { animation: r1-sulk 1.6s ease-in-out infinite; transform-origin: 92px 82px; }
+.r1-drape { animation: r1-sway 4.6s ease-in-out infinite; transform-origin: 90px 30px; }
+.r1-arch { animation: r1-arch 3s ease-in-out infinite; }
+.r1-pony { animation: r1-sway 2.4s ease-in-out infinite; transform-origin: 74px 18px; }
+.r1-jab { animation: r1-perk 420ms ease-in-out infinite; }
+.r1-roll { animation: r1-roll 2.6s ease-in-out infinite; }
+.r1-jingle { animation: r1-perk 300ms ease-in-out infinite; }
+
+/* Gums working, chin on chest; the small ones cannot sit straight. */
+.muc-own[data-cast="6"] .muc-body { transform: rotate(-5deg); animation: none; }
+.muc-own[data-cast="8"] .muc-body { transform: rotate(-4deg); animation: none; }
+.muc-near[data-cast="7"] .muc-body { transform: rotate(-6deg); animation: none; }
+.muc-near[data-cast="6"] .muc-body { transform: rotate(8deg); animation: none; }
+
+@keyframes r1-sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+@keyframes r1-whip { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg) scaleX(1.05); } }
+@keyframes r1-snore { 0%, 100% { transform: none; } 45% { transform: translateY(-2.5px) scaleX(1.06); } }
+@keyframes r1-gum { 0%, 60%, 100% { transform: none; } 70%, 86% { transform: scaleY(0.72) translateY(1px); } 78% { transform: none; } }
+@keyframes r1-flare { 0%, 100% { transform: rotate(-3deg) scaleX(1); } 50% { transform: rotate(3deg) scaleX(1.06); } }
+@keyframes r1-hop { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-9px) rotate(4deg); } }
+@keyframes r1-perk { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes r1-sulk { 50% { transform: scale(1.07); } }
+@keyframes r1-arch { 0%, 55%, 100% { transform: translateY(0); } 65%, 90% { transform: translateY(-3px); } }
+@keyframes r1-roll {
+  0%, 10% { transform: translate(0, 0); }
+  24% { transform: translate(3px, 7px); }
+  38% { transform: translate(-4px, 12px); }
+  52% { transform: translate(-11px, 7px); }
+  66%, 92% { transform: translate(-8px, 0); }
+  100% { transform: translate(0, 0); }
+}

@@ -130,5 +130,5 @@ export function openSeat(seat: Seat): () => void {
 
 /** The plain drawing knows eight moods; the others fall back to the closest one until the soul has arrived. */
 export const PLAIN: Partial<Record<SoulMood, 'sleep' | 'happy' | 'oops' | 'think' | 'cheer'>> = {
-  tender: 'happy', angry: 'think', sad: 'oops', own: 'happy', sleepy: 'sleep', yawn: 'sleep', scorn: 'think', nag: 'think', bored: 'think', proud: 'happy', shy: 'happy', munch: 'happy', sip: 'happy', splat: 'oops', dizzy: 'oops', scared: 'oops',
+  tender: 'happy', angry: 'think', sad: 'oops', own: 'happy', near: 'happy', sleepy: 'sleep', yawn: 'sleep', scorn: 'think', nag: 'think', bored: 'think', proud: 'happy', shy: 'happy', munch: 'happy', sip: 'happy', splat: 'oops', dizzy: 'oops', scared: 'oops',
 }

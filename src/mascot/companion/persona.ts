@@ -2,7 +2,9 @@
 // the days spent together. Loaded with those screens, never in the first load.
 import { dayKey } from '../../learn/srs'
 import { onMuc } from '../bus'
-import { countDay, getCast } from '../cast/duty'
+import { bondOf, countDay, getCast } from '../cast/duty'
+import { nameOf, type Person } from '../cast/people'
+import type { Moment } from '../cast/types'
 import { keep, memory } from './actor'
 
 export { choose, decide, remember, speak } from './actor'
@@ -28,6 +30,27 @@ export function takeOwnFace(now = Date.now()): boolean {
 }
 export const trickRested = (now = Date.now()): boolean => now - memory.trick >= TRICK_GAP_MS
 export const tricked = (now = Date.now()): void => keep({ trick: now })
+
+// ---------- how well they know each other ----------
+
+export const bondWith = (who: Person) => bondOf(getCast().days[who.persona.id])
+
+/** What it has to say about a moment. In quiet ones, somebody it knows hears more; a closest friend, the one line. */
+export function linesOf(who: Person, moment: Moment): readonly string[] {
+  const own = who.voice[moment]
+  const bond = bondWith(who)
+  if ((moment !== 'hello' && moment !== 'idle') || bond === 'la') return own
+  return [...own, ...who.voice.quen, ...(bond === 'triky' && moment === 'hello' ? [who.voice.dear] : [])]
+}
+
+/** A word about whoever sat here before, once per change of shift. */
+export function shiftRemark(who: Person): { lines: readonly string[]; who: string } | null {
+  const { was } = getCast()
+  const name = was === undefined ? undefined : nameOf(was)
+  if (was === undefined || was === who.persona.id || !name) return null
+  const line = who.voice.of?.[was]
+  return { lines: line ? [line] : who.voice.after, who: name }
+}
 
 // ---------- days together ----------
 

@@ -8,7 +8,7 @@ Tài liệu này là "kinh thánh nhân vật": thế giới, cốt truyện, s�
 
 1. **Mỗi con mực sinh ra từ một chữ Hán.** Học chữ 爷 thì Ông Nội bơi tới. Bộ sưu tập chính là vốn chữ, nên càng mê sưu tầm càng giỏi tiếng.
 2. **100 nhân vật, mười vực, không ai giống ai.** Mỗi con một chữ, một nét mặt ruột, một món đồ, một lối xưng hô, một câu cửa miệng, một trò. Máy đã soát trùng.
-3. **Vẽ một lần, dùng trăm kiểu.** Cảm xúc, suy nghĩ và giọng nói là công thức chung, mỗi nhân vật chỉ là một hàng số và 24 câu nói.
+3. **Vẽ một lần, dùng trăm kiểu.** Cảm xúc, suy nghĩ và giọng nói là công thức chung, mỗi nhân vật chỉ là một hàng số và vài chục câu nói.
 4. **Có cốt truyện:** Mực không biết mình sinh ra từ chữ nào. Lời giải nằm ngay trong phép chiết tự mà app đang dạy.
 5. **Học để gặp, không mua để gặp.** Tiền đến từ đồ mặc thêm, truyện thêm và quà cầm tay; không bao giờ từ việc khoá chữ hay bốc thăm.
 
@@ -315,9 +315,11 @@ Tiếng Anh chỉ có *I* và *you*. Tiếng Việt có ông với cháu, sếp 
 
 Núm **Hán Việt** có ích thật: Tiên Môn và Hai Cửa nói bằng những từ người học sắp gặp trong bài. Câu thoại nào có từ Hán Việt thuộc kho thì chạm vào xem được chữ.
 
-### 24 câu cho mỗi nhân vật
+### Lời của mỗi nhân vật
 
 12 tình huống, mỗi tình huống 2 câu: chào lần đầu · chào thường ngày · học được chữ mới · đúng liền · vừa sai · sai liền · đủ mục tiêu ngày · tối mà chưa học · khuya · quay lại sau nhiều ngày · bị nhấc hoặc ném · rảnh nói vu vơ.
+
+Đó là mức tối thiểu. Bản đang chạy có từ 51 câu mỗi người (trung bình 60): thêm lời ở bậc Quen, lời đổi ca (nói về người vừa ngồi ghế), nhận xét riêng về vài người quen, và một câu Tri kỷ.
 
 Mỗi câu tối đa 60 ký tự. Ít câu mà thuộc giọng còn hơn nhiều câu na ná.
 
@@ -474,7 +476,7 @@ Tính bằng số ngày bạn học cùng nhân vật ấy. Chỉ tăng, không 
 | Bậc | Ngày | Mở ra |
 |---|---|---|
 | Lạ | 0 | Mặt ruột, câu chào, trò riêng |
-| Quen | 3 | Thêm câu nói, nhân vật nhớ tên người ngồi trước |
+| Quen | 3 | Thêm câu nói, kể nhiều hơn về mình (lời nhắc người ngồi trước thì bậc nào cũng có) |
 | Thân | 10 | Nhân vật kể nội tâm của mình |
 | Tri kỷ | 30 | Một dáng ngồi mới và một câu chỉ nói với bạn |
 
@@ -924,26 +926,32 @@ src/mascot/cast/
   feel.ts         công thức mục 5 (thuần, có test)
   intent.ts       công thức mục 6 (thuần, có test)
   unlock.ts       điều kiện mục 11 (thuần, có test)
+  deeds.ts        đếm việc học mà lịch sử ôn không ghi (có test)
+  life.ts         gom mọi thứ mà điều kiện cần tới
+  know.ts         sự thật về người học mà một trò được phép nói (thuần, có test)
   duty.ts         ai đang trực, đã gặp ai, bậc thân
   people.ts       tải hình và lời của người đang trực
-  look/           món nhận dạng và mặt ruột, theo vực
-  voice/          24 câu mỗi nhân vật, theo vực
-  book/           trang Sổ Họ Mực và nghi thức triệu hồi
+  look/           món nhận dạng, mặt ruột và dáng ngồi Tri kỷ, theo vực
+  voice/          lời của mỗi nhân vật, theo vực
+  trick/          trò riêng, theo vực; đồ dùng chung ở kit.ts
+  ninja/          đôi mắt của Nhẫn Giả trong nét chữ
+  book/           Sổ Họ Mực, nghi thức triệu hồi, truyện Mực Mất Chữ
 ```
 
 ### Ngân sách
 
 | Khoản | Trần |
 |---|---|
-| Lần tải đầu tăng thêm | 2 KB gzip |
+| Lần tải đầu tăng thêm | 2 KB gzip cho đợt 1, thêm 1 KB cho đợt 2 và 3 |
 | Máy móc chung (cảm xúc, ý định, kho 100 hàng) | 18 KB gzip, tải sau |
 | Mỗi vực (10 nhân vật: hình, lời, trò) | 25 KB gzip, chỉ tải khi cần |
 | Sổ Họ Mực và màn triệu hồi | 16 KB gzip, chỉ tải khi mở sổ |
+| Truyện | 12 KB gzip, chỉ tải khi mở truyện |
 | Khung hình lúc triệu hồi | trung vị 16,7 ms, không tác vụ quá 50 ms |
 
 ### Dữ liệu người học
 
-Khoá mới `hibu_cast_v1`, chỉ trên máy: ai đang trực, ngày gặp từng nhân vật, số ngày học cùng. Không đổi `hibu_srs_v1`, `hibu_daily_v1`, `hibu_flash_v1`. Mất khoá này thì tính lại được phần lớn nhân vật từ lịch sử học, nên không ai mất trắng. Đồng bộ giữa các máy để đợt sau.
+Khoá mới `hibu_cast_v1`, chỉ trên máy: ai đang trực, ngày gặp từng nhân vật, số ngày học cùng. Khoá `hibu_deeds_v1`, cũng chỉ trên máy: các con đếm để mở khoá và hồi truyện đã đọc. Không đổi `hibu_srs_v1`, `hibu_daily_v1`, `hibu_flash_v1`. Mất khoá này thì tính lại được phần lớn nhân vật từ lịch sử học, nên không ai mất trắng. Đồng bộ giữa các máy để đợt sau.
 
 ---
 
@@ -1002,6 +1010,34 @@ Chọn vì: đủ mười vực, đều là sắc Thanh (học chữ là gặp),
 
 **Khác bản kế hoạch:** có 510 câu thay vì 288; cả 12 con đều có trò riêng thay vì 6. Lời nhắc về người ngồi ghế trước (mục 6, ký ức tầng ba) chưa làm.
 
+### Kết quả đợt 2 và 3 (24/12/2026)
+
+Chủ sản phẩm bỏ cổng "8 trong 12" và cho làm liền hai đợt. Năm Sonnet làm theo vực, đạo diễn làm cỗ máy, nghiệm thu và sửa.
+
+**Đang chạy:** 80 nhân vật (40 Thanh, 20 Đạm, 20 Trọng), ai cũng có hình, mặt ruột, trò riêng và lời riêng; bốn bậc thân; lời đổi ca; điều kiện gặp của Đạm và Trọng; truyện "Mực Mất Chữ" hồi 1 đến 7. Năm nhân vật Nồng và Tiêu (10, 29, 50, 59, 70) đã có hình để đóng vai trong truyện, chưa gặp được.
+
+| Điểm | Kết quả |
+|---|---|
+| Không trùng | Đạt. 266/266 bài test qua, `tsc` sạch; không câu nào lặp giữa hai nhân vật |
+| Bịt tên | **Chưa đạt chắc.** 40 câu bất kỳ, chọn trong 80 người. Còn xưng hô: Sonnet đúng 33/40, Haiku đúng 22/40. Che cả xưng hô: 26/40 và 12/40. Đã viết lại 12 câu nhạt mà bài thử lộ ra, chưa thử lại. Chưa thử với người thật |
+| Luật đỏ | Đạt: 4.787 câu, máy quét trong `npm test`, đạo diễn đọc hết |
+| Hình | Đạo diễn xem 14 mặt của cả 80 người ở nền sáng, 7 vực ở nền tối. Tô đen thì 80 bóng không trùng nhau theo mắt đạo diễn; yếu nhất là 027, 028, 052, 083, chỉ khác Mực ở phần chân. Chưa thử với người lạ |
+| Trò | 80/80 chạy trên màn Hôm nay thật ở 390 px và 1440 px: 1,5 đến 4,6 giây, không tràn, không sót đồ, không lỗi |
+| Truyện | Bảy hồi đọc được từ đầu tới cuối, sáng và tối, cỡ nhỏ nhất 360×640 |
+| Luật cũ | Đạt: đổi người liên tục, mở sổ giữa lúc đang bay, tắt Mực, giảm chuyển động, dữ liệu hỏng, trình duyệt chặn lưu trữ, hai tab |
+| Ngân sách | Lần tải đầu +0,5 KB (trần 1). Vực nặng nhất 24,4 KB (trần 25). Sổ 14,8 KB (trần 16). Truyện 11,1 KB (trần 12) |
+| Sổ có đủ 80 người, máy chậm 4 lần | Mở sau 0,9 giây. Lúc cuộn, khung hình trung vị 17 ms nhưng có tác vụ tới 159 ms: máy yếu sẽ thấy khựng nhẹ |
+
+**Chưa kiểm:** điện thoại thật, Safari, Firefox, trình đọc màn hình thật.
+
+**Điều cần biết khi sửa tiếp**
+
+- Bong bóng lời nói luôn được coi là chỗ đã có người. Trò nào cần khoảng trống thì hỏi `room()`; không có chỗ thì dùng `FRONT` hoặc `hold()` trong `trick/kit.ts` để diễn ngay trước mặt nhân vật.
+- Nhân vật đang nép mép màn hình (điện thoại, lúc xem chữ) không diễn trò, chỉ làm mặt ruột.
+- `handsFull` cho người luôn cầm đồ, để đồ vật chung không đè lên; `underHeld` cho váy, chăn, ủng nằm sau món đang cầm.
+- 093 dựa vào `mix-blend-mode` và nhìn nhạt khi mực gần cạn.
+- Hình chữ cổ trong trò của 078 là hình vẽ gợi ý, không phải bản chụp giáp cốt văn; lời giải "hai vầng trăng" cho 朋 là đọc theo hình ngày nay. Đừng trích như tư liệu.
+
 ---
 
 ## 17. Rủi ro
@@ -1009,7 +1045,7 @@ Chọn vì: đủ mười vực, đều là sắc Thanh (học chữ là gặp),
 | Rủi ro | Cách chặn |
 |---|---|
 | Nhiều quá thành loãng, người học quên việc học | Mỗi lúc một con; không có trò nào chen vào giữa câu hỏi; điều kiện gặp nào cũng là việc học |
-| 2.400 câu thoại mà nhạt | Viết theo đợt 12 đến 28 con, bài thử bịt tên là cổng bắt buộc |
+| Hàng nghìn câu thoại mà nhạt | Viết theo đợt 12 đến 28 con, bài thử bịt tên là cổng bắt buộc |
 | Trò vui nhất cũng nhàm | Mặt ruột tối đa hai lần mỗi giờ; bậc thân mở dần; Mực luôn là gốc để quay về |
 | Người không thích tu tiên, không thích trẻ con | Không ai bị ép chọn vực nào; mặc định vẫn là Mực; tắt được hết |
 | Sưu tầm thành cày | Không đòi chuỗi ngày liền nhau, không giới hạn thời gian, không bảng xếp hạng sưu tầm |

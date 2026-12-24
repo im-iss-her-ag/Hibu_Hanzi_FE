@@ -8,6 +8,7 @@ import { useStrokeData } from '../hooks/useStrokeData'
 import { haptic } from '../utils/haptic'
 import { inkBurst } from '../motion/fx'
 import { sfx } from '../motion/sfx'
+import { tellMuc } from '../mascot/bus'
 import './writing.css'
 
 type Mode = 'display' | 'animate' | 'quiz'
@@ -59,6 +60,8 @@ export function HanziWriterCanvas({
 }: HanziWriterCanvasProps) {
   const stroked = useRef(onStroke)
   stroked.current = onStroke
+  const written = useRef(hanzi)
+  written.current = hanzi
   const boxRef = useRef<HTMLDivElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const writerRef = useRef<HanziWriter | null>(null)
@@ -95,6 +98,7 @@ export function HanziWriterCanvas({
       onComplete: (summary: { totalMistakes: number }) => {
         setQuizResult({ mistakes: summary.totalMistakes })
         sfx.right(1)
+        tellMuc({ type: 'did', what: 'write', at: written.current })
         onCompleteQuiz?.(summary.totalMistakes)
       },
     }),
@@ -291,7 +295,7 @@ export function HanziWriterCanvas({
 
   return (
     <div className="st-stage" style={boxStyle}>
-      <div className="st-tianzige" ref={boxRef}>
+      <div className="st-tianzige" data-mode={mode} ref={boxRef}>
         <svg className="st-tianzige-grid" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <line x1="0" y1="0" x2="100" y2="100" vectorEffect="non-scaling-stroke" />
           <line x1="100" y1="0" x2="0" y2="100" vectorEffect="non-scaling-stroke" />

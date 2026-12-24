@@ -4,9 +4,6 @@ import type { Dna, Fear, Persona, Tier, Want } from './types'
 
 export const REALMS = ['Nhà', 'Xóm', 'Công ty', 'Tiên Môn', 'Hai Cửa', 'Xưởng Truyện', 'Biển', 'Đất', 'Trời', 'Vũ Trụ'] as const
 
-/** Drawn and voiced so far. The others wait for their turn. */
-export const READY: readonly number[] = [2, 3, 11, 24, 32, 33, 42, 54, 62, 72, 82, 91]
-
 type Row = readonly [name: string, hanzi: string, tier: Tier, dna: Dna, want: Want, fear: Fear, me: string, you: string, catchphrase: string, secret: string]
 
 const ROWS: readonly Row[] = [
@@ -125,3 +122,6 @@ const ROWS: readonly Row[] = [
 export const ROSTER: readonly Persona[] = ROWS.map(([name, hanzi, tier, dna, want, fear, me, you, catchphrase, secret], i) => ({
   id: i + 1, name, hanzi, tier, dna, want, fear, me, you, catchphrase, secret,
 }))
+
+/** Those who can be met so far: three shades of ink of the five. The darkest two wait for the end of the story. */
+export const READY: readonly number[] = ROSTER.filter((p) => p.tier !== 'nong' && p.tier !== 'tieu').map((p) => p.id)

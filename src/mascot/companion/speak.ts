@@ -9,6 +9,8 @@ export interface Facts {
   left?: number
   due?: number
   away?: number
+  /** Who sat here before this one. */
+  who?: string
 }
 
 /**
@@ -17,7 +19,7 @@ export interface Facts {
  */
 export function fill(line: string, facts: Facts): string | null {
   let said = true
-  const out = line.replace(/\{(done|left|due|away|hour)\}/g, (_, key: keyof Facts) => {
+  const out = line.replace(/\{(done|left|due|away|hour|who)\}/g, (_, key: keyof Facts) => {
     const n = key === 'hour' ? facts.hour % 12 || 12 : (facts[key] ?? 0)
     if (!n) said = false
     return String(n)

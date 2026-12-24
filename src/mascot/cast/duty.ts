@@ -11,6 +11,8 @@ export interface CastSave {
   days: Record<number, number>
   /** Last day counted, so that a day counts once. */
   day: string
+  /** Who sat here before `on`, until the newcomer has had a word about it. */
+  was?: number
 }
 
 export const CAST_KEY = 'hibu_cast_v1'
@@ -31,7 +33,7 @@ export function parseCast(raw: string | null): CastSave {
     if (!o || typeof o !== 'object') return EMPTY
     const met = numbers(o.met)
     // Nobody sits here before having been met.
-    return { on: typeof o.on === 'number' && met[o.on] ? o.on : 0, met, days: numbers(o.days), day: typeof o.day === 'string' ? o.day : '' }
+    return { on: typeof o.on === 'number' && met[o.on] ? o.on : 0, met, days: numbers(o.days), day: typeof o.day === 'string' ? o.day : '', ...(typeof o.was === 'number' && (!o.was || met[o.was]) && { was: o.was }) }
   } catch {
     return EMPTY
   }
@@ -82,7 +84,12 @@ export function meet(id: number, now = Date.now()): boolean {
 /** Let someone take the seat; 0 gives it back to Mực. */
 export function setOnDuty(id: number): void {
   if (id === save.on || (id !== 0 && !save.met[id])) return
-  write({ ...save, on: id })
+  write({ ...save, on: id, was: save.on })
+}
+/** The remark about whoever sat here before has been made. */
+export function shiftTold(): void {
+  const { was, ...rest } = save
+  if (was !== undefined) write(rest)
 }
 /** The learner did something today with this one on the seat. */
 export function countDay(day: string): void {

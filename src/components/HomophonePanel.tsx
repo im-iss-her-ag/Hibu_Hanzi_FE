@@ -6,6 +6,7 @@ import { findHomophones, type HomophoneHit, type HomophoneMode } from '../utils/
 import { firstPart, shortSense } from '../learn-ui/text'
 import { TonePinyin } from './TonePinyin'
 import { useModalDialog } from '../utils/useModalA11y'
+import { tellMuc } from '../mascot/bus'
 
 interface Props {
   characters: BundleCharacter[]
@@ -25,6 +26,7 @@ export function HomophonePanel({ characters, character, onSelect, onClose }: Pro
     if (findHomophones(characters, character, 'py').length) return { tab: 'py' as const, loose: false }
     return { tab: findHomophones(characters, character, 'hvLoose').length || !findHomophones(characters, character, 'pyLoose').length ? ('hv' as const) : ('py' as const), loose: true }
   })
+  useEffect(() => tellMuc({ type: 'did', what: 'homo', at: character.hanzi }), [character.hanzi])
   const [tab, setTab] = useState<'hv' | 'py'>(initial.tab)
   const [loose, setLoose] = useState(initial.loose)
   // Phones and short (landscape) screens get a bottom sheet; portal it out so transformed ancestors can't trap position: fixed.

@@ -1,0 +1,118 @@
+/* Realm 8, Đất (r8.tsx). Loops are transform / opacity only and stop under .muc-still (mascot.css). */
+:root { --r8-cloak: #6f8f74; --r8-cloak-2: #b99a68; --r8-leaf: #3f9457; --r8-soil: #9a6b45; --r8-soil-2: #6f4a2e; --r8-steel: #8f9099; --r8-steel-2: #55565f; --r8-wool: #fffaf0; --r8-bone: #fffaf0; --r8-root: #b98d5e; }
+html.dark { --r8-cloak: #85a78b; --r8-leaf: #5cb574; --r8-soil: #a87850; --r8-steel: #a9abb5; --r8-steel-2: #6c6e79; --r8-wool: #efe6d4; --r8-bone: #efe6d4; --r8-root: #c79c6c; }
+
+/* 071 */
+.r8-cloak { fill: var(--r8-cloak); }
+.r8-patch { fill: var(--r8-cloak-2); }
+.r8-hole { fill: var(--paper); }
+.r8-seam { fill: none; stroke: var(--r8-cloak-2); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 5 6; }
+.r8-gust { fill: none; stroke: var(--ink-3); stroke-width: 3; stroke-linecap: round; opacity: 0.75; }
+.r8-tongue { fill: #e2705f; }
+.r8-flap { transform-origin: 40px 70px; animation: r8-flap 900ms ease-in-out infinite; }
+.r8-storm { transform-origin: 40px 70px; animation: r8-flap 320ms ease-in-out infinite; }
+.r8-droop { transform-origin: 40px 70px; transform: rotate(16deg) scale(0.9); }
+.r8-blow { animation: r8-blow 240ms ease-in-out infinite; }
+.r8-cheek { transform-origin: 88px 80px; animation: r8-cheek 160ms ease-in-out infinite; }
+.muc-own[data-cast="71"] .muc-body { transform-origin: 60px 120px; transform: skewX(-9deg); animation: none; }
+.muc-near[data-cast="71"] .muc-body { transform: translateY(2px) scale(1.02, 0.98); animation: none; }
+
+/* 072 */
+.muc-near[data-cast="72"] .muc-body { transform: translateY(13px) scale(1.07, 0.9); animation: none; }
+.muc-near[data-cast="72"] .muc-legs { transform-origin: 60px 98px; transform: scale(1.25, 0.34); }
+.muc-near[data-cast="72"] .muc-leg { animation: none; }
+
+/* 073 */
+.r8-daisy { fill: #fffdf8; stroke: var(--cast-edge); stroke-width: 1.8; }
+.r8-peach { fill: #ee8f95; }
+.r8-poppy { fill: var(--son-1); }
+.r8-vine { fill: none; stroke: var(--r8-leaf); stroke-width: 4; stroke-linecap: round; }
+.r8-leaf { fill: var(--r8-leaf); }
+.r8-petal { fill: #f4a9ae; stroke: #d46f7a; stroke-width: 3; stroke-linejoin: round; }
+.r8-petal-vein { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: 0.65; }
+.r8-nod { transform-origin: 96px 36px; animation: cast-swing 3.2s ease-in-out infinite; }
+.r8-wilt { transform-origin: 92px 34px; transform: rotate(34deg) translate(2px, 4px); }
+.r8-open { transform-origin: 60px 66px; animation: r8-open 420ms var(--ease-out); }
+
+/* 074 */
+.r8-haft { fill: none; stroke: #a9743b; stroke-width: 7.5; stroke-linecap: round; }
+.r8-steel { fill: var(--r8-steel); stroke: var(--r8-steel-2); stroke-width: 2.6; stroke-linejoin: round; }
+.r8-steel-line { fill: none; stroke: var(--r8-steel-2); stroke-width: 3; }
+.r8-strap { fill: none; stroke: #7a4e30; stroke-width: 6; stroke-linecap: round; }
+.r8-lens { fill: #35404d; stroke: var(--rig-gold); stroke-width: 4; }
+.r8-weld { fill: none; stroke: #ffe9a8; stroke-width: 4; stroke-linecap: round; }
+.r8-ember-light ellipse { fill: #ff9d3c; opacity: 0.55; }
+.r8-sparks { fill: none; stroke: #f5a623; stroke-width: 3; stroke-linecap: round; animation: r8-spark 420ms ease-out infinite; transform-origin: 60px 112px; }
+.muc-near[data-cast="74"] .muc-body { transform: translateY(1px) rotate(3deg); animation: none; }
+
+/* 075 */
+/* Part of the body, so it has to outrank the ink's own paint. */
+.muc g circle.r8-wool { fill: var(--r8-wool); stroke: none; }
+.muc g circle.r8-wool-edge { fill: var(--r8-wool); stroke: var(--cast-edge); stroke-width: 5; }
+.r8-curl { fill: none; stroke: var(--rig-cream-2); stroke-width: 2.6; stroke-linecap: round; }
+.r8-tiny { fill: none; stroke: var(--muc-white); stroke-width: 1.8; stroke-linecap: round; }
+.r8-zz { fill: none; stroke: var(--ink-3); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.r8-catch { animation: r8-catch 2.4s ease-in-out infinite; }
+.r8-catch-2 { animation-delay: 420ms; }
+.r8-catch-3 { animation-delay: 840ms; }
+.muc-own[data-cast="75"] .muc-body { animation: rig-yawn 2.4s ease-in-out infinite; }
+.muc-near[data-cast="75"] .muc-body { transform: rotate(11deg) translate(2px, 2px); animation: r8-doze 4.8s ease-in-out infinite; }
+
+/* 076 */
+.r8-stem { fill: none; stroke: var(--r8-leaf); stroke-width: 6; stroke-linecap: round; }
+.r8-rib { fill: none; stroke: #fffdf8; stroke-width: 2.2; stroke-linecap: round; opacity: 0.55; }
+.r8-sprout { transform-origin: 60px 8px; animation: cast-swing 2.4s ease-in-out infinite; }
+.r8-sprout-fast { animation-duration: 520ms; }
+.r8-soil { fill: var(--r8-soil); }
+.r8-clod { fill: var(--r8-soil-2); }
+.r8-rise { animation: r8-rise 520ms var(--ease-out); }
+.r8-roots { fill: none; stroke: var(--r8-root); stroke-width: 5.5; stroke-linecap: round; }
+.r8-root-hair { stroke-width: 2.8; }
+
+/* 077 */
+.r8-helmet { fill: #e9b23f; stroke: #9a6d1f; stroke-width: 2.6; stroke-linejoin: round; }
+.r8-brim { fill: #d79b2c; }
+.r8-helmet-ridge { fill: none; stroke: #fff1c4; stroke-width: 3; stroke-linecap: round; opacity: 0.7; }
+.r8-light { fill: #fff0b8; }
+.r8-beam { fill: none; stroke: #eab13a; stroke-width: 3.4; stroke-linecap: round; animation: cast-glisten 1.6s ease-in-out infinite; }
+.r8-glow { fill: #ffd56a; opacity: 0.2; }
+.r8-askew { transform-origin: 60px 24px; transform: rotate(-17deg) translate(-5px, 1px); }
+.r8-dig { transform-origin: 14px 106px; animation: r8-dig 620ms ease-in-out infinite; }
+.r8-gold { fill: var(--rig-gold); stroke: #8a5e17; stroke-width: 2; }
+.r8-gold-ring { fill: none; stroke: #fff1c4; stroke-width: 1.8; }
+.r8-coin { animation: r8-coin 1.5s ease-in-out infinite; }
+
+/* 078 */
+.r8-bone { fill: var(--r8-bone); }
+.r8-bone-edge { fill: var(--r8-bone); stroke: var(--cast-edge); stroke-width: 4.8; stroke-linejoin: round; }
+.r8-bone-jaw { fill: var(--r8-bone); stroke: var(--cast-edge); stroke-width: 2.6; stroke-linejoin: round; }
+.r8-ribs { fill: none; stroke: var(--muc-line); stroke-width: 3.8; stroke-linecap: round; }
+.r8-feather { fill: #c8792e; }
+.r8-feather-2 { fill: #8a4a22; }
+.r8-jaw { transform: translateY(14px) rotate(-10deg); transform-origin: 60px 92px; animation: r8-jaw 2.6s ease-in infinite; }
+
+@keyframes r8-flap { 0%, 100% { transform: rotate(-3deg) scaleX(0.96); } 50% { transform: rotate(4deg) scaleX(1.04); } }
+@keyframes r8-blow { 0%, 100% { translate: -1px 0; } 50% { translate: 2px -0.5px; } }
+@keyframes r8-cheek { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg) scaleX(1.06); } }
+@keyframes r8-open { from { transform: scale(0.35) rotate(-40deg); } }
+@keyframes r8-spark { from { transform: scale(0.82); opacity: 1; } to { transform: scale(1.12); opacity: 0; } }
+@keyframes r8-catch { 0%, 15%, 80%, 100% { transform: scale(0.82, 0.86); } 45% { transform: scale(0.92, 1.18); } }
+@keyframes r8-doze { 0%, 100% { transform: rotate(11deg) translate(2px, 2px); } 50% { transform: rotate(13deg) translate(3px, 3px) scale(1.02, 0.98); } }
+@keyframes r8-rise { from { transform: translateY(46px); } }
+@keyframes r8-dig { 0%, 100% { transform: rotate(-14deg); } 55% { transform: rotate(8deg); } }
+@keyframes r8-coin { 0%, 55%, 100% { transform: scaleX(1); } 77% { transform: scaleX(0.14); } }
+@keyframes r8-jaw { 0% { transform: none; } 18% { transform: translateY(17px) rotate(-12deg); } 30%, 52% { transform: translateY(13px) rotate(-7deg); } 68% { transform: translateY(-2px) rotate(2deg); } 76%, 100% { transform: none; } }
+
+/* --- what the tricks set down (../trick/r8.ts) --- */
+.r8-sparks-still { fill: none; stroke: #f5a623; stroke-width: 3.4; stroke-linecap: round; }
+.r8-stone { fill: var(--r8-steel); stroke: var(--r8-steel-2); stroke-width: 2.6; stroke-linejoin: round; }
+.r8-dust { fill: var(--rig-cream-2); }
+.r8-oracle { fill: none; stroke: #6b4a22; stroke-width: 3.8; stroke-linecap: round; stroke-linejoin: round; }
+.r8-count { fill: var(--ink-2); font: 700 30px/1 var(--font-display); text-anchor: middle; dominant-baseline: central; }
+.cast-glyph.r8-bloom { fill: #4a3f33; font-size: 17px; }
+.cast-glyph.r8-cold { fill: var(--ink-4); }
+.cast-glyph.r8-hot { fill: #e2571f; }
+.cast-glyph.r8-gem { fill: #8a5e17; paint-order: stroke; stroke: #ffe9a8; stroke-width: 5; }
+.cast-glyph.r8-slab { fill: #4a3f33; }
+/* A book in front of the chest is in front of the ribs too. */
+:is(.muc-read, .muc-munch) .r8-ribs { display: none; }

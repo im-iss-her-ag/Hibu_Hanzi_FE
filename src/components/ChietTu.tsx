@@ -1,7 +1,8 @@
-import type { CSSProperties } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 import type { BundleCharacter, CharacterDetail, PartInfo } from '../core'
 import { partPinyin } from '../core'
 import { parseChietTuRoles, type ComponentRole } from '../lib/chietTuRoles'
+import { tellWhenRead } from '../mascot/bus'
 import { pinyinGap, pinyinSyllables } from '../utils/tone'
 
 /** Tone-coloured pinyin used by the component tiles and the Từ ghép rows. */
@@ -46,7 +47,9 @@ interface ChietTuProps {
 /** The "女 + 子 = 好" equation, part of the character hero. Works for 0–5 (and more) components. */
 export function ChietTu({ character, detail, characters, calligraphy, onSelectHanzi }: ChietTuProps) {
   const hanzi = character.hanzi
+  const box = useRef<HTMLElement>(null)
   const d = detail?.character.hanzi === hanzi ? detail : null
+  useEffect(() => tellWhenRead(box.current, { type: 'did', what: 'parts', at: hanzi }), [hanzi, d])
   const parts: PartInfo[] = d
     ? (d.parts ?? [])
     : character.parts.map((part) => ({ part, kind: 'component', hanViet: null, pinyin: null, meaningVi: null, label: null }))
@@ -62,7 +65,7 @@ export function ChietTu({ character, detail, characters, calligraphy, onSelectHa
   const font = calligraphy ? ' font-calligraphy' : ''
 
   return (
-    <section className="ct" aria-labelledby="anat-h-parts">
+    <section ref={box} className="ct" aria-labelledby="anat-h-parts">
       <h2 id="anat-h-parts" className="ct-head">Chiết tự</h2>
       {!decomposed && <p className="anat-note">Chữ độc thể, không tách nhỏ hơn. Thuộc bộ:</p>}
       {/* Keyed by character: the equation assembles once each time a new character opens. */}

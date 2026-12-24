@@ -1,0 +1,12 @@
+.ninja-eyes { position: absolute; z-index: 2; display: flex; align-items: center; justify-content: center; gap: 4px; width: var(--touch); height: var(--touch); padding: 0; border: 0; background: none; translate: -50% -50%; cursor: pointer; }
+.ninja-eyes:disabled { pointer-events: none; }
+.ninja-eyes i { position: relative; width: 13px; height: 13px; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 2.5px var(--ink); scale: 1 0; opacity: 0; transition: scale 140ms var(--ease), opacity 0ms 140ms; }
+.ninja-eyes i::after { content: ''; position: absolute; left: 4px; top: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); animation: ninja-look 3.6s steps(1) infinite; }
+.ninja-eyes[data-state='open'] i { opacity: 1; scale: 1 1; transition-delay: 0ms; animation: ninja-blink 1.8s linear infinite; }
+.ninja-eyes[data-state='caught'] i { opacity: 1; scale: 1.35 1.35; }
+.ninja-eyes[data-state='caught'] i::after { animation: none; left: 5px; top: 5px; width: 3px; height: 3px; }
+@keyframes ninja-blink { 0%, 44%, 52%, 100% { scale: 1 1; } 48% { scale: 1 0.1; } }
+@keyframes ninja-look { 0% { translate: -2px 0; } 45% { translate: 2px 0; } 80% { translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ninja-eyes i, .ninja-eyes i::after { animation: none !important; transition: none; }
+}

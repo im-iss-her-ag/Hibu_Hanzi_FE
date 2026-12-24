@@ -1,0 +1,95 @@
+/* Realm 5, Hai Cửa (look/r5.tsx). Loops are transform / opacity only and stop under .muc-still / reduced motion. */
+:root { --r5-wood: #a9743b; --r5-wood-2: #6f4a24; --r5-edge: #8a7a62; --r5-brass: #d9a441; --r5-brass-2: #8c6520; --r5-cape: #99281f; --r5-cape-in: #6e1d17; --r5-dusk: #46405e; }
+html.dark { --r5-wood: #b8834a; --r5-cape: #b23b31; --r5-cape-in: #872b23; --r5-dusk: #585178; --r5-edge: #8f7f63; }
+
+.r5-thick { stroke-width: 6; }
+.r5-thin { stroke-width: 3.5; }
+.r5-wood { fill: var(--r5-wood); stroke: var(--r5-wood-2); stroke-width: 2.4; stroke-linejoin: round; }
+.r5-wood-in { fill: var(--r5-wood-2); }
+:is(.r5-grain, .r5-strap, .r5-hoop, .r5-bail, .r5-pole, .r5-rope, .r5-shackle, .r5-chain, .r5-blue, .r5-rays, .r5-keyhole, .r5-route, .r5-key) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.r5-grain { stroke: var(--r5-wood-2); stroke-width: 2.4; }
+.r5-dep { fill: var(--rig-straw); stroke: var(--rig-straw-2); stroke-width: 2.6; }
+.r5-worn { fill: var(--rig-straw-2); }
+.r5-strap { stroke: var(--r5-wood-2); stroke-width: 4.5; }
+
+.r5-glass { fill: #fffdf8; fill-opacity: 0.42; stroke: var(--r5-edge); stroke-width: 2.6; stroke-linejoin: round; }
+.r5-oil { fill: var(--r5-brass); opacity: 0.8; }
+.r5-flame { fill: var(--son-1); }
+.r5-rays { stroke: var(--r5-brass); stroke-width: 3.4; }
+
+.r5-shackle { stroke: var(--cast-silver); stroke-width: 6.5; filter: drop-shadow(0 0 1.2px var(--r5-edge)); }
+.r5-brass { fill: var(--r5-brass); stroke: var(--r5-brass-2); stroke-width: 2.6; }
+.r5-keyhole { stroke: #17130f; stroke-width: 4; }
+.r5-chain { stroke: var(--r5-brass); stroke-width: 4.5; stroke-dasharray: 6 6; }
+
+.r5-pole { stroke: var(--rig-straw-2); stroke-width: 8; }
+.r5-rope { stroke: var(--r5-edge); stroke-width: 3; }
+.r5-bail { stroke: var(--r5-edge); stroke-width: 3; }
+.r5-hoop { stroke: var(--r5-wood-2); stroke-width: 4; }
+.r5-water { fill: #6fa8c9; stroke: var(--r5-wood-2); stroke-width: 2.4; }
+.r5-vein { fill: none; stroke: var(--son-1); stroke-width: 5; stroke-linecap: round; }
+
+.r5-china { fill: var(--rig-cream); stroke: var(--r5-edge); stroke-width: 2.4; stroke-linejoin: round; }
+.r5-blue { stroke: var(--tone-1); stroke-width: 3; }
+.r5-pate { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; opacity: 0.3; }
+.r5-fringe { fill: none; stroke: var(--r5-edge); stroke-width: 3; stroke-linecap: round; }
+.r5-drop { fill: #6fa8c9; stroke: #4c87a8; stroke-width: 2.4; }
+
+.r5-cape { fill: var(--r5-cape); stroke: var(--r5-brass); stroke-width: 3.5; stroke-linejoin: round; }
+.r5-lining { fill: var(--r5-cape-in); }
+
+.r5-crease { fill: var(--rig-cream-2); opacity: 0.75; }
+.r5-route { stroke: var(--son-1); stroke-width: 3; stroke-dasharray: 5 6; }
+.r5-north { fill: var(--son-2); font: 700 18px/1 var(--font-han); text-anchor: middle; dominant-baseline: central; }
+
+.r5-dusk { fill: var(--r5-dusk); stroke: var(--r5-edge); stroke-width: 2.4; stroke-linejoin: round; }
+.r5-key { stroke: var(--r5-brass); stroke-width: 5; }
+
+/* --- how they live --- */
+.r5-flicker { transform-box: fill-box; transform-origin: 50% 90%; animation: r5-flicker 1.3s ease-in-out infinite; }
+.r5-dangle { animation: r5-dangle 3.4s ease-in-out infinite; }
+.r5-late { animation-delay: -1.7s; }
+.r5-jangle .r5-dangle { animation-duration: 360ms; }
+.r5-yoke { transform-origin: 60px 40px; animation: r5-yoke 4.2s ease-in-out infinite; }
+.r5-slosh { transform-origin: 60px 40px; animation: r5-yoke 620ms ease-in-out infinite; }
+.r5-bead { transform-origin: 103px 63px; animation: r5-bead 2.6s ease-in-out infinite; }
+.r5-throb { transform-box: fill-box; transform-origin: center; animation: r5-throb 700ms ease-in-out infinite; }
+.r5-strain { animation: r5-strain 180ms linear infinite; }
+.r5-stack { transform-origin: 60px 14px; animation: r5-dangle 3.8s ease-in-out infinite; }
+.r5-totter { transform-origin: 60px 14px; animation: r5-totter 520ms ease-in-out infinite; }
+.r5-swell { transform-origin: 60px 122px; animation: r5-swell 3.6s ease-in-out infinite; }
+.r5-one { animation: r5-one 2.8s step-end infinite; }
+.r5-other { opacity: 0; animation: r5-other 2.8s step-end infinite; }
+@keyframes r5-flicker { 0%, 100% { transform: none; } 30% { transform: scale(0.9, 1.1) rotate(-3deg); } 65% { transform: scale(1.06, 0.93) rotate(3deg); } }
+@keyframes r5-dangle { 0%, 100% { rotate: -3.5deg; } 50% { rotate: 3.5deg; } }
+@keyframes r5-yoke { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+@keyframes r5-bead { 50% { transform: translateY(-3px) scale(1.04, 0.96); } }
+@keyframes r5-throb { 50% { transform: scale(1.1); } }
+@keyframes r5-strain { 0%, 100% { transform: translateX(-0.6px); } 50% { transform: translateX(0.6px); } }
+@keyframes r5-totter { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes r5-swell { 50% { transform: scale(1.035, 0.99); } }
+@keyframes r5-one { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes r5-other { 0% { opacity: 0; } 50% { opacity: 1; } }
+
+/* --- the body takes their posture --- */
+.muc-own[data-cast="41"] .muc-body { animation: r5-bow 2.4s ease-in-out infinite; }
+.muc-own[data-cast="47"] .muc-body { animation: r5-deep 3.2s ease-in-out infinite; }
+.muc-own[data-cast="48"] .muc-body { transform: rotate(-9deg); animation: none; }
+.muc-near[data-cast="41"] .muc-body { animation: r5-rock 4.8s ease-in-out infinite; }
+.muc-near[data-cast="43"] .muc-body { animation: r5-lean 5.4s ease-in-out infinite; }
+.muc-near[data-cast="48"] .muc-body { animation: r5-half-bow 6s ease-in-out infinite; }
+@keyframes r5-bow { 0%, 100% { transform: translateY(1px) scale(1.02, 0.98); } 45%, 60% { transform: translateY(5px) scale(1.05, 0.93); } }
+@keyframes r5-deep { 0%, 100% { transform: scale(1.05, 0.93); } 40%, 70% { transform: scale(1.11, 0.85); } }
+@keyframes r5-rock { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes r5-lean { 0%, 100% { transform: rotate(7deg); } 50% { transform: rotate(8.5deg) scale(1.015, 0.985); } }
+@keyframes r5-half-bow { 0%, 100% { transform: rotate(0); } 35%, 65% { transform: rotate(11deg) translateY(3px); } }
+
+/* --- what their tricks set down (trick/r5.ts) --- */
+.r5-inkfix { fill: #2e2823; font-size: 24px; }
+.r5-count { font-size: 30px; }
+.r5-radical { fill: var(--son-1); }
+.r5-small { font-size: 25px; }
+.r5-stroke { fill: none; stroke: var(--muc-ink); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+/* While a trick has set the thing down on the page, it is not also in the hand. */
+.seat[data-bare] .r5-held { visibility: hidden; }
+.r5-stone { fill: var(--r5-edge); }

@@ -16,6 +16,8 @@ export type SoulMood =
   | 'tender' | 'angry' | 'sad'
   /** The face only this persona makes. */
   | 'own'
+  /** How it sits with its closest friend. */
+  | 'near'
   | 'dry'
 
 /** Things worn. One mask at a time: pushed up, over the eyes, or lifted on one side. */
@@ -45,20 +47,20 @@ export interface RigProps {
 
 export const HIP_L: Arm = ['M29 84C12 80 8 97 29 98', 31, 98]
 export const HIP_R: Arm = ['M91 84c17-4 21 13 0 14', 89, 98]
-const FOLD_L: Arm = ['M27 87c6 14 26 16 44 9', 73, 95]
-const FOLD_R: Arm = ['M93 87c-6 13-26 14-44 6', 47, 92]
-const WAG_R: Arm = ['M91 84c13 1 18-8 16-20', 106, 61]
-const FLAT_L: Arm = ['M29 82C18 82 9 78 1 71', -1, 70]
-const FLAT_R: Arm = ['M91 82c11 0 20-4 28-11', 121, 70]
+export const FOLD_L: Arm = ['M27 87c6 14 26 16 44 9', 73, 95]
+export const FOLD_R: Arm = ['M93 87c-6 13-26 14-44 6', 47, 92]
+export const WAG_R: Arm = ['M91 84c13 1 18-8 16-20', 106, 61]
+export const FLAT_L: Arm = ['M29 82C18 82 9 78 1 71', -1, 70]
+export const FLAT_R: Arm = ['M91 82c11 0 20-4 28-11', 121, 70]
 const TRAIL_L: Arm = ['M31 86c-5 12-5 20-3 29', 28, 117]
 const TRAIL_R: Arm = ['M89 86c5 12 5 20 3 29', 92, 117]
-const HOLD_L: Arm = ['M29 85c-3 10 6 14 16 12', 47, 97]
-const HOLD_R: Arm = ['M91 85c3 10-6 14-16 12', 73, 97]
-const LIFT_R: Arm = ['M91 84c12 2 18-3 20-12', 112, 71]
-const FIST_L: Arm = ['M29 84C14 88 5 78 9 63', 10, 61]
-const FIST_R: Arm = ['M91 84c15 4 24-6 20-21', 110, 61]
-const LIMP_L: Arm = ['M30 87c-8 6-10 16-8 27', 22, 115]
-const LIMP_R: Arm = ['M90 87c8 6 10 16 8 27', 98, 115]
+export const HOLD_L: Arm = ['M29 85c-3 10 6 14 16 12', 47, 97]
+export const HOLD_R: Arm = ['M91 85c3 10-6 14-16 12', 73, 97]
+export const LIFT_R: Arm = ['M91 84c12 2 18-3 20-12', 112, 71]
+export const FIST_L: Arm = ['M29 84C14 88 5 78 9 63', 10, 61]
+export const FIST_R: Arm = ['M91 84c15 4 24-6 20-21', 110, 61]
+export const LIMP_L: Arm = ['M30 87c-8 6-10 16-8 27', 22, 115]
+export const LIMP_R: Arm = ['M90 87c8 6 10 16 8 27', 98, 115]
 
 export type EyeKind = 'open' | 'happy' | 'closed' | 'squint' | 'spiral' | 'soft' | 'none'
 export type Mouth = 'smile' | 'grin' | 'open' | 'o' | 'flat' | 'frown' | 'smirk' | 'tut' | 'wobble' | 'yawn' | 'puff' | 'chew' | 'blow' | 'grit' | 'pity' | 'kiss' | 'cat' | 'none'
@@ -95,6 +97,8 @@ export interface RigLook extends CastLook {
   Skin?: (p: LookPart) => ReactNode
   /** Its own way of drawing a shared mouth. */
   mouths?: Partial<Record<Mouth, Mouth>>
+  /** Its hands are taken as well as its `slot`: no envelope, no lantern. */
+  handsFull?: true
   /** Brows it always has when the shared face brings none. */
   brows?: Face['brows']
   /** In flight it does not swim: gone here, there again. */
@@ -118,7 +122,7 @@ function Tear() {
   )
 }
 
-const FACES: Record<Exclude<SoulMood, 'dry' | 'own'>, Face> = {
+const FACES: Record<Exclude<SoulMood, 'dry' | 'own' | 'near'>, Face> = {
   idle: { eyes: 'open', mouth: 'smile', arms: REST },
   happy: { eyes: 'happy', mouth: 'grin', arms: REST },
   cheer: { eyes: 'happy', mouth: 'open', arms: [UP_L, UP_R] },
@@ -477,12 +481,12 @@ export const LivingMuc = memo(function LivingMuc({ mood = 'idle', wear = [], pro
   const box = size ? { height: size, width: (size * 120) / 130 } : undefined
   if (mood === 'dry') return <Dry className={`${still ? 'muc-still ' : ''}${className}`} style={box} who={who} />
 
-  const face = mood === 'own' ? who?.face ?? FACES.proud : worn(FACES[mood], who)
+  const face = mood === 'own' ? who?.face ?? FACES.proud : mood === 'near' ? who?.near ?? FACES.idle : worn(FACES[mood], who)
   // Pointing uses the arm on that side, so it never crosses his face.
   const a = ((aim % 360) + 360) % 360
   const leftward = a > 90 && a < 270
   const free = face.arms[1] === DOWN_R && !(mood === 'point' && !leftward)
-  const holds = prop && free && who?.slot !== 'hand' ? prop : null
+  const holds = prop && free && who?.slot !== 'hand' && !who?.handsFull ? prop : null
   const arms: readonly [Arm, Arm] = mood === 'point'
     ? leftward ? [['M29 82H-9', 0, 82], DOWN_R] : [DOWN_L, ['M91 82h38', 120, 82]]
     : holds ? [face.arms[0], LIFT_R] : face.arms

@@ -10,7 +10,8 @@ import { warm } from '../cast/intent'
 import { useSeated } from '../seats'
 import { AWAY_DAYS, isNight } from '../soul/brain'
 import { badSession } from './lines'
-import { choose, decide, greet, greeted, remember } from './persona'
+import { shiftTold } from '../cast/duty'
+import { choose, decide, greet, greeted, linesOf, remember, shiftRemark } from './persona'
 import { fill, todayMoment, type Facts } from './speak'
 import { useMind, type Mind, type MindInput } from './useMind'
 
@@ -68,15 +69,18 @@ export default function TodayMind({ ref, onFace, seat, ...facts }: Props) {
   const hour = new Date(now).getHours()
   const day = dayKey(now)
   const { done, left, due, daysAway, paused } = facts
-  const numbers: Facts = { hour, done, left, due, away: daysAway }
+  // Somebody else sat here until just now: that is said first, when nothing more pressing is.
+  const shift = useMemo(() => (who ? shiftRemark(who) : null), [id])
+  const numbers: Facts = { hour, done, left, due, away: daysAway, who: shift?.who }
   const [opened] = useState(done)
   const toGreet = useMemo(() => !!id && !greeted(id), [id, day])
   const moment = todayMoment({
     hour, night: isNight(hour), done, left, away: daysAway >= AWAY_DAYS, learnedNow: done > opened,
     forgot: badSession(lastSession, now), greet: toGreet,
   })
+  const remarking = !!shift && (moment === 'hello' || moment === 'idle')
   // Drawn by lot once per moment, then only its numbers change.
-  const headline = useMemo(() => (who ? choose(who.voice[moment], numbers) : null), [id, moment, !left, !due])
+  const headline = useMemo(() => (who ? choose(remarking ? shift.lines : linesOf(who, moment), numbers) : null), [id, moment, !left, !due])
   const head = (headline && fill(headline, numbers)) || ''
   useEffect(() => {
     if (headline) remember(headline)
@@ -85,6 +89,7 @@ export default function TodayMind({ ref, onFace, seat, ...facts }: Props) {
     setSaid(null)
     if (!id || paused) return
     if (moment === 'hello') greet(id)
+    if (remarking) shiftTold()
     if (moment !== 'hello' && moment !== 'done') return
     const t = window.setTimeout(mind.showOwn, OWN_AFTER_MS[moment])
     return () => window.clearTimeout(t)
@@ -94,7 +99,7 @@ export default function TodayMind({ ref, onFace, seat, ...facts }: Props) {
   const another = () => {
     if (!who) return
     const intent = decide(who, { hour, back: moment === 'back' })
-    const line = choose([...who.voice[moment].filter((l) => l !== headline), ...(moment === 'idle' ? [] : who.voice.idle)], numbers, { warm: warm(intent) })
+    const line = choose([...linesOf(who, moment), ...(moment === 'idle' ? [] : linesOf(who, 'idle'))].filter((l) => l !== headline), numbers, { warm: warm(intent) })
     if (!line) return
     remember(line)
     setSaid({ text: fill(line, numbers)!, asked: true })

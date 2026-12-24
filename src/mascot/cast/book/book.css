@@ -4,7 +4,7 @@
 html:has(.cast-backdrop) .seat * { animation-play-state: paused !important; }
 
 /* A brush line: thin where the brush lands and lifts. */
-.cast-me::after, .cast-people::after, .cast-hero::after {
+.cast-me::after, .cast-one .cast-stand::after, .cast-hero::after {
   content: '';
   position: absolute;
   height: 3px;
@@ -32,12 +32,19 @@ html:has(.cast-backdrop) .seat * { animation-play-state: paused !important; }
 .cast-me::after { left: var(--space-2); right: var(--space-2); bottom: 0; }
 .cast-me-text { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
 .cast-me-name { font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1.2; }
-.cast-realms { display: flex; flex-wrap: wrap; gap: var(--space-5) var(--space-4); margin-top: var(--space-4); }
-.cast-realm { flex: var(--n) 1 calc(var(--n) * 140px); min-width: 0; }
-.cast-realm-name { margin: 0 0 var(--space-1) var(--space-2); font-family: var(--font-display); font-size: var(--text-md); font-weight: 700; color: var(--ink-2); }
-.cast-people { position: relative; display: flex; margin: 0; padding: 0; list-style: none; }
-.cast-people::after { left: var(--space-2); right: var(--space-2); top: 108px; pointer-events: none; }
-.cast-people li { flex: 1 1 0; min-width: 0; }
+.cast-tale { display: flex; align-items: center; gap: var(--space-4); width: 100%; min-height: 60px; margin-top: var(--space-3); padding: var(--space-2) var(--space-4); border: 0; border-radius: var(--radius-md); background: var(--surface-sunken); color: var(--ink); font: inherit; font-size: var(--text-lg); text-align: left; cursor: pointer; }
+.cast-tale:hover { background: var(--press); }
+.cast-tale b { font-family: var(--font-display); }
+.cast-tale svg { flex: none; margin-left: auto; color: var(--ink-3); }
+/* The blank page of the register. */
+.cast-tale-page { flex: none; width: 26px; height: 34px; border-radius: 3px; background: linear-gradient(90deg, var(--rule-strong) 0 4px, color-mix(in srgb, var(--ink) 9%, var(--sheet)) 4px); box-shadow: var(--e1); }
+.cast-tale[data-new] .cast-sub { font-weight: 600; color: var(--seal); }
+/* Hats and scarves reach past their own place: the padding is theirs to use. */
+.cast-realm { margin: var(--space-4) calc(-1 * var(--space-4)) 0; padding: var(--space-2) var(--space-4); content-visibility: auto; contain-intrinsic-size: auto 300px; }
+.cast-realm-name { display: flex; align-items: baseline; gap: var(--space-2); margin: 0 0 var(--space-1) var(--space-2); font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; color: var(--ink); }
+.cast-realm-name span { font-family: var(--font-ui); font-size: var(--text-sm); font-weight: 400; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+.cast-people { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--space-3) 0; margin: 0 0 var(--space-3); padding: 0; list-style: none; }
+.cast-people li { min-width: 0; }
 .cast-one {
   display: flex;
   flex-direction: column;
@@ -57,9 +64,11 @@ html:has(.cast-backdrop) .seat * { animation-play-state: paused !important; }
 }
 .cast-one:hover:enabled, .cast-me:hover { background: var(--hover); }
 .cast-one.is-ready { background: var(--seal-soft); }
-.cast-stand { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 108px; padding-bottom: var(--space-1); margin-bottom: var(--space-2); }
+.cast-stand::after { left: 4px; right: 4px; bottom: 0; }
+.cast-stand { position: relative; align-self: stretch; display: flex; align-items: flex-end; justify-content: center; height: 108px; padding-bottom: var(--space-1); margin-bottom: var(--space-2); }
 .cast-han { font-family: var(--font-han-brush); font-size: 56px; line-height: 1.1; white-space: nowrap; color: var(--ink); }
 .cast-han[data-long] { font-size: 40px; }
+.cast-people .cast-han:not([data-long]) { font-size: 46px; }
 .cast-one.is-ready .cast-stand { align-items: center; }
 .cast-one.is-locked .cast-han { color: color-mix(in srgb, var(--ink) 50%, transparent); }
 .cast-drip { position: absolute; left: calc(50% - 6px); top: 80px; width: 12px; height: 12px; border-radius: 0 50% 50% 50%; background: var(--ink); rotate: 45deg; animation: book-hang 2.4s ease-in-out infinite; }
@@ -77,6 +86,24 @@ html:has(.cast-backdrop) .seat * { animation-play-state: paused !important; }
 .cast-sub { font-size: var(--text-sm); color: var(--ink-3); }
 .cast-tag { font-size: var(--text-sm); font-weight: 700; color: var(--seal); }
 .cast-call { margin-top: auto; font-size: var(--text-md); font-weight: 700; color: var(--seal); }
+/* Not met yet: faint characters in a row; a tap tells the way. */
+.cast-far { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0 var(--space-2); list-style: none; }
+.cast-chip { min-width: 52px; height: 48px; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-pill); background: var(--surface-sunken); color: var(--ink-3); font: 26px/1 var(--font-han-brush); cursor: pointer; transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease); }
+.cast-chip:hover { background: var(--press); }
+.cast-chip[data-near] { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--rule-strong); }
+.cast-chip[aria-expanded='true'] { background: var(--ink); color: var(--paper); }
+.cast-way { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin: var(--space-3) var(--space-2) 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--surface-1); box-shadow: var(--e1); font-size: var(--text-md); animation: book-rise 200ms var(--ease-out) backwards; }
+.cast-way ol { flex: 1 1 260px; display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; counter-reset: way; }
+.cast-way li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
+.cast-way li:not([data-done])::before { counter-increment: way; content: counter(way) '.'; font-weight: 700; color: var(--seal); }
+.cast-way li[data-done] { color: var(--ink-3); }
+.cast-way li[data-done] svg { color: var(--tone-2); }
+.cast-way [lang='zh'] { font-family: var(--font-han); font-size: var(--text-lg); }
+.cast-gauge { display: inline-flex; align-items: center; gap: var(--space-2); font-variant-numeric: tabular-nums; color: var(--ink-3); }
+.cast-gauge i { width: 72px; height: 4px; border-radius: 2px; background: linear-gradient(var(--seal) 0 0) 0 / calc(var(--p) * 100%) 100% no-repeat var(--rule); }
+/* One drop for each step closer. */
+.cast-drops { display: inline-flex; gap: 3px; margin-left: 6px; vertical-align: 1px; }
+.cast-drops i { width: 6px; height: 6px; border-radius: 0 50% 50% 50%; background: var(--seal); rotate: 45deg; }
 .cast-more { margin: var(--space-6) 0 0; text-align: center; font-size: var(--text-sm); color: var(--ink-3); }
 
 /* ---------- one of them ---------- */
@@ -112,6 +139,8 @@ html:has(.cast-backdrop) .seat * { animation-play-state: paused !important; }
 .cast-catch { font-family: var(--font-display); font-size: var(--text-xl); font-style: italic; line-height: 1.4; text-wrap: balance; }
 .cast-about { font-size: var(--text-lg); line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
 .cast-bond { font-size: var(--text-md); color: var(--ink-2); }
+/* Said to you and nobody else. */
+.cast-dear { font-family: var(--font-display); font-size: var(--text-lg); font-style: italic; line-height: 1.5; color: var(--seal); text-wrap: balance; }
 .cast-secret { font-size: var(--text-md); color: var(--ink-3); text-wrap: pretty; }
 .cast-book .pm-foot .pm-btn[aria-disabled] { background: var(--surface-sunken); filter: none; box-shadow: none; color: var(--ink-2); cursor: default; }
 .cast-book .pm-foot { justify-content: center; }
@@ -168,6 +197,7 @@ html:has(.cast-backdrop) .seat * { animation-play-state: paused !important; }
 .cast-foot-wait { min-height: calc(var(--dlg-btn-h) + var(--space-3) * 2 + 1px); border-top-color: transparent; }
 /* "Gọi ra" keeps to the right of its question, also on phones. */
 .cast-book .pm-foot .pm-foot-start { margin-right: auto; }
+.cast-book .pm-foot .pm-btn { min-width: max-content; padding-inline: var(--space-3); }
 
 /* Wide but short (a phone on its side, a small laptop window): the square on the left, what is said beside it. */
 @media (max-height: 820px) and (min-width: 600px) {
@@ -178,6 +208,6 @@ html:has(.cast-backdrop) .seat * { animation-play-state: paused !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cast-drip, .cast-seal, .cast-words-name, .cast-words .cast-bubble { animation: none; }
+  .cast-drip, .cast-way, .cast-seal, .cast-words-name, .cast-words .cast-bubble { animation: none; }
   .cast-drip { translate: 0 0; }
 }

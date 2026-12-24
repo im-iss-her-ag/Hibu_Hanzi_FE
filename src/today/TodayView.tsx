@@ -415,7 +415,7 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
               )}
             </section>
 
-            {mascot && <CastDoor />}
+            {mascot && <CastDoor words={words} />}
 
             {upcoming.length > 1 && (
               <section className="td-upnext" aria-labelledby="td-up-h">

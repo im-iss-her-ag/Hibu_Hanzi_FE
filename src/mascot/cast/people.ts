@@ -1,26 +1,37 @@
 // Fetches what a persona needs to appear: its data, its drawing, its lines. Part of the soul (never first load).
 import { useSyncExternalStore } from 'react'
 import { getCast, subscribeCast } from './duty'
+import type { Trick } from './trick/kit'
 import { realmOf, type CastLook, type Persona, type Voice } from './types'
 
-export interface Person { persona: Persona; look: CastLook; voice: Voice }
+export interface Person { persona: Persona; look: CastLook; voice: Voice; trick?: Trick }
 
 const looks = import.meta.glob<{ LOOKS: Record<number, CastLook> }>('./look/r*.tsx')
 const voices = import.meta.glob<{ VOICES: Record<number, Voice> }>('./voice/r*.ts')
+const tricks = import.meta.glob<{ TRICKS: Record<number, Trick> }>('./trick/r*.ts')
 const known = new Map<number, Person>()
+let names: readonly Persona[] = []
+
+/** Already here, if it is. */
+export const loaded = (id: number): Person | undefined => known.get(id)
+/** Somebody's name; known as soon as anybody has been fetched. 0 = Mực. */
+export const nameOf = (id: number): string | undefined => (id ? names[id - 1]?.name : 'Mực')
 
 /** null when this one has not been drawn yet, or the network is gone. */
 export async function person(id: number): Promise<Person | null> {
   const had = known.get(id)
   if (had) return had
-  const look = looks[`./look/r${realmOf(id)}.tsx`]
-  const voice = voices[`./voice/r${realmOf(id)}.ts`]
-  if (!look || !voice) return null
+  const r = realmOf(id)
+  const look = looks[`./look/r${r}.tsx`]
+  const voice = voices[`./voice/r${r}.ts`]
+  const trick = tricks[`./trick/r${r}.ts`]
+  if (!look || !voice || !trick) return null
   try {
     // The roster too: whoever never leaves Mực never pays for the other hundred.
-    const [{ LOOKS }, { VOICES }, { ROSTER }] = await Promise.all([look(), voice(), import('./roster')])
+    const [{ LOOKS }, { VOICES }, { TRICKS }, { ROSTER }] = await Promise.all([look(), voice(), trick(), import('./roster')])
     if (!LOOKS[id] || !VOICES[id]) return null
-    const p = { persona: ROSTER[id - 1], look: LOOKS[id], voice: VOICES[id] }
+    names = ROSTER
+    const p = { persona: ROSTER[id - 1], look: LOOKS[id], voice: VOICES[id], trick: TRICKS[id] }
     known.set(id, p)
     return p
   } catch {
@@ -60,3 +71,14 @@ export function subscribeSeat(l: () => void): () => void {
 }
 /** For code that is loaded with the soul. First-load code uses `useSeated` in seats.ts. */
 export const usePersona = (): Person | null => useSyncExternalStore(subscribeSeat, onSeat, onSeat) ?? null
+
+/** Only how somebody looks: the story has people in it who cannot be met yet and have nothing else to say. */
+export async function lookOf(id: number): Promise<{ look: CastLook; name: string } | null> {
+  const load = looks[`./look/r${realmOf(id)}.tsx`]
+  try {
+    const [m, { ROSTER }] = await Promise.all([load?.(), import('./roster')])
+    return m?.LOOKS[id] ? { look: m.LOOKS[id], name: ROSTER[id - 1].name } : null
+  } catch {
+    return null
+  }
+}

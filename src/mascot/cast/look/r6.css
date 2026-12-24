@@ -1,0 +1,123 @@
+/* Realm 6, Xưởng Truyện (look/r6.tsx). Loops are transform / opacity only and stop under .muc-still / reduced motion. */
+:root { --r6-edge: #8a7a62; --r6-wool: #4d86bd; --r6-wool-2: #3c6c9c; --r6-ball: #dc7a2c; --r6-cloth: #3f4d78; --r6-cloth-2: #6a7aab; --r6-glam: #d2548a; --r6-violet: #7d3eb2; }
+html.dark { --r6-wool: #6ea2d6; --r6-wool-2: #5585b5; --r6-ball: #e58a3e; --r6-cloth: #54659a; --r6-cloth-2: #93a3d4; --r6-glam: #e26b9e; --r6-violet: #b98ae6; --r6-edge: #8f7f63; }
+
+:is(.r6-gauze, .r6-hatch, .r6-huff, .r6-stripe, .r6-wool-line, .r6-seam, .r6-whirl, .r6-rod, .r6-terry, .r6-bristle, .r6-band, .r6-boom, .r6-cross, .r6-scan, .r6-light, .r6-rays, .r6-handle, .r6-fringe, .r6-perf, .r6-seam-line, .r6-stem, .r6-rim, .r6-curl, .r6-paw) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+
+.r6-plaster { fill: var(--rig-cream-2); stroke: var(--r6-edge); stroke-width: 2; }
+.r6-gauze { stroke: var(--r6-edge); stroke-width: 2.4; }
+.r6-hatch { stroke: #8d2a22; stroke-width: 3; }
+.r6-huff { stroke: var(--ink-3); stroke-width: 3.6; }
+
+.r6-wool { fill: var(--r6-wool); }
+.r6-wool-2 { fill: var(--r6-wool-2); }
+.r6-stripe { stroke: var(--rig-cream); stroke-width: 4; }
+.r6-wool-line { stroke: var(--r6-wool); stroke-width: 5; }
+
+.r6-ball { fill: var(--r6-ball); }
+.r6-seam { stroke: #3a2212; stroke-width: 2.6; }
+.r6-whirl { stroke: var(--ink-3); stroke-width: 3; }
+.r6-count text { fill: var(--son-1); font: 800 24px/1 var(--font-ui, system-ui); text-anchor: middle; opacity: 0; animation: r6-count 1.8s linear infinite; }
+.r6-count text:nth-child(1) { opacity: 1; }
+.r6-count text:nth-child(2) { animation-delay: 0.6s; }
+.r6-count text:nth-child(3) { animation-delay: 1.2s; }
+
+.r6-curl { stroke: var(--muc-ink-2); stroke-width: 11; }
+.r6-paw { stroke: var(--muc-line); stroke-width: 3.5; }
+
+.r6-rod { stroke: var(--r6-violet); stroke-width: 7; }
+.r6-wing { fill: var(--rig-cream); stroke: var(--r6-edge); stroke-width: 2.2; stroke-linejoin: round; }
+.r6-tip { fill: var(--son-1); stroke: var(--son-2); stroke-width: 2.4; stroke-linejoin: round; }
+.r6-towel { fill: var(--r6-wool); stroke: var(--rig-cream); stroke-width: 2.6; stroke-linejoin: round; }
+.r6-terry { stroke: var(--rig-cream); stroke-width: 4; }
+.r6-brush { fill: #4e9a55; }
+.r6-bristle { stroke: var(--rig-cream-2); stroke-width: 3; }
+.r6-suds circle { fill: #fffdf8; fill-opacity: 0.5; stroke: var(--tone-1); stroke-width: 2.2; }
+
+.r6-band { stroke: var(--r6-cloth); stroke-width: 9; }
+.r6-cup { fill: var(--r6-cloth); stroke: var(--r6-cloth-2); stroke-width: 2.6; }
+.r6-glow { fill: var(--tone-2); }
+.r6-boom { stroke: var(--r6-cloth); stroke-width: 4; }
+.r6-pad { fill: var(--cast-silver); stroke: var(--r6-edge); stroke-width: 2.4; }
+.r6-cross { stroke: var(--r6-cloth); stroke-width: 4; }
+.r6-pixel { fill: #bfeaff; }
+.r6-scan { stroke: #3f7fa6; stroke-width: 2; }
+
+.r6-glam { fill: var(--r6-glam); }
+.r6-fringe { stroke: var(--rig-gold); stroke-width: 3.6; }
+.r6-light { stroke: #7fe6c4; stroke-width: 10; }
+.r6-rays { stroke: var(--rig-gold); stroke-width: 3; }
+.r6-handle { stroke: var(--r6-cloth); stroke-width: 9; }
+.r6-perf { stroke: var(--r6-edge); stroke-width: 2.4; stroke-dasharray: 3 5; }
+.r6-seat { fill: var(--son-1); font: 800 20px/1 var(--font-ui, system-ui); text-anchor: middle; }
+.r6-heart { fill: var(--son-1); stroke: var(--rig-cream); stroke-width: 2.6; }
+
+.r6-cloth { fill: var(--r6-cloth); stroke: var(--r6-cloth-2); stroke-width: 2.6; stroke-linejoin: round; }
+.r6-seam-line { stroke: var(--r6-cloth-2); stroke-width: 3; }
+.r6-stem { stroke: #8c6a3a; stroke-width: 4; }
+.r6-leaf { fill: #4e9a55; stroke: #2f6b39; stroke-width: 2; stroke-linejoin: round; }
+
+.r6-lens { fill: #fffdf8; fill-opacity: 0.28; }
+.r6-rim { stroke: var(--rig-gold); stroke-width: 7; }
+.r6-dark { fill: #0b0908; opacity: 0.55; }
+
+/* --- how they live --- */
+.r6-blown { transform-origin: 60px 30px; animation: r6-blown 420ms ease-in-out infinite; }
+.r6-burn { transform-box: fill-box; transform-origin: 50% 90%; animation: r6-burn 380ms ease-in-out infinite; }
+.r6-fired { animation: r6-fired 130ms linear infinite; }
+.r6-tail { transform-origin: 92px 100px; animation: cast-swing 3.6s ease-in-out infinite; }
+.r6-spin { animation: r6-spin 1.1s linear infinite; }
+.r6-bounce { animation: r6-bounce 560ms ease-in-out infinite; }
+.r6-wand { transform-origin: 14px 66px; animation: cast-swing 2.8s ease-in-out infinite; }
+.r6-suds circle { animation: cast-rise 2.8s ease-in infinite; }
+.r6-suds circle:nth-child(2) { animation-delay: 700ms; }
+.r6-suds circle:nth-child(3) { animation-delay: 1400ms; }
+.r6-shoot { transform-origin: 105px 41px; animation: r6-shoot 1.8s ease-out infinite; }
+.r6-mash { transform-origin: 60px 108px; animation: r6-mash 200ms linear infinite; }
+.r6-screen { animation: r6-screen 1.6s step-end infinite; }
+.r6-wave { transform-origin: 93px 92px; animation: r6-wave 1.5s ease-in-out infinite; }
+.r6-beat { animation: r6-beat 1.4s ease-in-out infinite; }
+.r6-late { animation-delay: -700ms; }
+.r6-knot { transform-origin: 94px 46px; animation: cast-swing 2.2s ease-in-out infinite; }
+.r6-twig { transform-origin: 2px 106px; animation: r6-twig 3s ease-in-out infinite; }
+.r6-ping { transform-box: fill-box; transform-origin: center; animation: r6-ping 2s ease-in-out infinite; }
+@keyframes r6-blown { 0%, 100% { transform: rotate(-3deg) scale(1.03); } 50% { transform: rotate(3deg) scale(0.99, 1.07); } }
+@keyframes r6-burn { 50% { transform: scale(0.86, 1.14); } }
+@keyframes r6-fired { 0%, 100% { translate: -0.8px 0; } 50% { translate: 0.8px 0; } }
+@keyframes r6-spin { to { transform: rotate(1turn); } }
+@keyframes r6-bounce { 50% { transform: translateY(-6px); } }
+@keyframes r6-count { 0% { opacity: 1; scale: 1.4; } 8% { scale: 1; } 30% { opacity: 1; } 33%, 100% { opacity: 0; } }
+@keyframes r6-shoot { 0% { transform: translate(-26px, 16px) scale(0.2) rotate(-120deg); opacity: 0; } 35% { transform: none; opacity: 1; } 75% { transform: translate(3px, -3px) rotate(30deg); opacity: 1; } 100% { transform: translate(14px, -14px) rotate(90deg) scale(0.6); opacity: 0; } }
+@keyframes r6-mash { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) translateY(1.5px); } }
+@keyframes r6-screen { 0% { opacity: 1; } 40% { opacity: 0.55; } 48% { opacity: 1; } 82% { opacity: 0.75; } }
+@keyframes r6-wave { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(8deg); } }
+@keyframes r6-beat { 0%, 46%, 100% { transform: none; } 12% { transform: scale(1.18); } 26% { transform: scale(1, 0.2); } }
+@keyframes r6-twig { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+@keyframes r6-ping { 0%, 100% { transform: scale(0.7) rotate(0); } 50% { transform: scale(1.12) rotate(18deg); } }
+
+/* --- the body takes their posture --- */
+.muc-own[data-cast="52"] .muc-body { transform: rotate(-6deg); animation: none; }
+.muc-own[data-cast="55"] .muc-body { animation: r6-pose 2s ease-in-out infinite; }
+.muc-near[data-cast="54"] .muc-body { animation: r6-loaf 4.4s ease-in-out infinite; }
+.muc-near[data-cast="54"] .muc-legs { transform-origin: 60px 98px; transform: scale(1.1, 0.3); }
+.muc-near[data-cast="54"] .muc-leg { animation: none; }
+.muc-near[data-cast="55"] .muc-body { animation: r6-hum 3.6s ease-in-out infinite; }
+.muc-near[data-cast="57"] .muc-body { animation-duration: 5s; }
+@keyframes r6-pose { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(-2deg) translateY(-2px); } }
+@keyframes r6-loaf { 0%, 100% { transform: translateY(6px) scale(1.09, 0.89); } 50% { transform: translateY(6px) scale(1.11, 0.91); } }
+@keyframes r6-hum { 0%, 100% { transform: rotate(-3.5deg); } 50% { transform: rotate(3.5deg); } }
+
+/* --- what their tricks set down (trick/r6.ts) --- */
+:is(.r6-speed, .r6-net, .r6-hoop, .r6-ribbon, .r6-shades, .r6-glowstick, .r6-grip) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.r6-speed { stroke: var(--muc-ink); stroke-width: 1.4; }
+.r6-note { fill: #2e2823; font-size: 23px; }
+.r6-net { stroke: var(--ink-3); stroke-width: 1.2; }
+.r6-hoop { stroke: var(--r6-ball); stroke-width: 3; }
+.r6-ribbon { stroke: var(--muc-ink); stroke-width: 2.4; }
+.r6-shades { fill: #17130f; stroke: var(--rig-gold); stroke-width: 2.5; }
+.r6-knotty { fill: var(--son-2); }
+.r6-hp { fill: var(--son-1); }
+.r6-boss { fill: #2e2823; font-size: 24px; translate: 0 3px; }
+.r6-beam { fill: var(--rig-gold); opacity: 0.1; }
+.r6-glowstick { stroke: #ee7fb0; stroke-width: 7; }
+.r6-grip { stroke: var(--r6-cloth); stroke-width: 7; }

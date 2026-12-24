@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { ChevronDown } from 'lucide-react'
 import type { BundleCharacter, Word } from '../../core'
 import { primaryReading } from '../../core/lookup'
@@ -12,12 +12,14 @@ import { cachedStrokeData } from '../../utils/strokeData'
 import { isModalOpen } from '../../utils/useModalA11y'
 import { MucSeat, type Poke } from '../seat'
 import { onMuc } from '../bus'
+import { useDeeds } from '../cast/deeds'
+import { useCast } from '../cast/duty'
 import type { Person } from '../cast/people'
 import { getSoul, useSeated } from '../seats'
 import { AWAY_DAYS, DWELL, isNight } from '../soul/brain'
 import type { SoulMood } from '../soul/rig'
 import { dayNumber, daysAway, todayInk, type Line } from './lines'
-import { choose, greet, greeted, remember as keepLine } from './persona'
+import { choose, greet, greeted, linesOf, remember as keepLine } from './persona'
 import { createBrowseWatch, dwellLine } from './reactions'
 import { libraryLines, statsLines, studyLines, unsaid } from './screenLines'
 import { fill, type Facts } from './speak'
@@ -41,6 +43,10 @@ export interface CompanionProps {
 }
 
 type Side = 'left' | 'right'
+
+/** Somebody hides in the strokes, for whoever has learnt the word he was born from. */
+const NinjaEyes = lazy(() => import('../cast/ninja/Eyes').catch(() => ({ default: () => null })))
+const NINJA = { id: 58, chars: ['秘', '密'] }
 
 const SIDE_KEY = 'hibu_companion_v1'
 const SAID_KEY = 'hibu_companion_said'
@@ -141,9 +147,9 @@ function personaLines(who: Person, props: CompanionProps, facts: Facts): Line[] 
   })
   const id = who.persona.id
   const first = !greeted(id) ? 'hello' : isNight(facts.hour) ? 'late' : (facts.away ?? 0) >= AWAY_DAYS ? 'back' : 'idle'
-  const idle = who.voice.idle
+  const idle = linesOf(who, 'idle')
   const out: string[] = []
-  for (const list of [who.voice[first], idle, idle, idle]) {
+  for (const list of [linesOf(who, first), idle, idle, idle]) {
     const line = choose(list.filter((l) => !out.includes(l)), facts)
     if (line) out.push(line)
   }
@@ -152,10 +158,11 @@ function personaLines(who: Person, props: CompanionProps, facts: Facts): Line[] 
 
 /** Said out loud: not again soon, and a hello counts as today's. */
 function heard(who: Person, text: string, facts: Facts) {
-  const line = Object.values(who.voice).flat().find((l) => fill(l, facts) === text)
+  const hello = linesOf(who, 'hello')
+  const line = [...hello, ...who.voice.late, ...who.voice.back, ...who.voice.idle].find((l) => fill(l, facts) === text)
   if (!line) return
   keepLine(line)
-  if ((who.voice.hello as readonly string[]).includes(line)) greet(who.persona.id)
+  if (hello.includes(line)) greet(who.persona.id)
 }
 
 const strokesOf = (c: BundleCharacter | null) => (c ? (c.strokeCount ?? cachedStrokeData(c.hanzi)?.strokes.length ?? null) : null)
@@ -242,6 +249,9 @@ export default function Companion(props: CompanionProps) {
   const now = useNow()
   const plan = useMemo(() => buildTodayPlan(learn, daily, props.characters, now), [learn, daily, props.characters, now])
   const { done, ink } = todayInk(plan)
+  const { found } = useDeeds()
+  const { met: friends } = useCast()
+  const hiding = view === 'studio' && !hidden && !found && !friends[NINJA.id] && NINJA.chars.every((h) => isKnown(h, learn) || (learn.cards[h]?.reps ?? 0) > 0)
   const hanzi = character?.hanzi ?? null
   const gone = daysAway(Object.keys(daily.days).filter((k) => isActive(daily.days[k])), dayKey(now))
   // null = Mực himself; undefined = a persona is on the way: nothing is said meanwhile.
@@ -258,7 +268,7 @@ export default function Companion(props: CompanionProps) {
   const verdict = (): string | null => {
     const { who: here, facts: f } = self.current
     if (here === null) return dwellLine(strokesOf(latest.current.character), mind.dwellSeconds())
-    const line = here ? choose(here.voice.idle, f) : null
+    const line = here ? choose(linesOf(here, 'idle'), f) : null
     return line && fill(line, f)
   }
   const mind = useMind({
@@ -553,7 +563,7 @@ export default function Companion(props: CompanionProps) {
   const stage: CSSProperties = { left: geo.left, top: geo.top, width: geo.width, height: geo.height }
 
   return (
-    <div className={`cp${out ? ' is-out' : ' is-peek'}`} data-side={side} data-dry={dry || undefined} data-testid="companion" style={stage} data-hidden={hidden || undefined} inert={hidden || undefined}>
+    <div className={`cp${out ? ' is-out' : ' is-peek'}`} data-side={side} data-beside={geo.beside && roomy ? '' : undefined} data-dry={dry || undefined} data-testid="companion" style={stage} data-hidden={hidden || undefined} inert={hidden || undefined}>
       <div
         ref={actor}
         className="cp-actor"
@@ -608,6 +618,7 @@ export default function Companion(props: CompanionProps) {
           </div>
         )}
       </div>
+      {hiding && hanzi && <Suspense fallback={null}><NinjaEyes key={hanzi} hanzi={hanzi} /></Suspense>}
       <span className="sr-only" role="status">{bubble?.asked ? bubble.line.text : ''}</span>
     </div>
   )

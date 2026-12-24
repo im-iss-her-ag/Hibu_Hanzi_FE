@@ -38,6 +38,8 @@ export interface CastLook {
   tweak: { lid?: number; slant?: number; gaze?: readonly [number, number]; tempo?: number }
   /** The one face nobody else makes (`mood: 'own'`). */
   face: Face
+  /** How it sits once you are the closest of friends (`mood: 'near'`): at ease, in a way nobody else sees. */
+  near: Face
   /** Behind the body / in front of everything. Same 120 x 130 box as the rig. */
   Back?: (p: LookPart) => ReactNode
   Item: (p: LookPart) => ReactNode
@@ -51,6 +53,18 @@ export interface LookPart {
 /** When it speaks. Two lines or more for each; `{done}` `{left}` `{due}` `{away}` `{hour}` stand for real numbers. */
 export type Moment =
   | 'meet' | 'hello' | 'learned' | 'run' | 'slip' | 'slips' | 'done' | 'evening' | 'late' | 'back' | 'thrown' | 'idle'
-export type Voice = Readonly<Record<Moment, readonly [string, string, ...string[]]>>
+type Lines = readonly [string, string, ...string[]]
+export interface Voice extends Readonly<Record<Moment, Lines>> {
+  /** What the book says about it, in the app's own neutral voice: two or three sentences. */
+  readonly about: string
+  /** Heard only by those it knows (3 days together): more of itself, never the secret outright. */
+  readonly quen: readonly [string, string, string, ...string[]]
+  /** On taking the seat over from somebody. {who} = that one's name; must also read well with "Mực". */
+  readonly after: Lines
+  /** Instead of `after`, when it was this very one: id -> line. The two have a history (bible, section 10). */
+  readonly of?: Readonly<Record<number, string>>
+  /** The one line said only to you (30 days together). */
+  readonly dear: string
+}
 
 export const realmOf = (id: number) => Math.ceil(id / 10)

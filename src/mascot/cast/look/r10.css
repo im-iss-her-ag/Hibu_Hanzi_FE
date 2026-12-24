@@ -1,0 +1,144 @@
+/* Realm 10, Vũ Trụ (r10.tsx). Loops are transform / opacity only; mascot.css stops them when still. */
+:root {
+  --r10-moon: #fbf3df;
+  --r10-moon-edge: #b9a883;
+  --r10-light: #ffe7a0;
+  --r10-light-edge: #d9a441;
+  --r10-night: #241c3d;
+}
+html.dark { --r10-moon: #e9e0c9; --r10-night: #15102a; }
+
+.r10-cuddle { animation: r10-cuddle 3.6s ease-in-out infinite; }
+@keyframes r10-cuddle { 50% { transform: translateY(-1.8px); } }
+
+/* --- 092 --- */
+.r10-glass { fill: #fffdf8; fill-opacity: 0.55; stroke: var(--cast-edge); stroke-width: 2.6; stroke-linejoin: round; }
+.r10-wood { fill: var(--rig-straw-2); stroke: #8a5f2b; stroke-width: 2.4; stroke-linejoin: round; }
+.r10-post { fill: none; stroke: #8a5f2b; stroke-width: 4; stroke-linecap: round; }
+.r10-trickle { fill: none; stroke: var(--rig-gold); stroke-width: 2.6; stroke-linecap: round; animation: r10-trickle 700ms linear infinite; }
+.r10-cord { fill: none; stroke: var(--rig-straw-2); stroke-width: 5; stroke-linecap: round; }
+.r10-tea { fill: var(--rig-cream); stroke: var(--cast-edge); stroke-width: 2.4; stroke-linejoin: round; }
+.r10-hang { transform-origin: 108px 98px; animation: cast-swing 3.8s ease-in-out infinite; }
+.r10-flip { transform-origin: 111px 112px; }
+.r10-swung { transform-origin: 108px 98px; animation: cast-flap 460ms ease-in-out infinite; }
+.r10-dial { fill: var(--rig-cream); stroke: var(--rig-gold); stroke-width: 3.4; }
+.r10-marks { fill: none; stroke: var(--cast-edge); stroke-width: 2; stroke-linecap: round; }
+.r10-turn { fill: none; stroke: #2a231c; stroke-linecap: round; animation: rig-spin linear infinite; }
+.r10-hour { stroke-width: 4; }
+.r10-minute { stroke-width: 2.8; }
+.r10-second { stroke: var(--son-1); stroke-width: 1.6; animation-timing-function: steps(60); }
+.r10-whisker { stroke: var(--cast-silver); stroke-width: 4.5; }
+@keyframes r10-trickle { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+/* --- 093 --- */
+.r10-day { mix-blend-mode: screen; opacity: 0.88; }
+/* The body is pale in the dark: recolour it there, so eyes stay white and lines stay dark. */
+html.dark .r10-day { mix-blend-mode: color; opacity: 1; }
+.r10-ocean { fill: #2b6cb4; }
+.r10-land { fill: #4f8a3c; }
+.r10-moon { fill: var(--r10-moon); stroke: var(--r10-moon-edge); stroke-width: 2.6; }
+.r10-pit { fill: var(--r10-moon-edge); opacity: 0.45; }
+.r10-babyface { fill: none; stroke: #5d4a2e; stroke-width: 2.2; stroke-linecap: round; }
+.r10-path { fill: none; stroke: var(--ink-4); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 2 8; }
+.r10-orbit { animation: r10-orbit 6s ease-in-out infinite; }
+.r10-lap { animation: r10-lap 1.6s linear infinite; }
+.r10-around { transform: translateX(22px); animation: r10-around 4.2s linear infinite; }
+@keyframes r10-orbit { 0%, 100% { translate: 0 0; } 25% { translate: 5px 6px; } 50% { translate: 1px 12px; } 75% { translate: -6px 5px; } }
+@keyframes r10-lap { 0%, 100% { translate: 0 0; } 25% { translate: 8px 34px; } 50% { translate: -52px -20px; } 75% { translate: -112px 14px; } }
+@keyframes r10-around { from { transform: translateX(0); } to { transform: translateX(66px); } }
+.muc-near[data-cast="93"] .muc-body { rotate: 23.5deg; translate: -8px 0; }
+
+/* --- 094 --- */
+.r10-beam { fill: var(--r10-light); stroke: var(--r10-light-edge); stroke-width: 2.6; stroke-linejoin: round; }
+.r10-core { fill: #fffdf3; }
+.r10-ray { fill: none; stroke: var(--r10-light-edge); stroke-width: 4; stroke-linecap: round; }
+.r10-streak { transform-origin: 60px 66px; animation: r10-streak 900ms ease-in-out infinite; }
+.r10-racing { transform-origin: 60px 66px; transform: scale(1.1); animation: r10-streak 240ms ease-in-out infinite; }
+.r10-spent { transform-origin: 60px 66px; transform: scale(0.72); opacity: 0.6; }
+.r10-pooled { transform-origin: 60px 118px; animation: r10-pooled 4.4s ease-in-out infinite; }
+.r10-glare :is(path) { fill: #fffdf5; stroke: var(--r10-light-edge); stroke-width: 3; stroke-linejoin: round; }
+.r10-white { fill: #fffdf5; }
+.r10-white-limb { fill: none; stroke: #fffdf5; stroke-width: 8; stroke-linecap: round; }
+.r10-white-edge { stroke: var(--r10-light-edge); stroke-width: 13; }
+@keyframes r10-streak { 50% { transform: scale(1.04); opacity: 0.85; } }
+@keyframes r10-pooled { 50% { transform: scale(1.03, 0.98); } }
+
+/* --- 095 --- */
+.r10-lens { fill: var(--tone-2); fill-opacity: 0.18; }
+.r10-rim { fill: none; stroke: var(--tone-2); stroke-width: 3.6; stroke-linejoin: round; }
+.r10-hub { fill: var(--cast-silver); stroke: var(--tone-2); stroke-width: 3; stroke-linejoin: round; }
+.r10-mast { fill: none; stroke: var(--tone-2); stroke-width: 3.4; stroke-linecap: round; }
+.r10-blip { fill: var(--tone-2); animation: cast-glisten 900ms ease-in-out infinite; }
+.r10-code { fill: #d9fbe8; font: 700 9.5px/1 var(--font-ui); letter-spacing: 1px; }
+.r10-bits { fill: none; stroke: #d9fbe8; stroke-width: 2.6; stroke-linecap: round; }
+.r10-ticker { animation: r10-ticker 7s linear infinite; }
+.r10-visor { animation: cast-bob 3.6s ease-in-out infinite; }
+.r10-visor-up { transform: translateY(-31px) scale(0.92); transform-origin: 60px 62px; }
+.r10-card { fill: var(--rig-cream-2); stroke: var(--cast-edge); stroke-width: 2.4; stroke-linejoin: round; }
+.r10-old-glyph { fill: #4a3620; font: 600 19px/1 var(--font-han); text-anchor: middle; dominant-baseline: central; }
+.rig-water-drop { fill: #6fa8c9; }
+@keyframes r10-ticker { to { transform: translateX(-132px); } }
+
+/* --- 096 --- */
+.r10-neck { fill: none; stroke: var(--cast-edge); stroke-width: 7; stroke-linecap: round; }
+.r10-bowl { fill: var(--rig-cream); stroke: var(--cast-edge); stroke-width: 2.4; }
+.r10-feed { fill: none; stroke: var(--cast-edge); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.r10-flag-star { fill: var(--rig-cream); }
+.r10-flag { transform-origin: 119px 28px; animation: cast-flap 900ms ease-in-out infinite; }
+.r10-scan { transform-origin: 46px 18px; animation: r10-scan 4.8s ease-in-out infinite; }
+.r10-slumped { transform-origin: 46px 18px; transform: rotate(-42deg); }
+.r10-shimmer { animation: rig-shiver 260ms linear infinite; }
+.r10-own-moon { animation: r10-own-moon 6s linear infinite; translate: 104px 26px; }
+@keyframes r10-scan { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
+@keyframes r10-own-moon { 0%, 100% { translate: 104px 26px; } 25% { translate: 126px 60px; } 50% { translate: 76px 6px; } 75% { translate: 2px 40px; } }
+
+/* --- 097 --- */
+.r10-halo, .r10-halo-edge, .r10-halo-core { fill: none; stroke-linecap: round; }
+.r10-halo-edge { stroke: #b8651f; stroke-width: 13; }
+.r10-halo { stroke: #f4a93c; stroke-width: 9; }
+.r10-halo-core { stroke: #fff0c2; stroke-width: 3; }
+.r10-ring { transform-origin: 60px 97px; animation: r10-ring 3.4s ease-in-out infinite; }
+.r10-whirl { transform-origin: 60px 97px; animation: r10-ring 520ms ease-in-out infinite; }
+.r10-sagging { translate: 0 10px; }
+.r10-hammock { transform-origin: 60px 97px; transform: translateY(12px) rotate(9deg) scale(0.94, 1.1); animation: r10-pooled 4s ease-in-out infinite; }
+.r10-infall path { transform-origin: 60px 88px; animation: r10-infall 2.8s ease-in infinite; }
+.r10-infall path:nth-child(2) { animation-delay: -900ms; }
+.r10-infall path:nth-child(3) { animation-delay: -1800ms; }
+.r10-maw { fill: #070504; stroke: #f4a93c; stroke-width: 3.6; }
+.r10-swirl { fill: none; stroke: #fff0c2; stroke-width: 2.6; stroke-linecap: round; }
+.r10-smear { fill: none; stroke: var(--muc-blush); stroke-width: 5.5; stroke-linecap: round; opacity: 0.85; }
+.r10-vortex { transform-origin: 60px 87px; animation: rig-spin 1.1s linear infinite; }
+.r10-suck { transform-origin: 60px 87px; animation: r10-suck 1.8s ease-in-out infinite; }
+@keyframes r10-ring { 50% { transform: rotate(3.5deg) scale(1.02, 1.06); } }
+@keyframes r10-infall { 0% { scale: 1.15; rotate: 0deg; opacity: 0; } 20%, 70% { opacity: 1; } 100% { scale: 0.25; rotate: 70deg; opacity: 0; } }
+@keyframes r10-suck { 50% { transform: scale(0.9); } }
+
+/* --- 098 --- */
+.r10-skirt-fill { fill: var(--tone-4); }
+.r10-arm-swirl { fill: none; stroke: #f3e6ff; stroke-width: 3.6; stroke-linecap: round; opacity: 0.55; }
+.r10-dust path { fill: #fff6e6; animation: cast-glisten 1.6s ease-in-out infinite; }
+.r10-dust path:nth-child(3n) { animation-delay: -500ms; }
+.r10-dust path:nth-child(3n+1) { animation-delay: -1100ms; }
+.r10-waist { fill: none; stroke: #fff6e6; stroke-width: 5; stroke-linecap: round; }
+.r10-skirt { transform-origin: 60px 94px; animation: r10-skirt 4.2s ease-in-out infinite; }
+.r10-twirl { transform-origin: 60px 94px; animation: r10-skirt 620ms ease-in-out infinite; }
+.r10-settled { transform-origin: 60px 138px; transform: scale(0.94, 0.9); }
+.r10-ticket { fill: var(--rig-cream); stroke: var(--rig-gold); stroke-width: 3; stroke-linejoin: round; }
+.r10-turn-no { fill: #4a3620; font: 700 17px/1 var(--font-ui); text-anchor: middle; dominant-baseline: central; }
+.r10-night { fill: var(--r10-night); stroke: #cdb6f2; stroke-width: 2.4; }
+.r10-arm { fill: none; stroke: #d9c6ff; stroke-width: 3.2; stroke-linecap: round; }
+.r10-motes, .r10-core-star { fill: #fff6d8; }
+.r10-spin { animation: rig-spin 4s linear infinite; }
+.r10-spin-back { animation-direction: reverse; }
+@keyframes r10-skirt { 0%, 100% { transform: rotate(-2deg) scaleX(0.98); } 50% { transform: rotate(2deg) scaleX(1.03); } }
+
+/* --- the small things of their tricks (../trick/r10.ts) --- */
+.r10-sun-rays { fill: none; stroke: var(--rig-gold); stroke-width: 3; stroke-linecap: round; }
+.r10-holo { fill: var(--tone-2); fill-opacity: 0.14; stroke: var(--tone-2); stroke-width: 1.4; stroke-linejoin: round; }
+.r10-holo-big { fill: var(--tone-2); font: 700 15px/1 var(--font-ui); text-anchor: middle; dominant-baseline: central; }
+.r10-holo-small { fill: var(--tone-2); font: 600 6px/1 var(--font-ui); text-anchor: middle; dominant-baseline: central; }
+.r10-holo-base { stroke: var(--tone-2); stroke-width: 2.6; stroke-linecap: round; }
+.r10-lit-glyph { fill: #ffe08a; stroke: #a8701a; stroke-width: 2.2; paint-order: stroke; font: 600 30px/1 var(--font-han); text-anchor: middle; dominant-baseline: central; }
+.r10-dash { fill: none; stroke: var(--r10-light-edge); stroke-width: 3; stroke-linecap: round; }
+.r10-morsel { fill: var(--rig-cream); stroke: var(--cast-edge); stroke-width: 2; }
+.r10-morsel + .cast-glyph { fill: #2e2823; font-size: 24px; }

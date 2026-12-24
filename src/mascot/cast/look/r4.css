@@ -1,0 +1,110 @@
+/* Realm 4, Tiên Môn (r4.tsx). Loops stop with everything else under .muc-still (mascot.css). */
+.r4-bamboo { fill: none; stroke: #b98a45; stroke-width: 7; stroke-linecap: round; }
+.r4-node { fill: none; stroke: #7d5622; stroke-width: 3; stroke-linecap: round; }
+.r4-twigs { stroke: var(--rig-straw-2); stroke-width: 2.6; stroke-linejoin: round; }
+.r4-tie { fill: none; stroke: var(--son-2); stroke-width: 3.6; stroke-linecap: round; }
+.r4-leaf { fill: #6fb25a; stroke: #2f6b3a; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.r4-sweep { transform-origin: 104px 96px; animation: r4-sweep 900ms ease-in-out infinite; }
+.r4-strain { animation: r4-shudder 120ms linear infinite; }
+.r4-steam circle { fill: var(--ink-4); animation: rig-steam 900ms ease-out infinite; }
+.r4-steam circle:nth-child(2) { animation-delay: -300ms; }
+.r4-steam circle:nth-child(3) { animation-delay: -600ms; }
+
+.r4-bronze { fill: #4f8f78; stroke: #24503f; stroke-width: 2.8; stroke-linejoin: round; }
+.r4-bronze-leg { fill: none; stroke: #2f6a55; stroke-width: 8; stroke-linecap: round; }
+.r4-bronze-ear { fill: none; stroke: #2f6a55; stroke-width: 5.5; stroke-linecap: round; }
+.r4-rim { fill: none; stroke: #2f6a55; stroke-width: 7.5; stroke-linecap: round; }
+.r4-flame { fill: #f29a3f; transform-origin: 60px 22px; animation: cast-throb 420ms ease-in-out infinite; }
+.r4-candy { stroke: rgb(0 0 0 / 0.2); stroke-width: 1.6; }
+.r4-smoke circle { fill: var(--ink-4); animation: rig-steam 2.6s ease-out infinite; }
+.r4-smoke circle:nth-child(2) { animation-delay: -900ms; }
+.r4-smoke circle:nth-child(3) { animation-delay: -1700ms; }
+.r4-smoke-big circle { r: 11px; animation-duration: 900ms; }
+.r4-rattle { transform-origin: 60px 20px; animation: cast-swing 160ms linear infinite; }
+.r4-lidflies { fill: #4f8f78; stroke: #24503f; stroke-width: 2.6; stroke-linejoin: round; animation: r4-pop 620ms ease-out infinite; }
+.r4-soot { fill: #0c0a09; stroke: #8d857a; stroke-width: 2.4; stroke-linejoin: round; }
+.r4-teeth { fill: #fffdf8; }
+.r4-cough circle { fill: #8d857a; animation: rig-steam 1.3s ease-out infinite; }
+.r4-cough circle:nth-child(2) { animation-delay: -500ms; }
+
+.r4-tube { fill: var(--rig-straw); stroke: #8a5f26; stroke-width: 2.6; stroke-linejoin: round; }
+.r4-tube-rim { fill: none; stroke: #8a5f26; stroke-width: 6; stroke-linecap: round; }
+.r4-band { fill: var(--son-1); }
+.r4-gua { fill: #fff6e6; font: 700 13px var(--font-han); text-anchor: middle; }
+.r4-stick { fill: none; stroke: #d8ab62; stroke-width: 4.2; stroke-linecap: round; }
+.r4-stick-tip { fill: none; stroke: var(--son-1); stroke-width: 4.4; stroke-linecap: round; }
+.r4-fan { transform-origin: 10px 92px; animation: cast-swing 2.6s ease-in-out infinite; }
+.r4-mutter { transform-origin: 62px 85px; animation: rig-tut 340ms ease-in-out infinite; }
+.r4-joints circle { fill: var(--rig-gold); animation: rig-dot 900ms ease-in-out infinite alternate; }
+.r4-joints circle:nth-child(2) { animation-delay: 220ms; }
+.r4-joints circle:nth-child(3) { animation-delay: 440ms; }
+.r4-joints circle:nth-child(4) { animation-delay: 660ms; }
+
+.r4-mat { stroke: var(--rig-straw-2); stroke-width: 2.8; }
+.r4-moss { fill: #5f9c4a; stroke: #2f5f2c; stroke-width: 2.2; stroke-linejoin: round; }
+.r4-stalk { fill: none; stroke: #7d9a55; stroke-width: 3; stroke-linecap: round; }
+.r4-web { fill: none; stroke: #c4bcae; stroke-width: 1.8; }
+html.dark .r4-web { stroke: #6d6455; }
+.r4-heavy { fill: var(--muc-ink-3); }
+.r4-legs { fill: none; stroke: var(--muc-dark); stroke-width: 2.4; stroke-linecap: round; }
+.r4-spider { transform-origin: 104px 34px; animation: cast-swing 3.4s ease-in-out infinite; }
+.r4-dust circle { fill: #b4ab9b; animation: r4-fall 2.8s linear infinite; }
+.r4-dust circle:nth-child(2n) { animation-delay: -1s; }
+.r4-dust circle:nth-child(3n) { animation-delay: -2s; }
+
+.r4-paper { fill: #f7d96b; stroke: #a9801f; stroke-width: 2.4; stroke-linejoin: round; }
+.r4-fu { fill: var(--son-2); font: 700 23px var(--font-han); text-anchor: middle; }
+html.dark .r4-fu { fill: #99281f; }
+.r4-charm { transform-origin: 60px 24px; animation: cast-swing 3s ease-in-out infinite; }
+.r4-shaky { fill: none; stroke: var(--son-1); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.r4-tip { fill: #120f0d; stroke: #8d857a; stroke-width: 1.6; stroke-linejoin: round; }
+.r4-drip { fill: #120f0d; stroke: #8d857a; stroke-width: 1.4; animation: rig-drip 1.4s ease-in infinite; }
+.r4-lips { fill: #8d2a22; stroke: var(--muc-blush); stroke-width: 2.6; stroke-linejoin: round; }
+
+.r4-rod { fill: none; stroke: #9b958a; stroke-width: 7; stroke-linecap: round; }
+.r4-coil { fill: none; stroke: #c9743a; stroke-width: 3.6; stroke-linecap: round; }
+.r4-base { fill: #c9743a; stroke: #8a4a1d; stroke-width: 2.2; stroke-linejoin: round; }
+.r4-wire { fill: none; stroke: #c9743a; stroke-width: 3; stroke-linecap: round; }
+.r4-clip { fill: none; stroke: #9b958a; stroke-width: 3.4; stroke-linecap: round; }
+.r4-spark { fill: none; stroke: #e8b23a; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; animation: r4-flash 2.4s steps(1) infinite; }
+.r4-bolt { fill: none; stroke: #f2bd36; stroke-width: 4.4; stroke-linecap: round; stroke-linejoin: round; }
+.r4-scratch { fill: none; stroke: var(--ink-3); stroke-width: 3; stroke-linecap: round; animation: cast-glisten 500ms linear infinite; }
+.muc-near[data-cast="33"] .muc-arm-r { transform-origin: 92px 80px; animation: cast-flap 420ms ease-in-out infinite; }
+.r4-zap { animation: r4-flash 420ms steps(1) infinite; }
+.r4-hair { fill: none; stroke: var(--muc-ink); stroke-width: 6.5; stroke-linecap: round; }
+.r4-star { fill: #ffd23f; stroke: #8a5a10; stroke-width: 2.2; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; animation: r4-star 700ms ease-in-out infinite; }
+.r4-star-1 { animation-delay: -350ms; }
+.r4-jolt { animation: r4-shudder 90ms linear infinite; }
+.r4-trunk { fill: none; stroke: #8a5a31; stroke-width: 6.5; stroke-linecap: round; }
+.r4-leafball { fill: #5f9c4a; stroke: #2f5f2c; stroke-width: 2.4; stroke-linejoin: round; }
+.r4-charred { fill: #4a423b; stroke: #2e2823; stroke-width: 2.4; stroke-linejoin: round; }
+html.dark .r4-charred { fill: #6b5f54; }
+.r4-bandage { fill: none; stroke: var(--rig-cream); stroke-width: 6.5; stroke-linecap: round; }
+
+@keyframes r4-sweep { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes r4-shudder { 0%, 100% { transform: translate(-1px, 0.4px); } 50% { transform: translate(1px, -0.4px); } }
+@keyframes r4-pop { 0% { translate: 0 8px; } 40% { translate: 0 -6px; rotate: -4deg; } 100% { translate: 0 8px; } }
+@keyframes r4-fall { 0% { opacity: 0; translate: 0 -6px; } 20%, 70% { opacity: 1; } 100% { opacity: 0; translate: 3px 26px; } }
+@keyframes r4-flash { 0% { opacity: 1; } 45% { opacity: 0.15; } 70% { opacity: 1; } 85% { opacity: 0.3; } }
+@keyframes r4-star { 0%, 100% { transform: scale(1.12) rotate(0deg); } 50% { transform: scale(0.45) rotate(40deg); } }
+
+/* How each sits with a close friend. */
+.muc-near[data-cast="31"] .muc-body { transform: rotate(3deg); animation: r4-lean 5s ease-in-out infinite; }
+.muc-near[data-cast="32"] .muc-body { animation: none; }
+.muc-near[data-cast="33"] .muc-body { animation: r4-ponder 5.2s ease-in-out infinite; }
+.muc-near[data-cast="36"] .muc-body { animation-duration: 7s; }
+.muc-near[data-cast="38"] .muc-body { transform: rotate(-6deg); animation: r4-nod 4.8s ease-in-out infinite; }
+@keyframes r4-lean { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(4deg) scale(1.02, 0.98); } }
+@keyframes r4-ponder { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(-2deg); } }
+@keyframes r4-nod { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(-8deg) scale(1.02, 0.98); } }
+
+/* Small things its tricks set down (trick/r4.ts). */
+.r4-glyph { fill: #2e2823; font: 600 23px var(--font-han); text-anchor: middle; dominant-baseline: central; }
+.r4-small { font-size: 15px; }
+.r4-days { fill: var(--son-2); font: 800 6px var(--font-ui); text-anchor: middle; }
+html.dark .r4-days { fill: #99281f; }
+.r4-slip { fill: #f3dcab; stroke: #8a5f26; stroke-width: 1.8; }
+.r4-mote { fill: #8fd3c0; stroke: #2f6a55; stroke-width: 2.5; }
+.r4-bang { fill: #f2bd36; stroke: #a8620f; stroke-width: 2.4; stroke-linejoin: round; }
+.r4-bup { fill: #2e2823; font: 800 10px var(--font-ui); text-anchor: middle; }
+.r4-strike { fill: #ffd23f; stroke: #a8620f; stroke-width: 2.4; stroke-linejoin: round; }

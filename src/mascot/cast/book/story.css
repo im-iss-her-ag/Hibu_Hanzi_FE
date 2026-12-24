@@ -1,0 +1,91 @@
+/* Mực Mất Chữ: the list of acts, and the stage. */
+.cast-acts ol { display: flex; flex-direction: column; gap: var(--space-1); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+.cast-lead { margin: 0; font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.4; text-wrap: balance; }
+.cast-acts li button { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 60px; padding: var(--space-2) var(--space-3); border: 0; border-radius: var(--radius-md); background: none; color: var(--ink); font: inherit; font-size: var(--text-lg); text-align: left; cursor: pointer; }
+.cast-acts li button:hover:enabled { background: var(--hover); }
+.cast-acts li button:disabled { cursor: default; color: var(--ink-3); }
+.cast-acts li button b { font-family: var(--font-display); }
+.cast-acts li svg { flex: none; margin-left: auto; color: var(--ink-3); }
+.cast-act-n { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: var(--radius-round); background: var(--surface-sunken); font-family: var(--font-display); font-weight: 700; color: var(--ink-2); }
+.cast-acts [data-read] .cast-act-n { background: var(--ink); color: var(--paper); }
+.cast-acts [data-next] .cast-act-n { background: var(--seal); color: var(--seal-ink); }
+
+/* ---------- the stage ---------- */
+.cast-play { display: flex; flex-direction: column; gap: var(--space-4); padding: 0; cursor: pointer; -webkit-user-select: none; user-select: none; }
+.cast-stage-art {
+  --s1: color-mix(in srgb, var(--ink) 7%, var(--paper-2));
+  --s2: color-mix(in srgb, var(--ink) 17%, var(--paper-2));
+  --s3: color-mix(in srgb, var(--ink) 30%, var(--paper-2));
+  --s4: color-mix(in srgb, var(--ink) 48%, var(--paper-2));
+  --light: #f3dfa9;
+  position: relative;
+  flex: none;
+  height: min(380px, 45dvh);
+  overflow: hidden;
+  background: var(--s1);
+}
+html.dark .cast-stage-art { --light: #8f7b4c; }
+.cast-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cast-scene .s1 { fill: var(--s1); } .cast-scene .s2 { fill: var(--s2); } .cast-scene .s3 { fill: var(--s3); } .cast-scene .s4 { fill: var(--s4); }
+.cast-scene .s-floor { fill: color-mix(in srgb, var(--ink) 12%, var(--paper)); }
+.cast-scene .s-page { fill: var(--sheet); }
+.cast-scene .s-light { fill: var(--light); }
+.cast-scene .s-dim { fill: color-mix(in srgb, var(--ink) 22%, var(--paper-2)); }
+.cast-scene .s-lamp { fill: var(--light); opacity: 0.6; }
+.cast-scene .s-gold { fill: #e0b04a; }
+.cast-scene .s-red { fill: var(--seal); }
+.cast-scene .s-night { fill: #15130f; opacity: 0.62; }
+.cast-scene .s-sea { fill: color-mix(in srgb, var(--tone-1) 26%, var(--paper-2)); }
+.cast-scene .s-sea.is-front { fill: color-mix(in srgb, var(--tone-1) 40%, var(--paper-2)); }
+.cast-scene .s-shade { fill: color-mix(in srgb, var(--ink) 55%, var(--light)); }
+.cast-scene .s-line { fill: none; stroke: var(--s3); stroke-width: 3; stroke-linecap: round; }
+.cast-scene .s-line.is-thick { stroke: var(--s4); stroke-width: 7; }
+.cast-scene .is-dash { stroke-dasharray: 2 8; }
+.cast-scene .s-scrawl, .cast-scene .s-thread, .cast-scene .s-stamp { fill: none; stroke: var(--seal); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.cast-scene .s-stamp { stroke-width: 4; rotate: -8deg; transform-origin: 372px 145px; }
+.cast-scene .s-mark { fill: none; stroke: var(--s1); stroke-width: 4; }
+.cast-scene .s-mark.is-faint { opacity: 0.35; }
+.cast-scene :is(.s-on, .s-off) { transition: opacity 700ms var(--ease); }
+.cast-stage-art:not([data-turned]) .s-on, .cast-stage-art[data-turned] .s-off { opacity: 0; }
+
+.cast-charm-sway, .cast-scene .s-charm { transform-box: fill-box; transform-origin: 50% 0; animation: tale-sway 3.4s ease-in-out calc(var(--i) * -0.7s) infinite alternate; }
+@keyframes tale-sway { from { rotate: -4deg; } to { rotate: 5deg; } }
+.cast-stage-art[data-turned] .s-charm { animation-duration: 0.9s; }
+.cast-stage-art[data-turned] .s-leaf { animation: tale-blow 5s linear calc(var(--i) * -0.8s) infinite; }
+@keyframes tale-blow { from { translate: -240px -10px; } to { translate: 520px 40px; } }
+
+.cast-actor { position: absolute; left: 50%; bottom: 9%; translate: -50% 0; animation: tale-in 320ms var(--ease-out) backwards; }
+.cast-actor[data-from='left'] { --from: -40px; }
+.cast-actor[data-from='right'] { --from: 40px; }
+@keyframes tale-in { from { opacity: 0; transform: translateX(var(--from)); } }
+
+.cast-big { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: var(--space-5); animation: tale-fade 360ms var(--ease) backwards; }
+@keyframes tale-fade { from { opacity: 0; } }
+.cast-big-one { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); padding: var(--space-3) var(--space-5) var(--space-3); border-radius: var(--radius-md); background: var(--sheet); box-shadow: var(--e2); color: var(--ink); }
+.cast-big-one > [lang='zh'] { font-family: var(--font-han); font-size: 88px; line-height: 1.15; }
+.cast-big-read { font-size: var(--text-lg); }
+.cast-big-read b { margin-left: var(--space-1); font-family: var(--font-display); color: var(--seal); text-transform: uppercase; }
+
+/* Room for the longest line at once, so nothing jumps from one to the next. */
+.cast-say { flex: none; display: flex; flex-direction: column; gap: var(--space-1); min-height: 124px; padding: var(--space-2) var(--space-5) 0; text-align: center; }
+.cast-say p { margin: 0; }
+.cast-by { font-size: var(--text-sm); font-weight: 700; color: var(--seal); }
+.cast-line, .cast-tell { max-width: 36ch; margin-inline: auto; font-size: var(--text-xl); line-height: 1.45; text-wrap: balance; animation: tale-fade 200ms var(--ease) backwards; }
+.cast-say .cast-line, .cast-say .cast-tell { margin-inline: auto; }
+.cast-tell { font-family: var(--font-display); font-style: italic; color: var(--ink-2); }
+.cast-clue-head { font-weight: 700; color: var(--seal); }
+.cast-say .cast-clue { max-width: 32ch; margin-inline: auto; font-family: var(--font-display); font-size: var(--text-xl); line-height: 1.45; text-wrap: balance; }
+.cast-answers { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); padding: 0 var(--space-4) var(--space-4); }
+.cast-answers .pm-btn { flex: 0 1 auto; height: auto; min-height: var(--touch); padding: var(--space-2) var(--space-5); font-size: var(--text-md); white-space: normal; }
+.cast-far-along { position: absolute; inset: 0 0 auto; height: 3px; background: var(--seal); transform: scaleX(var(--p)); transform-origin: 0 50%; transition: transform var(--dur-3) var(--ease); }
+
+@media (max-width: 599px) {
+  .cast-stage-art { height: min(330px, 40dvh); }
+}
+@media (max-height: 520px) {
+  .cast-play { gap: var(--space-2); }
+  .cast-say { min-height: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cast-scene *, .cast-actor, .cast-big, .cast-line, .cast-tell { animation: none !important; }
+}

@@ -15,7 +15,7 @@ import { festival } from '../soul/calendar'
 import { useFidget } from '../soul/fidgets'
 import type { SoulMood, Wear } from '../soul/rig'
 import { badSession } from './lines'
-import { decide, speak, takeOwnFace, tricked, trickRested } from './persona'
+import { bondWith, decide, speak, takeOwnFace, tricked, trickRested } from './persona'
 import { createTeller, tripReaction, type Reaction } from './reactions'
 
 /** One teller for the whole visit: a line heard on Hôm nay is not repeated in the corner. */
@@ -249,6 +249,8 @@ export function useMind({ view, ink, done, daysAway, firstVisit, left, due, subj
   }, [felt, who])
 
   const [pose, setPose] = useState<SoulMood | null>(null)
+  const words = useRef(say)
+  words.current = say
   const showOwn = useCallback(() => {
     if (seated.current && takeOwnFace()) face('own', OWN_MS)
   }, [face])
@@ -256,7 +258,7 @@ export function useMind({ view, ink, done, daysAway, firstVisit, left, due, subj
   const showOff = useCallback((): boolean => {
     const p = seated.current
     const el = scene.current?.()
-    if (p && el && trickRested() && !prefersReducedMotion() && playTrick(p.persona.id, { seat: el, pose: setPose })) {
+    if (p && el && trickRested() && !prefersReducedMotion() && playTrick(p.persona.id, { seat: el, pose: setPose, say: (text) => words.current(text, false) })) {
       tricked()
       return true
     }
@@ -275,8 +277,6 @@ export function useMind({ view, ink, done, daysAway, firstVisit, left, due, subj
     return false
   }, [face, showOff])
 
-  const words = useRef(say)
-  words.current = say
   /** True when it has been dealt with, even by keeping quiet. */
   const remark = useCallback((kind: Reaction, asked = false, n = 0): boolean => {
     const p = seated.current
@@ -371,8 +371,10 @@ export function useMind({ view, ink, done, daysAway, firstVisit, left, due, subj
   const acting = (pose ?? act) && rest.mood !== 'dry' && !nightAsleep ? (pose ?? act) : null
   // With nothing going on, a persona wears what is left of its last feeling.
   const mine = who && felt?.id === who.persona.id ? felt : null
+  const calm = who ? restingMood(who.persona, mine?.at ?? baseline(who.persona), mine ? (Date.now() - mine.since) / 1000 : Infinity) : 'idle'
   const own = !who ? rest.mood
-    : rest.mood === 'idle' ? restingMood(who.persona, mine?.at ?? baseline(who.persona), mine ? (Date.now() - mine.since) / 1000 : Infinity)
+    // At ease with a closest friend it sits the way it does for nobody else.
+    : rest.mood === 'idle' ? (!mine && bondWith(who) === 'triky' ? 'near' : calm)
     // Mực nags in the evening and sneers at a long stare. Each of the others takes that in its own way.
     : rest.mood === 'nag' ? faceFor(who.persona, 'evening')
     : dwell && dwell < DWELL.nap && !sulking ? faceFor(who.persona, 'stuck')

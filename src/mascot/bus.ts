@@ -7,6 +7,8 @@ export type MucEvent =
   | { type: 'session'; where: Where; right: number; total: number }
   /** Another character was opened with the previous / next / random buttons (or keys). */
   | { type: 'browse'; how: 'step' | 'random' }
+  /** Written out to the last stroke; sound-alikes opened; parts looked at; `n` example sentences of a word read. */
+  | { type: 'did'; what: 'write' | 'homo' | 'parts' | 'read'; at: string; n?: number }
   /** A new character was learned. */
   | { type: 'learned'; hanzi: string }
 
@@ -24,4 +26,19 @@ export function tellMuc(e: MucEvent): void {
 export function onMuc(l: Listener): () => void {
   listeners.add(l)
   return () => void listeners.delete(l)
+}
+
+/** Tells `e` once `el` has been in full view long enough to be read. Returns the cleanup of an effect. */
+export function tellWhenRead(el: Element | null, e: MucEvent, ms = 2500): (() => void) | undefined {
+  if (!el || !window.IntersectionObserver) return
+  let timer = 0
+  const io = new IntersectionObserver(([x]) => {
+    window.clearTimeout(timer)
+    if (x.isIntersecting) timer = window.setTimeout(() => (io.disconnect(), tellMuc(e)), ms)
+  }, { threshold: 0.6 })
+  io.observe(el)
+  return () => {
+    window.clearTimeout(timer)
+    io.disconnect()
+  }
 }
