@@ -14,11 +14,14 @@ export interface StudyCtx {
   strokes: number | null
   due: number
   day: number
+  /** 墨 is on the screen, his own character: whether the learner has already written it for him (the last act). */
+  his?: 'unknown' | 'named'
 }
 
 /** One true thing each, about the character on screen. Empty: say nothing. */
 export function studyLines(c: StudyCtx): Line[] {
   const out: Line[] = []
+  if (c.his) out.push(c.his === 'named' ? { text: 'Chữ này là mình đấy. Nét đầu hơi run, đẹp nhất.', mood: 'happy' } : { text: 'Chữ này nhìn quen quen… Thôi, trời đẹp nhỉ?', mood: 'think' })
   if (c.known) {
     const hv = c.known.hanViet.toLowerCase()
     out.push({ text: pick([`Bạn biết từ “${hv}” rồi đấy, viết ra là ${c.known.word}.`, `Chữ này nằm trong ${c.known.word}, chính là “${hv}”.`], c.day), mood: 'happy' })

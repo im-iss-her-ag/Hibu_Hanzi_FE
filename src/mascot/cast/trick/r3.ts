@@ -120,7 +120,7 @@ export const TRICKS: Record<number, Trick> = {
     const mark = spot && a.put(spot, 34, 34, `<circle class="cast-paper" cx="20" cy="20" r="17"/><text class="r3-glyph" x="20" y="21">${found}</text>`)
     if (mark) await a.move(mark, [{ scale: '0.3', opacity: 0 }, { scale: '1.25', opacity: 1, offset: 0.7 }, { scale: '1', opacity: 1 }], 240)
     a.pose(found ? 'nag' : 'idle')
-    a.say(found ? `Chữ «${found}» hay trốn vé lắm. Để ý biển số nó.` : 'Soi hết bãi rồi. Không chữ nào trốn vé.')
+    a.say(found ? `Chữ “${found}” hay trốn vé lắm. Để ý biển số nó.` : 'Soi hết bãi rồi. Không chữ nào trốn vé.')
     await a.wait(1500)
   },
   // One leaf on the bonsai for every day together.

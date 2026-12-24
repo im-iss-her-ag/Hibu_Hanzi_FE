@@ -9,6 +9,7 @@ import { learnedSince, PEOPLE, unlocks } from '../unlock'
 import { ACTS, nextAct } from './acts'
 import { Chevron } from './chevron'
 import { openBook, openStory } from './open'
+import { AHEAD_MS, Story } from './parts'
 import './door.css'
 
 /** A character first learnt this recently was learnt in the lesson that is ending. */
@@ -31,6 +32,13 @@ export default function DoorRow({ cast, lesson, words }: { cast: CastSave; lesso
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [news])
 
+  const act = lesson || ready.length ? null : nextAct(cast.met, life.deeds.story)
+  useEffect(() => {
+    if (!act) return
+    const t = window.setTimeout(Story.preload, AHEAD_MS)
+    return () => window.clearTimeout(t)
+  }, [act])
+
   if (lesson) {
     return who ? (
       <p className="cast-meet">
@@ -42,7 +50,6 @@ export default function DoorRow({ cast, lesson, words }: { cast: CastSave; lesso
   }
   const met = Object.keys(cast.met).length
   if (!ready.length && !met) return null
-  const act = ready.length ? null : nextAct(cast.met, life.deeds.story)
   return (
     <button type="button" className="cast-door" data-ready={ready.length || undefined} onClick={() => (act ? openStory() : openBook(ready.length === 1 ? ready[0].id : null))}>
       <span className="cast-door-drop" aria-hidden="true" />

@@ -24,11 +24,6 @@ html.dark .r1-denim { fill: #3f6ea6; stroke: #5b8cc4; }
 .r1-clip { fill: none; stroke: var(--rig-gold); stroke-width: 3.6; stroke-linecap: round; }
 .r1-band { fill: none; stroke: var(--rig-gold); stroke-width: 6; stroke-linecap: round; }
 .r1-shackle { fill: none; stroke: var(--cast-edge); stroke-width: 3; }
-.r1-cord { fill: none; stroke: var(--son-1); stroke-width: 4.5; stroke-linecap: round; }
-.r1-ring { fill: none; stroke: var(--rig-gold); stroke-width: 6; }
-.r1-shank { fill: none; stroke: var(--rig-gold); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
-.r1-bow-ring { fill: none; stroke: var(--rig-gold); stroke-width: 4; }
-.r1-blank { fill: none; stroke: var(--son-1); stroke-width: 2.2; stroke-dasharray: 4 4; }
 
 .r1-sway { animation: r1-sway 4.2s ease-in-out infinite; transform-origin: 0 0; }
 .r1-whip { animation: r1-whip 380ms ease-in-out infinite; transform-origin: 60px 90px; }
@@ -46,7 +41,6 @@ html.dark .r1-denim { fill: #3f6ea6; stroke: #5b8cc4; }
 .r1-pony { animation: r1-sway 2.4s ease-in-out infinite; transform-origin: 74px 18px; }
 .r1-jab { animation: r1-perk 420ms ease-in-out infinite; }
 .r1-roll { animation: r1-roll 2.6s ease-in-out infinite; }
-.r1-jingle { animation: r1-perk 300ms ease-in-out infinite; }
 
 /* Gums working, chin on chest; the small ones cannot sit straight. */
 .muc-own[data-cast="6"] .muc-body { transform: rotate(-5deg); animation: none; }

@@ -1,0 +1,71 @@
+/* The gate of a realm, and the riddles. */
+.cast-gate { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); text-align: center; }
+.cast-gate p { margin: 0; }
+.cast-gate-say { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); max-width: 38ch; font-size: var(--text-lg); line-height: 1.5; text-wrap: pretty; }
+.cast-gate-say [lang='zh'] { font-family: var(--font-han); }
+
+/* A doorway with the light behind whoever stands in it. */
+.cast-doorway { position: relative; flex: none; display: flex; justify-content: center; align-items: flex-end; width: 100%; height: 176px; }
+.cast-doorlight { position: absolute; bottom: 0; left: calc(50% - 74px); width: 148px; height: 168px; border-radius: 74px 74px 0 0; background: #f3dfa9; box-shadow: inset 0 0 0 6px color-mix(in srgb, var(--ink) 30%, var(--paper-2)); transition: box-shadow 700ms var(--ease), background 700ms var(--ease); }
+html.dark .cast-doorlight { background: #b79a5b; }
+.cast-doorway[data-open] .cast-doorlight { background: #ffeec0; box-shadow: inset 0 0 0 6px color-mix(in srgb, var(--ink) 30%, var(--paper-2)), 0 0 44px 10px color-mix(in srgb, #f3dfa9 70%, transparent); }
+.gate-shade { position: relative; display: block; height: 118px; margin-bottom: 4px; }
+.gate-shade > :first-child { filter: brightness(0); }
+/* The same figure once more, with nothing of it to be seen but the eyes. */
+.gate-shade > .is-eyes { position: absolute; inset: 0; visibility: hidden; }
+.gate-shade > .is-eyes { --muc-line: #fffdf8; }
+.gate-shade > .is-eyes .rig-eyes { visibility: visible; }
+.cast-doorway .cast-bubble { position: absolute; top: 0; left: calc(50% + 56px); width: max-content; max-width: min(24ch, calc(50% - 60px)); text-align: left; animation: gate-in 200ms var(--ease-out) backwards; }
+@keyframes gate-in { from { opacity: 0; translate: 0 6px; } }
+
+.cast-ticks { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.cast-ticks li { width: 18px; height: 6px; border-radius: 3px; background: var(--rule); transition: background var(--dur-2) var(--ease); }
+.cast-ticks [data-is='now'] { background: var(--ink-3); }
+.cast-ticks [data-is='right'] { background: var(--tone-2); }
+.cast-ticks [data-is='wrong'] { background: var(--seal); }
+
+.cast-quiz { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); width: 100%; max-width: 420px; }
+.cast-quiz-han { font-family: var(--font-han); font-size: 76px; line-height: 1.15; }
+.cast-quiz-means { display: grid; place-items: center; min-height: 88px; font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1.3; text-wrap: balance; }
+.cast-options { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); width: 100%; margin-top: var(--space-2); }
+.cast-options .pm-btn { height: auto; min-height: 52px; padding: var(--space-2) var(--space-3); justify-content: center; gap: var(--space-2); font-size: var(--text-lg); line-height: 1.3; white-space: normal; overflow-wrap: anywhere; }
+.cast-options[data-ask='chu'] .pm-btn { font-family: var(--font-han); font-size: 30px; }
+.cast-gate .cast-options .pm-btn[data-is='right'] { background: color-mix(in srgb, var(--tone-2) 18%, var(--sheet)); box-shadow: inset 0 0 0 1.5px var(--tone-2); }
+.cast-gate .cast-options .pm-btn[data-is='wrong'] { background: var(--seal-soft); box-shadow: inset 0 0 0 1.5px var(--seal); }
+.cast-options [data-is='rest'] { opacity: 0.55; }
+.cast-options svg { flex: none; }
+
+/* ---------- riddles ---------- */
+.cast-riddle { justify-content: safe center; }
+.cast-asker { height: 104px; }
+.cast-riddle-says { max-width: 22ch; margin: 0; font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1.3; text-wrap: balance; }
+.cast-slots { display: flex; justify-content: center; gap: var(--space-2); }
+.cast-slot { display: grid; place-items: center; width: 84px; height: 84px; border-radius: var(--radius-md); background: var(--surface-sunken); box-shadow: inset 0 0 0 1.5px var(--rule-strong); font-family: var(--font-han); font-size: 56px; line-height: 1; transition: background var(--dur-2) var(--ease); }
+.cast-slot[data-on] { background: var(--sheet); }
+.cast-slot.is-whole { width: 116px; height: 116px; background: var(--sheet); box-shadow: var(--e2); font-size: 88px; animation: gate-join 420ms var(--spring-pop) backwards; }
+@keyframes gate-join { from { scale: 1.5 0.7; opacity: 0; } }
+.cast-slots[data-is='wrong'] { animation: gate-no 360ms var(--ease); }
+@keyframes gate-no { 20%, 60% { translate: -7px 0; } 40%, 80% { translate: 7px 0; } }
+.cast-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); width: 100%; max-width: 380px; }
+.cast-tile { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: var(--space-2) var(--space-1) var(--space-3); border: 0; border-radius: var(--radius-md); background: var(--surface-sunken); color: var(--ink); font: inherit; cursor: pointer; }
+.cast-tile:hover { background: var(--press); }
+.cast-tile[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.cast-tile[aria-pressed='true'] .cast-sub { color: inherit; }
+.cast-tile [lang='zh'] { font-family: var(--font-han); font-size: 40px; line-height: 1.15; }
+
+@media (max-width: 599px) {
+  .cast-doorway { justify-content: flex-start; padding-left: 26px; }
+  .cast-doorlight { left: 0; }
+  .cast-doorway .cast-bubble { left: 160px; max-width: calc(100% - 160px); }
+}
+@media (max-height: 520px) and (min-width: 600px) {
+  .cast-quiz { gap: 2px; }
+  .cast-quiz-han { font-size: 56px; }
+  .cast-quiz-means { min-height: 64px; font-size: var(--text-xl); }
+  .cast-gate:not(.cast-riddle) { display: grid; grid-template-columns: 250px minmax(0, 1fr); align-items: center; justify-items: center; }
+  .cast-doorway { grid-row: 1 / span 3; flex-direction: column; justify-content: flex-end; align-items: center; height: 230px; }
+  .cast-doorway .cast-bubble { left: 0; right: 0; width: auto; max-width: none; text-align: center; z-index: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cast-doorway .cast-bubble, .cast-slot.is-whole, .cast-slots { animation: none !important; }
+}

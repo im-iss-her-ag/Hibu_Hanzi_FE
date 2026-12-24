@@ -6,9 +6,13 @@ import { phasePassed } from '../../flashcard/engine/store'
 import { useDaily } from '../../learn/daily'
 import { countReadable, studiedChars } from '../../learn/readable'
 import { useLearnData } from '../../learn/srs'
+import { festival } from '../soul/calendar'
 import { note, useDeeds } from './deeds'
 import { useCast } from './duty'
 import type { Life } from './unlock'
+
+/** Tết never leaves January and February; asking the lunar calendar about every day would be slow. */
+const inTet = (day: string) => /-0[12]-/.test(day) && festival(new Date(`${day}T12:00`)) === 'tet'
 
 /** `words`: the dictionary, where it is at hand; elsewhere the most ever counted stands in. */
 export function useLife(words?: readonly Word[]): Life {
@@ -29,6 +33,8 @@ export function useLife(words?: readonly Word[]): Life {
       // Days counted when they happened too: a goal raised later takes none of them back.
       goals: new Set([...deeds.goal, ...reached]).size,
       words: Math.max(readable, deeds.words),
+      studied: Object.values(daily.days).filter((a) => a.r || a.n || a.k).length,
+      tet: Object.entries(daily.days).some(([day, a]) => (a.r || a.n || a.k) && inTet(day)),
       now: Date.now(),
     }
   }, [learn, cast, deeds, daily, flash, readable])

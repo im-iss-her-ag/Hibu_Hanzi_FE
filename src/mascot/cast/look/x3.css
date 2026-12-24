@@ -1,0 +1,49 @@
+/* Công ty, its darkest two. Loops stop with everything else under .muc-still (mascot.css). */
+.x3-leather { fill: #8a4f2b; stroke: #d9b48a; stroke-width: 2.4; stroke-linejoin: round; }
+.x3-spine { fill: none; stroke: #d9b48a; stroke-width: 3; stroke-linecap: round; }
+.x3-strap { fill: none; stroke: #5a2f16; stroke-width: 9; }
+.x3-lock { fill: var(--rig-gold); stroke: #8a5e17; stroke-width: 2.4; }
+.x3-wheel { fill: #fff6e6; }
+.x3-dial { fill: none; stroke: #6b4a22; stroke-width: 2; stroke-linecap: round; animation: x3-roll 2.6s steps(1) infinite; }
+.x3-tab { fill: var(--rig-cream); stroke: var(--cast-edge); stroke-width: 2.4; stroke-linejoin: round; }
+.x3-tab-gold { fill: var(--rig-gold); stroke: #8a5e17; stroke-width: 2.4; stroke-linejoin: round; }
+.x3-ribbon { fill: var(--rig-gold); stroke: #8a5e17; stroke-width: 2; stroke-linejoin: round; }
+.x3-doodle { fill: none; stroke: #2f6b3a; stroke-width: 2.4; stroke-linecap: round; }
+.x3-shut { animation: x3-shut 4.6s ease-in-out infinite; }
+.x3-peek { opacity: 0; animation: x3-peek 4.6s ease-in-out infinite; }
+:is(.x3-tick, .x3-tick-edge) { fill: none; stroke-linecap: round; stroke-linejoin: round; transform-origin: 103px 54px; animation: x3-tick 4.6s ease-out infinite; }
+.x3-tick { stroke: var(--rig-gold); stroke-width: 7; }
+.x3-tick-edge { stroke: #8a5e17; stroke-width: 11; }
+
+.x3-crown { fill: var(--rig-cream); stroke: var(--cast-edge); stroke-width: 3; stroke-linejoin: round; }
+.x3-fold { fill: var(--rig-cream-2); stroke: var(--cast-edge); stroke-width: 2.4; stroke-linejoin: round; }
+.x3-tape { fill: none; stroke: var(--rig-straw-2); stroke-width: 6; opacity: 0.75; }
+.x3-vip { fill: var(--son-1); font: 900 18px var(--font-ui); letter-spacing: 1px; text-anchor: middle; }
+.x3-ask { fill: #8a7a62; font: 800 28px var(--font-ui); text-anchor: middle; }
+.x3-hop { animation: x3-hop 700ms ease-in-out infinite; }
+.x3-shake { animation: x3-shake 200ms linear infinite; }
+.x3-weigh { animation: x3-weigh 3.4s ease-in-out infinite; }
+.x3-hmm { animation: x3-hmm 3.4s ease-in-out infinite; }
+.x3-pout { stroke-width: 5.5; }
+.x3-dot { fill: var(--ink-3); animation: x3-dot 2s ease-in-out infinite; }
+
+/* How each sits with a close friend. */
+.muc-near[data-cast="29"] .muc-body { animation: x3-sigh 5.6s ease-in-out infinite; }
+.muc-near[data-cast="30"] .muc-body { transform: scale(1.04, 0.96) rotate(3deg); animation: x3-fidget 4.6s ease-in-out infinite; }
+
+@keyframes x3-roll { 0% { translate: 0 0; } 40% { translate: 0 2.5px; } 70% { translate: 0 -2px; } }
+@keyframes x3-shut { 0%, 62%, 100% { opacity: 1; } 68%, 88% { opacity: 0; } }
+@keyframes x3-peek { 0%, 62%, 100% { opacity: 0; } 68%, 88% { opacity: 1; } }
+@keyframes x3-tick { 0%, 6% { opacity: 0; scale: 0.4; } 14% { opacity: 1; scale: 1.2; } 20%, 62% { opacity: 1; scale: 1; } 68%, 100% { opacity: 0; } }
+@keyframes x3-hop { 0%, 100% { translate: 0 0; } 45% { translate: 0 -6px; } }
+@keyframes x3-shake { 0%, 100% { translate: -1.2px 0; } 50% { translate: 1.2px 0; } }
+@keyframes x3-weigh { 0%, 35%, 100% { translate: 0 0; } 50%, 85% { translate: -4px 3px; } }
+@keyframes x3-hmm { 0%, 40%, 100% { translate: 0 0; } 52%, 60% { translate: -5px 1px; } 72%, 90% { translate: 1px 0; } }
+@keyframes x3-dot { 0%, 100% { opacity: 0.15; } 40%, 60% { opacity: 1; } }
+@keyframes x3-sigh { 0%, 100% { transform: scale(1.02, 0.98) rotate(-2deg); } 50% { transform: scale(0.99, 1.02) rotate(-3deg); } }
+@keyframes x3-fidget { 0%, 70%, 100% { transform: scale(1.04, 0.96) rotate(3deg); } 80% { transform: scale(1.04, 0.96) rotate(-1deg); } 90% { transform: scale(1.04, 0.96) rotate(4deg); } }
+
+/* Small things its tricks set down (trick/x3.ts). */
+.x3-stamp { fill: #fff6e6; font: 800 6.500px var(--font-ui); letter-spacing: 0.5px; text-anchor: middle; }
+.x3-no { fill: #8a7a62; font: 700 7px var(--font-ui); text-anchor: middle; }
+.x3-one { fill: #2e2823; font: 800 18px var(--font-ui); text-anchor: middle; dominant-baseline: central; }

@@ -55,3 +55,22 @@ test('a clear day needs a review that leaves nothing due; an early one ends befo
   assert.deepEqual(play([{ type: 'learned', hanzi: '好' }], { ...noon, goalMet: true }).goal, ['2026-12-24'])
   assert.deepEqual(play([{ type: 'learned', hanzi: '好' }]).goal, [])
 })
+
+test('one character again and again: counted within a day, the most of any', () => {
+  const write = (at: string, n: number): MucEvent[] => Array.from({ length: n }, () => ({ type: 'did', what: 'write', at }))
+  assert.equal(play([...write('好', 4), ...write('人', 2), ...write('好', 3)]).again, 7)
+  let s = after(write('好', 1)[0], NO_DEEDS, NO_STREAK, noon)
+  s = after(write('好', 1)[0], NO_DEEDS, s.streak, { ...noon, key: '2026-12-25' })
+  assert.equal(s.patch.again, 1)
+})
+
+test('edges: four different ones in one sitting', () => {
+  const hit = (...sides: ('left' | 'right' | 'ceiling' | 'floor')[]): MucEvent[] => sides.map((side) => ({ type: 'hit', side }))
+  assert.equal(play(hit('left', 'left', 'right', 'left')).edges, 2)
+  // Answering questions in between does not start it over.
+  assert.equal(play([...hit('left', 'right'), ...answers('review', '101'), { type: 'session', where: 'review', right: 2, total: 3 }, ...hit('ceiling', 'floor')]).edges, 4)
+})
+
+test('laid down gently once; something learned at Tết', () => {
+  assert.deepEqual([play([{ type: 'learned', hanzi: '好' }]).laid, play([{ type: 'laid' }]).laid], [false, true])
+})

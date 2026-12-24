@@ -12,7 +12,8 @@ import { cachedStrokeData } from '../../utils/strokeData'
 import { isModalOpen } from '../../utils/useModalA11y'
 import { MucSeat, type Poke } from '../seat'
 import { onMuc } from '../bus'
-import { useDeeds } from '../cast/deeds'
+import { getDeeds, useDeeds } from '../cast/deeds'
+import { ACTS } from '../cast/book/acts'
 import { useCast } from '../cast/duty'
 import type { Person } from '../cast/people'
 import { getSoul, useSeated } from '../seats'
@@ -114,6 +115,7 @@ function linesFor({ view, character, characters, words }: CompanionProps): Line[
       strokes: strokesOf(character),
       due: dueCount(learn),
       day: dayNumber(dayKey()),
+      ...(character.hanzi === '墨' && { his: getDeeds().story >= ACTS.length ? 'named' as const : 'unknown' as const }),
     })
   }
   if (view === 'library') {

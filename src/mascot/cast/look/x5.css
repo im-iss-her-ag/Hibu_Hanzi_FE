@@ -1,0 +1,37 @@
+/* Hai Cửa, its darkest two. Loops are transform / opacity only and stop under .muc-still / reduced motion. */
+:root { --x5-half: #fff6e6; --x5-half-line: #2e2823; --x5-brass: #d9a441; --x5-brass-2: #8c6520; --x5-dusk: #46405e; }
+html.dark { --x5-half: #2a231c; --x5-half-line: #f3e7d2; --x5-dusk: #585178; }
+
+.x5-tape { fill: none; stroke: #b3a283; stroke-width: 2; stroke-linecap: round; }
+.x5-brow { stroke-width: 9; }
+.x5-breath { stroke-width: 3; }
+.x5-shaft { fill: none; stroke: var(--x5-brass); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.x5-bow { fill: none; stroke: var(--x5-brass); stroke-width: 8; }
+.x5-small { stroke-width: 6; }
+.x5-knob { fill: var(--x5-brass); stroke: var(--x5-brass-2); stroke-width: 2; }
+.x5-dusk { fill: var(--x5-dusk); stroke: var(--cast-edge); stroke-width: 2.4; stroke-linejoin: round; }
+.x5-half { fill: var(--x5-half); }
+.x5-halfline { fill: none; stroke: var(--x5-half-line); stroke-width: 5.5; stroke-linecap: round; }
+
+.x5-blaze { transform-origin: 60px 34px; animation: x5-blaze 640ms ease-in-out infinite; }
+.x5-lick { transform-origin: 60px 34px; animation: x5-blaze 440ms ease-in-out infinite reverse; }
+.x5-calm { transform-origin: 62px 14px; animation: x5-blaze 1.9s ease-in-out infinite; }
+.x5-bent { transform-origin: 60px 30px; transform: rotate(-38deg); }
+.x5-jet { transform-origin: 14px 32px; animation: x5-jet 900ms ease-out infinite; }
+.x5-quake { animation: x5-quake 140ms linear infinite; }
+@keyframes x5-blaze { 0%, 100% { transform: rotate(-3deg) scale(1.03, 0.96); } 50% { transform: rotate(3deg) scale(0.96, 1.08); } }
+@keyframes x5-jet { 0% { transform: translateX(8px) scale(0.4); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateX(-6px) scale(1.08); opacity: 0; } }
+@keyframes x5-quake { 0%, 100% { translate: -0.9px 0; } 50% { translate: 0.9px 0; } }
+
+/* --- the body takes their posture --- */
+.muc-near[data-cast="46"] .muc-body { animation: x5-puff 2.6s ease-in-out infinite; }
+.muc-near[data-cast="50"] .muc-body { animation-duration: 7s; }
+@keyframes x5-puff { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(8deg) scale(1.02, 0.98); } }
+
+/* --- what their tricks set down (trick/x5.ts) --- */
+.x5-crack { fill: none; stroke: var(--son-1); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.x5-fist { fill: var(--muc-ink); stroke: var(--cast-edge); stroke-width: 2; }
+.x5-sore { fill: var(--son-1); }
+.x5-ink { fill: #2e2823; font-size: 24px; }
+.x5-words { fill: #6a5f55; font: 700 6.200px/1 var(--font-ui, system-ui); text-anchor: middle; }
+.x5-four { fill: #2e2823; font-size: 8.600px; }

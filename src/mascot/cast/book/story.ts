@@ -1,17 +1,37 @@
-// Mực Mất Chữ, acts 1 to 7: Mực asks his way through the realms to find out which character he is. One speaker on
-// stage at a time. The clues must stay fair and must not name the two halves (docs/vu-tru-muc.md, section 2).
+// Mực Mất Chữ: Mực asks his way through the ten realms to find out which character he is, and in the last act the
+// learner writes it for him. One speaker on stage at a time. Until act 8 the clues stay fair without naming the two
+// halves (docs/vu-tru-muc.md, section 2).
 import type { SoulMood } from '../../soul/rig'
 
 /** Who has the stage: 0 = Mực, a persona's id, or nobody (the story itself is speaking). */
-export type Speaker = 0 | 10 | 18 | 29 | 37 | 50 | 59 | 70 | null
-export type Line = { by: Speaker; say: string; mood?: SoulMood; /** The scene changes here. */ turn?: true; /** Characters shown large. */ han?: string }
-export type Beat = Line | { ask: string; answers: readonly (readonly [label: string, ...then: Line[]])[] }
+export type Speaker = number | null
+export type Line = {
+  by: Speaker
+  say: string
+  mood?: SoulMood
+  /** The scene changes here. */
+  turn?: true
+  /** Characters shown large. */
+  han?: string
+  /** Side stories: said in Chinese, with its pinyin. `say` is what it means, shown when asked for. */
+  zh?: string
+  py?: string
+  /** The two halves close up into `han`. */
+  halves?: readonly [string, string]
+}
+export type Beat =
+  | Line
+  | { ask: string; answers: readonly (readonly [label: string, ...then: Line[]])[] }
+  /** The learner writes this one, stroke by stroke. */
+  | { write: string; say: string }
 export interface Act {
   /** The character(s) this act is built on; can be opened to study afterwards. */
   han: string
   clue: string
   beats: readonly Beat[]
 }
+/** A side story (tale/t<N>.ts): played on the stage of realm N. */
+export interface Tale { beats: readonly Beat[]; /** What is left when it is over: one sentence. */ end: string }
 
 const tell = (say: string, more?: Partial<Line>): Line => ({ by: null, say, ...more })
 const muc = (mood: SoulMood, say: string, more?: Partial<Line>): Line => ({ by: 0, mood, say, ...more })
@@ -23,6 +43,10 @@ const phu = who(37)
 const gac = who(50)
 const tham = who(59)
 const dao = who(70)
+const gia = who(80)
+const vong = who(99)
+const cung = who(90)
+const ho = who(97)
 
 export const STORY: readonly Act[] = [
   {
@@ -216,6 +240,125 @@ export const STORY: readonly Act[] = [
       dao('Khách về rồi à?', 'own'),
       muc('tender', 'Ừ… chắc là về rồi.'),
       dao('Đi hỏi đất nhé. Đảo chỉ nhớ từ lúc có nước. Đất nhớ trước đó nữa.', 'happy'),
+    ],
+  },
+  {
+    han: '土',
+    clue: 'Mảnh dưới là 土, đất. Có người đã đỡ Mực từ giọt đầu tiên.',
+    beats: [
+      tell('Đi hết đồng cỏ thì gặp một cái hang. Đi hết cái hang thì gặp một giọng nói.'),
+      muc('scared', 'Bạn đi trước nhé. Mình… mình canh phía sau cho.'),
+      gia('Vào đi, các con. Già ngồi đây từ lúc chưa có chữ.', 'happy'),
+      muc('think', 'Bà ơi, đảo bảo là đất nhớ lâu hơn cả nước.'),
+      gia('Đất có nhớ đâu. Đất chỉ giữ. Cái gì rơi xuống thì già giữ.', 'idle'),
+      gia('Giọt mưa này, hạt thóc này, cái răng sữa nhà ai ném lên mái mà trượt.', 'tender'),
+      tell('Bà Cụ Đất xoè tay. Trong lòng tay là một nắm đất ẩm, thơm mùi mưa.', { turn: true }),
+      gia('Đêm ấy có một giọt rơi xuống đây. Đen lắm, bé lắm, mà nằng nặng.', 'think'),
+      muc('shy', 'Mình không nặng. Mình xốp.'),
+      gia('Già đỡ. Vừa đỡ xong thì nó bật dậy chạy mất, chưa kịp hỏi tên.', 'own'),
+      tell('Chữ này đọc là thổ, nghĩa là đất.', { han: '土' }),
+      gia('Mảnh này của con đấy. Nó ở dưới cùng, nên con cứ tưởng là không có.', 'tender'),
+      {
+        ask: 'Mực nhìn mảnh đất, rồi nhìn bạn.',
+        answers: [
+          ['Cầm lấy đi', muc('shy', 'Ừ. Ơ, nó ấm. Sao đất mà lại ấm được nhỉ?')],
+          ['Hoá ra có người đỡ bạn từ đầu', muc('tender', 'Thế mà gặp ai mình cũng khoe là mình tự đứng.')],
+        ],
+      },
+      gia('Còn mảnh trên thì già chịu. Nó ở cao quá, già ngẩng lên là đau lưng.', 'oops'),
+      muc('proud', 'Để bọn cháu lên lấy. Bà cứ ngồi yên đấy nhé.'),
+      gia('Phải ngồi yên chứ. Già mà đứng dậy thì cả nhà các con đổ hết.', 'happy'),
+    ],
+  },
+  {
+    han: '五色',
+    clue: 'Màu đen của Mực không phải thiếu màu. Nó có đủ năm sắc.',
+    beats: [
+      tell('Lên tới chỗ hết mây thì trời vừa tạnh. Có một vòng cung bắc ngang, đen tuyền.'),
+      muc('think', 'Cầu vồng đây á? Ai lấy mất màu của nó rồi?'),
+      cung('Chưa ai lấy gì cả. Chào bạn, chúng mình là cầu vồng một màu.', 'happy'),
+      muc('sad', 'Giống mình ghê. Ai cũng có màu, còn mình thì đen thui.'),
+      cung('Đen thui? Tại bạn đứng xa quá. Lại gần đây.', 'scorn'),
+      tell('Mực bước lại gần. Vòng cung tách ra, từng dải, từng dải một.', { turn: true }),
+      cung('Nhạt như nước trà là thanh. Đậm dần lên là đạm, là trọng, là nồng.', 'idle'),
+      cung('Đậm tới mức như cháy thì gọi là tiêu. Năm dải, dải nào cũng là mực.', 'own'),
+      tell('Hai chữ này đọc là ngũ sắc, nghĩa là năm màu.', { han: '五色' }),
+      muc('oops', 'Khoan. Cả năm dải đó đều là mình à?'),
+      cung('Người ta vẽ núi, vẽ mưa, vẽ cả con tôm đang bơi, chỉ bằng năm dải này thôi.', 'proud'),
+      {
+        ask: 'Mực giơ một tua lên soi dưới nắng.',
+        answers: [
+          ['Chỗ này nhạt hơn này', muc('shy', 'Đâu? Ừ nhỉ. Sao giờ bạn mới nói.')],
+          ['Mình thấy đủ cả năm rồi', muc('proud', 'Bạn nhìn kỹ thật. Nhìn nữa đi, mình đứng yên cho.')],
+        ],
+      },
+      cung('Đen không phải là thiếu màu. Đen là chưa kể hết thôi.', 'tender'),
+      muc('tender', 'Câu này hay. Cho mình mượn nhé, mình sẽ bảo là mình nghĩ ra.'),
+      cung('Mảnh kia ở chỗ tối nhất trên cao. Đừng sợ, người ở đó chỉ đói thôi.', 'think'),
+    ],
+  },
+  {
+    han: '黑',
+    clue: 'Mảnh trên là 黑, đen. Hai mảnh đủ rồi, chỉ thiếu người ghép.',
+    beats: [
+      tell('Hết trời thì tới một chỗ không có gì. Giữa chỗ không có gì ấy có một cái miệng.'),
+      ho('Vật thể lạ. Hai cái. Có ăn được không?', 'idle'),
+      muc('scared', 'Không! Mình dai lắm! Bạn mình còn dai hơn!'),
+      ho('Hỏi cho vui thôi. Hố này vừa ăn một ngôi sao chổi. Ợ. Xin lỗi.', 'own'),
+      muc('think', 'Cậu nuốt mọi thứ thật à? Có bao giờ nhả ra cái gì chưa?'),
+      ho('Chưa. Làm nghề này mà nhả ra thì mất việc.', 'scorn'),
+      ho('Nhưng có một thứ nuốt lâu lắm rồi mà cứ nằm đó, không chịu tan.', 'think'),
+      tell('Hố Đen hít một hơi thật sâu. Mấy ngôi sao gần đó ôm chặt lấy nhau.', { turn: true }),
+      ho('Hức. Hức… Ợ.', 'charge'),
+      tell('Một mảnh đen nhánh bay ra, lăn mấy vòng, dừng ngay trước mặt Mực.'),
+      tell('Chữ này đọc là hắc, nghĩa là đen.', { han: '黑' }),
+      ho('Nó còn đen hơn cả hố này. Hoá ra không nuốt nổi thứ giống mình.', 'idle'),
+      {
+        ask: 'Mực cầm hai mảnh trên hai tua.',
+        answers: [
+          ['Ghép thử đi', muc('scared', 'Khoan đã. Tua mình đang run. Tại lạnh thôi nhé.')],
+          ['Khi nào bạn sẵn sàng', muc('tender', 'Cảm ơn bạn. Cho mình một phút. À thôi, hai phút.')],
+        ],
+      },
+      muc('think', 'Mảnh trên đen, mảnh dưới đất. Mình ghép mãi mà nó cứ rời ra.'),
+      ho('Ghép chữ thì phải có người viết. Hố này thì làm gì có tay.', 'sad'),
+      muc('oops', 'Người viết… Trong hồ sơ của mình, ô người duyệt ghi là “người cầm bút”!'),
+    ],
+  },
+  {
+    han: '墨',
+    clue: '黑 đè lên 土 là 墨: mực để viết. Tên của Mực, từ đầu đã là câu trả lời.',
+    beats: [
+      tell('Lại căn phòng ở cuối dãy nhà. Cuốn gia phả vẫn mở ở trang trắng.'),
+      co('Hai đứa về rồi à. Cô để đèn từ hôm ấy tới giờ.', 'tender'),
+      muc('idle', 'Cô ơi, đủ hai mảnh rồi. Mà nó không chịu dính vào nhau.'),
+      tell('Có tiếng gõ cửa, khẽ như sợ làm phiền. Một bóng mờ mờ đeo gùi đứng ở ngoài.'),
+      muc('scared', 'Vong đấy! Cái người chuyên lấy trộm trí nhớ! Bạn nấp sau mình đi!'),
+      vong('Kẻ nhặt không lấy của ai. Thấy rơi thì nhặt, lau sạch, đợi người tới nhận.', 'idle'),
+      vong('Cái này rơi ở đầu ngõ, lâu lắm rồi. Lau mãi hôm nay mới ra chữ.', 'read'),
+      tell('Vong đưa ra một mẩu giấy ố vàng: góc bị rách của trang trắng.', { turn: true }),
+      co('“Trang này bút nào cũng cạn, vì chính nó là mực.”', 'read'),
+      co('“Mực viết được mọi chữ, trừ tên mình. Phải có người viết giúp.”', 'read'),
+      muc('sad', 'Thế… ai viết cho mình bây giờ?'),
+      tell('Cả phòng quay sang nhìn bạn.'),
+      {
+        ask: 'Mực đẩy cây bút về phía bạn.',
+        answers: [
+          ['Cầm bút lên', muc('shy', 'Viết cẩn thận nhé. Không phải mình khó tính đâu.')],
+          ['Tay mình run lắm', muc('tender', 'Run cũng được. Bạn viết thì nét nào mình cũng nhận.')],
+        ],
+      },
+      { write: '黑', say: 'Mảnh trên: 黑, hắc, đen.' },
+      { write: '土', say: 'Mảnh dưới: 土, thổ, đất.' },
+      tell('Đen đè lên đất. Chữ này đọc là mặc, nghĩa là mực để viết.', { han: '墨', halves: ['黑', '土'] }),
+      co('Mặc. Ngày xưa ông bà mình đọc chữ này là “mực”.', 'happy'),
+      muc('oops', 'Ơ. Thế từ trước tới giờ, ai hỏi mình là chữ gì…'),
+      muc('oops', '…mình bảo “Mình là Mực”, là mình đã trả lời đúng rồi à?'),
+      vong('Vậy đúng là của bạn rồi. Kẻ nhặt trả lại nhé.', 'happy'),
+      co('Cả họ, mỗi con sinh ra từ một chữ. Riêng con thì chữ nào cũng sinh ra từ con.', 'tender'),
+      tell('Trang trắng không còn trắng nữa. Nét đầu tiên hơi run.'),
+      muc('tender', 'Nét đó đẹp nhất. Để nguyên vậy nhé.'),
+      muc('proud', 'Xong chuyện của mình rồi. Tới chuyện của bạn: hôm nay học chữ gì nào?'),
     ],
   },
 ]

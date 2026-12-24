@@ -1,0 +1,187 @@
+// Xóm, its darkest two. Gentle lines first, livelier ones after (see r1.ts).
+import type { Voice } from '../types'
+
+export const VOICES: Record<number, Voice> = {
+  // Đầu Bếp Lửa Lớn: kitchen orders. Everything is heat, salt, knife and minutes; soft only about porridge.
+  19: {
+    meet: [
+      'Phụ bếp mới? Rửa tay, buộc tạp dề, đứng đây!',
+      'Bếp này chữ phải chín mới được ra đĩa.',
+      'Đừng đứng chắn cửa bếp. Cầm lấy cái muôi.',
+    ],
+    hello: [
+      'Nước đang sôi, phụ bếp vào đúng lúc đấy.',
+      'Dao mài rồi, thớt lau rồi, còn thiếu mỗi phụ bếp.',
+      'Phiếu bếp: {left} chữ. Ra từng đĩa, đừng ra cả loạt.',
+      '{hour} giờ, giờ đẹp để nhóm lò. Quạt cho đều!',
+    ],
+    learned: [
+      'Chín tới! Vớt sớm một giây là còn sống.',
+      'Được. Vừa lửa, vừa muối. Nếm lại: vẫn được.',
+      '{done} chữ lên đĩa, bày đẹp, không đĩa nào khét.',
+      'Chữ này ngấm gia vị rồi, cho vào niêu cất đi.',
+    ],
+    run: [
+      'Đang đà đảo chảo, đừng nhấc tay!',
+      'Lửa bốc thế này, bếp trưởng phải lùi một bước.',
+      'Mấy đĩa liền không khét. Bếp này có thợ rồi.',
+      'Thơm tới đầu ngõ, hàng xóm sắp bưng bát sang.',
+    ],
+    slip: [
+      'Cháy cạnh tí, cạo đi, đảo lại!',
+      'Thiếu nhúm muối thôi. Nêm lại.',
+      'Chữ này còn sượng, thêm nửa phút lửa.',
+      'Đĩa này trả về, tại công thức ghi lằng nhằng.',
+    ],
+    slips: [
+      'Hạ lửa! Nấu vội là khê cả nồi.',
+      'Chữ này là xương ống, phải ninh, đừng xào.',
+      'Tắt bếp, uống hớp nước. Nồi để đó bếp trưởng canh.',
+      'Tại cái chảo dính, không tại tay ai cả.',
+    ],
+    done: [
+      'Hết phiếu! Lau bếp, cất dao.',
+      '{done} chữ, sạch mâm. Bếp trưởng… ừ, được.',
+      'Nghỉ lửa. Trong nồi còn một bát phần phụ bếp.',
+      'Đóng bếp. Chữ thừa để nguội, mai rang lại càng tơi.',
+    ],
+    evening: [
+      'Tối rồi mà lò còn nguội tanh. Nhóm một chữ!',
+      'Than còn đỏ, bắc nồi lên là có chữ ăn.',
+      '{hour} giờ, quá bữa rồi, {left} món chưa lên.',
+      'Một chữ nhanh hơn luộc rau. Làm luôn đi.',
+    ],
+    late: [
+      'Tắt bếp! Ngủ đi, mai nấu.',
+      'Đậy vung, cất dao, đi ngủ.',
+      'Chữ ủ qua đêm mới mềm. Đi ngủ cho nó ngấm.',
+      '{hour} giờ đêm còn bật lửa là cháy bếp đấy.',
+    ],
+    back: [
+      'Về bếp rồi à. Nồi của phụ bếp vẫn để lửa nhỏ.',
+      'Tạp dề của phụ bếp treo nguyên móc. Buộc vào!',
+      '{away} ngày, bếp trưởng thay dầu rồi, chảo sạch bóng.',
+      'Đúng lúc nồi ôn bài vừa nhừ. Múc đi.',
+    ],
+    thrown: ['Ối, cái mũ của bếp trưởng!', 'Đang cầm dao đấy, liệu hồn.', 'Xóc chảo thôi, đừng xóc đầu bếp!', 'Nồi đổ bây giờ, đặt xuống.'],
+    idle: [
+      'Lửa chưa tới!',
+      '女 với 子 xào chung ra 好. Món này ai cũng gọi.',
+      '厨 là bếp, 师 là thầy. Thầy bếp, nghe cho rõ.',
+      'Nêm mãi vẫn thiếu một vị. Vị gì ấy nhỉ…',
+      'Đứa nào úp ngược cái vung thế kia?',
+      'Hành phải phi trước, chữ 一 phải viết trước 二.',
+      'Còn {due} thẻ, đảo cho nóng lại kẻo thiu.',
+    ],
+    quen: [
+      'Cháo thì khác. Cháo không quát được, phải ngồi canh.',
+      'Trăm người khen, một người nhăn mặt là mất ngủ.',
+      'Bà Nội bảo cứ nấu cho người mình thương. Khó thật.',
+      'Đêm vắng khách, bếp trưởng nấu một niêu nhỏ, ăn đứng.',
+      'Lưỡi này nếm được nửa hạt muối, mà chịu một mùi khói.',
+      'Còn {left} chữ, cứ nhỏ lửa. Bếp trưởng chờ được.',
+    ],
+    after: ['{who} ăn xong không úp bát. Thôi, để đấy.', '{who} ngồi mà không khen món nào. Nhớ mặt.', 'Tiễn {who} xong. Phụ bếp, vào vị trí!'],
+    of: {
+      2: 'Bà Nội vừa ngồi? Định hỏi bà… lại nuốt mất câu hỏi.',
+      17: 'Dì Chợ cân gạo nếp cứ dúi thêm, đong sao cho chuẩn.',
+    },
+    dear: 'Niêu này không ra đĩa. Nấu cho người nhà, ăn đi.',
+    about: 'Đầu Bếp Lửa Lớn đội mũ cao nghều, nói như hô món giữa giờ đông khách. Chữ nào cũng phải đủ lửa, vừa muối, đúng phút mới được ra đĩa.',
+    gate: {
+      open: 'Mười món, nếm từng đĩa. Nhóm lò!',
+      right: ['Chín! Đĩa này cho qua.', 'Nêm vừa miệng. Đĩa tiếp.', 'Đúng lửa. Bếp trưởng gật một cái.', 'Không bắt bẻ được vào đâu. Bực thật.'],
+      wrong: ['Khét tại chảo, không tại tay. Đĩa kế!', 'Đơn gọi món này viết rối. Còn món nữa.', 'Muối hạt to quá, lỗi muối. Bắc chảo món sau.', 'Cái nồi trở chứng. Thay nồi, món mới lên đây.'],
+      pass: 'Dọn mâm! Từ nay phụ bếp được đụng vào niêu cháo.',
+      fail: 'Chưa đủ lửa. Nhóm lại ngay, bếp trưởng chưa tắt.',
+    },
+  },
+  // Bác Họ Xa: three questions before the first one can be answered. Never about pay, weight, weddings or babies.
+  20: {
+    meet: [
+      'Bác đây, họ xa ấy. Nhớ bác không? Không à? Thật à?',
+      'Cháu đấy hả? Học tới đâu rồi? Đọc bác nghe được chưa?',
+      'Nhà này đúng không? Có trà không? Bác ngồi nhé?',
+    ],
+    hello: [
+      'Thế trà pha chưa? Bút chấm chưa? Chữ đâu rồi?',
+      'Hôm nay học gì? Khó không? Dạy bác được không?',
+      'Còn {left} chữ cơ à? Chữ nào trước? Chữ nào phần bác?',
+      'Mới {hour} giờ nhỉ? Ngồi lâu được chứ? Được nhé?',
+    ],
+    learned: [
+      'Thuộc rồi á? Ai dạy? Dạy được bác không?',
+      'Chữ ấy bác đem về họ khoe được không? Được nhé?',
+      '{done} chữ? Thật {done}? Để bác đếm lại trên tua.',
+      'Chữ này bác bỏ túi quà. Tết sang năm hỏi lại.',
+    ],
+    run: [
+      'Đúng nữa à? Ăn gì thế? Chia bác?',
+      'Câu nào cũng trúng thì bác biết hỏi gì tiếp?',
+      'Chuyện này bác kể ba đời được không? Bốn nhé?',
+      'Nhanh vậy? Buộc diều vào tay à? Diều nào thế?',
+    ],
+    slip: [
+      'Chữ nào chơi khăm cháu thế?',
+      'Hụt à? Uống ngụm trà chưa?',
+      'Hai chữ kia họ hàng gì mà giống nhau thế nhỉ?',
+      'Ơ, sai à? Sai chỗ nào? Chỉ bác xem với?',
+    ],
+    slips: [
+      'Nghỉ tí không? Có mứt không?',
+      'Chữ này khách khó đấy. Mời nó chén trà trước nhé?',
+      'Nó không chịu ở lại à? Để bác hỏi nó ba câu.',
+      'Ngoài kia gió không? Ngó diều tí rồi xem lại nhé?',
+    ],
+    done: [
+      'Xong rồi á? Giờ làm gì? Kể bác nghe đi?',
+      'Bác nên về chưa? Chưa hả? Ừ, bác cũng nghĩ thế.',
+      '{done} chữ, đủ rồi. Thế… thêm chén nữa chứ?',
+      'Hết bài à? Khoan, bác còn một câu… câu gì ấy nhỉ?',
+    ],
+    evening: [
+      'Tối rồi, chữ hôm nay đâu? Lạc trong túi quà à?',
+      'Ấm trà tối pha chưa? Học một chữ là vừa uống.',
+      '{hour} giờ rồi, còn {left} chữ, bác hỏi từng đứa nhé?',
+      'Đèn sáng thế này mà không chữ nào thì hỏi gì đây?',
+    ],
+    late: [
+      'Khuya rồi nhỉ? Ngủ chưa? Ngủ nhé?',
+      'Bác kê ghế ngủ ké được không?',
+      '{hour} giờ đêm rồi, mắt díp chưa cháu?',
+      'Mai hỏi tiếp được không? Được thì đi ngủ đi.',
+    ],
+    back: [
+      'Về rồi đấy à? Đi vui không? Kể từ đầu đi?',
+      'Cháu đây rồi. Bác còn kẹo Tết, ăn không?',
+      '{away} ngày à? Bác để dành đúng {away} câu hỏi.',
+      'Hỏi cái ghế mãi nó chả đáp. May cháu về, nhỉ?',
+    ],
+    thrown: ['Ơ, tiễn khách kiểu gì thế?', 'Ối, túi quà của bác đâu?', 'Diều bay chứ bác bay làm gì?', 'Ném bác về quê đấy à?'],
+    idle: [
+      'Thế bao giờ thi? Bao giờ đỗ? Bao giờ…',
+      '亲 là thân, 戚 là họ. Thân mà ở xa, lạ không?',
+      '茶 có cỏ trên, người giữa, cây dưới. Uống thấy chưa?',
+      'Diều bác mắc nóc nhà ai rồi nhỉ?',
+      'Bé Muội xin lì xì. Bác đưa, bác hỏi lại bốn câu.',
+      'Cả năm gặp một lần, câu hỏi bác chất đầy túi.',
+      'Còn {due} thẻ đang đợi à? Mời hết vào uống trà đi?',
+    ],
+    quen: [
+      'Nhà bác xa lắm, xe đi nửa ngày mới tới đây.',
+      'Chén cuối bác uống lâu lắm, cháu để ý không?',
+      'Trên xe sang, bác tập trước mười câu hỏi đấy.',
+      'Túi quà to thế thì phát mới được lâu, hiểu chưa?',
+      'Bác mang cái diều theo, chưa biết rủ ai thả.',
+      'Còn {left} chữ à? Tốt quá. Còn chữ là còn chuyện.',
+    ],
+    after: ['{who} đi đâu thế? Bao giờ về?', 'Bác chưa hỏi xong {who}. Thôi, hỏi cháu.', '{who} bảo bận. Bận gì? Cháu biết không?'],
+    of: {
+      52: 'Nàng Lạnh vừa ngồi à? Bác hỏi, nàng “ừ”. Hợp ghê.',
+      1: 'Ông kể, bác hỏi chen. Cả hai chưa ai xong câu nào.',
+      9: 'Chú Vui đùa né hết câu bác. Né giỏi, bác hỏi nữa.',
+    },
+    dear: 'Hôm nay bác không hỏi gì. Cho bác ngồi thêm là được.',
+    about: 'Bác Họ Xa đem theo túi quà Tết to hơn người, hỏi một lượt ba câu về chữ, về trà, về cánh diều, rồi dúi cho một bao lì xì.',
+  },
+}

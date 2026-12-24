@@ -405,7 +405,7 @@ function Mark({ mood }: { mood: SoulMood }) {
 /** Three days without a lesson: the same Mực, dried flat and pegged to a line. One new character brings him back. */
 function Dry({ className, style, who }: { className: string; style?: CSSProperties; who: RigLook | null }) {
   return (
-    <svg className={`muc rig rig-dry ${className}`} viewBox="0 0 120 130" style={style} aria-hidden="true" focusable="false">
+    <svg className={`muc rig rig-dry ${className}`} viewBox="0 0 120 130" style={style} data-cast={who?.id} aria-hidden="true" focusable="false">
       <path className="rig-line-rope" d="M-14 4c40 8 108 8 148 0" />
       <g className="rig-swing">
         <g transform="translate(8.4 12) scale(.86 .9)">
@@ -522,7 +522,7 @@ export const LivingMuc = memo(function LivingMuc({ mood = 'idle', wear = [], pro
           <g className="muc-ink" clipPath={full ? undefined : `url(#${id})`}><Shape arms={arms} front={face.front} skin={skin} /></g>
           <path className="muc-shine" d={mood === 'back' ? 'M81 47c-3-9-8-17-13-24' : 'M39 47c3-9 8-17 13-24'} />
           <g className={face.motion} transform={face.lift ? `translate(0 ${face.lift})` : undefined}>
-            {!eyesHidden && <g className={on(66)}>{face.Eyes ? <face.Eyes /> : <Eyes face={face} look={look} id={id} />}</g>}
+            {!eyesHidden && <g className={`rig-eyes ${on(66)}`}>{face.Eyes ? <face.Eyes /> : <Eyes face={face} look={look} id={id} />}</g>}
             {face.brows && !eyesHidden && face.brows.map((b, i) => b && (
               <path key={i} className={`muc-line rig-brow ${on(46)}`} style={{ transform: `translateY(${b[0]}px) rotate(${b[1]}deg)`, transformOrigin: `${EYE_X[i]}px 46px` }} d={`M${EYE_X[i] - 9} 47q9-4 18 0`} />
             ))}

@@ -11,7 +11,7 @@ export const VOICES: Record<number, Voice> = {
     ],
     hello: [
       'Tớ khởi động xong rồi! Cậu vào đi!',
-      'Chạy quanh đồi ba vòng rồi mới ngồi đấy!',
+      'Nghe tiếng cậu là tớ bật dậy! Vào trận thôi!',
       '{left} chữ đứng chắn đường! Làm quen hết nào!',
       '{hour} giờ! Giờ đẹp để tái đấu!',
       'Hôm qua huề. Hôm nay phân thắng bại!',
@@ -52,7 +52,7 @@ export const VOICES: Record<number, Voice> = {
       '{hour} giờ, hiệp cuối trong ngày! Vào!',
     ],
     late: [
-      'Ngủ đi! Mai đấu tiếp!',
+      'Ngủ đi! Đối thủ cũng ngủ rồi! Mai tái đấu!',
       'Ngủ cũng là tập luyện đấy!',
       'Tớ đắp chăn trước! Tớ thắng!',
       '{hour} giờ đêm! Đi ngủ hết sức mình!',
@@ -93,6 +93,7 @@ export const VOICES: Record<number, Voice> = {
       52: 'Lạnh Lùng chê ồn. Mà để lại chai nước!',
       53: 'Át Chủ Bài ném xa quá! Tớ nhặt mệt nghỉ!',
       55: 'Biến Hình hô to hơn tớ! Phải tập thêm!',
+      60: 'Người Máy vật tay với tớ! Nó bảo đang tải!',
     },
     dear: 'Với ai tớ cũng đòi đấu. Với cậu, tớ chỉ muốn ngồi cạnh.',
     about: 'Tóc dựng, mắt rực lửa, gặp ai cũng đòi so tài. Đấu xong, được hay thua, tay vẫn chìa ra hẹn trận sau.',
@@ -120,11 +121,11 @@ export const VOICES: Record<number, Voice> = {
     run: [
       'Hừ. Cũng được.',
       'Má tôi đỏ là tại cái khăn dày.',
-      'Đúng mãi thế, tôi hết chỗ để nhắc.',
+      'Đúng mãi thế. Tôi có cười đâu. Cậu nhìn nhầm.',
       'Vỗ tay? Tôi đang xoa cho ấm thôi.',
     ],
     slip: [
-      'Trượt tí thôi. Bình thường.',
+      'Trượt tí thôi. Không phải tôi an ủi đâu.',
       'Tại chữ đó viết khó coi.',
       'Mẹo nhớ đây. Tôi nhặt ngoài hành lang.',
       'Làm lại đi. Tôi quay mặt, không nhìn.',
@@ -143,7 +144,7 @@ export const VOICES: Record<number, Voice> = {
     evening: [
       'Đèn tôi kéo lại rồi. Cho tôi sáng thôi đấy.',
       'Tôi tiện tay mở sẵn trang rồi đấy.',
-      'Còn {left} chữ. Trời tối sớm lắm, liệu đi.',
+      'Còn {left} chữ. Tôi ngồi lại vì… đèn phòng này sáng.',
       '{hour} giờ rồi. Tôi nhắc đồng hồ, không nhắc cậu.',
     ],
     late: [
@@ -174,7 +175,7 @@ export const VOICES: Record<number, Voice> = {
     quen: [
       'Sáng nay tôi dậy sớm. Không phải để soạn gì đâu.',
       'Đan hỏng ba cái khăn rồi. Cái thứ tư… dài quá.',
-      'Có lần tôi nói "không cần". Người ta tin thật. Chán.',
+      'Có lần tôi nói “không cần”. Người ta tin thật. Chán.',
       'Cốc kia tôi rửa hai lần. Tại nó bẩn. Tại nó của cậu.',
       'Cậu ho một tiếng, tôi lỡ tay rót sẵn nước ấm.',
       'Còn {due} thẻ. Tôi kẹp giấy màu, nhặt được cả xấp.',
@@ -188,6 +189,7 @@ export const VOICES: Record<number, Voice> = {
       51: 'Cái đồ ồn ào rơi băng dán. Tôi nhặt… tiện tay.',
       53: 'Át Chủ Bài về muộn nhất. Khăn lau tôi bỏ quên đấy.',
       57: 'Thần Tượng đưa vé. Tôi đâu rảnh. …Ghế số mấy?',
+      20: 'Bác Họ Xa hỏi mười câu. Tôi im. Bác ấy bảo vui lắm.',
     },
     dear: 'Tờ đó không phải nhặt được. Tôi chép từ sáng, cho cậu.',
     about: 'Khăn len quấn tới mũi, mặt quay đi chỗ khác. Miệng bảo chẳng quan tâm, mà trà thì lúc nào cũng pha dư đúng một cốc.',
@@ -216,7 +218,7 @@ export const VOICES: Record<number, Voice> = {
       'Tay đang nóng. Đừng đổi nhịp.',
       'Ba quả liền. Đối phương xin hội ý.',
       'Chuyền qua, chuyền lại. Khớp!',
-      'Tớ đứng ngoài xem cũng sướng.',
+      'Ghi điểm! Bóng này tớ chỉ cần chuyền thôi.',
     ],
     slip: [
       'Bóng bật bảng rồi. Cướp lại, ném quả nữa.',
@@ -236,7 +238,7 @@ export const VOICES: Record<number, Voice> = {
       'Hết giờ, đẹp. Tớ ở lại ném thêm tí.',
     ],
     evening: [
-      'Chiều rồi, sân mát. Làm vài cú khởi động nào.',
+      'Hiệp cuối trong ngày rồi. Một cú ném thôi, đồng đội.',
       'Đèn sân bật rồi. Một hiệp ngắn thôi?',
       'Còn {left} chữ trước còi. Chia hiệp mà chơi.',
       '{hour} giờ, hiệp phụ. Tớ giữ bóng cho.',
@@ -353,7 +355,7 @@ export const VOICES: Record<number, Voice> = {
     ],
     quen: [
       'Đêm trẫm cuộn tròn. Tám tua khó cuộn hơn bốn chân.',
-      'Hôm nọ trẫm buột miệng "ục". Sen không nghe thấy nhé.',
+      'Hôm nọ trẫm buột miệng “ục”. Sen không nghe thấy nhé.',
       'Trẫm đẩy cốc ra mép bàn… rồi đẩy vào. Thương sen đấy.',
       'Hồi trẫm chưa kêu meo, chẳng ai xoa đầu. Thôi, gãi đi.',
       'Sen đi lấy nước, trẫm giữ ghế. Không phải vì nhớ.',
@@ -397,7 +399,7 @@ export const VOICES: Record<number, Voice> = {
     slip: [
       'Dạng Rùa: chậm mà chắc.',
       'Chữ phản đòn! Né rồi đánh lại.',
-      'Anh hùng tập một nào cũng vấp.',
+      'Tập một: anh hùng nào cũng vấp. Hoá hình lại!',
       'Tua lại cảnh đó. Lần này hoành hơn.',
     ],
     slips: [
@@ -445,7 +447,7 @@ export const VOICES: Record<number, Voice> = {
     quen: [
       'Câu thần chú ấy, gạch men nghe nhiều nhất.',
       'Có hôm quên gậy, cầm bàn chải. Vẫn hoá được.',
-      'Ngoài đường đông người, câu hô cứ bé dần.',
+      'Ra đường đông quá, chiến binh này hoá hình bé xíu.',
       'Dạng nào cũng có tên. Lúc mới ngủ dậy thì chưa.',
       'Mọi người đừng gõ cửa lúc vòi nước đang chảy nhé.',
       '{left} chữ à? Tập hô trước, học sau cho khí thế.',
@@ -533,14 +535,14 @@ export const VOICES: Record<number, Voice> = {
       'Ván cuối. Thật.',
       '游戏: dạo chơi và đùa. Chữ ruột.',
       'Bản đồ này mình đi ba lượt rồi.',
-      'Góc kia có rương. Chưa mở được.',
+      'Rương này còn khoá. Chiến hữu thử chìa khác xem.',
       'Tai nghe hở một bên, để nghe chiến hữu.',
       'Hàng đợi: {due} thẻ. Hạ từng đứa.',
     ],
     quen: [
       'Đi hết bản đồ rồi, mình đứng ngắm mây vẽ khá lâu.',
       'Có con rồng mình hạ xong, nhìn nó nằm đấy tự nhiên thương.',
-      'Máy hỏi "Bạn chắc chứ?". Mình chưa lần nào chắc.',
+      'Máy hỏi “Bạn chắc chứ?”. Mình chưa lần nào chắc.',
       'Chơi một mình thì nhớ lưu. Có chiến hữu, vui quá quên.',
       'Nhạc kết game nào mình cũng nghe hết mới chịu.',
       'Còn {due} thẻ. Cứ từ từ, mình không muốn hết sớm.',
@@ -626,7 +628,7 @@ export const VOICES: Record<number, Voice> = {
     ],
     idle: [
       'Alô, một hai. Fan cưng nghe rõ chưa?',
-      '明星: ngôi sao. Trong đó có cả trăng.',
+      '星 là 日 đứng trên 生. Sinh ra để toả sáng đó.',
       'Tập cười đã. Một, hai, tươi.',
       'Chữ ký còn ướt, coi chừng lem.',
       'Gậy phát sáng phần fan cưng đây.',
@@ -665,7 +667,7 @@ export const VOICES: Record<number, Voice> = {
       'Tuyệt mật: chữ hôm nay giấu trong tay áo. Tua áo.',
       'Thuộc hạ do thám rồi: còn {left} chữ. Suỵt.',
       '{hour} giờ, giờ hành động. Thuộc hạ nấp sau ghế.',
-      'Bẩm, mật khẩu hôm nay là "nấm". Chủ thượng đừng kể.',
+      'Bẩm, mật khẩu hôm nay là “nấm”. Chủ thượng đừng kể.',
     ],
     learned: [
       'Đã thủ tiêu sự quên. Không để lại dấu vết.',
@@ -744,6 +746,7 @@ export const VOICES: Record<number, Voice> = {
       44: 'Đa Nghi mới hỏi một câu, thuộc hạ khai cả đời.',
       52: 'Tuyệt mật: Lạnh Lùng đan khăn lúc nửa đêm. Suỵt.',
       54: 'Con mèo ấy lúc vắng người… Thôi, quên đi ạ.',
+      59: 'Thám Tử hỏi ai ăn bánh. Thuộc hạ biết. Là ngài ấy đấy ạ.',
     },
     dear: 'Thuộc hạ mến chủ thượng. Chuyện này ngài giữ kín hộ ạ.',
     about: 'Trùm kín mặt, cầm cành lá nguỵ trang, tin chắc mình tàng hình. Bí mật nào cũng nhận giữ rất trịnh trọng, rồi giữ được đúng một câu.',

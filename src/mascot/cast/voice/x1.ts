@@ -1,0 +1,187 @@
+// Nhà, its darkest two. Gentle lines first, livelier ones after (see r1.ts).
+import type { Voice } from '../types'
+
+export const VOICES: Record<number, Voice> = {
+  // Chú Vui Tính: says a thing, takes it back as a joke, and the take-back is truer than the thing.
+  9: {
+    meet: [
+      'Chào cháu. Người vui nhất mâm đây, mâm nào cũng thế.',
+      'Cháu tới à? Chú đợi mãi. Đùa đấy, đợi có cả buổi.',
+      'Chú vừa giấu một câu đùa sau tai cháu đấy. Đừng gãi.',
+    ],
+    hello: [
+      'Chữ cháu mà sáng quá là chú kéo kính xuống liền.',
+      'Chú mới tập được trò mới, tên là ngồi im. Khó phết.',
+      'Còn {left} chữ à? Trong tay áo chú cũng còn {left} câu đùa.',
+      'Đúng {hour} giờ chú vừa hết chuyện đùa. May có cháu.',
+    ],
+    learned: [
+      'Thuộc rồi á? Để chú đứng lên báo cả mâm.',
+      'Chữ ấy vào đầu cháu rồi, chú soi qua tai thấy mà.',
+      '{done} chữ. Chú gõ bát {done} cái, hàng xóm thông cảm.',
+      'Giỏi thật. Câu này chú không đùa được, lạ ghê.',
+    ],
+    run: [
+      'Nhanh thế, kính chú bay mất.',
+      'Chú vỗ đùi sưng cả lên. Đùa đấy, mới đỏ thôi.',
+      'Tết này chú ngồi mâm kể chuyện cháu cả bữa.',
+      'Đúng nữa à? Chú cạn cả trò để chúc rồi.',
+    ],
+    slip: [
+      'Trượt à? Chú đùa còn trượt nữa là.',
+      'Chữ ấy chú nhét nhầm túi, không phải tại cháu.',
+      'Thằng chữ kia đóng giả đấy. Chú biết mặt nó.',
+      'Lệch một nét. Chú hát lệch cả bài vẫn hát to.',
+    ],
+    slips: [
+      'Chữ này đùa dai hơn cả chú.',
+      'Nghỉ tí. Chú kể chuyện con mèo đi thi nhé.',
+      'Chú lôi nó ra khỏi tay áo đây: nó cũng run đấy.',
+      'Cười một cái đã. Chú cười mồi cho nửa đầu.',
+    ],
+    done: [
+      'Xong rồi à? Thế thì chú… chú còn một chuyện nữa này.',
+      '{done} chữ, đủ rồi, về đi. Đùa đấy, ngồi tí đã.',
+      'Hạ màn. Chú cúi chào, rơi cả kính.',
+      'Chú tưởng còn lâu mới xong cơ. Nhanh thật đấy.',
+    ],
+    evening: [
+      'Giờ này nhà ai cũng đông. Chú sang ké một chữ.',
+      'Chú bật tivi sẵn cho có tiếng rồi, cháu làm một chữ đi.',
+      '{hour} giờ, mâm tan rồi mà {left} chữ vẫn ngồi lì.',
+      'Chú đang rảnh, chữ cũng rảnh. Chụm đầu lại nào.',
+    ],
+    late: [
+      'Đi ngủ đi, chú canh đèn cho.',
+      'Chú thức với tivi được rồi. Cháu đi ngủ.',
+      'Ngủ đi, chú bấm nhầm số người ta tí.',
+      '{hour} giờ đêm chú hết đùa nổi rồi, đi ngủ.',
+    ],
+    back: [
+      'Về rồi à? Chú có nhớ gì đâu. Đùa đấy.',
+      'Đang cười một mình thì cháu về. Hết một mình.',
+      '{away} ngày. Chú tấu hài cho cái ghế nghe, nó im re.',
+      'Vào, vào. Câu đùa dở dang chú còn kẹp trên tai.',
+    ],
+    thrown: ['Ối, cái kính của chú!', 'Chú bay thật này, kể ra mâm lại bảo chú đùa.', 'Ném nữa đi. Chú đùa đấy, đừng.', 'Rơi mất câu chốt của chú rồi.'],
+    idle: [
+      'Chú nói thật nhé: chú đùa đấy.',
+      'Chữ 叔 có chữ 又 là “lại”. Chú lại sang, sang nữa.',
+      'Nhà chú vọng lắm, đùa một câu được nghe hai lần.',
+      'Chú thích ăn một mình. Đùa đấy. Mà có đùa đâu.',
+      'Chú bật đèn cả ba phòng. Cho công tơ nó vui.',
+      'Còn {due} thẻ chờ, chú pha trò cho chúng đỡ ngáp.',
+    ],
+    quen: [
+      'Nửa đêm điện thoại chú hay tự bấm nhầm lắm.',
+      'Tivi nhà chú chả ai xem, mà tắt đi thì không được.',
+      'Khách về hết rồi, chú vẫn còn thừa một câu đùa.',
+      'Chú rót hai chén cho đẹp mâm, rồi uống cả hai.',
+      'Ai hỏi sao chú vui thế, chú đùa cho họ quên hỏi.',
+      'Còn {left} chữ, cứ chậm. Chú đang chưa muốn về.',
+    ],
+    after: ['{who} đi giữa lúc chú kể dở. Tai cháu đâu.', 'Ghế {who} còn ấm, chú ké tí hơi người.', '{who} chưa cười xong. Cháu cười nốt đi.'],
+    of: {
+      79: 'Sói về rồi à? Chú bấm nhầm số nó… tối nào cũng nhầm.',
+      1: 'Ông kể chuyện, chú chen ngang cho ông khỏi ngủ gật.',
+      2: 'Bà vừa hỏi tối chú ăn với ai. Chú đùa cho qua.',
+    },
+    dear: 'Lần này chú nói thật: có cháu, nhà chú bớt rộng.',
+    about: 'Chú Vui Tính gài kính râm lên trán, ngồi đâu là chỗ ấy rộn. Nói gì cũng chốt bằng một câu đùa, kể cả những lời thật nhất.',
+    gate: {
+      open: 'Mười câu chú giấu trong tay áo. Rút từng câu nhé.',
+      right: ['Ơ, câu ấy chú giấu kỹ thế mà.', 'Đúng. Tay áo chú nhẹ đi một câu.', 'Móc được cả câu này của chú à? Tài.', 'Trúng phóc. Chú vỗ hai ống tay áo đây.'],
+      wrong: ['Chữ kia đội lốt đấy, hư thật. Còn câu nữa này.', 'Chú rút nhầm tay áo. Đợi tay kia nhé.', 'Câu này đùa hơi quá. Chú phạt nó, rút câu kế.', 'Chú giấu nó sâu quá, lỗi chú. Câu sau nông hơn.'],
+      pass: 'Qua cổng. Chú hết câu giấu rồi, vào ngồi với chú.',
+      fail: 'Tay áo chú còn đầy. Làm lại luôn đi, chú xáo bài.',
+    },
+  },
+  // Cô Giữ Gia Phả: half a sentence, a lowered voice, then the part that matters.
+  10: {
+    meet: [
+      'Cô đợi cháu yêu lâu rồi… Khép cửa giúp cô.',
+      'Nói khẽ thôi, sổ đang mở… Cô chào cháu.',
+      'Ngồi xuống đây. Tên cháu… cô mài mực rồi mới chép.',
+    ],
+    hello: [
+      'Cháu tới… vừa lúc cô lật đúng trang hôm nay.',
+      'Ngăn dưới cùng tự nhiên kẹt. Chắc nó… đợi cháu.',
+      'Còn {left} chữ chưa vào sổ… Cô chấm bút sẵn.',
+      '{hour} giờ… Giờ này mực lâu khô, chép thong thả.',
+    ],
+    learned: [
+      'Cô chép rồi. Một dòng mới… nét cháu đấy.',
+      'Chữ này có họ hàng trong sổ… để cô lật cho xem.',
+      '{done} chữ, {done} dòng. Cô thổi cho mực khỏi nhoè.',
+      'Nhớ rồi à… Thế cô khoá vào ngăn, chìa cháu giữ.',
+    ],
+    run: [
+      'Chậm chút… cô chép không kịp.',
+      'Chìa trên cổ cô kêu leng keng… nó mừng đấy.',
+      'Dòng nào cũng thẳng… các cụ trong sổ gật đầu cả.',
+      'Đà này cô phải đóng thêm một tập giấy nữa…',
+    ],
+    slip: [
+      'Cô gạch khẽ thôi… chép lại.',
+      'Đời cụ tổ cũng chép nhầm chữ này… suỵt.',
+      'Mực nhoè tí thôi… thấm đi rồi viết tiếp.',
+      'Chữ này trong sổ… tẩy tới ba lần rồi đấy.',
+    ],
+    slips: [
+      'Gấp sổ lại đã… chữ không chạy đâu.',
+      'Nó giấu kỹ nhỉ… Cô có chìa, cứ từ từ.',
+      'Kể nhỏ nhé: chữ này từng làm cô thức ba đêm.',
+      'Để cô khêu đèn… xem nó nấp ở dòng nào.',
+    ],
+    done: [
+      'Kín một trang rồi. Cô lật sang… mai chép tiếp.',
+      '{done} chữ, cô đóng dấu son bên lề… chỗ kín.',
+      'Cô khoá tủ nhé. Chuyện hôm nay… hai cô cháu biết.',
+      'Sổ khép rồi. Còn một trang cô… thôi, để hôm khác.',
+    ],
+    evening: [
+      'Trang hôm nay còn trống… cô không yên với trang trống.',
+      'Mực cô mài từ chiều… để khô thì phí mất.',
+      '{hour} giờ rồi… Cô còn {left} dòng đợi mực.',
+      'Đèn phòng sổ sắp cạn dầu… một chữ thôi.',
+    ],
+    late: [
+      'Khuya rồi… cô khoá sổ, cháu ngủ.',
+      'Chuyện hay cô để mai… ngủ đi.',
+      'Nghe chuyện lúc khuya dễ mất ngủ lắm… mai nhé.',
+      '{hour} giờ đêm, sổ cũng nhắm mắt rồi.',
+    ],
+    back: [
+      'Cháu về… dòng của cháu còn nguyên, mực không phai.',
+      'Trang đánh dấu vẫn kẹp sợi chỉ đỏ đúng chỗ ấy.',
+      '{away} ngày… Cô có cất một chuyện, chưa kể ai.',
+      'Cửa phòng sổ cô chỉ khép hờ… biết cháu còn ghé.',
+    ],
+    thrown: ['Cẩn thận cuốn sổ…', 'Ấy… văng mất chìa ngăn ba.', 'Nhẹ tay… giấy cũ lắm rồi.', 'Chìa nào ra chìa ấy, rối hết…'],
+    idle: [
+      'Chuyện này cô chỉ kể mình cháu thôi nhé.',
+      'Chữ 姑 là 女 cạnh 古… người nữ giữ chuyện xưa.',
+      'Ông Nội khai năm sinh ba kiểu… cô chép cả ba.',
+      'Có một cái tên bị gạch rồi lại viết… kể sau.',
+      'Chìa nhỏ nhất… cô chưa dám tra.',
+      'Hình Bé Muội dán đè lên gia phả… cô chưa gỡ.',
+      'Còn {due} thẻ… như giấy ẩm, hong ngay kẻo ố.',
+    ],
+    quen: [
+      'Đêm cô hay mở đúng một trang… rồi lại đóng.',
+      'Có điều cô định nói với Mực… rồi lại đi rót trà.',
+      'Người đi xa trong họ, cô để nguyên dòng… không gạch.',
+      'Chùm này có một chiếc… cô không biết mở gì.',
+      'Cô chép một mình quen rồi… có tiếng cháu thì khác.',
+      'Còn {left} chữ, cứ học. Cô ngồi đóng gáy sổ bên cạnh.',
+    ],
+    after: ['{who} đi rồi… giờ cô mới nói nhỏ được.', 'Ghế {who} còn ấm… nghe được gì không?', '{who} hỏi chuyện cũ… cô mới kể nửa thôi.'],
+    of: {
+      1: 'Chuyện ông nội vừa kể… sổ cô ghi khác cơ.',
+      9: 'Chú Vui đùa hỏi sổ có ghi ai ở một mình không…',
+      18: 'Hàng Xóm áp tai ngoài cửa… cô nói khẽ thêm chút.',
+    },
+    dear: 'Cô giữ tên cả họ. Còn tên cô… cháu giữ hộ nhé.',
+    about: 'Cô Giữ Gia Phả đeo chùm chìa khoá trên cổ, nói được nửa câu thì hạ giọng. Trong cuốn sổ dòng họ cô nắm, chuyện gì cũng có ngăn tủ để cất.',
+  },
+}

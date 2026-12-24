@@ -2,13 +2,13 @@
 import { useSyncExternalStore } from 'react'
 import { getCast, subscribeCast } from './duty'
 import type { Trick } from './trick/kit'
-import { realmOf, type CastLook, type Persona, type Voice } from './types'
+import { fileOf, type CastLook, type Persona, type Voice } from './types'
 
 export interface Person { persona: Persona; look: CastLook; voice: Voice; trick?: Trick }
 
-const looks = import.meta.glob<{ LOOKS: Record<number, CastLook> }>('./look/r*.tsx')
-const voices = import.meta.glob<{ VOICES: Record<number, Voice> }>('./voice/r*.ts')
-const tricks = import.meta.glob<{ TRICKS: Record<number, Trick> }>('./trick/r*.ts')
+const looks = import.meta.glob<{ LOOKS: Record<number, CastLook> }>('./look/{r,x}*.tsx')
+const voices = import.meta.glob<{ VOICES: Record<number, Voice> }>('./voice/{r,x}*.ts')
+const tricks = import.meta.glob<{ TRICKS: Record<number, Trick> }>('./trick/{r,x}*.ts')
 const known = new Map<number, Person>()
 let names: readonly Persona[] = []
 
@@ -21,10 +21,10 @@ export const nameOf = (id: number): string | undefined => (id ? names[id - 1]?.n
 export async function person(id: number): Promise<Person | null> {
   const had = known.get(id)
   if (had) return had
-  const r = realmOf(id)
-  const look = looks[`./look/r${r}.tsx`]
-  const voice = voices[`./voice/r${r}.ts`]
-  const trick = tricks[`./trick/r${r}.ts`]
+  const file = fileOf(id)
+  const look = looks[`./look/${file}.tsx`]
+  const voice = voices[`./voice/${file}.ts`]
+  const trick = tricks[`./trick/${file}.ts`]
   if (!look || !voice || !trick) return null
   try {
     // The roster too: whoever never leaves Mực never pays for the other hundred.
@@ -72,9 +72,9 @@ export function subscribeSeat(l: () => void): () => void {
 /** For code that is loaded with the soul. First-load code uses `useSeated` in seats.ts. */
 export const usePersona = (): Person | null => useSyncExternalStore(subscribeSeat, onSeat, onSeat) ?? null
 
-/** Only how somebody looks: the story has people in it who cannot be met yet and have nothing else to say. */
+/** Only how somebody looks: the story has people in it whom the learner may not have met. */
 export async function lookOf(id: number): Promise<{ look: CastLook; name: string } | null> {
-  const load = looks[`./look/r${realmOf(id)}.tsx`]
+  const load = looks[`./look/${fileOf(id)}.tsx`]
   try {
     const [m, { ROSTER }] = await Promise.all([load?.(), import('./roster')])
     return m?.LOOKS[id] ? { look: m.LOOKS[id], name: ROSTER[id - 1].name } : null

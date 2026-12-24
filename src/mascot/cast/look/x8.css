@@ -1,0 +1,50 @@
+:root { --x8-fur: #8b8894; --x8-fur-2: #5f5c69; --x8-pale: #e6e1d8; --x8-leaf: #3f9457; --x8-soil: #9a6b45; --x8-soil-2: #6f4a2e; --x8-weave: #c99b5c; --x8-weave-2: #8d6433; }
+html.dark { --x8-fur: #a3a0ad; --x8-fur-2: #77747f; --x8-leaf: #5cb574; --x8-soil: #a87850; --x8-weave: #bd9054; }
+
+.x8-ear-in { fill: var(--x8-fur); }
+.x8-fur { fill: var(--x8-fur); }
+.x8-ruff, .x8-fur:not(.x8-ruff) { stroke: var(--x8-fur-2); stroke-width: 2.6; stroke-linejoin: round; }
+.x8-pale { fill: var(--x8-pale); }
+.x8-muzzle { fill: var(--x8-pale); }
+.x8-nose { fill: #14100d; }
+.x8-moon { fill: var(--rig-gold); stroke: var(--rig-straw-2); stroke-width: 2.6; stroke-linejoin: round; }
+.x8-moon-eye { fill: none; stroke: #6b4a22; stroke-width: 2.2; stroke-linecap: round; }
+.x8-howl { fill: none; stroke: var(--ink-3); stroke-width: 3.4; stroke-linecap: round; animation: cast-glisten 700ms ease-in-out infinite; }
+.x8-bay { animation: x8-bay 1.8s ease-in-out infinite; }
+.x8-flick { transform-origin: 90px 108px; animation: x8-flick 4.2s ease-in-out infinite; }
+.x8-wag { transform-origin: 90px 108px; animation: x8-wag 320ms ease-in-out infinite; }
+.muc-own[data-cast="79"] .muc-body { transform-origin: 60px 116px; transform: rotate(-9deg) scale(0.98, 1.03); animation: none; }
+.muc-near[data-cast="79"] .muc-body { transform: rotate(-9deg) translateX(-3px); animation: none; }
+
+.x8-grass, .x8-leaf { fill: var(--x8-leaf); }
+.x8-petals { fill: #ee8f95; }
+.x8-mound { fill: var(--x8-soil); }
+.x8-weave { fill: var(--x8-weave); stroke: var(--x8-weave-2); stroke-width: 3; stroke-linejoin: round; }
+.x8-weave-line { fill: none; stroke: var(--x8-weave-2); stroke-width: 3; stroke-linecap: round; }
+.x8-rim { fill: var(--x8-weave); stroke: var(--x8-weave-2); stroke-width: 3; }
+.x8-strap { fill: none; stroke: var(--x8-weave-2); stroke-width: 6.5; stroke-linecap: round; }
+.x8-brow { fill: var(--rig-cream); stroke: var(--cast-edge); stroke-width: 1.6; stroke-linejoin: round; }
+.x8-stem { fill: none; stroke: var(--x8-leaf); stroke-width: 3.6; stroke-linecap: round; }
+.x8-crack, .x8-crack-edge { fill: none; stroke: var(--rig-cream-2); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.x8-crack-edge { stroke: var(--x8-soil-2); stroke-width: 5.6; }
+.x8-soil { fill: var(--x8-soil); }
+.x8-fissure { fill: none; stroke: var(--x8-soil-2); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.x8-cup { stroke: #2f6f41; stroke-width: 2.4; stroke-linejoin: round; }
+.x8-rib { fill: none; stroke: #fffdf8; stroke-width: 2.2; stroke-linecap: round; opacity: 0.55; }
+.x8-drop { fill: #14100d; stroke: var(--rig-cream); stroke-width: 2.6; }
+.x8-sway { transform-origin: 60px 30px; animation: cast-swing 7s ease-in-out infinite; }
+.x8-sway-fast { transform-origin: 60px 30px; animation: cast-swing 700ms ease-in-out infinite; }
+.x8-droop { transform-origin: 60px 30px; transform: translateY(7px) scale(1.02, 0.86); }
+.x8-pop { animation: x8-pop 500ms var(--ease-out); }
+.muc-own[data-cast="80"] .muc-body { animation: x8-heave 1.6s ease-in-out infinite; }
+.muc-near[data-cast="80"] .muc-body { transform: translateY(2px) scale(1.03, 0.97); animation: none; }
+
+@keyframes x8-flick { 0%, 70%, 100% { transform: none; } 76% { transform: rotate(9deg); } 82% { transform: rotate(-4deg); } 88% { transform: rotate(5deg); } }
+@keyframes x8-wag { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(12deg); } }
+@keyframes x8-bay { 0%, 100% { translate: 0 0; } 50% { translate: 0 -2.5px; } }
+@keyframes x8-pop { from { transform: scale(0); } }
+@keyframes x8-heave { 0%, 100% { transform: none; } 50% { transform: scale(1.04, 0.96); } }
+
+.x8-paw { fill: var(--ink-3); }
+.x8-dust { fill: var(--rig-cream-2); }
+.cast-glyph.x8-sprouted { fill: #4a3f33; font-size: 19px; translate: 0 -13px; }

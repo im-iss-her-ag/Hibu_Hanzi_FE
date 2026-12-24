@@ -80,14 +80,6 @@ html.dark .r7-stalk { stroke: var(--cast-edge); }
 .r7-gape { transform-origin: 60px 80px; animation: r7-gape 4.6s ease-in-out infinite; }
 .r7-shut { transform-origin: 60px 130px; animation: r7-shut 260ms ease-out; }
 
-/* 070 */
-.r7-trunk { fill: none; stroke: var(--r7-clay); stroke-width: 10; stroke-linecap: round; }
-.r7-trunk-ring { fill: none; stroke: var(--r7-clay-2); stroke-width: 2.4; stroke-linecap: round; }
-.r7-leaf-rib { fill: none; stroke: #fffdf8; stroke-width: 2; stroke-linecap: round; opacity: 0.45; }
-.r7-coco { fill: var(--r7-clay-2); }
-.r7-palm { transform-origin: 60px 16px; animation: cast-swing 6s ease-in-out infinite; }
-.r7-dune { transform-origin: 60px 44px; transform: translateY(-5px) scaleY(0.86); animation: r7-dune 4s ease-in-out infinite; }
-
 @keyframes r7-sway { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
 @keyframes r7-scroll { from { translate: 0 18px; } to { translate: 0 -18px; } }
 @keyframes r7-swipe { 0%, 100% { transform: rotate(8deg); } 40% { transform: rotate(-20deg); } }
@@ -99,7 +91,6 @@ html.dark .r7-stalk { stroke: var(--cast-edge); }
 @keyframes r7-lean { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(9deg); } }
 @keyframes r7-gape { 0%, 100% { transform: none; } 50% { transform: scale(1.03, 0.97); } }
 @keyframes r7-shut { from { transform: scale(1.12, 1.25); opacity: 0; } }
-@keyframes r7-dune { 0%, 18% { transform: translateY(4px) scaleY(1.05); } 34%, 92% { transform: translateY(-8px) scaleY(0.76); } 100% { transform: translateY(4px) scaleY(1.05); } }
 
 /* --- what the tricks set down (../trick/r7.ts) --- */
 .r7-hull { fill: #a9743b; stroke: #6b4a22; stroke-width: 2.6; stroke-linejoin: round; }

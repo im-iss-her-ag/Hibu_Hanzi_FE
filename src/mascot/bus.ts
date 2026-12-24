@@ -9,6 +9,9 @@ export type MucEvent =
   | { type: 'browse'; how: 'step' | 'random' }
   /** Written out to the last stroke; sound-alikes opened; parts looked at; `n` example sentences of a word read. */
   | { type: 'did'; what: 'write' | 'homo' | 'parts' | 'read'; at: string; n?: number }
+  /** Thrown against an edge of the screen; or put down at the very bottom, gently. */
+  | { type: 'hit'; side: 'left' | 'right' | 'ceiling' | 'floor' }
+  | { type: 'laid' }
   /** A new character was learned. */
   | { type: 'learned'; hanzi: string }
 

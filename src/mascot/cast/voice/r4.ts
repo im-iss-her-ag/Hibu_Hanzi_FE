@@ -71,7 +71,7 @@ export const VOICES: Record<number, Voice> = {
     ],
     idle: [
       'Sắp đột phá rồi!',
-      'Một, hai, ba… lá thứ ba này rụng hơi cố ý.',
+      'Lá rơi theo trận pháp. Đệ quét theo kiếm pháp.',
       'Tầng một cũng có cái hay: đỡ phải leo.',
       'Sư phụ bảo quét cũng là tu. Đệ đang tu dữ lắm.',
       'Chiêu này tên Thanh Phong Tảo Diệp. Nghĩa là quét.',
@@ -92,6 +92,7 @@ export const VOICES: Record<number, Voice> = {
       32: 'Vô Ảnh tiền bối vụt qua, đống lá của đệ bay sạch.',
       34: 'Đan sư vừa ngồi đây ạ? Để đệ đi lấy chổi to.',
       38: 'Tiền bối độ kiếp cháy mất gốc cây, đệ hốt tro hộ.',
+      39: 'Tiền bối vác cán dài khen sân sạch. Đệ đỏ mặt tới trưa.',
     },
     dear: 'Đệ vẫn ở tầng một. Có tiền bối xem đệ quét, vậy cũng đủ.',
     about: 'Đệ tử vác chổi tre cao hơn người, ở tầng một đã lâu mà lúc nào cũng sắp đột phá. Sân thì sạch không chê vào đâu.',
@@ -437,7 +438,7 @@ export const VOICES: Record<number, Voice> = {
       'Ai hỏi gì thầy cũng gật trước, gật xong mới nghĩ.',
       'Thầy xem ngày cho đôi dép, giờ vẫn mỗi chiếc một nơi.',
       'Lịch của thầy dừng ở tháng trước, vì tháng ấy đã biết hết.',
-      'Quẻ nào khó giải thầy ghi «xem sau». Sau là lúc biết rồi.',
+      'Quẻ nào khó giải thầy ghi “xem sau”. Sau là lúc biết rồi.',
     ],
     after: ['Thầy đoán {who} vừa ngồi. Đúng chưa?', '{who} đi mà không xin quẻ. Tiếc thay.', 'Quẻ báo {who} nhường ghế. Ứng rồi đó.'],
     of: {
@@ -571,7 +572,7 @@ export const VOICES: Record<number, Voice> = {
       'Gác bút, thở ba hơi.',
       'Đề này hiểm, giám khảo cũng toát mồ hôi.',
       'Chữ khó thì tách ra: ngoài trước, trong sau.',
-      'Tạm dán bùa «chờ» lên mấy chữ này, lát gỡ.',
+      'Tạm dán bùa “chờ” lên mấy chữ này, lát gỡ.',
     ],
     done: [
       'Thu bài. Đỗ cả.',
@@ -592,10 +593,10 @@ export const VOICES: Record<number, Voice> = {
       'Bổn phù sư dán bùa an giấc rồi, mời nằm xuống.',
     ],
     back: [
-      'Chỗ ngồi số một của thí sinh vẫn để trống.',
+      'Thí sinh trở lại phòng thi. Bùa giữ chỗ còn dán.',
       'Mài mực lại thôi. Trái sang phải, như cũ.',
       'Vắng {away} ngày, không trừ điểm chuyên cần.',
-      'Lá bùa «sẽ về» dán hôm nọ đã linh.',
+      'Lá bùa “sẽ về” dán hôm nọ đã linh.',
     ],
     thrown: ['Mực đổ rồi!', 'Đừng xoay, bùa trên trán bong mất.', 'Quy chế cấm ném giám khảo.', 'Bùa bay theo gió kìa, đuổi theo giùm!'],
     idle: [
@@ -604,7 +605,7 @@ export const VOICES: Record<number, Voice> = {
       'Chữ 十: ngang trước, sổ sau.',
       'Chữ 回: vào nhà rồi mới đóng cửa.',
       '符 là bùa, đội bộ trúc: xưa là thẻ tre làm tin.',
-      'Còn {due} thẻ chờ chấm, xếp chồng ngay ngắn.',
+      'Còn {due} lá bùa cũ. Thí sinh kiểm lại thứ tự nét.',
       '{done} lá bùa linh rồi, đem phơi cho ráo.',
     ],
     quen: [
@@ -620,6 +621,7 @@ export const VOICES: Record<number, Voice> = {
       31: 'Đệ tử quét sân xin bùa đột phá. Cho nó chữ 一.',
       38: 'Kẻ độ kiếp xin bùa tránh sét. Giấy cháy trước khi viết.',
       36: 'Lão tổ xem bùa, bảo đời xưa viết đẹp hơn. Chịu.',
+      40: 'Ma đầu xin bùa trừ ma, dán lên áo mình. Lạ thật.',
     },
     dear: 'Bổn phù sư cũng từng run tay. Có người ngồi cạnh thì đỡ.',
     about: 'Phù sư dán lá bùa vàng giữa trán, coi mỗi chữ là một đạo bùa. Chấm bài theo thứ tự nét, sai một nét là bùa xịt.',
@@ -665,7 +667,7 @@ export const VOICES: Record<number, Voice> = {
       'Qua kiếp rồi! Tua chưa xém cái nào.',
       '{done} chữ, độ kiếp thành công. Cái cây cũng còn nguyên.',
       'Mây tan. Đồng đạo về đi, tiểu tu trông trời.',
-      'Hôm nay không ai bốc khói. Đại hỉ.',
+      'Xong mà không ai bốc khói. Trời, sao nay hiền thế?',
     ],
     evening: [
       'Trời chưa tối hẳn, còn kịp đỡ một tia.',

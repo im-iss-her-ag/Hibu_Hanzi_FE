@@ -1,0 +1,52 @@
+/* Tiên Môn, its darkest two. Loops stop with everything else under .muc-still (mascot.css). */
+.x4-hair { fill: var(--muc-ink); stroke: var(--cast-edge); stroke-width: 3; stroke-linejoin: round; }
+.x4-gleam { fill: none; stroke: var(--rig-cream-2); stroke-width: 3; stroke-linecap: round; opacity: 0.7; }
+.x4-shaft { fill: none; stroke: var(--rig-straw-2); stroke-width: 12; stroke-linecap: round; }
+.x4-node { fill: none; stroke: #8a5a31; stroke-width: 3.5; stroke-linecap: round; }
+.x4-cord { fill: none; stroke: var(--son-1); stroke-width: 6; stroke-linecap: round; }
+.x4-old { fill: #ecd9ae; stroke: #a98a54; stroke-width: 2.4; stroke-linejoin: round; }
+.x4-mark { fill: #2e2823; }
+.x4-slung { animation: x4-settle 5s ease-in-out infinite; transform-origin: 60px 90px; }
+.x4-breathe { animation: x4-breathe 4.2s ease-in-out infinite; }
+.x4-lift { animation: x4-breathe 600ms ease-in-out infinite; }
+.x4-rattle { animation: x4-breathe 180ms linear infinite; }
+.x4-cut { transform-origin: 17px 68px; animation: x4-cut 3.8s ease-out infinite; }
+/* The line colour, not the eye white: it stays readable on the pale part and on the light ink of a dark page. */
+.x4-eye { fill: var(--muc-line); }
+html.dark .x4-gleam { stroke: #7d6c50; }
+.x4-spark { fill: var(--rig-gold); transform-origin: 109px 58px; animation: x4-spark 3.8s ease-out infinite; }
+/* His trick takes the brush off his back to use it. */
+.seat[data-bare] .x4-slung { visibility: hidden; }
+
+.x4-horn { fill: var(--rig-cream); stroke: var(--cast-edge); stroke-width: 3; stroke-linejoin: round; }
+.x4-ridge { fill: none; stroke: var(--cast-edge); stroke-width: 2.4; stroke-linecap: round; }
+.x4-horns-low { transform: translateY(5px); }
+.x4-stick { fill: none; stroke: var(--rig-straw-2); stroke-width: 5.5; stroke-linecap: round; }
+.x4-haw { fill: var(--son-1); stroke: var(--son-2); stroke-width: 2.4; }
+.x4-cape { fill: var(--son-2); stroke: var(--son-1); stroke-width: 3.5; stroke-linejoin: round; }
+.x4-fold { fill: none; stroke: #000; stroke-opacity: 0.22; stroke-width: 4; stroke-linecap: round; }
+.x4-cape-sway { transform-origin: 60px 74px; animation: x4-sway 4.6s ease-in-out infinite; }
+.x4-cover { fill: var(--son-1); stroke: var(--son-2); stroke-width: 2.6; stroke-linejoin: round; }
+.x4-gloom { fill: none; stroke: #9d86b5; stroke-width: 3.2; stroke-linecap: round; }
+.x4-fang { fill: #fffdf8; stroke: #8d2a22; stroke-width: 1.8; stroke-linejoin: round; }
+.x4-arc { stroke-width: 6; }
+.x4-evil { animation: x4-evil 3.2s steps(1) infinite; }
+.x4-good { opacity: 0; transform-origin: 60px 80px; animation: x4-good 3.2s ease-out infinite; }
+
+/* How each sits with a close friend. */
+.muc-near[data-cast="39"] .muc-body { animation: x4-still 7s ease-in-out infinite; }
+.muc-near[data-cast="40"] .muc-body { transform: scale(1.03, 0.97) rotate(-3deg); animation: x4-sniff 4.2s ease-in-out infinite; }
+
+@keyframes x4-settle { 0%, 100% { rotate: 0deg; } 50% { rotate: 1.2deg; } }
+@keyframes x4-breathe { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
+@keyframes x4-cut { 0% { transform: scaleX(0.08); } 6%, 100% { transform: scaleX(1); } }
+@keyframes x4-spark { 0%, 5% { opacity: 0; scale: 0.3; } 10% { opacity: 1; scale: 1.3; } 20% { scale: 1; } 70% { opacity: 1; } 100% { opacity: 0; scale: 0.6; } }
+@keyframes x4-sway { 0%, 100% { rotate: -1.5deg; } 50% { rotate: 1.5deg; } }
+@keyframes x4-evil { 0% { opacity: 1; } 56% { opacity: 0; } 98% { opacity: 1; } }
+@keyframes x4-good { 0%, 55% { opacity: 0; scale: 1; } 56% { opacity: 1; scale: 1.14; } 62%, 97% { opacity: 1; scale: 1; } 98%, 100% { opacity: 0; } }
+@keyframes x4-still { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 0.985); } }
+@keyframes x4-sniff { 0%, 72%, 100% { transform: scale(1.03, 0.97) rotate(-3deg); } 78% { transform: scale(1, 1.02) rotate(-3deg); } 84% { transform: scale(1.04, 0.96) rotate(-3deg); } }
+
+/* Small things its tricks set down (trick/x4.ts). */
+.x4-seal { fill: none; stroke: #f3e4c6; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; opacity: 0.8; }
+.x4-slash { fill: var(--muc-ink); stroke: var(--rig-gold); stroke-width: 1.4; stroke-linejoin: round; }

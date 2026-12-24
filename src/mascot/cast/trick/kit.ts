@@ -28,6 +28,8 @@ export interface Know {
   hard: string | null
   /** Characters learned per week lately; 0 = too early to tell. */
   pace: number
+  /** The character not seen for longest (a week or more), and for how many days. */
+  faded: { hanzi: string; days: number } | null
 }
 
 /** What a trick is given to play with. Every `await` on it ends the trick there if it has been cut short. */

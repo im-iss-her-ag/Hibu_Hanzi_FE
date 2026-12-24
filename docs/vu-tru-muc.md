@@ -527,7 +527,7 @@ Mọi điều kiện đều là việc có thật, không đòi học dồn, kh�
 | Số | Nhân vật | Cách gặp |
 |---|---|---|
 | 010 | Cô Giữ Gia Phả | Câu đố: "Người nữ giữ chuyện xưa." Đáp án là 女 (nữ) ghép 古 (cổ) |
-| 020 | Bác Họ Xa | Học một chữ bất kỳ trong những ngày Tết, khi ông tới chơi |
+| 020 | Bác Họ Xa | Học hoặc ôn một chữ trong những ngày Tết, khi bác tới chơi (học kiểu nào cũng tính) |
 | 030 | Khách Hàng Khó Tả | Viết lại cùng một chữ 7 lần trong một buổi |
 | 040 | Ma Đầu Thích Kẹo | Ném Mực trúng đủ bốn mép màn hình trong một ngày |
 | 050 | Người Gác Hai Cửa | Gặp đủ chín nhân vật còn lại của Hai Cửa |
@@ -537,7 +537,9 @@ Mọi điều kiện đều là việc có thật, không đòi học dồn, kh�
 | 090 | Cầu Vồng Một Màu | Có nhân vật ở cả năm sắc mực |
 | 100 | Vô | Giải xong chữ của Mực, rồi mở app và không làm gì trong một phút |
 
-**Nồng** (009 Chú Vui Tính, 019 Đầu Bếp Lửa Lớn, 029 Thư Ký Biết Tuốt, 039 Kiếm Tu Một Nét, 046 Tu La Nộ, 059 Thám Tử Bộ Thủ, 069 Long Vương Nhịn Hắt Hơi, 079 Sói Ngại Đông, 089 Bão Cấp Mười Hai, 099 Vong): gặp 7 trong 10 nhân vật của vực, rồi trả lời đúng 8 trong 10 câu về các chữ của vực đó. Trượt thì thử lại ngay, không giới hạn.
+**Nồng** (009 Chú Vui Tính, 019 Đầu Bếp Lửa Lớn, 029 Thư Ký Biết Tuốt, 039 Kiếm Tu Một Nét, 046 Tu La Nộ, 059 Thám Tử Bộ Thủ, 069 Long Vương Nhịn Hắt Hơi, 079 Sói Ngại Đông, 089 Bão Cấp Mười Hai, 099 Vong): gặp 7 trong 10 nhân vật của vực, rồi trả lời đúng 8 trong 10 câu về các chữ của vực đó. Trượt thì thử lại ngay, không giới hạn. Người gác hỏi về chữ *đã học* trước, sai thì đổ cho chữ hoặc cho mình, không đổ cho người học.
+
+**Tiêu** không hiện chữ gốc trong Sổ, chỉ hiện dấu hỏi và một câu gợi ý. Bác Họ Xa có thêm một đường: học đủ chữ của bác thì gặp được quanh năm, không phải chờ Tết.
 
 **Công bằng cho người mới:** 47 trong 100 chữ gốc thuộc HSK 1 và 2, vực nào cũng có. Chữ khó hơn vẫn học được bất cứ lúc nào từ Kho chữ; thích Bác Họ Xa thì cứ học 亲戚 ngay hôm nay.
 
@@ -935,8 +937,18 @@ src/mascot/cast/
   voice/          lời của mỗi nhân vật, theo vực
   trick/          trò riêng, theo vực; đồ dùng chung ở kit.ts
   ninja/          đôi mắt của Nhẫn Giả trong nét chữ
-  book/           Sổ Họ Mực, nghi thức triệu hồi, truyện Mực Mất Chữ
+  book/           Sổ Họ Mực, nghi thức triệu hồi
+    Play.tsx        sân khấu chung: lời, câu tiếng Trung, câu hỏi, viết chữ
+    Story.tsx       danh sách hồi và ngoại truyện; acts.ts và story.ts là lời
+    tales.ts        mười ngoại truyện: ai, tên, cảnh; lời ở tale/t<vực>.ts
+    Gate.tsx        cửa vực: mười câu, đúng tám; gate.ts chọn câu (thuần, có test)
+    Riddle.tsx      hai câu đố ghép mảnh, của 010 và 070
+    Sticker.tsx     nhãn dán; sticker.ts vẽ ảnh PNG ngay trên máy
 ```
+
+Mỗi vực tách làm hai: `r<vực>` giữ tám người đầu, `x<vực>` giữ hai người đậm nhất (Nồng và Tiêu). `fileOf(id)` trong `types.ts` trả lời ai nằm ở đâu.
+
+**Ba chữ thiếu trong kho.** 宙 (của 098), 戚 (của 020) và 虹 (của 090) có mặt trong từ nhưng chưa có trang riêng, nên không ai học được. `UNTAUGHT` trong `unlock.ts` tạm bỏ qua ba chữ ấy khi tính điều kiện. Khi kho có rồi thì xoá chữ tương ứng khỏi `UNTAUGHT`.
 
 ### Ngân sách
 
@@ -944,14 +956,17 @@ src/mascot/cast/
 |---|---|
 | Lần tải đầu tăng thêm | 2 KB gzip cho đợt 1, thêm 1 KB cho đợt 2 và 3 |
 | Máy móc chung (cảm xúc, ý định, kho 100 hàng) | 18 KB gzip, tải sau |
-| Mỗi vực (10 nhân vật: hình, lời, trò) | 25 KB gzip, chỉ tải khi cần |
-| Sổ Họ Mực và màn triệu hồi | 16 KB gzip, chỉ tải khi mở sổ |
-| Truyện | 12 KB gzip, chỉ tải khi mở truyện |
+| Mỗi vực, tám người đầu (hình, lời, trò) | 25 KB gzip, chỉ tải khi cần |
+| Hai người đậm nhất của vực | 9,5 KB gzip, chỉ tải khi cần |
+| Sổ Họ Mực và màn triệu hồi | 16,5 KB gzip, tải lúc máy rảnh, chỉ khi Mực đang bật |
+| Truyện (mười một hồi, sân khấu, mười bốn cảnh) | 18,5 KB gzip, tải trước khi có hồi đang chờ, hoặc khi sổ mở được 1,5 giây |
+| Mỗi ngoại truyện | 2,5 KB gzip, chỉ tải khi đọc |
+| Cửa vực, câu đố, nhãn dán | 5 KB gzip mỗi thứ, tải khi sổ mở được 1,5 giây |
 | Khung hình lúc triệu hồi | trung vị 16,7 ms, không tác vụ quá 50 ms |
 
 ### Dữ liệu người học
 
-Khoá mới `hibu_cast_v1`, chỉ trên máy: ai đang trực, ngày gặp từng nhân vật, số ngày học cùng. Khoá `hibu_deeds_v1`, cũng chỉ trên máy: các con đếm để mở khoá và hồi truyện đã đọc. Không đổi `hibu_srs_v1`, `hibu_daily_v1`, `hibu_flash_v1`. Mất khoá này thì tính lại được phần lớn nhân vật từ lịch sử học, nên không ai mất trắng. Đồng bộ giữa các máy để đợt sau.
+Khoá mới `hibu_cast_v1`, chỉ trên máy: ai đang trực, ngày gặp từng nhân vật, số ngày học cùng. Khoá `hibu_deeds_v1`, cũng chỉ trên máy: các con đếm để mở khoá, cửa vực đã qua, câu đố đã giải, hồi truyện và ngoại truyện đã đọc. Sắc mực đã chọn cho Mực nằm trong `hibu_cast_v1`. Không đổi `hibu_srs_v1`, `hibu_daily_v1`, `hibu_flash_v1`. Mất khoá này thì tính lại được phần lớn nhân vật từ lịch sử học, nên không ai mất trắng. Đồng bộ giữa các máy để đợt sau.
 
 ---
 
@@ -961,11 +976,12 @@ Không làm 100 con một lúc. Làm 12 con thật hay để chứng minh cỗ m
 
 | Đợt | Nội dung | Điều kiện đi tiếp |
 |---|---|---|
-| **1** | Cỗ máy + 12 nhân vật, mỗi vực ít nhất một + Sổ Họ Mực + triệu hồi | Qua bài thử bịt tên; chủ sản phẩm thích ít nhất 8 trong 12 |
-| 2 | Thêm 28 nhân vật Thanh, đủ 40; bậc thân; lời đổi ca | Biết nhân vật nào được chọn nhiều |
-| 3 | 20 Đạm và 20 Trọng; cốt truyện hồi 1 đến 7 | Người học đi tiếp cốt truyện, không bỏ giữa chừng |
-| 4 | 10 Nồng, 10 Tiêu, Vong, lời giải 墨 | |
-| 5 | Tủ áo, ngoại truyện, nhãn dán | Ba câu hỏi ở mục 13 có trả lời |
+| 1 (xong) | Cỗ máy + 12 nhân vật, mỗi vực ít nhất một + Sổ Họ Mực + triệu hồi | Qua bài thử bịt tên; chủ sản phẩm thích ít nhất 8 trong 12 |
+| 2 (xong) | Thêm 28 nhân vật Thanh, đủ 40; bậc thân; lời đổi ca | Biết nhân vật nào được chọn nhiều |
+| 3 (xong) | 20 Đạm và 20 Trọng; cốt truyện hồi 1 đến 7 | Người học đi tiếp cốt truyện, không bỏ giữa chừng |
+| 4 (xong) | 10 Nồng, 10 Tiêu, Vong, lời giải 墨 | |
+| 5a (xong) | Phần không thu tiền: mười ngoại truyện, nhãn dán, năm sắc mực cho Mực | |
+| **5b** | Tủ áo, đo đạc, giá | Chủ sản phẩm quyết; ba câu hỏi ở mục 13 có trả lời |
 
 ### Đợt 1: mười hai người đầu tiên
 
@@ -1037,6 +1053,34 @@ Chủ sản phẩm bỏ cổng "8 trong 12" và cho làm liền hai đợt. Năm
 - `handsFull` cho người luôn cầm đồ, để đồ vật chung không đè lên; `underHeld` cho váy, chăn, ủng nằm sau món đang cầm.
 - 093 dựa vào `mix-blend-mode` và nhìn nhạt khi mực gần cạn.
 - Hình chữ cổ trong trò của 078 là hình vẽ gợi ý, không phải bản chụp giáp cốt văn; lời giải "hai vầng trăng" cho 朋 là đọc theo hình ngày nay. Đừng trích như tư liệu.
+
+### Kết quả đợt 4 và 5a (24/12/2026)
+
+Năm Sonnet làm 20 nhân vật cuối, mười ngoại truyện và sửa bốn bóng đen yếu. Đạo diễn làm cửa vực, câu đố, truyện hồi 8 đến 11, sân khấu, nhãn dán, nghiệm thu và sửa.
+
+**Đang chạy:** đủ 100 nhân vật, ai cũng gặp được; truyện trọn mười một hồi, hồi cuối người học tự viết 黑 rồi 土; mười ngoại truyện có câu tiếng Trung nghe được và xem nghĩa được; nhãn dán PNG cho cả 100 người và Mực, vẽ ngay trên máy; gặp Cầu Vồng thì chọn được sắc mực cho Mực.
+
+| Điểm | Kết quả |
+|---|---|
+| Không trùng | Đạt. 298/298 bài test qua, `tsc` sạch |
+| Bịt tên | Chọn trong 100 người, mỗi người một câu. Còn xưng hô: Sonnet đúng 74, 69 rồi 77 trên 99 câu. Che cả xưng hô: 50, 42 rồi 53. Con số cuối mỗi loại đo sau khi viết lại 60 câu nhạt, trên bộ câu khác. Trung bình sát mốc 8/10 mà chưa qua hẳn. Chưa thử với người thật |
+| Bóng đen | 100 bóng ở 60 px không trùng nhau theo mắt đạo diễn; 027, 028, 052, 083 đã có bóng riêng |
+| Trò | 100/100 chạy trên màn Hôm nay ở 390 px sáng và 1440 px tối: 1,5 đến 4,7 giây, không tràn, không sót đồ |
+| Điều kiện ẩn | Thử bằng thao tác thật: viết bảy lần, ném trúng bốn mép, đặt nhẹ xuống đáy, ngồi yên một phút, mồng Tết, hai câu đố, cửa vực (trượt rồi làm lại, rồi qua) |
+| Trình duyệt | Chromium đủ mọi màn. Firefox: hồi cuối có viết chữ, cửa vực, hai ngoại truyện, mười nhãn dán. **WebKit chưa chạy được** vì máy kiểm thiếu thư viện hệ thống |
+| Sổ đủ 100 người, máy chậm 4 lần | Mở sau 1,2 giây; cuộn trung vị 16 ms, khựng dài nhất 139 ms (đợt trước 159 ms với 80 người) |
+| Mở sổ lần đầu | 11 ms, trước đó 304 ms (React giữ khung chờ khi một phần được tải đúng lúc bấm, nên `book/parts.ts` tải trước) |
+| Ngân sách | Lần tải đầu +0,2 KB. Phần còn lại trong bảng ở mục 15 |
+
+**Chưa kiểm:** điện thoại thật, Safari, trình đọc màn hình thật. Câu tiếng Trung trong ngoại truyện chưa có người bản ngữ đọc.
+
+**Điều cần biết khi sửa tiếp**
+
+- Ba chữ 宙, 戚, 虹 chưa có trong kho (mục 15).
+- 100 Vô là một khoảng giấy trống hình con mực, dựa vào bóng đổ của CSS; ở nền rất sáng chỉ thấy nụ cười, đó là chủ ý.
+- Mở thẳng vào truyện hay trang gọi tên thì vẫn có nút “Về sổ” (`toList` trong `Book.tsx`); Esc và nút Back của máy thì đóng sổ.
+- Truyện nào cần cảnh riêng thì thêm vào `SCENES` và ghi số cảnh ở `TALES`; mặc định dùng cảnh của vực.
+- Màn hình thấp dưới 480 px cắt phần trên của cảnh, nên hồi cuối không thấy chữ 墨 trên trang giấy, chỉ thấy trong lời.
 
 ---
 

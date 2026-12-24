@@ -1,7 +1,7 @@
 // Realm 1, Nhà: one squid, one house. Ông's ink-tipped beard, Bà's silver bun, Bố's newspaper, Mẹ's apron, Cu Út's
-// paper boat, Bé Muội's two bows, Anh Cả's jacket, Chị Cả's red pen, and Cô's ring of keys.
+// paper boat, Bé Muội's two bows, Anh Cả's jacket and Chị Cả's red pen.
 import type { LookPart } from '../types'
-import { CHEEK_L, CHEEK_R, DOWN_L, DOWN_R, UP_L, UP_R, type Arm } from '../../shape'
+import { CHEEK_L, CHEEK_R, DOWN_L, DOWN_R, UP_L, UP_R } from '../../shape'
 import { FOLD_L, FOLD_R, HIP_L, HIP_R, HOLD_L, HOLD_R, LIFT_R, type RigLook } from '../../soul/rig'
 import { Grip, inWind, oneOf } from './kit'
 import './r1.css'
@@ -404,61 +404,7 @@ const Roll = () => (
 )
 const Tsk = () => <path className="muc-line muc-line-thin" d="M51 89q8-5 13-1t9 0" />
 
-// ---------- 010 Cô Giữ Gia Phả ----------
-
-const Key = ({ turn, long }: { turn: number; long: number }) => (
-  <g transform={`rotate(${turn})`}>
-    <path className="r1-shank" d={`M0 12v${long}M0 ${12 + long - 1}h8M0 ${12 + long - 8}h6`} />
-    <circle className="r1-bow-ring" cy="15" r="4.500" />
-  </g>
-)
-function Keys({ mood }: LookPart) {
-  const near = mood === 'near'
-  return (
-    <g>
-      {near && (
-        <g>
-          {/* The family book, open at the page with a name missing. */}
-          <path className="rig-red" d="M20 94q20-6 40 2 20-8 40-2v31q-20-5-40 2-20-7-40-2Z" />
-          <path className="rig-cream" d="M25 96q17-4 35 3 18-7 35-3v24q-17-3-35 2-18-5-35-2Z" />
-          <path className="cast-print" d="M32 102v14M40 103v14M48 104v12" />
-          <path className="r1-blank" d="M68 103h19v13H68z" />
-          <Hand d="M29 86c-8 12-6 24 6 24M91 86c8 12 6 24-6 24" />
-        </g>
-      )}
-      <path className="r1-cord" d={near ? 'M28 88q10 8 8 14' : 'M27 88q28 24 75 11'} />
-      <g transform={near ? 'translate(8 96) scale(.72)' : 'translate(103 101)'}>
-        <g className={inWind(mood) || oneOf(mood, 'cheer', 'nag') ? 'r1-jingle' : 'r1-sway'}>
-          <Key turn={38} long={17} />
-          <Key turn={-4} long={23} />
-          <Key turn={-48} long={19} />
-          <circle className="r1-ring" r="13" />
-        </g>
-      </g>
-    </g>
-  )
-}
-
-/** Looking anywhere but at you, lips pressed on it. */
-const Aside = () => (
-  <g>
-    {[44, 76].map((cx) => (
-      <g key={cx}>
-        <path className="muc-white" d={`M${cx - 13} 62h26c2 12-6 16-13 16s-15-4-13-16Z`} />
-        <circle className="muc-dark" cx={cx - 7} cy="67" r="5.500" />
-        <circle className="muc-white" cx={cx - 5.5} cy="65" r="1.600" />
-        <path className="rig-lid" d={`M${cx - 15} 61h30`} />
-      </g>
-    ))}
-    <path className="muc-line" d="M33 47q11-6 22-1M65 46q11-5 22 1" />
-  </g>
-)
-const Sealed = () => <path className="muc-line" d="M47 82q1 6 6 4 7-3 14 0 5 2 6-4" />
-
 // ---------- the faces ----------
-
-const BEHIND: Arm = ['M31 86c4 8 10 10 16 8', 47, 94]
-const BEHIND_R: Arm = ['M89 86c-4 8-10 10-16 8', 73, 94]
 
 export const LOOKS: Record<number, RigLook> = {
   1: {
@@ -538,13 +484,5 @@ export const LOOKS: Record<number, RigLook> = {
     near: { eyes: 'open', lid: 0.3, gaze: [0, 0.9], mouth: 'smile', arms: [HOLD_L, HOLD_R], front: 'both', blush: 'big' },
     Skin: Tail,
     Item: Pen,
-  },
-  10: {
-    id: 10,
-    slot: 'neck',
-    tweak: { lid: 0.22, gaze: [-0.8, 0], tempo: 0.8 },
-    face: { eyes: 'none', mouth: 'none', arms: [BEHIND, BEHIND_R], Eyes: Aside, Extra: Sealed },
-    near: { eyes: 'open', lid: 0.3, gaze: [0.5, 0.9], brows: [[-2, -10], [-2, 10]], mouth: 'smile', arms: [HOLD_L, HOLD_R], front: 'both' },
-    Item: Keys,
   },
 }

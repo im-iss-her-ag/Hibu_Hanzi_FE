@@ -85,6 +85,7 @@ export const VOICES: Record<number, Voice> = {
     after: ['{who} vừa ngồi đây à? Ông chưa kể xong.', 'Ghế còn ấm hơi {who}. Ông ngả lưng tí.', '{who} đi rồi à? Thế cháu nghe thay vậy.'],
     of: {
       36: 'Lão Tổ đi rồi à? Ván cờ ấy… tới lượt ai nhỉ.',
+      99: 'Thằng Vong tối nào cũng sang nghe. Nó trả ông chữ rơi.',
       2: 'Bà nó vừa ngồi đây hả? Ghế còn thơm mùi xôi.',
       3: 'Bố cháu vừa ở đây à? Từ bé nó đã kiệm lời thế.',
     },
@@ -170,6 +171,7 @@ export const VOICES: Record<number, Voice> = {
       1: 'Ông nó lại kể chuyện giọt mực cho con hả?',
       3: 'Bố con ngồi đây à? Hồi bé nó nhè hành ghê lắm.',
       7: 'Thằng Cả nhường ghế cho con đấy. Phần nó bà để riêng.',
+      19: 'Ông bếp lại sang xin công thức cháo. Thương là chín.',
     },
     dear: 'Cái bát bà hay lấy dư ấy, giờ bà biết để cho ai rồi.',
     about: 'Bà búi tóc, cài cây bút lông làm trâm. Bà thương bằng cách để phần: cho bạn thêm một cái bánh, và thêm một chữ nữa.',
@@ -179,7 +181,7 @@ export const VOICES: Record<number, Voice> = {
     meet: ['Ừ. Bố đây.', 'Đợi bố gấp tờ báo đã. Rồi.'],
     hello: ['Đến rồi à. Được.', 'Ừ. Ngồi đi.', 'Bài hôm nay bố chưa xem. Thật.', 'Còn {left} chữ. Làm đi.'],
     learned: ['Được.', 'Chữ đó bố cũng vừa mới biết.', 'Nhớ lấy.', '{done} chữ. Bố ghi vào lề báo.'],
-    run: ['Khá.', 'Được. Được đấy.', 'Bố không khen đâu. Nhưng khá.'],
+    run: ['Khá.', 'Được. Báo hôm nay không hay bằng.', 'Bố không khen đâu. Nhưng khá.'],
     slip: ['Không sao.', 'Chữ đó khó. Bố tra rồi.', 'Lại. Từ từ.'],
     slips: ['Chữ này hồi trước bố cũng sai.', 'In bé quá. Nghỉ mắt đi.', 'Ra đây. Bố gọt quả ổi.'],
     done: ['Xong. Tốt.', '{done} chữ. Đủ. Đi ăn cơm.', 'Bố tắt đài rồi. Kể nghe xem.'],
@@ -193,7 +195,7 @@ export const VOICES: Record<number, Voice> = {
       'Hỏi đi. Mai bố trả lời.',
       'Không có gì. Bố đang ôn… đọc báo.',
       'Kính bố đâu nhỉ.',
-      'Có {due} thẻ. Đừng để dồn.',
+      'Có {due} thẻ. Bố gấp tờ báo lại rồi đấy.',
     ],
     quen: [
       'Tình cờ bố có ngó qua bài sau.',
@@ -246,7 +248,7 @@ export const VOICES: Record<number, Voice> = {
     slips: [
       'Thôi, rửa cái mặt rồi vào.',
       'Chữ này bướng, để mẹ lườm nó cho.',
-      'Đứng dậy đi một vòng, chữ nó đợi.',
+      'Đứng dậy vươn vai đi, mẹ để cốc nước kia kìa.',
       'Sai thì làm lại, có ai ghi sổ đâu. Uống nước đi.',
     ],
     done: [
@@ -328,8 +330,8 @@ export const VOICES: Record<number, Voice> = {
     slip: [
       'Em cũng định chọn cái đấy ạ.',
       'Ơ, sao lại không phải ạ?',
-      'Chữ này lừa cả hai anh em mình.',
-      'Em sai suốt mà vẫn vui ạ. Làm lại đi.',
+      'Sao nó lừa anh chị ạ? Nó lừa cả em nữa.',
+      'Ơ, sao chữ này lại trốn ạ? Em cũng bị nó trốn.',
     ],
     slips: [
       'Sao nó khó thế ạ? Em hỏi thật.',
@@ -381,6 +383,7 @@ export const VOICES: Record<number, Voice> = {
     after: ['Em cũng muốn ngồi như {who} cơ.', '{who} vừa làm gì đấy ạ? Em làm theo.', 'Ơ, {who} đâu rồi? Em chưa hỏi xong.'],
     of: {
       6: 'Chị Muội dán hình lên mũ em rồi chạy mất ạ.',
+      9: 'Chú lấy đồng xu ở tai em hoài, tai em hết xu rồi ạ.',
       8: 'Chị Cả vừa ở đây ạ? Em chưa đụng bút đỏ đâu.',
       7: 'Anh Cả đi rồi ạ? Em mặc thử áo anh ấy nhé.',
     },
@@ -511,7 +514,7 @@ export const VOICES: Record<number, Voice> = {
       'Đứng sau anh một lát.',
       'Chữ này để anh giữ chân, em cứ thở.',
       'Chữ này rắn mặt. Phần mắng nó anh nhận.',
-      'Em nghỉ tay đi. Anh không mệt đâu.',
+      'Nặng thì đưa anh vác. Anh không mệt đâu.',
     ],
     done: [
       'Xong rồi. Em đi chơi, cất bút để anh.',
@@ -615,7 +618,7 @@ export const VOICES: Record<number, Voice> = {
     ],
     late: [
       'Đi ngủ. Không cãi.',
-      'Muộn rồi, chị tắt đèn đấy.',
+      'Muộn rồi. Cất bút đỏ, ngủ. …Chị dém chăn cho.',
       '{hour} giờ đêm còn thức, chị mách đấy.',
       'Buồn ngủ thì nét nào cũng xiêu. Nghỉ đi.',
     ],

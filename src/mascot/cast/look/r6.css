@@ -2,7 +2,7 @@
 :root { --r6-edge: #8a7a62; --r6-wool: #4d86bd; --r6-wool-2: #3c6c9c; --r6-ball: #dc7a2c; --r6-cloth: #3f4d78; --r6-cloth-2: #6a7aab; --r6-glam: #d2548a; --r6-violet: #7d3eb2; }
 html.dark { --r6-wool: #6ea2d6; --r6-wool-2: #5585b5; --r6-ball: #e58a3e; --r6-cloth: #54659a; --r6-cloth-2: #93a3d4; --r6-glam: #e26b9e; --r6-violet: #b98ae6; --r6-edge: #8f7f63; }
 
-:is(.r6-gauze, .r6-hatch, .r6-huff, .r6-stripe, .r6-wool-line, .r6-seam, .r6-whirl, .r6-rod, .r6-terry, .r6-bristle, .r6-band, .r6-boom, .r6-cross, .r6-scan, .r6-light, .r6-rays, .r6-handle, .r6-fringe, .r6-perf, .r6-seam-line, .r6-stem, .r6-rim, .r6-curl, .r6-paw) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+:is(.r6-gauze, .r6-hatch, .r6-huff, .r6-stripe, .r6-wool-line, .r6-seam, .r6-whirl, .r6-rod, .r6-terry, .r6-bristle, .r6-band, .r6-boom, .r6-cross, .r6-scan, .r6-light, .r6-rays, .r6-handle, .r6-fringe, .r6-perf, .r6-seam-line, .r6-stem, .r6-curl, .r6-paw) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 
 .r6-plaster { fill: var(--rig-cream-2); stroke: var(--r6-edge); stroke-width: 2; }
 .r6-gauze { stroke: var(--r6-edge); stroke-width: 2.4; }
@@ -13,6 +13,8 @@ html.dark { --r6-wool: #6ea2d6; --r6-wool-2: #5585b5; --r6-ball: #e58a3e; --r6-c
 .r6-wool-2 { fill: var(--r6-wool-2); }
 .r6-stripe { stroke: var(--rig-cream); stroke-width: 4; }
 .r6-wool-line { stroke: var(--r6-wool); stroke-width: 5; }
+.r6-needle { fill: none; stroke: var(--rig-straw-2); stroke-width: 4.5; stroke-linecap: round; }
+.r6-bead { fill: var(--son-1); }
 
 .r6-ball { fill: var(--r6-ball); }
 .r6-seam { stroke: #3a2212; stroke-width: 2.6; }
@@ -57,15 +59,11 @@ html.dark { --r6-wool: #6ea2d6; --r6-wool-2: #5585b5; --r6-ball: #e58a3e; --r6-c
 .r6-stem { stroke: #8c6a3a; stroke-width: 4; }
 .r6-leaf { fill: #4e9a55; stroke: #2f6b39; stroke-width: 2; stroke-linejoin: round; }
 
-.r6-lens { fill: #fffdf8; fill-opacity: 0.28; }
-.r6-rim { stroke: var(--rig-gold); stroke-width: 7; }
-.r6-dark { fill: #0b0908; opacity: 0.55; }
-
 /* --- how they live --- */
 .r6-blown { transform-origin: 60px 30px; animation: r6-blown 420ms ease-in-out infinite; }
 .r6-burn { transform-box: fill-box; transform-origin: 50% 90%; animation: r6-burn 380ms ease-in-out infinite; }
 .r6-fired { animation: r6-fired 130ms linear infinite; }
-.r6-tail { transform-origin: 92px 100px; animation: cast-swing 3.6s ease-in-out infinite; }
+.r6-tail { transform-origin: 38px 98px; animation: cast-swing 3.6s ease-in-out infinite; }
 .r6-spin { animation: r6-spin 1.1s linear infinite; }
 .r6-bounce { animation: r6-bounce 560ms ease-in-out infinite; }
 .r6-wand { transform-origin: 14px 66px; animation: cast-swing 2.8s ease-in-out infinite; }
@@ -80,7 +78,6 @@ html.dark { --r6-wool: #6ea2d6; --r6-wool-2: #5585b5; --r6-ball: #e58a3e; --r6-c
 .r6-late { animation-delay: -700ms; }
 .r6-knot { transform-origin: 94px 46px; animation: cast-swing 2.2s ease-in-out infinite; }
 .r6-twig { transform-origin: 2px 106px; animation: r6-twig 3s ease-in-out infinite; }
-.r6-ping { transform-box: fill-box; transform-origin: center; animation: r6-ping 2s ease-in-out infinite; }
 @keyframes r6-blown { 0%, 100% { transform: rotate(-3deg) scale(1.03); } 50% { transform: rotate(3deg) scale(0.99, 1.07); } }
 @keyframes r6-burn { 50% { transform: scale(0.86, 1.14); } }
 @keyframes r6-fired { 0%, 100% { translate: -0.8px 0; } 50% { translate: 0.8px 0; } }
@@ -93,7 +90,6 @@ html.dark { --r6-wool: #6ea2d6; --r6-wool-2: #5585b5; --r6-ball: #e58a3e; --r6-c
 @keyframes r6-wave { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(8deg); } }
 @keyframes r6-beat { 0%, 46%, 100% { transform: none; } 12% { transform: scale(1.18); } 26% { transform: scale(1, 0.2); } }
 @keyframes r6-twig { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
-@keyframes r6-ping { 0%, 100% { transform: scale(0.7) rotate(0); } 50% { transform: scale(1.12) rotate(18deg); } }
 
 /* --- the body takes their posture --- */
 .muc-own[data-cast="52"] .muc-body { transform: rotate(-6deg); animation: none; }

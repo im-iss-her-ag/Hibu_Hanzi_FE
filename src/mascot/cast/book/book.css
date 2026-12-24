@@ -92,7 +92,7 @@ html:has(.cast-backdrop) .seat * { animation-play-state: paused !important; }
 .cast-chip:hover { background: var(--press); }
 .cast-chip[data-near] { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--rule-strong); }
 .cast-chip[aria-expanded='true'] { background: var(--ink); color: var(--paper); }
-.cast-way { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin: var(--space-3) var(--space-2) 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--surface-1); box-shadow: var(--e1); font-size: var(--text-md); animation: book-rise 200ms var(--ease-out) backwards; }
+.cast-way { scroll-margin: var(--space-6); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin: var(--space-3) var(--space-2) 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--surface-1); box-shadow: var(--e1); font-size: var(--text-md); animation: book-rise 200ms var(--ease-out) backwards; }
 .cast-way ol { flex: 1 1 260px; display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; counter-reset: way; }
 .cast-way li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
 .cast-way li:not([data-done])::before { counter-increment: way; content: counter(way) '.'; font-weight: 700; color: var(--seal); }
@@ -101,6 +101,10 @@ html:has(.cast-backdrop) .seat * { animation-play-state: paused !important; }
 .cast-way [lang='zh'] { font-family: var(--font-han); font-size: var(--text-lg); }
 .cast-gauge { display: inline-flex; align-items: center; gap: var(--space-2); font-variant-numeric: tabular-nums; color: var(--ink-3); }
 .cast-gauge i { width: 72px; height: 4px; border-radius: 2px; background: linear-gradient(var(--seal) 0 0) 0 / calc(var(--p) * 100%) 100% no-repeat var(--rule); }
+.cast-way .cast-or { color: var(--ink-3); }
+.cast-way .cast-or::before { content: none !important; }
+/* What is whispered about somebody nobody has seen. */
+.cast-whisper { flex: 1 1 100%; margin: 0; font-family: var(--font-display); font-size: var(--text-lg); font-style: italic; line-height: 1.45; text-wrap: balance; }
 /* One drop for each step closer. */
 .cast-drops { display: inline-flex; gap: 3px; margin-left: 6px; vertical-align: 1px; }
 .cast-drops i { width: 6px; height: 6px; border-radius: 0 50% 50% 50%; background: var(--seal); rotate: 45deg; }
@@ -129,6 +133,8 @@ html:has(.cast-backdrop) .seat * { animation-play-state: paused !important; }
 .cast-char [lang='zh'] { font-family: var(--font-han); font-size: var(--text-2xl); }
 .cast-py { font-size: var(--text-md); color: var(--ink-2); }
 .cast-char b, .cast-summon-word b { font-family: var(--font-display); color: var(--seal); }
+.cast-big-read { font-size: var(--text-lg); }
+.cast-big-read b { margin-left: var(--space-1); font-family: var(--font-display); color: var(--seal); text-transform: uppercase; }
 .cast-tier { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--ink-3); }
 .cast-tier [lang='zh'] { font-family: var(--font-han); font-size: var(--text-md); }
 .cast-swatch { width: 14px; height: 14px; border-radius: var(--radius-round); background: color-mix(in srgb, var(--ink) 28%, transparent); }
@@ -136,6 +142,17 @@ html:has(.cast-backdrop) .seat * { animation-play-state: paused !important; }
 .cast-swatch[data-tier='trong'] { background: color-mix(in srgb, var(--ink) 62%, transparent); }
 .cast-swatch[data-tier='nong'] { background: color-mix(in srgb, var(--ink) 80%, transparent); }
 .cast-swatch[data-tier='tieu'] { background: var(--ink); }
+/* His page of the register, before anybody wrote on it. */
+.cast-blank { width: 18px; height: 22px; border-radius: 2px; background: var(--sheet); box-shadow: var(--e1); }
+.cast-inks { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1); margin: 0; padding: 0; border: 0; }
+.cast-inks legend { width: 100%; margin-bottom: var(--space-1); padding: 0; font-size: var(--text-sm); font-weight: 700; color: var(--ink-2); }
+.cast-inks label { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 60px; padding: var(--space-2) var(--space-1); border-radius: var(--radius-md); font-size: var(--text-sm); color: var(--ink-3); cursor: pointer; }
+.cast-inks label:hover { background: var(--hover); }
+.cast-inks label:has(:checked) { background: var(--surface-sunken); color: var(--ink); }
+.cast-inks label:has(:focus-visible) { outline: 2px solid var(--seal); outline-offset: 1px; }
+.cast-inks input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.cast-inks .cast-swatch { width: 26px; height: 26px; }
+.cast-inks [lang='zh'] { font-family: var(--font-han); }
 .cast-catch { font-family: var(--font-display); font-size: var(--text-xl); font-style: italic; line-height: 1.4; text-wrap: balance; }
 .cast-about { font-size: var(--text-lg); line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
 .cast-bond { font-size: var(--text-md); color: var(--ink-2); }
@@ -144,7 +161,7 @@ html:has(.cast-backdrop) .seat * { animation-play-state: paused !important; }
 .cast-secret { font-size: var(--text-md); color: var(--ink-3); text-wrap: pretty; }
 .cast-book .pm-foot .pm-btn[aria-disabled] { background: var(--surface-sunken); filter: none; box-shadow: none; color: var(--ink-2); cursor: default; }
 .cast-book .pm-foot { justify-content: center; }
-.cast-book .pm-foot .pm-btn-primary { min-width: 200px; }
+.cast-book .pm-foot .pm-btn-primary { min-width: 160px; }
 
 /* Room side by side: the figure stays put while its page is read. */
 @media (min-width: 768px) {
@@ -211,3 +228,5 @@ html:has(.cast-backdrop) .seat * { animation-play-state: paused !important; }
   .cast-drip, .cast-way, .cast-seal, .cast-words-name, .cast-words .cast-bubble { animation: none; }
   .cast-drip { translate: 0 0; }
 }
+
+@media (pointer: coarse) { .cast-way .pm-btn { min-height: 44px; } }

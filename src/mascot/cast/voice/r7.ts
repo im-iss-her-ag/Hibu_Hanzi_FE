@@ -49,7 +49,7 @@ export const VOICES: Record<number, Voice> = {
       'Còn {left} chữ, coi còn lẹ hơn clip con mèo.',
     ],
     late: [
-      'Tắt màn hình đi, ngủ nha.',
+      'Ngủ nha. Mình lướt nốt cái này rồi… cũng ngủ. Chắc vậy.',
       'Mình xúi ngủ chứ mình còn thức. Đừng bắt chước.',
       '{hour} giờ đêm còn online, giống mình quá. Ngủ đi.',
       'Ngủ đi, mai lướt tiếp.',
@@ -58,7 +58,7 @@ export const VOICES: Record<number, Voice> = {
       'Ơ, thông báo thật nè! Người thật luôn.',
       'Thấy bạn sáng đèn xanh là mình bật dậy liền.',
       'Một người ghé, hơn cả ngàn lượt thích.',
-      '{away} ngày ha. Kể gì cũng được, mình nghe nè.',
+      '{away} ngày mất sóng ha. Vô đi, wifi còn nguyên nè.',
     ],
     thrown: ['Á, rối lưới, rối lưới!', 'Khoan khoan, cho mình cầm cái máy đã.', 'Cú này quay lại là triệu view đó.', 'Bay cao quá, mất sóng luôn rồi.'],
     idle: [
@@ -238,6 +238,7 @@ export const VOICES: Record<number, Voice> = {
     of: {
       65: 'Tay lướt sóng ngồi đây à? Nghĩ tới đã chóng mặt.',
       62: 'Con cá kia ở dưới nước cả đời mà không say. Tức thật.',
+      70: 'Cập đảo ngay! …Khoan, đảo cũng đang đi. Đưa ta cái xô.',
     },
     dear: 'Trước mặt thuỷ thủ, ta không cần đứng cho vững.',
     about: 'Đội mũ ba góc, hô lệnh vang bảy vùng biển rồi hạ giọng xin từ từ. Má hơi xanh, mà nhất định bảo là tại biển vô lễ.',
@@ -291,7 +292,7 @@ export const VOICES: Record<number, Voice> = {
       'Đêm rồi, gối sóng mà nằm.',
       'Đèn chài đã tắt ngoài xa, người đi ngủ nhé, Lam ca ru người.',
       '{hour} giờ đêm vắng như tờ, để Lam ru khẽ cho mơ thật lành.',
-      'Ngủ đi, mai nước lại đầy.',
+      'Đêm nay ngủ nhé, ngủ say, sao rơi đáy bể Lam bày làm chăn.',
     ],
     back: [
       'Ai về như nước triều lên, ghế Lam vẫn giữ, có quên khi nào.',
@@ -550,7 +551,7 @@ export const VOICES: Record<number, Voice> = {
       'Được phép bực. Bực cái chữ thôi.',
     ],
     done: [
-      'Đạt. Cấp một con dấu vô hình.',
+      'Đạt. Cho phép mừng. Mừng khe khẽ.',
       'Được nghỉ. Được khoe. Khoe vừa phải.',
       'Lui được rồi. Đi nhẹ, đừng đụng vỏ.',
       '{done} chữ. Đủ xâu một chuỗi hạt nhỏ.',

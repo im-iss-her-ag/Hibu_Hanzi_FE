@@ -1,0 +1,54 @@
+/* Vũ Trụ, its darkest two (x10.tsx). Loops are transform / opacity only; mascot.css stops them when still. */
+:root { --x10-edge: rgba(46, 40, 35, 0.5); }
+html.dark { --x10-edge: rgba(216, 204, 180, 0.55); }
+
+/* --- 099 --- */
+/* Faint: one has to look. Clear only when he is at ease, or making his own face. */
+.rig[data-cast="99"]:not(.muc-near, .muc-own) .muc-shine + g { opacity: 0.5; }
+.x10-basket { fill: var(--rig-straw); stroke: var(--rig-straw-2); stroke-width: 3; stroke-linejoin: round; }
+.x10-weave, .x10-rim, .x10-band, .x10-smear, .x10-cloth { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.x10-weave { stroke: var(--rig-straw-2); stroke-width: 2.8; }
+.x10-rim { stroke: var(--rig-straw-2); stroke-width: 8; }
+.x10-band { stroke: var(--rig-straw-2); stroke-width: 5.5; }
+.x10-faded, .x10-heart { font: 600 14px/1 var(--font-han); text-anchor: middle; dominant-baseline: central; fill: #6b5f4d; }
+.x10-faded { opacity: 0.45; }
+.x10-heart { font-size: 28px; fill: #2e2823; }
+.x10-cloth { fill: var(--rig-cream-2); stroke: var(--cast-edge); stroke-width: 2.4; }
+.x10-smear { stroke: var(--muc-ink-3); stroke-width: 4; opacity: 0.8; }
+.x10-load { transform-origin: 100px 110px; animation: x10-load 5.6s ease-in-out infinite; }
+.x10-flutter { animation: x10-flutter 620ms ease-in-out infinite; }
+.x10-wipe { animation: x10-wipe 1.8s ease-in-out infinite; }
+.x10-held { animation: x10-held 4.6s ease-in-out infinite; }
+.x10-ghost { animation: x10-ghost 3.4s ease-in-out infinite; }
+@keyframes x10-load { 50% { transform: rotate(2.5deg) translateY(1.5px); } }
+@keyframes x10-flutter { 50% { transform: translateY(-4px); } }
+@keyframes x10-wipe { 0%, 100% { transform: translate(0, 0); } 35% { transform: translate(14px, -5px); } 65% { transform: translate(4px, -10px); } }
+@keyframes x10-held { 50% { transform: translateY(-1.5px); } }
+@keyframes x10-ghost { 50% { translate: 4px 0; } }
+
+/* --- 100 --- */
+/* The body in the colour of the page, and a brush-thin edge round the whole of it: thicker below than above. */
+.rig[data-cast="100"] {
+  --muc-ink: var(--paper); --muc-ink-2: var(--paper); --muc-ink-3: var(--paper); --muc-empty: var(--paper-2); --muc-empty-2: var(--paper-2);
+  filter: drop-shadow(1.3px 0.4px 0 var(--x10-edge)) drop-shadow(-0.8px 0 0 var(--x10-edge)) drop-shadow(0 -0.7px 0 var(--x10-edge)) drop-shadow(0 1.3px 0 var(--x10-edge));
+}
+/* No eyes, brows, cheeks or shine: of the face only the last group, the mouth, is left. */
+.rig[data-cast="100"] :is(.muc-shine, .muc-shine + g > :not(:last-child), .muc-eyes, .rig-wrinkle) { display: none; }
+.rig[data-cast="100"] .muc-line { stroke: var(--ink); }
+.rig[data-cast="100"] .rig-dried :is(path) { fill: var(--paper); stroke: var(--paper); }
+.rig[data-cast="100"]:not(.muc-own, .rig-dry) .muc-shine + g > :last-child { transform-origin: 60px 84px; scale: 1.4; translate: 0 -10px; animation: x10-drift 4.8s ease-in-out infinite; }
+.x10-grin { fill: var(--ink); }
+.x10-float { transform-origin: 60px 82px; animation: x10-float 3.8s ease-in-out infinite; }
+.x10-stroke { fill: var(--ink); }
+.x10-stroke-1 { animation: x10-stroke-1 6s ease-in-out infinite; }
+.x10-stroke-2 { animation: x10-stroke-2 6s ease-in-out infinite; }
+@keyframes x10-drift { 50% { translate: 0 -14px; } }
+@keyframes x10-float { 50% { transform: translateY(-5px) rotate(-3deg); } }
+@keyframes x10-stroke-1 { 50% { transform: translateX(-3px); } }
+@keyframes x10-stroke-2 { 50% { transform: translateX(3px); } }
+
+/* --- the small things of their tricks (../trick/x10.ts) --- */
+.x10-found { fill: #17130f; font: 600 19px/1 var(--font-han); text-anchor: middle; dominant-baseline: central; }
+.x10-breath { fill: none; stroke: var(--x10-edge); stroke-width: 0.9; }
+.x10-button { fill: var(--rig-straw); stroke: var(--rig-straw-2); stroke-width: 2.4; }
+.x10-holes { stroke: #6b4a22; stroke-width: 3; stroke-linecap: round; }

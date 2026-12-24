@@ -1,4 +1,4 @@
-// Realm 5, Hai Cửa: the Thiền side (novice, lamp nun, water monk, dish washer, door keeper) and the Tu La side
+// Realm 5, Hai Cửa: the Thiền side (novice, lamp nun, water monk, dish washer) and the Tu La side
 // (grabber, doubter, proud one, lost one). One thing each, big enough to tell them apart in solid black.
 import type { LookPart } from '../types'
 import { CHEEK_R, CHIN_R, DOWN_L, DOWN_R, UP_L, UP_R, type Arm } from '../../shape'
@@ -391,41 +391,6 @@ const Lost = () => (
   </g>
 )
 
-// ---------- 050 Người Gác Hai Cửa (in the story only) ----------
-
-/** One sleeve of daylight, one of night. */
-function Robe({ mood }: LookPart) {
-  return (
-    <g>
-      <path className="cast-paper" d="M60 101 37 87C24 89 8 98-10 116l14 4c9-9 16-13 20-13l-6 18c12 5 27 5 45 3Z" />
-      <path className="r5-dusk" d="m60 101 23-14c13 2 29 11 47 29l-14 4c-9-9-16-13-20-13l6 18c-12 5-27 5-45 3Z" />
-      <path className="rig-gold-line" d="m36 88 24 15 24-15M60 103v24" />
-      {mood === 'near' && (
-        // The key, at rest in his lap for once.
-        <g transform="rotate(-18 60 115)">
-          <circle className="r5-key" cx="42" cy="115" r="8" />
-          <path className="r5-key" d="M50 115h33M74 115v9M83 115v9" />
-        </g>
-      )}
-    </g>
-  )
-}
-
-/** Half of the face laughs; the other half has no need to. */
-const Halves = () => (
-  <g>
-    <path className="muc-line r5-thick" d="M30 68q13-19 27 0" />
-    <path className="muc-line muc-line-thin" d="M31 46q12-11 24-4M66 50q11-4 22 0" />
-    <path className="muc-white" d="M63 63h28c0 9-6 15-14 15s-14-6-14-15Z" />
-    <circle className="muc-dark" cx="77" cy="68" r="6" />
-    <circle className="muc-white" cx="79" cy="66" r="2" />
-    <path className="rig-lid" d="M61 63h32" />
-    <path className="muc-mouth-open" d="M40 79c6 2 13 3 20 3v13c-10 0-19-7-20-16Z" />
-    <path className="muc-line muc-line-thin" d="M60 82q10 3 18 0" />
-    <ellipse className="muc-cheek" cx="29" cy="80" rx="8" ry="5.500" />
-  </g>
-)
-
 // ---------- 042 Tu La Tranh Phần ----------
 
 /** A gift box, a gourd of wine, a coin, a dumpling: each held tight. */
@@ -592,14 +557,5 @@ export const LOOKS: Record<number, RigLook> = {
     near: { ...REST_FACE, arms: [HOLD_L, HOLD_R], front: 'both', blush: 'big' },
     Item: Wrong,
     Back: Rolled,
-  },
-  50: {
-    id: 50,
-    slot: 'neck',
-    tweak: { lid: 0.3, gaze: [0, 0.1], tempo: 0.5 },
-    mouths: { grin: 'smile' },
-    face: { eyes: 'none', mouth: 'none', arms: [UP_L, DOWN_R], blush: 'none', Eyes: Halves },
-    near: { ...REST_FACE, brows: [[-2, -5], [-2, 5]] },
-    Item: Robe,
   },
 }

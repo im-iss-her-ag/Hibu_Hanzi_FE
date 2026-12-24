@@ -1,0 +1,47 @@
+/* Xóm, its darkest two (x2.tsx). Loops stop with the rest under .muc-still and reduced motion (mascot.css). */
+.x2-palms { fill: var(--muc-ink-3); }
+:is(.x2-pleat, .x2-band, .x2-steam, .x2-spoon, .x2-lips, .x2-rope, .x2-spar, .x2-fold, .x2-quest) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.x2-linen { fill: var(--rig-cream); stroke: var(--cast-edge); stroke-width: 2.8; stroke-linejoin: round; }
+.x2-pleat { stroke: var(--rig-cream-2); stroke-width: 3.6; }
+.x2-band { stroke: var(--son-1); stroke-width: 8; }
+.x2-steam { stroke: var(--ink-3); stroke-width: 3.4; opacity: 0.75; }
+.x2-clay { stroke: var(--rig-straw-2); stroke-width: 2.8; stroke-linejoin: round; }
+.x2-spoon { stroke: #a9743b; stroke-width: 6; }
+.x2-lips { stroke: var(--muc-blush); stroke-width: 6; }
+.x2-porcelain { stroke: var(--cast-edge); stroke-width: 2.4; stroke-linejoin: round; }
+.x2-bag { fill: var(--son-1); stroke: var(--son-1); stroke-width: 3; stroke-linejoin: round; }
+.x2-fold { stroke: var(--son-2); stroke-width: 4; }
+.x2-seal { fill: var(--son-1); }
+.x2-rope { stroke: var(--cast-edge); stroke-width: 6; }
+.x2-kite { fill: var(--rig-cream); stroke: var(--cast-edge); stroke-width: 2.4; stroke-linejoin: round; }
+.x2-spar { stroke: var(--cast-edge); stroke-width: 2.2; }
+.x2-quest { stroke: var(--son-1); stroke-width: 6; }
+
+.x2-rise { animation: x2-rise 3s ease-in-out infinite; transform-origin: 60px 30px; }
+.x2-boil { animation: x2-boil 380ms ease-in-out infinite; transform-origin: 60px 30px; }
+.x2-jet { animation: x2-jet 650ms ease-out infinite; }
+.x2-ponder { animation: x2-ponder 2.4s ease-in-out infinite; }
+.x2-smack { animation: x2-smack 900ms ease-in-out infinite; transform-origin: 65px 80px; }
+.x2-lean { animation: x2-lean 4.4s ease-in-out infinite; transform-origin: 90px 128px; }
+.x2-swing { animation: x2-lean 520ms ease-in-out infinite; transform-origin: 90px 128px; }
+.x2-tail { animation: x2-lean 1.6s ease-in-out infinite; transform-origin: 142px 7px; }
+.x2-ask { animation: x2-ask 1.8s ease-out infinite both; }
+.x2-high { stroke-width: 5.5; }
+
+/* He leans in to hear the answer, and holds it there. */
+.muc-own[data-cast="20"] .muc-body { transform: rotate(-6deg) scale(1.03); animation: none; transform-origin: 60px 105px; }
+.muc-own[data-cast="19"] .muc-body { animation: none; }
+
+@keyframes x2-rise { 50% { transform: scale(1.03, 0.97); } }
+@keyframes x2-boil { 50% { transform: scale(1.07, 1.05) translateY(-2px); } }
+@keyframes x2-jet { 0% { opacity: 0; transform: translateY(4px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(-6px); } }
+@keyframes x2-ponder { 0%, 35% { transform: translate(0, 0); } 50%, 85% { transform: translate(-7px, 0); } }
+@keyframes x2-smack { 0%, 60%, 100% { transform: none; } 72% { transform: scale(0.82, 1.12); } 84% { transform: scale(1.08, 0.9); } }
+@keyframes x2-lean { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+@keyframes x2-ask { 0% { opacity: 0; scale: 1; } 12%, 90% { opacity: 1; } 100% { opacity: 0; } }
+
+/* The wok, and the mark on a question (trick/x2.ts). */
+.x2-wok { fill: #2e2823; stroke: var(--cast-silver); stroke-width: 2; stroke-linejoin: round; }
+.x2-handle { fill: none; stroke: #a9743b; stroke-width: 4.5; stroke-linecap: round; }
+.x2-fire { fill: var(--rig-gold); stroke: var(--son-1); stroke-width: 2.4; stroke-linejoin: round; }
+.x2-mark-ask { fill: var(--son-1); font: 700 15px/1 var(--font-ui, sans-serif); text-anchor: middle; dominant-baseline: central; }

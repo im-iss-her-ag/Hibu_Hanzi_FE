@@ -1,5 +1,5 @@
 // One squid = one Chinese character come alive. A persona is data; its drawing and its lines live per realm in
-// look/r<N>.tsx and voice/r<N>.ts and are fetched only when it is needed. The bible: docs/vu-tru-muc.md.
+// look/, voice/ and trick/ (`fileOf` says where) and are fetched only when it is needed. The bible: docs/vu-tru-muc.md.
 import type { ReactNode } from 'react'
 import type { Face, SoulMood } from '../soul/rig'
 
@@ -65,6 +65,12 @@ export interface Voice extends Readonly<Record<Moment, Lines>> {
   readonly of?: Readonly<Record<number, string>>
   /** The one line said only to you (30 days together). */
   readonly dear: string
+  /** Nồng only: they keep the gate of their realm and put its questions. A wrong answer is never the learner's shame. */
+  readonly gate?: { readonly open: string; readonly right: Lines; readonly wrong: Lines; readonly pass: string; readonly fail: string }
 }
 
 export const realmOf = (id: number) => Math.ceil(id / 10)
+/** Nồng and Tiêu, the darkest two of a realm. In Hai Cửa it is the angry one that keeps the gate. */
+export const isDark = (id: number) => id % 10 === 0 || (id % 10 === 9 && id !== 49) || id === 46
+/** Which file of look/, voice/ and trick/: the eight of a realm together, its darkest two apart (few ever need them). */
+export const fileOf = (id: number) => `${isDark(id) ? 'x' : 'r'}${realmOf(id)}`

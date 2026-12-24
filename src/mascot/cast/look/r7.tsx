@@ -1,5 +1,5 @@
-// Realm 7, Biển: the net, the bowl, the tricorn, the conch, the cuttlebone board, the lure, the salt jar, the clam and
-// the walking island. Each is the same squid with one thing from the sea.
+// Realm 7, Biển: the net, the bowl, the tricorn, the conch, the cuttlebone board, the lure, the salt jar and the clam.
+// Each is the same squid with one thing from the sea.
 import { useId } from 'react'
 import type { LookPart } from '../types'
 import { CHEEK_R, CHIN_R, DOWN_L, DOWN_R } from '../../shape'
@@ -431,54 +431,6 @@ const Peek = () => (
   </g>
 )
 
-// ---------- 070 Đảo Hoang Biết Đi (story only) ----------
-
-const LEAVES = [
-  'M70-8C60-22 40-20 28-6l12-2-3 7 11-4-1 6c6-7 14-11 23-11Z',
-  'M70-8C64-24 52-28 40-24l9 3-5 5 10 0-2 5c6 0 12 1 18 3Z',
-  'M70-8c6-16 20-20 34-14l-10 2 4 6-10-2 1 6c-6-2-12-1-19 2Z',
-  'M70-8c14-10 34-6 42 10l-11-5 1 8-10-6v8c-5-8-13-13-22-15Z',
-  'M70-8c12 0 22 8 24 22l-7-7-2 6-5-8-3 5c-1-8-3-14-7-18Z',
-]
-function Palm({ mood }: LookPart) {
-  // Leaning over, to keep the sun off whoever stopped by.
-  const lean = mood === 'near' ? 'rotate(38 60 16)' : oneOf(mood, 'sad', 'sleep', 'sleepy') ? 'rotate(-16 60 16)' : undefined
-  return (
-    <g transform={lean}>
-      <g className="r7-palm">
-        <path className="r7-trunk" d="M58 15C56 3 61-6 70-8" />
-        <path className="r7-trunk-ring" d="M52 8l11 1M54 0l10 3M59-6l8 7" />
-        <g className="cast-jade">{LEAVES.map((d) => <path key={d} d={d} />)}</g>
-        <path className="r7-leaf-rib" d="M70-8Q52-20 34-6M70-8q-10-12-24-14M70-8q12-12 28-12M70-8q22-6 38 6" />
-        <g className="r7-coco"><circle cx="64" cy="-1" r="6.500" /><circle cx="76" cy="-1" r="6.500" /></g>
-      </g>
-    </g>
-  )
-}
-const Beach = () => (
-  <g>
-    <path className="rig-straw" d="M-12 119c10-16 30-14 42-10 18-7 42-7 60 0 12-4 32-6 42 10-20 13-124 13-144 0Z" />
-    <path className="cast-surface" d="M-14 129q9-6 18 0t18 0M82 129q9-6 18 0t18 0 16-1" />
-  </g>
-)
-
-/** Two sandbanks lift, and they were lids. */
-const Dunes = () => (
-  <g>
-    {[42, 78].map((cx) => (
-      <g key={cx}>
-        <circle className="cast-eyeball" cx={cx} cy="67" r="14" />
-        <circle className="muc-dark" cx={cx} cy="69" r="8.500" />
-        <circle className="muc-white" cx={cx + 3} cy="66" r="3" />
-        <g className="r7-dune">
-          <path className="rig-straw" d={`M${cx - 19} 68c3-10 9-25 19-25s16 15 19 25q-19-7-38 0Z`} />
-          <path className="rig-straw-line" d={`M${cx - 9} 55q8-5 17-1`} />
-        </g>
-      </g>
-    ))}
-  </g>
-)
-
 export const LOOKS: Record<number, RigLook> = {
   61: {
     id: 61,
@@ -558,14 +510,5 @@ export const LOOKS: Record<number, RigLook> = {
     near: { eyes: 'closed', mouth: 'smile', arms: [HOLD_L, HOLD_R], front: 'both', blush: 'big' },
     Back: Upper,
     Item: Lower,
-  },
-  70: {
-    id: 70,
-    slot: 'head',
-    tweak: { lid: 0.3, slant: -2, tempo: 0.45 },
-    face: { eyes: 'none', mouth: 'smile', arms: [DOWN_L, DOWN_R], Eyes: Dunes },
-    near: { eyes: 'happy', mouth: 'smile', arms: [DOWN_L, DOWN_R] },
-    Back: Beach,
-    Item: Palm,
   },
 }

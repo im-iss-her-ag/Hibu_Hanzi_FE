@@ -12,7 +12,7 @@ const cast = { met: { 2: 1, 3: 1 }, days: { 2: 4 } }
 
 test('nothing learned: nothing claimed', () => {
   const k = whatIsTrue({ cards: {}, known: {} }, cast, 2, now)
-  assert.deepEqual(k, { char: null, chars: [], learned: 0, due: 0, days: 4, met: 2, hour: 20, old: null, next: null, hard: null, pace: 0 })
+  assert.deepEqual(k, { char: null, chars: [], learned: 0, due: 0, days: 4, met: 2, hour: 20, old: null, next: null, hard: null, pace: 0, faded: null })
 })
 
 test('only real cards count, one character at a time', () => {
@@ -27,5 +27,11 @@ test('only real cards count, one character at a time', () => {
   assert.deepEqual(k.old, { hanzi: '好', days: 31 })
   assert.deepEqual(k.next, { hanzi: '天', days: 2 })
   assert.equal(k.hard, '难')
+  assert.equal(k.faded, null)
   assert.equal(k.days, 0)
+})
+
+test('faded: the one not seen for longest, once that is a week', () => {
+  const cards = { 好: card(40, 3, { lastReview: now - 9 * DAY }), 人: card(40, 3, { lastReview: now - 30 * DAY }), 天: card(2, 3) }
+  assert.deepEqual(whatIsTrue({ cards, known: {} }, cast, 3, now).faded, { hanzi: '人', days: 30 })
 })

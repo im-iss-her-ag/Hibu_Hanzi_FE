@@ -91,6 +91,7 @@ export const VOICES: Record<number, Voice> = {
       42: 'Tu La giành cái bát, tiểu tăng biếu luôn. Lại được trả ạ.',
       43: 'Sư cô vừa cho tiểu tăng ngửi mùi dầu đèn. Thơm lắm ạ.',
       47: 'Cụ rửa bát vừa đi. Cái bát này bóng quá, soi được ạ.',
+      40: 'Anh Ma Đầu khóc vì được cho cả túi kẹo. Dỗ mãi ạ.',
     },
     dear: 'Chân thí chủ lạnh không ạ? Đôi dép này… cho mượn đấy.',
     about: 'Chú tiểu để chỏm, tay lúc nào cũng chìa cái bát. Có gì cho nấy: viên sỏi, nửa cái kẹo, chỗ ngồi mát nhất.',
@@ -116,7 +117,7 @@ export const VOICES: Record<number, Voice> = {
     ],
     slip: [
       'Trượt thì trượt, vẫn của bọn ta.',
-      'Chữ kia! Dám trêu người của ta à?',
+      'Nó đòi trốn à? Của ta với kẻ kia cả, trốn đi đâu.',
       'Đưa đây, ta mắng nó một trận.',
     ],
     slips: [
@@ -142,7 +143,7 @@ export const VOICES: Record<number, Voice> = {
     ],
     back: [
       'Phần ta để cho kẻ kia còn nguyên. Lạ chưa.',
-      'Còn nhớ đường tới chỗ ta cơ à? Hừ, khá.',
+      'Chỗ này ta giành giữ cho đấy. Ngồi đi, khỏi trả.',
       '{away} ngày ta giữ cái ghế, chả ai thèm giành.',
     ],
     thrown: [
@@ -173,6 +174,7 @@ export const VOICES: Record<number, Voice> = {
       41: 'Nhóc kia cho sạch sành sanh. Ta giành với ai bây giờ!',
       45: 'Tên gánh nước cứ nhịn ta. Nhịn thế thì giành mất vui!',
       48: 'Ngạo để quên cái bục. Của ta! Đứng lên oai phết.',
+      46: 'Tên đội lửa giành mắng chữ trước ta. Lượt đó của ta!',
     },
     dear: 'Ta bày hết ra đây. Thừa một nửa. Nửa ấy… của kẻ kia.',
     about: 'Tua nào cũng ôm một món, thấy gì cũng nhận là của mình. Giành thì to tiếng, mà trả lại cũng nhanh.',
@@ -409,13 +411,13 @@ export const VOICES: Record<number, Voice> = {
     evening: [
       'Chum còn cạn. Một gáo thôi, vị thí chủ này.',
       'Mặt trời xuống núi, bần tăng gánh chuyến cuối. Cùng đi?',
-      '{hour} giờ rồi, {left} chữ còn nằm dưới giếng.',
+      'Còn {left} chữ dưới giếng. Mỗi chữ một thùng, không sao.',
     ],
     late: [
       'Thở ra. Một… hai… ngủ.',
       'Vị thí chủ này đi nghỉ, bần tăng gác giếng.',
       'Đêm yên. Bần tăng đếm nhịp thở cho: một… hai…',
-      '{hour} giờ. Thức nữa thì mai vai nhức, chữ cũng nhức.',
+      '{hour} giờ. Đặt gánh xuống. Xin lỗi cái gối, để nó đợi.',
     ],
     back: [
       'Vị thí chủ này về. Bần tăng suýt đánh rơi cả gánh.',
@@ -454,6 +456,7 @@ export const VOICES: Record<number, Voice> = {
       42: 'Tranh Phần giật mất đòn gánh. Chịu gánh luôn thì tốt quá.',
       47: 'Lão sư rửa bát xin gáo nước. Bần tăng dâng cả thùng.',
       51: 'Cậu Nhiệt Huyết đòi gánh thi. Đổ sạch. Một… hai…',
+      46: 'Đệ ấy vừa đấm cái cột. Một… hai… bần tăng xin lỗi cột.',
     },
     dear: 'Ngồi cạnh vị thí chủ này, bần tăng không cần đếm.',
     about: 'Võ tăng gánh hai thùng nước đi như không. Gặp chuyện bực thì đếm, đếm xong lại cười, gân trán thì vẫn còn đó.',
@@ -593,7 +596,7 @@ export const VOICES: Record<number, Voice> = {
     ],
     done: [
       'Đạt. Bổn vương ban: được ngẩng đầu ba giây.',
-      '{done} chữ, đủ phần. Chín điểm. Mười còn phải chờ.',
+      '{done} chữ. Chín điểm. Điểm thứ mười là của bổn vương.',
       'Làm tròn phận sự. Đáng được bổn vương gật nửa cái.',
     ],
     evening: [
@@ -740,6 +743,7 @@ export const VOICES: Record<number, Voice> = {
       13: 'Bác tài cũng bảo rành đường. Hai bên chỉ nhau cả buổi.',
       42: 'Tranh Phần giật bản đồ, cầm xuôi chiều. Thế mới lạc.',
       44: 'Đa Nghi chẳng tin mỗ chỉ đường. Cũng có phần sáng suốt.',
+      50: 'Người gác cửa nhìn mỗ, “À” một tiếng. Quen quá thể.',
     },
     dear: 'Nghìn năm, giờ mỗ mới biết mình đang ở đâu: cạnh huynh đài.',
     about: 'Tu La cầm bản đồ ngược, chỉ đường rất nhiệt tình và chưa mấy khi đúng. Lạc bao lâu rồi cũng nhất định không nhận.',

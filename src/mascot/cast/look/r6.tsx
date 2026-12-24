@@ -1,5 +1,5 @@
 // Realm 6, Xưởng Truyện: the stock types of comics, each its own squid. Hair, a scarf, a ball, a cat's ears, a wand,
-// headphones, a stage jacket, a hood and a magnifying glass.
+// headphones, a stage jacket and a hood.
 import type { LookPart } from '../types'
 import { DOWN_L, DOWN_R, UP_L, type Arm } from '../../shape'
 import { FIST_L, FIST_R, FOLD_L, HIP_L, HIP_R, HOLD_L, HOLD_R, type RigLook } from '../../soul/rig'
@@ -63,15 +63,21 @@ const slack = (mood: LookPart['mood']) => (mood === 'near' ? 19 : oneOf(mood, 'i
 function Scarf({ mood }: LookPart) {
   return (
     <g transform={`translate(60 ${slack(mood)}) scale(1.08 1) translate(-60 0)`}>
-      <g className={inWind(mood) ? 'cast-whip' : 'r6-tail'}>
-        <path className="r6-wool-2" d="M86 96c13 0 19 8 29 5l19-12 3 23-17 8c-14 5-25 0-34-7Z" />
-        <path className="r6-stripe" d="m114 102 4 18M124 96l4 20M137 93l6-3M138 101l7 0M139 108l6 3" />
-      </g>
       <path className="r6-wool" d="M18 86c14 2 24-8 42-8s28 10 42 8c10 6 10 18 0 23-13 6-27 9-42 9s-29-3-42-9c-10-5-10-17 0-23Z" />
       <path className="r6-stripe" d="M15 96q45 17 90 0M26 108q34 9 68 0" />
     </g>
   )
 }
+/** The fourth one has got away from her: still on the needles, and so long that the wind has it up over her head. */
+const Streamer = ({ mood }: LookPart) => (mood === 'near' ? null : (
+  <g className={inWind(mood) ? 'cast-whip' : 'r6-tail'}>
+    <path className="r6-wool-2" d="M38 98C8 100-14 82-8 58c4-17 20-22 17-37C8 12 3 8-4 6L14-21c16 7 24 22 20 37-4 17-22 25-18 40 3 11 15 15 30 14Z" />
+    <path className="r6-stripe" d="M-5 71l23-7M-4 46l20 12M10 22l23 7M2 2l19-16" />
+    <path className="r6-needle" d="M-18-6 30-21M-2-31 16 17" />
+    <circle className="r6-bead" cx="-18" cy="-6" r="4.500" />
+    <circle className="r6-bead" cx="-2" cy="-31" r="4.500" />
+  </g>
+))
 /** Scarf down, something warm held out that she "had left over". */
 const Cup = () => (
   <g transform="translate(0 9)">
@@ -431,60 +437,6 @@ const Sure = () => (
 /** A tentacle beside the mouth: psst. */
 const PSST: Arm = ['M91 84c6 12-4 16-14 6', 77, 89]
 
-// ---------- 059 Thám Tử Bộ Thủ (in the story only) ----------
-
-/** The glass, over one eye, which it makes enormous. */
-function Glass({ mood }: LookPart) {
-  if (mood === 'near') {
-    return (
-      <g>
-        {/* The case of the missing cake. */}
-        <g transform="rotate(8 60 108)">
-          <path className="cast-paper" d="m40 118 2-18c12-9 28-9 38-1l1 19Z" />
-          <path className="rig-red-line" d="M42 109q19 5 39 0" />
-          <circle className="rig-red" cx="63" cy="94" r="5.500" />
-        </g>
-        <path className="rig-cream cast-bun-edge" d="M72 87a3.500 3.500 0 1 0 1 0ZM46 90a2.600 2.600 0 1 0 1 0Z" />
-        <Grip d="M31 98c0 12 6 18 16 16" />
-        <Grip d="M89 98c0 12-6 18-14 17" />
-        <g transform="translate(112 112) rotate(64)">
-          <path className="r6-handle" d="M0 16v18" />
-          <circle className="r6-rim" r="15" />
-        </g>
-      </g>
-    )
-  }
-  const shut = oneOf(mood, 'happy', 'cheer', 'shy', 'proud', 'munch', 'sleep', 'yawn', 'pout', 'sip', 'charge')
-  return (
-    <g>
-      <path className="r6-handle" d="m110 82 20 34" />
-      <circle className="r6-lens" cx="93" cy="62" r="27" />
-      {mood === 'back' ? null : shut ? (
-        <path className="muc-line r5-thick" d="M75 68q17-19 34 0" />
-      ) : (
-        <g className={mood === 'own' ? undefined : 'muc-eyes'}>
-          <circle className="muc-white" cx="93" cy="62" r="20" />
-          <circle className="muc-dark" cx="93" cy="62" r="13" />
-          <circle className="muc-white" cx="99" cy="55" r="5" />
-        </g>
-      )}
-      <circle className="r6-rim" cx="93" cy="62" r="27" />
-      <path className="cast-shine" d="M74 51c3-7 8-11 15-13" />
-      <Grip d="M93 97c10 9 20 12 31 8" />
-    </g>
-  )
-}
-
-/** The lights are out and one eye has found something. */
-const Glint = () => (
-  <g>
-    <path className="r6-dark" d="M24 50c20-14 52-14 72 0l5 20c-18 16-64 16-82 0Z" />
-    <path className="muc-line" d="m31 63 24 7" />
-    <path className="muc-line muc-line-thin" d="M50 88q12 4 22-7" />
-    <path className="rig-gold r6-ping" d="M100 36q2 13 15 15-13 2-15 15-2-13-15-15 13-2 15-15Z" />
-  </g>
-)
-
 export const LOOKS: Record<number, RigLook> = {
   51: {
     id: 51,
@@ -504,6 +456,7 @@ export const LOOKS: Record<number, RigLook> = {
     face: { eyes: 'none', mouth: 'none', arms: [HIP_L, HIP_R], blush: 'none', Eyes: Turned, lift: -6 },
     near: { eyes: 'soft', brows: [[-2, -8], [-2, 8]], mouth: 'smile', ...HOLDING },
     Item: Wool,
+    Back: Streamer,
   },
   53: {
     id: 53,
@@ -561,15 +514,5 @@ export const LOOKS: Record<number, RigLook> = {
     near: { eyes: 'happy', brows: [[-3, -6], [-3, 6]], mouth: 'o', arms: [DOWN_L, PSST], front: 'right', blush: 'big' },
     Item: Hood,
     underHeld: true,
-  },
-  59: {
-    id: 59,
-    slot: 'eyes',
-    handsFull: true,
-    tweak: { lid: 0.24, slant: 2, gaze: [0.6, 0.3], tempo: 0.85 },
-    brows: [[2, 8], [-4, -8]],
-    face: { eyes: 'none', mouth: 'none', arms: [HIP_L, DOWN_R], blush: 'none', Eyes: Glint },
-    near: { eyes: 'happy', mouth: 'chew', ...HOLDING, blush: 'big' },
-    Item: Glass,
   },
 }

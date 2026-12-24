@@ -1,0 +1,38 @@
+/* Nhà, its darkest two (x1.tsx). Loops stop with the rest under .muc-still and reduced motion (mascot.css). */
+.x1-palms { fill: var(--muc-ink-3); }
+.x1-edge { stroke: var(--cast-edge); stroke-width: 2.4; stroke-linejoin: round; }
+:is(.x1-glint, .x1-bridge, .x1-pole, .x1-chain, .x1-cord, .x1-ring, .x1-shank, .x1-bow, .x1-blank, .x1-finger, .x1-finger-edge) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.x1-frame { fill: var(--son-1); stroke: var(--son-1); stroke-width: 2; stroke-linejoin: round; }
+.x1-glass { fill: #15110e; }
+.x1-glint { stroke: #fff; stroke-width: 2.8; }
+.x1-bridge { stroke: var(--son-1); stroke-width: 5; }
+.x1-light { fill: var(--rig-gold); opacity: 0.2; }
+.x1-pole { stroke: var(--cast-edge); stroke-width: 5; }
+.x1-chain { stroke: var(--cast-edge); stroke-width: 2.4; stroke-dasharray: 1 4; }
+.x1-squeeze { stroke-width: 5.5; }
+.x1-cord { stroke: var(--cast-edge); stroke-width: 4.5; }
+.x1-ring { stroke: var(--rig-gold); stroke-width: 6.5; }
+.x1-shank { stroke: var(--rig-gold); stroke-width: 7; }
+.x1-bow { stroke: var(--rig-gold); stroke-width: 5; }
+.x1-blank { stroke: var(--son-1); stroke-width: 2.4; stroke-dasharray: 4 4; }
+.x1-finger-edge { stroke: var(--cast-silver); stroke-width: 14; }
+.x1-finger { stroke: var(--muc-ink-3); stroke-width: 9.5; }
+
+.x1-bounce { animation: x1-bounce 460ms ease-in-out infinite; }
+.x1-fling { animation: x1-fling 700ms ease-out infinite; }
+.x1-guffaw { animation: x1-guffaw 340ms ease-in-out infinite; transform-origin: 60px 74px; }
+.x1-sway { animation: x1-sway 4s ease-in-out infinite; transform-origin: 0 0; }
+.x1-jingle { animation: x1-jingle 320ms ease-in-out infinite; transform-origin: 0 0; }
+.x1-hover { animation: x1-hover 3.8s ease-in-out infinite; }
+
+/* The whole of him goes over backwards. */
+.muc-own[data-cast="9"] .muc-body { transform: rotate(-14deg); animation: none; transform-origin: 60px 105px; }
+.muc-own[data-cast="10"] .muc-body { transform: rotate(4deg); animation: none; }
+
+@keyframes x1-bounce { 45% { transform: translateY(-5px) rotate(3deg); } }
+@keyframes x1-fling { 0% { transform: translateY(-2px); } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
+@keyframes x1-guffaw { 50% { transform: scaleY(0.86); } }
+@keyframes x1-sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes x1-jingle { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes x1-hover { 0%, 60%, 100% { transform: none; } 30% { transform: translate(-3px, 4px); } 40% { transform: translate(1px, -2px); } }
+.x1-void { fill: #4a3320; }

@@ -260,6 +260,7 @@ export const VOICES: Record<number, Voice> = {
     ],
     of: {
       81: 'Ông Mặt Trời vừa đi à… hức… mưa xin cầu vồng.',
+      60: 'Bạn Người Máy vừa đi à… hức… mưa sợ bạn ấy gỉ.',
       88: 'Chú Ô vừa ngồi đây… hức… chú không chê mưa đâu.',
     },
     dear: 'Này… mưa ngồi với bạn cả buổi mà không khóc tí nào.',
@@ -467,7 +468,7 @@ export const VOICES: Record<number, Voice> = {
       'Cho bưu phẩm này nằm kho một lát thì hơn.',
       'Bồ câu từng giao nhầm một lá chín lần. Thật đấy.',
       'Đậu dây điện nghỉ chân đã, bạn nhé.',
-      'Lạc đường tí thôi, hình như.',
+      'Thư lạc nhà tí thôi, hình như.',
     ],
     done: [
       'Hết thư hôm nay. Túi nhẹ tênh, thích ghê.',

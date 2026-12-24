@@ -66,6 +66,10 @@ html.dark .r3-leaf { fill: #5fc08a; stroke: #2c7a50; }
 .r3-beam-bar { fill: none; stroke: #8a5a31; stroke-width: 3.6; }
 .r3-click { animation: r3-click 2.8s steps(1) infinite; }
 .r3-shake { animation: r3-jitter 220ms linear infinite; }
+.r3-tape-edge { fill: none; stroke: var(--cast-edge); stroke-width: 17; stroke-linejoin: round; }
+.r3-tape-paper { fill: none; stroke: var(--rig-cream); stroke-width: 13; }
+.r3-tape-sums { fill: none; stroke: #6b4a22; stroke-width: 7; stroke-dasharray: 2 7; opacity: 0.6; }
+.r3-tape-sway { transform-origin: 92px 104px; animation: cast-swing 4.2s ease-in-out infinite; }
 .r3-specs { fill: none; stroke: var(--rig-gold); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
 .r3-tin { fill: var(--son-1); stroke: var(--son-2); stroke-width: 2.6; stroke-linejoin: round; }
 .r3-sticks { fill: none; stroke: #a9743b; stroke-width: 3.6; stroke-linecap: round; }
@@ -73,8 +77,7 @@ html.dark .r3-leaf { fill: #5fc08a; stroke: #2c7a50; }
 .r3-glare { fill: none; stroke: #8fc3e0; stroke-width: 3.6; stroke-linecap: round; animation: r3-glare 2.2s ease-in-out infinite; }
 .r3-glare-1 { animation-delay: 140ms; }
 
-.r3-pillow-edge { fill: none; stroke: #2f6b69; stroke-width: 20; stroke-linecap: round; }
-.r3-pillow { fill: none; stroke: #5fa3a0; stroke-width: 15; stroke-linecap: round; }
+.r3-pillow { fill: #5fa3a0; stroke: #2f6b69; stroke-width: 3; stroke-linejoin: round; }
 .r3-stitch { fill: none; stroke: #d6efec; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 3 6; }
 .r3-lamp-arm { fill: none; stroke: var(--ink-3); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
 .r3-light { fill: #ffd56b; opacity: 0.26; }
@@ -82,15 +85,6 @@ html.dark .r3-leaf { fill: #5fc08a; stroke: #2c7a50; }
 .r3-twitch { transform-origin: 76px 50px; animation: r3-twitch 2.3s steps(1) infinite; }
 .r3-bag { fill: none; stroke: #9d86b5; stroke-width: 3.2; stroke-linecap: round; }
 .r3-bag-2 { stroke: #7d6894; stroke-width: 2.6; }
-
-.r3-leather { fill: #8a4f2b; stroke: #5a2f16; stroke-width: 2.4; stroke-linejoin: round; }
-.r3-spine { fill: none; stroke: #5a2f16; stroke-width: 3; }
-.r3-strap { fill: none; stroke: #5a2f16; stroke-width: 8; }
-.r3-dial { fill: none; stroke: #6b4a22; stroke-width: 3.4; stroke-linecap: round; stroke-dasharray: 2 1.500; }
-.r3-doodle { fill: none; stroke: var(--tone-1); stroke-width: 2.4; stroke-linecap: round; }
-html.dark .r3-doodle { stroke: #2a64a8; }
-.r3-slow { animation: r3-slow 4.2s ease-in-out infinite; }
-.r3-slow-shut { opacity: 0; animation: r3-shut 4.2s ease-in-out infinite; }
 
 @keyframes r3-jitter { 0%, 100% { transform: translateX(-0.8px); } 50% { transform: translateX(0.8px); } }
 @keyframes r3-slide { 0% { opacity: 0; translate: 0 -3px; } 25%, 70% { opacity: 1; } 100% { opacity: 0; translate: 0 9px; } }
@@ -105,8 +99,6 @@ html.dark .r3-doodle { stroke: #2a64a8; }
 @keyframes r3-click { 0% { translate: 0 0; } 40% { translate: 0 -4px; } 70% { translate: 0 0; } }
 @keyframes r3-glare { 0%, 100% { opacity: 0; translate: -5px 0; } 40%, 70% { opacity: 1; translate: 4px 0; } }
 @keyframes r3-twitch { 0%, 100% { transform: scaleY(1); } 40% { transform: scaleY(1.9); } 48% { transform: scaleY(1.1); } 56% { transform: scaleY(1.7); } 64% { transform: scaleY(1); } }
-@keyframes r3-slow { 0%, 20%, 62%, 100% { opacity: 1; scale: 1 1; } 36%, 46% { opacity: 0; } }
-@keyframes r3-shut { 0%, 28%, 54%, 100% { opacity: 0; } 36%, 46% { opacity: 1; } }
 
 /* How each sits with a close friend. */
 .muc-near[data-cast="21"] .muc-body { animation: r3-ease 4.4s ease-in-out infinite; }

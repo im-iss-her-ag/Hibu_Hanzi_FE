@@ -6,6 +6,7 @@ import { prefersReducedMotion } from '../../hooks/useSwipe'
 import { sfx } from '../../motion/sfx'
 import { haptic } from '../../utils/haptic'
 import { isModalOpen } from '../../utils/useModalA11y'
+import { tellMuc } from '../bus'
 import { onSeat } from '../cast/people'
 import type { Box, Seat, Trip } from '../seats'
 import { bubble, inkTheScreen, puff, splat, squirt } from './ink'
@@ -223,7 +224,14 @@ function createFlyer() {
     const thrown = e.type === 'pointerup' && Math.hypot(vx, vy) > THROW_SPEED
     if (thrown) trip.kind = 'thrown'
     seat?.drop?.({ x: hand.x, y: hand.y }, thrown)
-    if (prefersReducedMotion()) return arrive()
+    // Nothing flies: an edge counts when he is let go against it.
+    if (prefersReducedMotion()) {
+      const r = room()
+      const near = { left: b.x - r.left, right: r.right - b.x, ceiling: b.y - r.top, floor: r.bottom - b.y }
+      for (const side of ['left', 'right', 'ceiling', 'floor'] as const) if (near[side] < 14) tellMuc({ type: 'hit', side })
+      if (near.floor < 14) tellMuc({ type: 'laid' })
+      return arrive()
+    }
     gentle = !thrown
     airFrom = freeAt = now
     const k = thrown ? 1.15 : 0.5
@@ -285,6 +293,7 @@ function createFlyer() {
     lag = clamp(-b.vx * 0.02, -24, 24)
     reach = mix(reach, 1 + clamp(-b.vy / 5000, -0.3, 0.3), 0.25)
     if (hit) {
+      if (trip.kind === 'thrown' && hit.speed > 260) tellMuc({ type: 'hit', side: hit.side })
       if (hit.speed > SPLAT[hit.side] && trip.splats < 3 && now - freeAt < 2200) return stick(hit.side, now)
       if (hit.speed > 260) {
         const q = Math.min(0.34, hit.speed / 2600)
@@ -359,6 +368,7 @@ function createFlyer() {
 
   /** Enough: gather, squirt, go. If he is fed up, the screen gets it first. */
   function leave(now: number) {
+    if (trip.kind === 'carried' && !trip.splats && b.y > room().bottom - 14) tellMuc({ type: 'laid' })
     b.vx = b.vy = 0
     spin = 0
     trip.mood = temper.mood()

@@ -1,0 +1,60 @@
+/* Trời, its darkest two (x9.tsx). Loops are transform / opacity only; mascot.css stops them when still. */
+:root { --x9-wind: #a9bccd; --x9-wind-edge: #5d7894; }
+html.dark { --x9-wind: #67798f; --x9-wind-edge: #a9bdd4; }
+
+/* --- 089 --- */
+.x9-wind { fill: var(--x9-wind); stroke: var(--x9-wind-edge); stroke-width: 2.6; stroke-linejoin: round; }
+.x9-gust, .x9-coil, .x9-ridge, .x9-cap, .x9-aerial, .x9-eye, .x9-stick, .x9-scarf, .x9-scarf-edge { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.x9-gust { stroke: var(--x9-wind-edge); stroke-width: 3; }
+.x9-scarf-edge { stroke: var(--x9-wind-edge); stroke-width: 9; }
+.x9-scarf { stroke: var(--x9-wind); stroke-width: 5; }
+.x9-tin { fill: var(--son-1); stroke: var(--son-2); stroke-width: 2.6; stroke-linejoin: round; }
+.x9-ridge { stroke: var(--son-2); stroke-width: 3.4; }
+.x9-cap { stroke: var(--son-2); stroke-width: 6; }
+.x9-aerial { stroke: var(--cast-edge); stroke-width: 3; }
+.x9-eye { stroke: var(--x9-wind); stroke-width: 6; opacity: 0.8; }
+.x9-stick { stroke: #a9743b; stroke-width: 4.5; }
+.x9-blade { fill: var(--x9-wind); stroke: var(--x9-wind-edge); stroke-width: 2; stroke-linejoin: round; }
+.x9-coil { stroke: var(--muc-line); stroke-width: 2.6; opacity: 0.45; }
+.x9-turn { transform-origin: 60px 64px; animation: x9-turn 2.6s ease-in-out infinite; }
+.x9-rage { transform-origin: 60px 64px; animation: x9-turn 340ms ease-in-out infinite; }
+.x9-spent { transform-origin: 60px 100px; transform: scale(0.8, 0.72); opacity: 0.55; }
+.x9-flap { animation: x9-flap 1.3s ease-in-out infinite; }
+.x9-rattle { animation: x9-flap 220ms linear infinite; }
+.x9-whirl { transform-origin: 60px 70px; animation: rig-spin 2.8s linear infinite; }
+.x9-pinwheel { animation: rig-spin 3.6s linear infinite; }
+@keyframes x9-turn { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg) scale(1.04); } }
+@keyframes x9-flap { 50% { transform: rotate(11deg) translateY(-3px); } }
+
+/* --- 090: one ink, five waters --- */
+.x9-shade { fill: none; stroke: var(--muc-ink); stroke-width: 5.6; stroke-linecap: round; }
+.x9-bristle { fill: none; stroke: var(--muc-ink); stroke-width: 1.4; stroke-linecap: round; }
+.x9-k1 { opacity: 1; }
+.x9-k2 { opacity: 0.74; }
+.x9-k3 { opacity: 0.52; }
+.x9-k4 { opacity: 0.34; }
+.x9-k5 { opacity: 0.18; }
+.x9-breathe, .x9-rest { transform-origin: 60px 96px; animation: x9-breathe 4.8s ease-in-out infinite; }
+.x9-rest { animation-duration: 7.5s; }
+.x9-droop { transform-origin: 60px 100px; transform: scale(1.02, 0.8); }
+.x9-blown { transform-origin: 60px 96px; transform: rotate(-11deg); }
+.x9-sing { transform-origin: 60px 72px; animation: x9-sing 900ms ease-in-out infinite; }
+.x9-drop-under { fill: var(--rig-cream); stroke: var(--rig-cream); stroke-width: 4.5; stroke-linejoin: round; }
+.x9-drop { fill: var(--muc-ink); }
+.x9-doze, .x9-doze-dark { fill: none; stroke: var(--muc-white); stroke-width: 1.8; stroke-linecap: round; }
+.x9-doze-dark { stroke: #2e2823; }
+html.dark .x9-doze { stroke: #2a231c; }
+html.dark .x9-drop-under { fill: #1d1a16; stroke: var(--muc-ink); stroke-width: 3; }
+html.dark .x9-doze-dark { stroke: #fffdf8; }
+.x9-w1 { fill: var(--muc-white); stroke: var(--muc-dark); stroke-width: 1.6; }
+.x9-w2 { fill: #d5ccba; }
+.x9-w3 { fill: #998f7f; }
+.x9-w4 { fill: #575049; }
+.x9-w5 { fill: #0d0b09; }
+.x9-ring { animation: x9-ring 1.5s ease-in-out infinite; }
+@keyframes x9-breathe { 50% { transform: scale(1.025); } }
+@keyframes x9-sing { 50% { transform: scale(1.05); } }
+@keyframes x9-ring { 50% { transform: scale(1.09); } }
+
+/* --- the small things of their tricks (../trick/x9.ts) --- */
+.x9-glyph { fill: #17130f; font: 600 24px/1 var(--font-han); text-anchor: middle; dominant-baseline: central; }

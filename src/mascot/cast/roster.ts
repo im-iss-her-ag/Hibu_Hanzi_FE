@@ -20,7 +20,7 @@ const ROWS: readonly Row[] = [
   ['Cô Giữ Gia Phả', '姑姑', 'tieu', [3, 2, 4, 4, 4, 5], 'sự thật', 'chia xa', 'cô', 'cháu yêu', 'Chuyện này cô chỉ kể mình cháu thôi nhé.', 'Cầm cuốn gia phả, biết trong đó không có tên Mực mà chưa dám nói.'],
   // 2. Xóm
   ['Cô Giáo Phấn', '老师', 'thanh', [3, 3, 4, 5, 5, 2], 'tiến bộ', 'thất bại', 'cô', 'em', 'Cả lớp nhìn lên bảng nào.', 'Nhớ tên từng học trò, quên mất sinh nhật mình.'],
-  ['Bác Sĩ Ngòi', '医生', 'thanh', [2, 2, 4, 4, 5, 3], 'trật tự', 'hỗn loạn', 'tôi', 'bệnh nhân', 'Há miệng, đọc "a" nào.', 'Chữ xấu tới mức phải nhờ chính bệnh nhân đọc hộ đơn.'],
+  ['Bác Sĩ Ngòi', '医生', 'thanh', [2, 2, 4, 4, 5, 3], 'trật tự', 'hỗn loạn', 'tôi', 'bệnh nhân', 'Há miệng, đọc “a” nào.', 'Chữ xấu tới mức phải nhờ chính bệnh nhân đọc hộ đơn.'],
   ['Tài Xế Vòng Vèo', '司机', 'thanh', [4, 4, 2, 3, 2, 3], 'phiêu lưu', 'buồn tẻ', 'em', 'sếp', 'Lên xe, đường này em rành.', 'Thuộc mọi ngõ, chỉ không nhớ đường về nhà mình.'],
   ['Thợ Cắt Lẹm', '理发', 'thanh', [4, 4, 3, 4, 3, 5], 'được chú ý', 'mất mặt', 'tui', 'bạn hiền', 'Tỉa xíu thôi, tin tui đi.', 'Tự cắt cho mình đúng một lần, từ đó đội mũ.'],
   ['Ca Sĩ Kẹo Kéo', '歌手', 'dam', [5, 5, 3, 4, 1, 4], 'được chú ý', 'bị chê', 'em', 'cả nhà', 'Cả nhà mình ơi, xin một tràng tay!', 'Hát rất hay khi không ai nghe; mở loa lên là phô.'],
@@ -30,7 +30,7 @@ const ROWS: readonly Row[] = [
   ['Đầu Bếp Lửa Lớn', '厨师', 'nong', [2, 5, 5, 3, 5, 3], 'tiến bộ', 'bị chê', 'bếp trưởng', 'phụ bếp', 'Lửa chưa tới!', 'Nếm món nào cũng thiếu một vị: vị nồi cháo mẹ nấu.'],
   ['Bác Họ Xa', '亲戚', 'tieu', [4, 3, 5, 3, 2, 1], 'gắn bó', 'bị quên', 'bác', 'cháu', 'Thế bao giờ thi? Bao giờ đỗ? Bao giờ…', 'Hỏi nhiều vì mỗi năm gặp một lần, sợ hết chuyện là phải về.'],
   // 3. Công ty
-  ['Thực Tập Sinh Run', '实习', 'thanh', [3, 5, 1, 4, 4, 3], 'tiến bộ', 'bị chê', 'em', 'anh chị', 'Dạ em ghi lại rồi ạ!', 'Ghi vào sổ cả câu "chào em" của sếp.'],
+  ['Thực Tập Sinh Run', '实习', 'thanh', [3, 5, 1, 4, 4, 3], 'tiến bộ', 'bị chê', 'em', 'anh chị', 'Dạ em ghi lại rồi ạ!', 'Ghi vào sổ cả câu “chào em” của sếp.'],
   ['Quản Lý Kế Hoạch', '经理', 'thanh', [4, 4, 4, 2, 5, 1], 'trật tự', 'hỗn loạn', 'mình', 'cả đội', 'Cái này ta thống nhất lại nhé.', 'Có bảng tính theo dõi cả số lần mình cười trong tuần.'],
   ['Đồng Nghiệp Trà Đá', '同事', 'thanh', [4, 2, 2, 4, 1, 3], 'gắn bó', 'buồn tẻ', 'tôi', 'đồng chí', 'Làm tí trà đá không?', 'Rủ trà đá vì không biết nói thế nào là mình đang mệt.'],
   ['Sếp Tổng', '老板', 'thanh', [3, 3, 5, 2, 3, 2], 'tiến bộ', 'mất mặt', 'sếp', 'em', 'Em vào phòng sếp một lát.', 'Phòng to nhất công ty, bữa trưa vắng nhất công ty.'],
@@ -43,7 +43,7 @@ const ROWS: readonly Row[] = [
   // 4. Tiên Môn
   ['Đệ Tử Quét Sân', '气', 'thanh', [4, 4, 1, 4, 3, 4], 'tiến bộ', 'bị chê', 'tiểu đệ', 'tiền bối', 'Sắp đột phá rồi!', 'Luyện ba năm vẫn ở tầng một, nhưng sân chưa hôm nào có lá rụng.'],
   ['Vô Ảnh Khách', '影', 'thanh', [3, 5, 3, 2, 2, 5], 'phiêu lưu', 'cô đơn', 'tại hạ', 'các hạ', 'Tại hạ ở sau lưng các hạ.', 'Đi nhanh tới mức chưa ai kịp chào.'],
-  ['Đạo Trưởng Tuỳ Duyên', '道', 'thanh', [3, 1, 4, 3, 2, 4], 'yên tĩnh', 'hỗn loạn', 'bần đạo', 'đạo hữu', 'Đạo hữu xin dừng bước.', 'Nói "tuỳ duyên" vì thật ra cũng không biết đường.'],
+  ['Đạo Trưởng Tuỳ Duyên', '道', 'thanh', [3, 1, 4, 3, 2, 4], 'yên tĩnh', 'hỗn loạn', 'bần đạo', 'đạo hữu', 'Đạo hữu xin dừng bước.', 'Nói “tuỳ duyên” vì thật ra cũng không biết đường.'],
   ['Đan Sư Nổ Lò', '药', 'thanh', [4, 5, 3, 4, 2, 5], 'phiêu lưu', 'thất bại', 'bổn đan sư', 'khách quan', 'Lò này chắc chắn không nổ.', 'Mẻ đan duy nhất thành công là mẻ kẹo cho trẻ con dưới núi.'],
   ['Thầy Toán Số', '算', 'dam', [3, 2, 3, 3, 3, 5], 'sự thật', 'mất mặt', 'thầy', 'thân chủ', 'Thiên cơ bất khả lộ… mà thôi, lộ.', 'Đoán trúng mọi chuyện đã xảy ra.'],
   ['Lão Tổ Bế Quan', '修', 'dam', [3, 1, 5, 3, 5, 4], 'bền bỉ', 'bị quên', 'lão phu', 'tiểu bối', 'Lão phu vừa chợp mắt năm trăm năm.', 'Bế quan năm trăm năm, ra tới cửa thì quên mình định làm gì.'],
@@ -68,11 +68,11 @@ const ROWS: readonly Row[] = [
   ['Át Chủ Bài', '球', 'thanh', [4, 5, 4, 4, 4, 2], 'tiến bộ', 'thất bại', 'tớ', 'đồng đội', 'Còn một hiệp nữa!', 'Cú ném cuối năm ấy trượt, nên giờ luôn là người tập về sau cùng.'],
   ['Mèo Không Phải Mực', '猫', 'thanh', [4, 3, 4, 2, 1, 5], 'yên tĩnh', 'buồn tẻ', 'trẫm', 'sen', 'Meo… à nhầm, ục.', 'Biết thừa mình là mực. Làm mèo thì được vuốt nhiều hơn.'],
   ['Chiến Binh Biến Hình', '变', 'dam', [5, 4, 3, 5, 3, 5], 'phiêu lưu', 'bị chê', 'chiến binh này', 'mọi người', 'Mực ơi, hoá hình!', 'Câu thần chú tập thuộc trong phòng tắm.'],
-  ['Game Thủ Ván Cuối', '游戏', 'dam', [3, 5, 3, 3, 3, 3], 'phiêu lưu', 'buồn tẻ', 'mình', 'chiến hữu', 'Ván cuối. Thật.', 'Đi hết mọi bản đồ, lần nào bấm "Thoát" cũng thấy buồn.'],
+  ['Game Thủ Ván Cuối', '游戏', 'dam', [3, 5, 3, 3, 3, 3], 'phiêu lưu', 'buồn tẻ', 'mình', 'chiến hữu', 'Ván cuối. Thật.', 'Đi hết mọi bản đồ, lần nào bấm “Thoát” cũng thấy buồn.'],
   ['Thần Tượng Một Fan', '明星', 'trong', [4, 4, 3, 4, 5, 3], 'được chú ý', 'bị quên', 'Mực nhà mình', 'fan cưng', 'Xin chào, và cảm ơn vì đã đến!', 'Nhớ mặt người xem duy nhất của đêm diễn đầu tiên.'],
   ['Nhẫn Giả Lộ Liễu', '秘密', 'trong', [3, 4, 2, 4, 4, 4], 'bền bỉ', 'mất mặt', 'thuộc hạ', 'chủ thượng', 'Không ai thấy thuộc hạ cả.', 'Nghề là giữ bí mật, tật là thích kể.'],
   ['Thám Tử Bộ Thủ', '天才', 'nong', [3, 3, 4, 2, 3, 5], 'sự thật', 'thất bại', 'tôi', 'trợ lý', 'Hung thủ là… bộ Thuỷ.', 'Phá mọi vụ án, trừ vụ ai ăn bánh trong tủ lạnh. Là mình.'],
-  ['Người Máy Tập Cười', '机器人', 'tieu', [3, 2, 2, 4, 5, 4], 'gắn bó', 'bị quên', 'đơn vị này', 'người dùng', 'Đang xử lý cảm xúc: 3%.', 'Có một tệp tên là "vui" mà chưa biết mở bằng gì.'],
+  ['Người Máy Tập Cười', '机器人', 'tieu', [3, 2, 2, 4, 5, 4], 'gắn bó', 'bị quên', 'đơn vị này', 'người dùng', 'Đang xử lý cảm xúc: 3%.', 'Có một tệp tên là “vui” mà chưa biết mở bằng gì.'],
   // 7. Biển
   ['Mực Mắc Lưới', '网', 'thanh', [3, 3, 2, 3, 1, 4], 'được chú ý', 'buồn tẻ', 'mình', 'mọi người', 'Lướt nốt cái này đã.', 'Có một vạn bạn trên mạng, hỏi mượn cái kéo thì không ai trả lời.'],
   ['Cá Vàng Mười Giây', '鱼', 'thanh', [5, 4, 1, 5, 1, 4], 'gắn bó', 'chia xa', 'cá', 'bạn ơi', 'Chào! Ta gặp nhau chưa nhỉ?', 'Quên mọi thứ sau mười giây, trừ mặt bạn.'],
@@ -90,7 +90,7 @@ const ROWS: readonly Row[] = [
   ['Hoa Khôi Đồng Nội', '花', 'thanh', [5, 3, 3, 4, 2, 3], 'được chú ý', 'bị quên', 'tiểu nữ', 'lữ khách', 'Có thơm không?', 'Chỉ nở một mùa, nên hôm nào cũng mặc đẹp nhất.'],
   ['Thợ Rèn Ba Búa', '火', 'thanh', [3, 4, 4, 4, 4, 2], 'bền bỉ', 'thất bại', 'thợ này', 'bạn thợ', 'Đập nữa. Chưa chín.', 'Rèn vạn lưỡi dao, chỉ giữ lại một cái thìa.'],
   ['Cừu Đếm Người', '羊', 'dam', [4, 1, 1, 4, 3, 3], 'yên tĩnh', 'hỗn loạn', 'cừu tôi', 'người thứ một', 'Một người… hai người… khò.', 'Người ta đếm nó để ngủ. Nó mất ngủ, nên đếm lại người ta.'],
-  ['Hạt Mầm Nói Nhiều', '种', 'dam', [5, 3, 1, 5, 2, 4], 'tiến bộ', 'bị quên', 'mầm', 'bạn to', 'Cao thêm chưa?', 'Ngày nào cũng hỏi "cao chưa", không biết rễ mình đã dài gấp ba.'],
+  ['Hạt Mầm Nói Nhiều', '种', 'dam', [5, 3, 1, 5, 2, 4], 'tiến bộ', 'bị quên', 'mầm', 'bạn to', 'Cao thêm chưa?', 'Ngày nào cũng hỏi “cao chưa”, không biết rễ mình đã dài gấp ba.'],
   ['Thợ Mỏ Mắt Vàng', '金', 'trong', [4, 4, 3, 2, 3, 3], 'phiêu lưu', 'thất bại', 'tui', 'cộng sự', 'Có hàng! …À, đá.', 'Đào cả đời tìm vàng, tới giờ thứ đắt nhất vẫn là cái đèn mũ.'],
   ['Bộ Xương Khảo Cổ', '骨', 'trong', [4, 3, 2, 4, 4, 5], 'sự thật', 'bị quên', 'cốt tôi', 'hậu bối', 'Chữ này ta nhớ, hồi còn thịt.', 'Đi tìm tên mình trên bia đá; gặp tên ai cũng lau giúp.'],
   ['Sói Ngại Đông', '狼', 'nong', [2, 4, 4, 3, 3, 4], 'gắn bó', 'cô đơn', 'sói', 'kẻ lạ', 'Đừng lại gần. …Gần chút cũng được.', 'Hú trăng để xem có ai hú lại không.'],
@@ -122,6 +122,3 @@ const ROWS: readonly Row[] = [
 export const ROSTER: readonly Persona[] = ROWS.map(([name, hanzi, tier, dna, want, fear, me, you, catchphrase, secret], i) => ({
   id: i + 1, name, hanzi, tier, dna, want, fear, me, you, catchphrase, secret,
 }))
-
-/** Those who can be met so far: three shades of ink of the five. The darkest two wait for the end of the story. */
-export const READY: readonly number[] = ROSTER.filter((p) => p.tier !== 'nong' && p.tier !== 'tieu').map((p) => p.id)

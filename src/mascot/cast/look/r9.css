@@ -35,6 +35,8 @@ html.dark { --r9-sun: #c98f35; --r9-cloud: #e9ecf2; --r9-cloud-edge: #8d9bb0; --
 @keyframes r9-held { 50% { transform: translateY(-2px) scale(1.04); } }
 
 /* --- 083 --- */
+.r9-poncho path { fill: var(--tone-1); fill-opacity: 0.3; stroke: var(--tone-1); stroke-width: 2.6; stroke-linejoin: round; }
+.r9-poncho .r9-crease { fill: none; stroke-linecap: round; }
 .r9-boot { fill: var(--tone-1); }
 .r9-sole { fill: var(--tone-1); filter: brightness(0.66); }
 .r9-band { fill: none; stroke: var(--rig-cream); stroke-width: 4; stroke-linecap: round; }

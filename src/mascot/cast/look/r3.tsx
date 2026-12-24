@@ -1,5 +1,5 @@
 // Realm 3, Công ty: a name card printed wrong, a bar chart, a glass of trà đá, a red tie longer than its wearer, a
-// guard's cap and torch, a potted bonsai, an abacus, a travel pillow and a locked leather diary.
+// guard's cap and torch, a potted bonsai, an abacus and a travel pillow.
 import type { LookPart } from '../types'
 import type { SoulMood } from '../../soul/rig'
 import { DOWN_L, DOWN_R, type Arm } from '../../shape'
@@ -458,7 +458,20 @@ function Held27({ mood }: LookPart) {
     </g>
   )
 }
-const Back27 = ({ mood }: LookPart) => (lapTaken(mood) || mood === 'near' ? <g transform="translate(14 -62) rotate(-12 60 110)"><Abacus /></g> : null)
+/** Yards of adding-machine tape curling up behind it: the outline nobody else has. */
+const TAPE = 'M88 104c34 6 48-14 40-36s-24-26-18-46c5-18 25-22 30-10 4 11-8 19-16 12'
+const Back27 = ({ mood }: LookPart) => (
+  <g>
+    {mood !== 'near' && (
+      <g className={oneOf(mood, 'cheer', 'proud') ? 'r3-shake' : 'r3-tape-sway'}>
+        <path className="r3-tape-edge" d={TAPE} />
+        <path className="r3-tape-paper" d={TAPE} />
+        <path className="r3-tape-sums" d={TAPE} />
+      </g>
+    )}
+    {(lapTaken(mood) || mood === 'near') && <g transform="translate(14 -62) rotate(-12 60 110)"><Abacus /></g>}
+  </g>
+)
 
 /** Two blank panes with the light sliding across them. Nothing behind. */
 const Flash = () => (
@@ -479,14 +492,13 @@ const Smirk27 = () => <path className="muc-line muc-line-thin" d="M51 86h13q5 0 
 /** Round the neck, fat, and never taken off. */
 function Pillow({ mood }: LookPart) {
   const up = oneOf(mood, 'sleep', 'sleepy', 'yawn')
-  const d = 'M13 73C-7 92 8 111 46 105M107 73c20 19 5 38-33 32'
   return (
     <g>
       <g className={inWind(mood) ? 'cast-flap' : 'cast-bob'} transform={up ? 'translate(0 -5)' : undefined}>
-        <path className="r3-pillow-edge" d={d} />
-        <path className="r3-pillow" d={d} />
-        <path className="r3-stitch" d="M9 82q-3 20 30 23M111 82q3 20-30 23" />
-        <circle className="rig-gold" cx="46" cy="105" r="3" />
+        {/* Two plump halves, their ends as high and fat as ears of their own. */}
+        <path className="r3-pillow" d="M-3 33c15-3 22 9 18 21-7 21-4 34 19 40 18 4 17 23-1 23C8 117-18 99-18 69c0-18 5-34 15-36ZM123 33c-15-3-22 9-18 21 7 21 4 34-19 40-18 4-17 23 1 23 25 0 51-18 51-48 0-18-5-34-15-36Z" />
+        <path className="r3-stitch" d="M-2 42c-18 28-9 62 37 66M122 42c18 28 9 62-37 66" />
+        <circle className="rig-gold" cx="43" cy="106" r="3.500" />
       </g>
       {mood === 'near' && <Lamp />}
     </g>
@@ -517,67 +529,6 @@ const Bags = () => (
   </g>
 )
 const Weak = () => <path className="muc-line muc-line-thin" d="M52 94q4-3 8 0t8 0" />
-
-// ---------- 029 Thư Ký Biết Tuốt ----------
-
-/** A leather diary with a combination lock and a tab for every meeting. */
-function Diary({ open }: { open?: boolean }) {
-  if (open) {
-    // The one page that stays empty, with a palm tree doodled on it.
-    return (
-      <g>
-        <path className="r3-leather" d="M22 96q19-6 38 2 19-8 38-2v32q-19-5-38 2-19-7-38-2Z" />
-        <path className="cast-paper" d="M27 98q17-4 33 3 16-7 33-3v25q-17-3-33 3-16-6-33-3Z" />
-        <path className="cast-rule" d="M60 102v23" />
-        <path className="cast-tick" d="M34 106h18M34 112h18M34 118h12" />
-        <path className="r3-doodle" d="M77 121q2-9 0-14M77 107q-7-6-12-1M77 107q7-6 12-1M77 107q-2-8-8-7M77 107q2-8 8-7M66 121q11-4 22 0" />
-        <Grip d="M25 92c-7 10-4 20 4 24M95 92c7 10 4 20-4 24" />
-      </g>
-    )
-  }
-  return (
-    <g>
-      <path className="rig-gold" d="M-16 70h10v9h-10ZM-16 98h10v9h-10Z" />
-      <path className="cast-paper" d="M-16 84h10v9h-10Z" />
-      <rect className="cast-paper" x="-6" y="62" width="40" height="56" rx="4" />
-      <rect className="r3-leather" x="-11" y="59" width="40" height="57" rx="5" />
-      <path className="r3-spine" d="M22 60v55" />
-      <path className="r3-strap" d="M-11 89h40" />
-      <rect className="rig-gold" x="3" y="81" width="24" height="17" rx="3.500" />
-      <path className="r3-dial" d="M9 85v9M15 85v9M21 85v9" />
-    </g>
-  )
-}
-function Secretary({ mood }: LookPart) {
-  if (mood === 'near') return <Diary open />
-  if (leftBusy(mood)) return null
-  return (
-    <g className="cast-held">
-      <g transform="rotate(-7 10 88)"><Diary /></g>
-      <Grip d="M31 92c-9 12-22 14-31 8" />
-    </g>
-  )
-}
-const Back29 = ({ mood }: LookPart) => (leftBusy(mood) && mood !== 'near' ? <g transform="translate(-6 -8) rotate(-24 10 88)"><Diary /></g> : null)
-
-/** One long, unhurried blink; then the look of somebody who has read tomorrow. */
-const Knowing = () => (
-  <g>
-    {[44, 76].map((cx) => (
-      <g key={cx}>
-        <g className="r3-slow">
-          <circle className="muc-white" cx={cx} cy="65" r="13" />
-          <circle className="muc-dark" cx={cx + 3} cy="66" r="6.500" />
-          <circle className="muc-white" cx={cx + 5} cy="63" r="2.200" />
-          <path className="rig-lid" d={`M${cx - 13} 61q13-5 26 0`} />
-        </g>
-        <path className="muc-line r3-slow-shut" d={`M${cx - 11} 64q11 9 22 0`} />
-        <path className="rig-lid" d={`M${cx + (cx > 60 ? 12 : -12)} 61l${cx > 60 ? 7 : -7}-5`} />
-      </g>
-    ))}
-  </g>
-)
-const Dimple = () => <path className="muc-line muc-line-thin" d="M51 84q9 7 19-1m-2-4 4 7" />
 
 export const LOOKS: Record<number, RigLook> = {
   21: {
@@ -661,16 +612,5 @@ export const LOOKS: Record<number, RigLook> = {
     face: { eyes: 'none', mouth: 'none', arms: [DOWN_L, DOWN_R], brows: [[-2, -14], [-2, 14]], blush: 'none', Eyes: Bags, Extra: Weak },
     near: { eyes: 'happy', mouth: 'smile', arms: [DOWN_L, DOWN_R], blush: 'big' },
     Item: Pillow,
-  },
-  29: {
-    id: 29,
-    slot: 'around',
-    tweak: { lid: 0.2, gaze: [0.5, -0.1], tempo: 0.75 },
-    brows: [[-1, 0], [-4, 8]],
-    mouths: { grin: 'smirk' },
-    face: { eyes: 'none', mouth: 'none', arms: [DOWN_L, DOWN_R], brows: [[0, -4], [-7, 12]], Eyes: Knowing, Extra: Dimple },
-    near: { eyes: 'open', lid: 0.24, gaze: [0.5, -1], brows: [[-4, -8], [-4, 8]], mouth: 'smile', arms: [DOWN_L, DOWN_R], blush: 'big' },
-    Item: Secretary,
-    Back: Back29,
   },
 }

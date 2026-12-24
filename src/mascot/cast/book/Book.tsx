@@ -1,7 +1,7 @@
 // Sổ Họ Mực: the family register. Everybody the learner has met stands on the page; whoever is waiting is still a
 // character with a drop trembling from it; the others are faint ink, and a tap tells the way to them. Its own chunk,
-// loaded when first opened; the story in it is another.
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from 'react'
+// loaded when the app is idle or first opened; the story in it is another.
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from 'react'
 import { Check, X } from 'lucide-react'
 import type { BundleCharacter, Word } from '../../../core'
 import { primaryReading, readingInWord } from '../../../core/lookup'
@@ -13,20 +13,19 @@ import { haptic } from '../../../utils/haptic'
 import { useModalDialog } from '../../../utils/useModalA11y'
 import { LivingMuc } from '../../soul/rig'
 import { note, useDeeds } from '../deeds'
-import { BOND_DAYS, bondOf, setOnDuty, useCast, type Bond } from '../duty'
+import { BOND_DAYS, bondOf, setInk, setOnDuty, useCast, type Bond } from '../duty'
 import { useLife } from '../life'
 import { person, type Person } from '../people'
-import { READY, REALMS, ROSTER } from '../roster'
+import { REALMS, ROSTER } from '../roster'
 import { realmOf, type Tier } from '../types'
-import { charsOf, PEOPLE, unlocks, type Unlock } from '../unlock'
+import { lessonsOf, PEOPLE, unlocks, type Unlock } from '../unlock'
 import { ACTS, nextAct } from './acts'
 import { Chevron } from './chevron'
 import { closeBook, useBook } from './open'
+import { AHEAD_MS, Gate, Riddle, Sticker, Story } from './parts'
 import { rankOf, type Rank } from './rank'
 import { Summon, type Writer } from './Summon'
 import './book.css'
-
-const Story = lazy(() => import('./Story'))
 
 const BOND_NAME: Record<Bond, string> = { la: 'Lạ', quen: 'Quen', than: 'Thân', triky: 'Tri kỷ' }
 /** The five shades of ink (墨分五色), palest first. */
@@ -36,9 +35,12 @@ const SHADE: Record<Tier, [han: string, name: string, means: string]> = {
 /** Said when Mực is tapped here: still changing the subject. */
 const MUC_LINES = ['Chữ của mình á? Ờ… hôm nay trời đẹp nhỉ.', 'Cả họ đông đủ rồi, còn mình thì đứng dẫn đường.', 'Đọc sổ thì đọc, đừng dò chữ của mình.']
 const MUC_ABOUT = 'Cả họ con nào cũng biết mình sinh ra từ chữ nào, trừ Mực. Hỏi tới là nói lảng sang chuyện khác. Vậy mà vẫn đứng ra dẫn đường cho bạn.'
+/** And once the learner has written his name for him (the last act). */
+const NAMED_LINES = ['Chữ 墨. Bạn viết đấy, đẹp nhất sổ.', 'Mình bảo mình là Mực từ đầu rồi mà. Có ai nghe đâu.', 'Ai hỏi thì mình bảo: tên mình là do người ta viết tặng.']
+const NAMED_ABOUT = 'Đen 黑 đè lên đất 土 thành 墨, mực để viết. Con mực trong tiếng Trung là 墨鱼, mặc ngư: con cá mang mực. Trang của Mực trong gia phả giờ có một chữ, nét đầu hơi run.'
 const POSE_MS = 2400
 
-type View = { kind: 'list' | 'story' } | { kind: 'page' | 'summon'; id: number }
+type View = { kind: 'list' | 'story' } | { kind: 'page' | 'summon' | 'gate' | 'riddle' | 'sticker'; id: number }
 const whose = (v: View) => ('id' in v ? v.id : null)
 
 export interface BookProps {
@@ -70,6 +72,10 @@ export function Book({ characters, words, onOpenCharacter, writer }: BookProps) 
   // What it was opened with; null again while the closing animation still shows it.
   const now = useBook()
   const showing = now !== null
+  useEffect(() => {
+    const t = window.setTimeout(() => [Story, Gate, Riddle, Sticker].forEach((part) => part.preload()), AHEAD_MS)
+    return () => window.clearTimeout(t)
+  }, [])
 
   /** Where a request for somebody leads. */
   const viewOf = (id: number | null): View => {
@@ -81,7 +87,8 @@ export function Book({ characters, words, onOpenCharacter, writer }: BookProps) 
   /** A page opened from the list goes back to it; one opened from outside closes the book. */
   const [fromList, setFromList] = useState(() => view.kind === 'list')
   const last = useRef<number | null>(null)
-  const listTop = useRef(0)
+  /** Where the list was left; null = not been there yet. */
+  const listTop = useRef<number | null>(null)
   const body = useRef<HTMLDivElement>(null)
 
   const open = useCallback((id: number) => {
@@ -91,12 +98,14 @@ export function Book({ characters, words, onOpenCharacter, writer }: BookProps) 
     setView(viewOf(id))
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [all])
-  const back = useCallback(() => setView({ kind: 'list' }), [])
-  const nested = view.kind !== 'list' && fromList
+  // A sticker is made from somebody's page and goes back to it.
+  const back = useCallback(() => setView((v) => (v.kind === 'sticker' ? { kind: 'page', id: v.id } : { kind: 'list' })), [])
+  const nested = view.kind !== 'list' && (fromList || view.kind === 'sticker')
   // One history entry for the book, one for a page in it. Both go in the same step, also while the closing
   // animation still shows the page.
   useOverlayLayer('book', showing, closeBook)
   useOverlayLayer('book-page', nested && showing, back)
+  useOverlayLayer('book-sticker', view.kind === 'sticker' && fromList && showing, back)
   // The book gives its entries back first; otherwise closing it would take the character away again.
   const study = onOpenCharacter && ((hanzi: string) => {
     const go = () => {
@@ -109,13 +118,20 @@ export function Book({ characters, words, onOpenCharacter, writer }: BookProps) 
     closeBook()
   })
   const escape = () => (nested ? back() : closeBook())
+  /** The button is there also when the book was opened straight at a page: the list has no other way in from here. */
+  const toList = () => {
+    if (!nested) last.current = view.kind === 'story' ? -1 : whose(view)
+    back()
+  }
   const { ref, dialogProps, titleId } = useModalDialog<HTMLDivElement>(escape)
 
   // Back on the list: where you were, on whom you were.
   useEffect(() => {
     if (view.kind !== 'list' || last.current === null) return
-    if (body.current) body.current.scrollTop = listTop.current
-    ref.current?.querySelector<HTMLElement>(`[data-id="${last.current}"]`)?.focus({ preventScroll: true })
+    const one = ref.current?.querySelector<HTMLElement>(`[data-id="${last.current}"]`)
+    if (listTop.current === null) one?.scrollIntoView({ block: 'center' })
+    else if (body.current) body.current.scrollTop = listTop.current
+    one?.focus({ preventScroll: true })
   }, [view.kind, ref])
 
   // Those who have been met can be leafed through.
@@ -137,23 +153,42 @@ export function Book({ characters, words, onOpenCharacter, writer }: BookProps) 
 
   // Drawings of those in sight: a realm is fetched when it scrolls near, a page with its neighbours.
   const [drawn, setDrawn] = useState<Record<number, Person>>({})
+  /** Here, but not on the page yet: one is put up per frame, so that a realm coming near never holds up the scroll. */
+  const waiting = useRef<Person[]>([])
+  const frame = useRef(0)
   const draw = useCallback((ids: readonly number[]) => {
-    for (const id of ids) if (id) void person(id).then((p) => p && setDrawn((d) => (d[id] ? d : { ...d, [id]: p })))
+    const put = () => {
+      const p = waiting.current.shift()
+      frame.current = waiting.current.length ? requestAnimationFrame(put) : 0
+      if (p) setDrawn((d) => (d[p.persona.id] ? d : { ...d, [p.persona.id]: p }))
+    }
+    for (const id of ids) {
+      if (!id) continue
+      void person(id).then((p) => {
+        if (!p) return
+        waiting.current.push(p)
+        frame.current ||= requestAnimationFrame(put)
+      })
+    }
   }, [])
+  useEffect(() => () => cancelAnimationFrame(frame.current), [])
   const current = whose(view)
   useEffect(() => {
     const i = view.kind === 'page' ? met.indexOf(current!) : -1
     if (i >= 0) draw([met[i], met[(i + 1) % met.length], met[(i + met.length - 1) % met.length]])
   }, [view.kind, current, met, draw])
 
-  const title = { list: 'Sổ Họ Mực', story: 'Mực Mất Chữ', summon: 'Gọi bằng chữ', page: current ? REALMS[realmOf(current) - 1] : 'Người dẫn đường' }[view.kind]
+  const [playing, setPlaying] = useState<string | null>(null)
+  const title = { list: 'Sổ Họ Mực', story: playing ?? 'Mực Mất Chữ', summon: 'Gọi bằng chữ', gate: 'Cửa vực', riddle: 'Câu đố', sticker: 'Nhãn dán', page: current ? REALMS[realmOf(current) - 1] : 'Người dẫn đường' }[view.kind]
+  const at = current ? all[current - 1] : undefined
+  const named = life.deeds.story >= ACTS.length
 
   return (
     <div className="pm-backdrop cast-backdrop">
       <div ref={ref} {...dialogProps} className="pm-dialog pm-lg cast-book" data-view={view.kind} onKeyDown={onKeyDown}>
         <div className="pm-header">
-          {nested && (
-            <button type="button" className="pm-icon-btn cast-back" onClick={back} aria-label="Về sổ" title="Về sổ (Esc)">
+          {view.kind !== 'list' && (
+            <button type="button" className="pm-icon-btn cast-back" onClick={toList} aria-label="Về sổ" title={nested ? 'Về sổ (Esc)' : 'Về sổ'}>
               <Chevron back />
             </button>
           )}
@@ -166,16 +201,39 @@ export function Book({ characters, words, onOpenCharacter, writer }: BookProps) 
         </div>
 
         {view.kind === 'list' && (
-          <List bodyRef={body} all={all} drawn={drawn} onDraw={draw} onDuty={cast.on} onOpen={open} onStudy={study} onStory={() => {
-            listTop.current = body.current?.scrollTop ?? 0
-            last.current = -1
-            setFromList(true)
-            setView({ kind: 'story' })
-          }} />
+          <List
+            bodyRef={body}
+            all={all}
+            drawn={drawn}
+            onDraw={draw}
+            onDuty={cast.on}
+            onOpen={open}
+            onStudy={study}
+            asking={last.current}
+            onTry={(kind, id) => {
+              listTop.current = body.current?.scrollTop ?? 0
+              last.current = id
+              setFromList(true)
+              setView({ kind, id })
+            }}
+            onStory={() => {
+              listTop.current = body.current?.scrollTop ?? 0
+              last.current = -1
+              setFromList(true)
+              setView({ kind: 'story' })
+            }}
+          />
         )}
         {view.kind === 'story' && (
           <Suspense fallback={<div className="pm-body" />}>
-            <Story characters={characters} onStudy={study} onRead={(act) => act > life.deeds.story && note({ story: act })} />
+            <Story
+              characters={characters}
+              writer={writer}
+              onStudy={study}
+              onTitle={setPlaying}
+              onRead={(act) => act > life.deeds.story && note({ story: act })}
+              onTale={(realm) => !life.deeds.tales.includes(realm) && note({ tales: [...life.deeds.tales, realm] })}
+            />
           </Suspense>
         )}
         {view.kind === 'page' && (
@@ -183,13 +241,26 @@ export function Book({ characters, words, onOpenCharacter, writer }: BookProps) 
             key={view.id}
             id={view.id}
             who={drawn[view.id]}
-            reading={view.id ? readingOf(ROSTER[view.id - 1].hanzi, characters, words) : readingOf('墨', characters, words)}
+            reading={readingOf(view.id ? ROSTER[view.id - 1].hanzi : '墨', characters, words)}
+            named={named}
+            inks={!!cast.met[90]}
+            onSticker={() => setView({ kind: 'sticker', id: view.id })}
             days={cast.days[view.id] ?? 0}
             onDuty={cast.on === view.id}
             onStudy={study}
             onTurn={met.length > 1 ? turn : undefined}
             rank={current && realmOf(current) === 4 ? rankOf(life.learn, characters) : null}
           />
+        )}
+        {(view.kind === 'gate' || view.kind === 'riddle' || view.kind === 'sticker') && (
+          <Suspense fallback={<div className="pm-body" />}>
+            {view.kind === 'sticker'
+              ? (!view.id || drawn[view.id]) && <Sticker look={view.id ? drawn[view.id].look : null} name={view.id ? ROSTER[view.id - 1].name : 'Mực'} words={view.id ? ROSTER[view.id - 1].catchphrase : 'Hôm nay học chữ gì nào?'} onBack={back} />
+              : (() => {
+                  const Door = view.kind === 'gate' ? Gate : Riddle
+                  return <Door key={view.id} u={at!} characters={characters} onSummon={() => setView({ kind: 'summon', id: view.id })} onStudy={study} onBack={back} />
+                })()}
+          </Suspense>
         )}
         {view.kind === 'summon' && current !== null && (
           <Summon
@@ -211,7 +282,7 @@ export function Book({ characters, words, onOpenCharacter, writer }: BookProps) 
 
 const RING = { la: 0, quen: 1, than: 2, triky: 3 } as const
 
-function List({ bodyRef, all, drawn, onDraw, onDuty, onOpen, onStudy, onStory }: {
+function List({ bodyRef, all, drawn, onDraw, onDuty, onOpen, onStudy, asking, onTry, onStory }: {
   bodyRef: RefObject<HTMLDivElement | null>
   all: Unlock[]
   drawn: Record<number, Person>
@@ -219,6 +290,9 @@ function List({ bodyRef, all, drawn, onDraw, onDuty, onOpen, onStudy, onStory }:
   onDuty: number
   onOpen: (id: number) => void
   onStudy?: (hanzi: string) => void
+  /** Whose way was open when the learner left for a gate or a riddle: open again on coming back. */
+  asking: number | null
+  onTry: (kind: 'gate' | 'riddle', id: number) => void
   onStory: () => void
 }) {
   const cast = useCast()
@@ -235,7 +309,7 @@ function List({ bodyRef, all, drawn, onDraw, onDuty, onOpen, onStudy, onStory }:
     onBlur: () => setFocused(null),
   })
   /** Whose way is being shown. */
-  const [asked, setAsked] = useState<number | null>(null)
+  const [asked, setAsked] = useState<number | null>(asking)
   const begun = Object.keys(cast.met).length > 0
 
   // Each realm asks for its drawings as it comes near.
@@ -270,7 +344,7 @@ function List({ bodyRef, all, drawn, onDraw, onDuty, onOpen, onStudy, onStory }:
           <span className="cast-me-text">
             <b>Mực Mất Chữ</b>
             <span className="cast-sub">
-              {act ? `Hồi ${act} chưa đọc: ${ACTS[act - 1]}` : read < ACTS.length ? `Gặp một người ở vực ${REALMS[read]} để đọc hồi ${read + 1}` : `Đã đọc ${read} hồi`}
+              {act ? `Hồi ${act} chưa đọc: ${ACTS[act - 1]}` : read < ACTS.length ? `Gặp một người ở vực ${REALMS[read]} để đọc hồi ${read + 1}` : 'Đã có lời giải. Còn mười ngoại truyện nữa.'}
             </span>
           </span>
           <Chevron size={18} />
@@ -333,24 +407,23 @@ function List({ bodyRef, all, drawn, onDraw, onDuty, onOpen, onStudy, onStory }:
                       type="button"
                       className="cast-chip"
                       data-id={u.id}
-                      data-near={!u.missing.length || undefined}
+                      data-near={(!u.missing.length && !u.hint) || undefined}
                       aria-expanded={asked === u.id}
-                      aria-label={`Cách gặp ${u.hanzi}`}
+                      aria-label={u.state === 'locked' && u.hint ? `Người chưa lộ mặt của vực ${realm}` : `Cách gặp ${u.hanzi}`}
                       onClick={() => setAsked((a) => (a === u.id ? null : u.id))}
-                      lang="zh"
+                      lang={u.state === 'locked' && u.hint ? undefined : 'zh'}
                     >
-                      {u.hanzi}
+                      {u.state === 'locked' && u.hint ? '?' : u.hanzi}
                     </button>
                   </li>
                 ))}
               </ul>
             )}
-            {way && <Way key={way.id} u={way} onStudy={onStudy} />}
+            {way && <Way key={way.id} u={way} onStudy={onStudy} onTry={onTry} />}
           </section>
         )
       })}
 
-      <p className="cast-more">{100 - READY.length} người nữa đang mài mực.</p>
     </div>
   )
 }
@@ -360,17 +433,25 @@ function Bonds({ n }: { n: number }) {
   return n ? <span className="cast-drops" aria-hidden="true">{Array.from({ length: n }, (_, i) => <i key={i} />)}</span> : null
 }
 
-/** How to get to somebody: the character first, then whatever else they ask. */
-function Way({ u, onStudy }: { u: Extract<Unlock, { state: 'locked' }>; onStudy?: (hanzi: string) => void }) {
-  const chars = charsOf(u.hanzi)
+/** How to get to somebody: the character first, then whatever else they ask. Of the hidden ones, only what is whispered
+ * about them, and the next thing to try. */
+function Way({ u, onStudy, onTry }: { u: Extract<Unlock, { state: 'locked' }>; onStudy?: (hanzi: string) => void; onTry: (kind: 'gate' | 'riddle', id: number) => void }) {
+  const chars = lessonsOf(u.hanzi)
   const next = u.missing[0] ?? chars[0]
+  const go = u.need?.go
+  const box = useRef<HTMLDivElement>(null)
+  // Asked for by a tap at the edge of the page: it must not open below it.
+  useEffect(() => box.current?.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' }), [])
   return (
-    <div className="cast-way">
+    <div className="cast-way" ref={box}>
+      {u.hint && <p className="cast-whisper">{u.hint}</p>}
       <ol>
-        <li data-done={!u.missing.length || undefined}>
-          {!u.missing.length && <Check size={16} aria-hidden="true" />}
-          <span>{u.missing.length ? 'Học' : 'Đã học'} <span lang="zh">{(u.missing.length ? u.missing : chars).join('、')}</span></span>
-        </li>
+        {!u.hint && (
+          <li data-done={!u.missing.length || undefined}>
+            {!u.missing.length && <Check size={16} aria-hidden="true" />}
+            <span>{u.missing.length ? 'Học' : 'Đã học'} <span lang="zh">{(u.missing.length ? u.missing : chars).join('、')}</span></span>
+          </li>
+        )}
         {u.need && (
           <li>
             <span>{u.need.text}</span>
@@ -381,24 +462,32 @@ function Way({ u, onStudy }: { u: Extract<Unlock, { state: 'locked' }>; onStudy?
             )}
           </li>
         )}
-        <li>Viết tên để gọi ra</li>
+        <li>{u.hint ? 'Biết tên rồi thì viết để gọi ra' : 'Viết tên để gọi ra'}</li>
+        {u.or && <li className="cast-or">{u.or}</li>}
       </ol>
-      {onStudy && (
-        <button type="button" className="pm-btn pm-btn-accent" onClick={() => onStudy(next)}>
-          Mở chữ <span lang="zh">{next}</span>
-        </button>
-      )}
+      {go
+        ? <button type="button" className="pm-btn pm-btn-accent" onClick={() => onTry(go, u.id)}>{go === 'gate' ? 'Tới cửa vực' : 'Giải thử'}</button>
+        : !u.hint && onStudy && (
+          <button type="button" className="pm-btn pm-btn-accent" onClick={() => onStudy(next)}>
+            Mở chữ <span lang="zh">{next}</span>
+          </button>
+        )}
     </div>
   )
 }
 
-function Page({ id, who, reading, days, onDuty, onStudy, onTurn, rank }: {
+function Page({ id, who, reading, named, inks, days, onDuty, onStudy, onSticker, onTurn, rank }: {
   id: number
   who: Person | undefined
   reading: { pinyin: string; hanViet: string }
+  /** Mực knows his character by now; before that his page keeps quiet about it. */
+  named: boolean
+  /** The rainbow has shown him his five shades. */
+  inks: boolean
   days: number
   onDuty: boolean
   onStudy?: (hanzi: string) => void
+  onSticker: () => void
   onTurn?: (by: 1 | -1) => void
   /** How far the learner has cultivated: only the immortals' realm speaks of it. */
   rank: Rank | null
@@ -431,7 +520,7 @@ function Page({ id, who, reading, days, onDuty, onStudy, onTurn, rank }: {
   }
   const poke = () => {
     hop()
-    const lines = (persona ? who?.voice.idle.filter((l) => !l.includes('{')) : MUC_LINES) ?? []
+    const lines = (persona ? who?.voice.idle.filter((l) => !l.includes('{')) : named ? NAMED_LINES : MUC_LINES) ?? []
     const line = lines.length ? lines[taps.current % lines.length] : persona?.catchphrase ?? ''
     taps.current++
     setPose({ n: taps.current, line, face: true })
@@ -484,11 +573,12 @@ function Page({ id, who, reading, days, onDuty, onStudy, onTurn, rank }: {
 
         <div className="cast-text">
           <h3 className="cast-name">{name}</h3>
-          <button type="button" className="cast-char" disabled={!onStudy} onClick={() => onStudy?.(Array.from(hanzi)[0])} aria-label={`${onStudy ? 'Xem chữ' : 'Chữ'} ${hanzi}, ${reading.pinyin}, ${reading.hanViet}`} title={onStudy && 'Mở chữ này để học'}>
+          {!persona && !named && <p className="cast-tier"><span className="cast-blank" aria-hidden="true" />Chữ gốc: trang trắng</p>}
+          {(persona || named) && <button type="button" className="cast-char" disabled={!onStudy} onClick={() => onStudy?.(Array.from(hanzi)[0])} aria-label={`${onStudy ? 'Xem chữ' : 'Chữ'} ${hanzi}, ${reading.pinyin}, ${reading.hanViet}`} title={onStudy && 'Mở chữ này để học'}>
             <span lang="zh">{hanzi}</span>
             <TonePinyin className="cast-py" pinyin={reading.pinyin} />
             <b>{reading.hanViet}</b>
-          </button>
+          </button>}
           {persona && (
             <p className="cast-tier">
               <span className="cast-swatch" data-tier={persona.tier} aria-hidden="true" />
@@ -496,7 +586,8 @@ function Page({ id, who, reading, days, onDuty, onStudy, onTurn, rank }: {
             </p>
           )}
           {persona && <p className="cast-catch">“{persona.catchphrase}”</p>}
-          <p className="cast-about">{persona ? who?.voice.about : MUC_ABOUT}</p>
+          <p className="cast-about">{persona ? who?.voice.about : named ? NAMED_ABOUT : MUC_ABOUT}</p>
+          {!persona && inks && <Inks />}
           {persona && (
             <>
               <p className="cast-bond">
@@ -522,10 +613,28 @@ function Page({ id, who, reading, days, onDuty, onStudy, onTurn, rank }: {
       </div>
 
       <div className="pm-foot">
+        <button type="button" className="pm-btn" onClick={onSticker} disabled={!!persona && !who}>Nhãn dán</button>
         <button type="button" ref={primary} className="pm-btn pm-btn-primary" onClick={seat} aria-disabled={onDuty || undefined}>
           {onDuty ? 'Đang ngồi ghế' : persona ? 'Mời ngồi ghế' : 'Mời Mực về'}
         </button>
       </div>
     </>
+  )
+}
+
+/** 墨分五色: any of the five for Mực himself. */
+function Inks() {
+  const { ink = 4 } = useCast()
+  return (
+    <fieldset className="cast-inks">
+      <legend>Năm sắc của Mực</legend>
+      {Object.entries(SHADE).map(([tier, [han, name, means]], i) => (
+        <label key={tier} title={`${name}, ${means}`}>
+          <input type="radio" name="muc-ink" checked={ink === i + 1} onChange={() => (setInk(i + 1), sfx.paper())} />
+          <span className="cast-swatch" data-tier={tier} aria-hidden="true" />
+          <span>{name} <span lang="zh">{han}</span></span>
+        </label>
+      ))}
+    </fieldset>
   )
 }

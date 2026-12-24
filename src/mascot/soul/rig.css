@@ -11,6 +11,16 @@
   --rig-dried-2: #c58d4e;
 }
 html.dark { --rig-lid: #9a8b72; --rig-cream: #f3e7d2; --rig-cream-2: #cdbb9d; --rig-straw: #dcbf88; }
+/* The five shades, once the rainbow has shown them (duty.ts): Mực's own ink only, never anybody else's. In the dark theme
+   ink is light, so the burnt one is the brightest. Lines on him stay readable on each. */
+html[data-ink='1'] .muc:not([data-cast]) { --muc-ink: #7b7062; --muc-ink-2: #8f8475; --muc-ink-3: #a19687; }
+html[data-ink='2'] .muc:not([data-cast]) { --muc-ink: #63584c; --muc-ink-2: #776b5e; --muc-ink-3: #8b7f71; }
+html[data-ink='3'] .muc:not([data-cast]) { --muc-ink: #4a4037; --muc-ink-2: #5f5449; --muc-ink-3: #746859; }
+html[data-ink='5'] .muc:not([data-cast]) { --muc-ink: #120e0b; --muc-ink-2: #2b241e; --muc-ink-3: #463c33; }
+html.dark[data-ink='1'] .muc:not([data-cast]) { --muc-ink: #948973; --muc-ink-2: #7d735f; --muc-ink-3: #aca18a; }
+html.dark[data-ink='2'] .muc:not([data-cast]) { --muc-ink: #a89c84; --muc-ink-2: #8f846e; --muc-ink-3: #beb299; }
+html.dark[data-ink='3'] .muc:not([data-cast]) { --muc-ink: #b9ac94; --muc-ink-2: #9d917b; --muc-ink-3: #cdc1a9; }
+html.dark[data-ink='5'] .muc:not([data-cast]) { --muc-ink: #ece2cc; --muc-ink-2: #cdc2aa; --muc-ink-3: #f8f0df; }
 
 .rig-lid { fill: none; stroke: var(--rig-lid); stroke-width: 4.5; stroke-linecap: round; }
 .rig-on-pale { --muc-line: #6b5f4d; --rig-lid: #6b5f4d; }

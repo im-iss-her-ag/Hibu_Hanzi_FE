@@ -1,0 +1,50 @@
+:root { --x7-gold-edge: #9a6d1f; --x7-clay: #bf8455; --x7-clay-2: #7a4e30; --x7-moss: #c3d6ae; }
+html.dark { --x7-clay: #c9905f; --x7-clay-2: #92603c; }
+
+:is(.x7-antler-edge, .x7-antler, .x7-whisker-edge, .x7-whisker, .x7-nostril, .x7-rain) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.x7-antler-edge { stroke: var(--x7-gold-edge); stroke-width: 11; }
+.x7-antler { stroke: var(--rig-gold); stroke-width: 6.6; }
+.x7-whisker-edge { stroke: var(--x7-gold-edge); stroke-width: 6.6; }
+.x7-whisker { stroke: var(--rig-gold); stroke-width: 3.6; }
+.x7-nose { fill: var(--muc-blush); stroke: #8d2a22; stroke-width: 2; }
+.x7-nostril { stroke: #8d2a22; stroke-width: 2.2; }
+.x7-cloud { fill: var(--rig-cream); stroke: var(--cast-edge); stroke-width: 2.4; stroke-linejoin: round; }
+.x7-rain { stroke: var(--tone-1); stroke-width: 3.2; }
+.x7-drizzle .x7-rain { animation: x7-drizzle 1.6s ease-in infinite; }
+.x7-waft { transform-origin: 51px 76px; animation: x7-waft 3.4s ease-in-out infinite; }
+.x7-quiver { transform-origin: 51px 74px; animation: x7-waft 150ms linear infinite; }
+.x7-inhale { transform-origin: 60px 76px; animation: x7-inhale 2.4s steps(1, end) infinite; }
+.muc-own[data-cast="69"] .muc-body { transform-origin: 60px 112px; animation: x7-gather 2.4s steps(1, end) infinite; }
+.muc-near[data-cast="69"] .muc-body { transform: rotate(-4deg); animation: none; }
+
+.x7-trunk { fill: none; stroke: var(--x7-clay); stroke-width: 12; stroke-linecap: round; }
+.x7-ring { fill: none; stroke: var(--x7-clay-2); stroke-width: 2.6; stroke-linecap: round; }
+.x7-rib { fill: none; stroke: #fffdf8; stroke-width: 2; stroke-linecap: round; opacity: 0.45; }
+.x7-coco { fill: var(--x7-clay-2); stroke: var(--x7-clay); stroke-width: 1.6; }
+.x7-moss { fill: var(--x7-moss); stroke: #7f9b6c; stroke-width: 1.6; stroke-linejoin: round; }
+.x7-tuft { fill: var(--tone-2); }
+.x7-crab-legs { fill: none; stroke: var(--son-1); stroke-width: 2.6; stroke-linecap: round; }
+.x7-sea { fill: var(--tone-1); opacity: 0.6; }
+.x7-rock { fill: var(--cast-hair); stroke: var(--cast-edge); stroke-width: 2; stroke-linejoin: round; }
+.x7-husk { fill: var(--x7-clay-2); stroke: var(--x7-clay); stroke-width: 2.4; stroke-linejoin: round; }
+.x7-straw-red { fill: none; stroke: var(--son-1); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.x7-welling { fill: none; stroke: #8cc3e0; stroke-width: 3.2; stroke-linecap: round; }
+.x7-palm { transform-origin: 54px 16px; animation: cast-swing 6.4s ease-in-out infinite; }
+.x7-dune { transform-origin: 60px 40px; transform: translateY(-10px) scaleY(0.7); animation: x7-lift 4.4s ease-in-out infinite; }
+.x7-tumble { transform-origin: 110px 52px; transform: translate(16px, 30px) rotate(150deg); animation: x7-tumble 4.4s ease-in infinite; }
+
+@keyframes x7-waft { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes x7-drizzle { 0% { translate: 0 -3px; opacity: 0; } 30% { opacity: 1; } 100% { translate: -2px 7px; opacity: 0; } }
+@keyframes x7-inhale { 0% { transform: none; } 16% { transform: translateY(-2.5px); } 32% { transform: translateY(-5px) rotate(-2deg); } 48%, 100% { transform: translateY(-8px) rotate(-4deg); } }
+@keyframes x7-gather { 0% { transform: none; } 16% { transform: rotate(-3deg) scale(0.99, 1.02); } 32% { transform: rotate(-6deg) scale(0.97, 1.05); } 48%, 100% { transform: rotate(-9deg) scale(0.95, 1.08); } }
+@keyframes x7-lift { 0%, 14% { transform: translateY(3px) scaleY(1.08); } 30%, 90% { transform: translateY(-12px) scaleY(0.66); } 100% { transform: translateY(3px) scaleY(1.08); } }
+@keyframes x7-tumble { 0%, 14% { transform: translate(-6px, -6px); } 30% { transform: translate(10px, -12px) rotate(60deg); } 46%, 96% { transform: translate(16px, 30px) rotate(150deg); } 100% { transform: translate(-6px, -6px); } }
+
+.x7-drop { fill: var(--muc-ink); stroke: var(--cast-edge); stroke-width: 2.4; }
+.x7-storm { fill: var(--muc-ink-2); stroke: var(--cast-edge); stroke-width: 2.4; stroke-linejoin: round; }
+.x7-spray { fill: none; stroke: var(--tone-1); stroke-width: 3.4; stroke-linecap: round; }
+.cast-glyph.x7-in-drop { fill: var(--paper); font-size: 18px; dominant-baseline: central; translate: 0 5px; }
+.x7-print { fill: none; stroke: #fff6e6; stroke-width: 7; }
+.x7-print-dot { fill: #fff6e6; }
+html.dark .x7-print { stroke: #6b5f4d; }
+html.dark .x7-print-dot { fill: #6b5f4d; }

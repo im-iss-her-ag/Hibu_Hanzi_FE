@@ -1,12 +1,12 @@
 /* Realm 5, Hai Cửa (look/r5.tsx). Loops are transform / opacity only and stop under .muc-still / reduced motion. */
-:root { --r5-wood: #a9743b; --r5-wood-2: #6f4a24; --r5-edge: #8a7a62; --r5-brass: #d9a441; --r5-brass-2: #8c6520; --r5-cape: #99281f; --r5-cape-in: #6e1d17; --r5-dusk: #46405e; }
-html.dark { --r5-wood: #b8834a; --r5-cape: #b23b31; --r5-cape-in: #872b23; --r5-dusk: #585178; --r5-edge: #8f7f63; }
+:root { --r5-wood: #a9743b; --r5-wood-2: #6f4a24; --r5-edge: #8a7a62; --r5-brass: #d9a441; --r5-brass-2: #8c6520; --r5-cape: #99281f; --r5-cape-in: #6e1d17; }
+html.dark { --r5-wood: #b8834a; --r5-cape: #b23b31; --r5-cape-in: #872b23; --r5-edge: #8f7f63; }
 
 .r5-thick { stroke-width: 6; }
 .r5-thin { stroke-width: 3.5; }
 .r5-wood { fill: var(--r5-wood); stroke: var(--r5-wood-2); stroke-width: 2.4; stroke-linejoin: round; }
 .r5-wood-in { fill: var(--r5-wood-2); }
-:is(.r5-grain, .r5-strap, .r5-hoop, .r5-bail, .r5-pole, .r5-rope, .r5-shackle, .r5-chain, .r5-blue, .r5-rays, .r5-keyhole, .r5-route, .r5-key) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+:is(.r5-grain, .r5-strap, .r5-hoop, .r5-bail, .r5-pole, .r5-rope, .r5-shackle, .r5-chain, .r5-blue, .r5-rays, .r5-keyhole, .r5-route) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .r5-grain { stroke: var(--r5-wood-2); stroke-width: 2.4; }
 .r5-dep { fill: var(--rig-straw); stroke: var(--rig-straw-2); stroke-width: 2.6; }
 .r5-worn { fill: var(--rig-straw-2); }
@@ -41,9 +41,6 @@ html.dark { --r5-wood: #b8834a; --r5-cape: #b23b31; --r5-cape-in: #872b23; --r5-
 .r5-crease { fill: var(--rig-cream-2); opacity: 0.75; }
 .r5-route { stroke: var(--son-1); stroke-width: 3; stroke-dasharray: 5 6; }
 .r5-north { fill: var(--son-2); font: 700 18px/1 var(--font-han); text-anchor: middle; dominant-baseline: central; }
-
-.r5-dusk { fill: var(--r5-dusk); stroke: var(--r5-edge); stroke-width: 2.4; stroke-linejoin: round; }
-.r5-key { stroke: var(--r5-brass); stroke-width: 5; }
 
 /* --- how they live --- */
 .r5-flicker { transform-box: fill-box; transform-origin: 50% 90%; animation: r5-flicker 1.3s ease-in-out infinite; }

@@ -15,7 +15,7 @@ export const VOICES: Record<number, Voice> = {
     learned: [
       'Đẹp. Cô chấm điểm mười, mực đỏ hẳn hoi.',
       'Em nhớ rồi. Cô đánh một dấu son vào sổ.',
-      '{done} chữ rồi. Cô vẽ thêm một bông hoa.',
+      '{done} chữ rồi. Cô vẽ bông hoa đỏ cạnh tên em.',
     ],
     run: [
       'Cả lớp vỗ tay. Thôi, để cô vỗ.',
@@ -71,7 +71,7 @@ export const VOICES: Record<number, Voice> = {
     quen: [
       'Chấm bài xong, cô còn đọc lại tên cả lớp.',
       'Hộp phấn màu được tặng, cô chưa nỡ dùng.',
-      'Hôm nay ngày gì mà cô cứ thấy quen quen…',
+      'Sổ đầu bài hôm nay gạch đỏ, cô quên mất vì sao rồi…',
       'Trang của em trong sổ, cô kẻ riêng một cột.',
       'Còn {left} chữ. Tan học cô ở lại cùng em.',
     ],
@@ -88,7 +88,7 @@ export const VOICES: Record<number, Voice> = {
   // Bác Sĩ Ngòi: everything is a chart entry, "X: Y".
   12: {
     meet: [
-      'Bệnh nhân mới. Há miệng, đọc "a" nào.',
+      'Bệnh nhân mới. Há miệng, đọc “a” nào.',
       'Chào bệnh nhân. Tiền sử: chưa rõ. Chữ: sẽ rõ.',
       'Tôi khám chữ. Chẩn đoán ban đầu: ham học.',
     ],
@@ -112,7 +112,7 @@ export const VOICES: Record<number, Voice> = {
       'Đúng liên tục. Tôi xin hội chẩn: khoẻ bất thường.',
     ],
     slip: [
-      'Vấp nhẹ. Không cần băng.',
+      'Bệnh: vấp nhẹ. Thuốc: đọc lại.',
       'Chữ này có độc tính gây nhầm.',
       'Chẩn đoán: chữ kia giả bệnh.',
       'Ca này lành tính. Đọc lại một lần là khỏi.',
@@ -323,7 +323,7 @@ export const VOICES: Record<number, Voice> = {
       'Khuya rồi, kéo ngủ, bạn ngủ.',
       'Thức khuya rụng tóc đó nghen.',
       '{hour} giờ đêm tui hổng cầm kéo đâu, nguy lắm.',
-      'Đi ngủ đi, mai đầu óc gọn liền.',
+      'Ngủ đi. Tóc bạn hiền để mai tui tỉa, xíu thôi.',
     ],
     back: [
       'Lâu hông gặp, chắc tóc dài cả gang.',
@@ -416,7 +416,7 @@ export const VOICES: Record<number, Voice> = {
       'Khuya rồi, loa ngủ, người ngủ.',
       'Đêm thanh gió mát, ngủ đi, em hát.',
       '{hour} giờ đêm vắng, em ru ông trăng.',
-      'Ru một câu nhé: ngủ ngon, ngủ khẽ.',
+      'Ru nhé: ngủ cho ngoan, mai loa lại vang.',
     ],
     back: [
       'Ôi cả nhà về, em hát hả hê.',
@@ -567,7 +567,7 @@ export const VOICES: Record<number, Voice> = {
     ],
     slip: ['Lựa lộn mớ thôi, đổi được.', 'Chữ đó héo, hổng phải tại con.', 'Trật có một lạng, đáng chi.', 'Con để đó, dì gói lại cho.'],
     slips: [
-      'Thôi, bớt một nửa, nghỉ tay đi.',
+      'Khó hả? Dì bớt cho một nửa, nghỉ tay đi con.',
       'Chữ này dai như thịt bò già.',
       'Dì ế cả buổi còn ngồi cười được nè con.',
       'Trả giá hoài nó hổng chịu, kệ nó chút đã.',
@@ -575,7 +575,7 @@ export const VOICES: Record<number, Voice> = {
     done: [
       'Hết hàng! Dì dọn sạp nghen.',
       '{done} chữ, dì chốt sổ, tặng thêm trái ớt.',
-      'Đủ rồi con, ham nữa là nặng gánh.',
+      'Đủ ký rồi con. Dì cân dư đó, đừng la.',
       'Bữa nay buôn may, con thuộc gọn hết trơn.',
     ],
     evening: [
@@ -616,6 +616,7 @@ export const VOICES: Record<number, Voice> = {
     after: ['{who} trả giá rồi đi mất, tới con đó.', 'Dì vừa cân dư cho {who}. Tới con nè.', '{who} ngồi ấm ghế của dì rồi, vô đi.'],
     of: {
       18: 'Hàng Xóm hỏi giá rau rồi đứng kể chuyện cả buổi.',
+      19: 'Đầu Bếp nếm sống cả gạo nếp của dì rồi mới chịu lấy.',
       2: 'Dì bỏ thêm nếp vô giỏ Bà Nội, bà chưa hay đâu.',
       15: 'Ca Sĩ kéo loa qua sạp, cân của dì rung luôn á.',
     },
@@ -709,6 +710,7 @@ export const VOICES: Record<number, Voice> = {
     after: ['{who} vừa kể gì đấy? Tớ nghe hết rồi.', '{who} về rồi. Tớ đếm đủ bước chân.', 'Này, nghe gì chưa? {who} vừa đi.'],
     of: {
       17: 'Dì Chợ nhét hành vào túi tớ. Tớ đồn đấy.',
+      9: 'Đèn phòng Chú Vui sáng tới khuya. Tớ chỉ… để ý thôi.',
       11: 'Cô Giáo vừa ngồi đây. Phấn còn vương, tớ thấy cả.',
       14: 'Thợ Cắt vừa đi. Cái nón ấy có chuyện, tớ biết.',
     },

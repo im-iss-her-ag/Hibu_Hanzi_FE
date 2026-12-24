@@ -118,7 +118,7 @@ export const TRICKS: Record<number, Trick> = {
     const stick = at && a.put(at, 52, 66, `<rect class="r4-slip" x="10" y="-4" width="20" height="46" rx="7"/><path class="r4-stick-tip" d="M20 1v3"/>${next ? `<text class="r4-glyph r4-small" x="20" y="20">${next.hanzi}</text><text class="r4-days" x="20" y="36">${next.days} ngày</text>` : '<text class="r4-glyph r4-small" x="20" y="22">？</text>'}`)
     if (stick) await a.move(stick, [{ translate: `${-side * 30}px 10px`, rotate: `${-side * 70}deg`, scale: '0.3', opacity: 0 }, { translate: `0 -22px`, rotate: `${side * 200}deg`, scale: '1', opacity: 1, offset: 0.65 }, { translate: '0 0', rotate: `${side * 360}deg`, scale: '1', opacity: 1 }], 620, 'ease-out')
     a.pose('proud')
-    a.say(next ? `Quẻ báo: ${next.days} ngày nữa «${next.hanzi}» quay lại.` : 'Quẻ trắng. Thầy đoán: chưa chữ nào hẹn ngày về.')
+    a.say(next ? `Quẻ báo: ${next.days} ngày nữa “${next.hanzi}” quay lại.` : 'Quẻ trắng. Thầy đoán: chưa chữ nào hẹn ngày về.')
     await a.wait(1800)
   },
   // Deep in seclusion; a leaf, a spider; one eye opens, five hundred years later.
@@ -158,7 +158,7 @@ export const TRICKS: Record<number, Trick> = {
       await Promise.all([a.move(paper, fly, 520, 'ease-in'), a.move(ink, fly, 520, 'ease-in')])
     }
     a.pose('proud')
-    a.say(a.know.char ? `Bùa «${char}»: chữ vừa học, dán cho khỏi bay.` : 'Bùa «一»: một nét ngang, trái sang phải.')
+    a.say(a.know.char ? `Bùa “${char}”: chữ vừa học, dán cho khỏi bay.` : 'Bùa “一”: một nét ngang, trái sang phải.')
     await a.wait(1500)
   },
   // Three bolts. The third goes into the tree next door, which gets an apology.

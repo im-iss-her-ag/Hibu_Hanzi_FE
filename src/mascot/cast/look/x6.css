@@ -1,0 +1,63 @@
+/* Xưởng Truyện, its darkest two. Loops are transform / opacity only and stop under .muc-still / reduced motion. */
+:root { --x6-felt: #8a6238; --x6-felt-2: #5a3d20; --x6-coat: #d9ae6c; --x6-glass: #191512; --x6-lit: #fffdf8; --x6-led: #38c08a; --x6-tin: #c9cdd2; --x6-tin-2: #6d737c; }
+html.dark { --x6-felt: #9c7144; --x6-felt-2: #c09560; --x6-coat: #c99b58; --x6-tin: #aab0b8; --x6-tin-2: #e1e4e8; }
+
+.x6-felt { fill: var(--x6-felt); stroke: var(--x6-felt-2); stroke-width: 2.6; stroke-linejoin: round; }
+.x6-band { fill: var(--son-2); }
+.x6-coat { fill: var(--x6-coat); stroke: var(--x6-felt-2); stroke-width: 2.6; stroke-linejoin: round; }
+.x6-seam { fill: none; stroke: var(--x6-felt-2); stroke-width: 2.4; stroke-linecap: round; }
+.x6-crumb { fill: #fff2cf; stroke: var(--x6-felt-2); stroke-width: 1.4; stroke-linejoin: round; }
+.x6-handle { fill: none; stroke: var(--x6-felt-2); stroke-width: 12; stroke-linecap: round; }
+.x6-rim { fill: none; stroke: var(--rig-gold); stroke-width: 7; }
+.x6-lens { fill: #fffdf8; fill-opacity: 0.3; }
+.x6-blind { fill: #ffe9b8; opacity: 0.34; }
+html.dark .x6-blind { fill: #3a2c12; }
+.x6-sponge { fill: #f1cd85; stroke: var(--x6-felt-2); stroke-width: 2.4; stroke-linejoin: round; }
+.x6-icing { fill: #fff6e6; stroke: var(--x6-felt-2); stroke-width: 2; stroke-linejoin: round; }
+.x6-thick { stroke-width: 6; }
+
+.x6-glass { fill: var(--x6-glass); stroke: var(--x6-tin); stroke-width: 3.5; }
+.x6-lit { fill: var(--x6-lit); }
+.x6-pink { fill: var(--muc-blush); }
+.x6-tear { fill: #6fa8c9; }
+.x6-tin { fill: var(--x6-tin); stroke: var(--x6-tin-2); stroke-width: 2.6; stroke-linejoin: round; }
+.x6-slot { fill: var(--x6-glass); stroke: var(--x6-tin-2); stroke-width: 2; }
+.x6-led { fill: var(--x6-led); }
+.x6-wire { fill: none; stroke: var(--x6-tin-2); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.x6-bulb { fill: var(--x6-led); stroke: var(--x6-tin-2); stroke-width: 2.6; }
+.x6-fold { fill: none; stroke: var(--cast-edge); stroke-width: 2.4; stroke-linejoin: round; }
+.x6-tag-no, .x6-pct, .x6-ha, .x6-vui { font-family: var(--font-ui, system-ui); font-weight: 800; text-anchor: middle; }
+.x6-vui { fill: var(--son-1); font-size: 16px; }
+
+/* A mask or glasses on: the real face underneath is what they go on. */
+.muc[data-cast="60"]:has(.rig-mask, .rig-glasses) .x6-screen { display: none; }
+
+/* --- how they live --- */
+.x6-ping { transform-box: fill-box; transform-origin: center; animation: x6-ping 2s ease-in-out infinite; }
+.x6-aerial { transform-origin: 60px 8px; animation: x6-aerial 2.8s ease-in-out infinite; }
+.x6-droop { transform-origin: 60px 8px; transform: rotate(52deg); }
+.x6-own-origin { transform-origin: 0 0; }
+.x6-bar .x6-led { opacity: 0.25; animation: x6-bar 1.6s step-end infinite; }
+.x6-bar .x6-led:first-child { opacity: 1; }
+.x6-glitch { opacity: 0; animation: x6-glitch 1.9s step-end infinite; }
+.x6-load { transform-origin: 39px 40px; animation: x6-load 2.4s steps(4) infinite; }
+@keyframes x6-ping { 0%, 100% { transform: scale(0.6) rotate(0); } 50% { transform: scale(1.1) rotate(18deg); } }
+@keyframes x6-aerial { 0%, 100% { transform: rotate(-4deg); } 45% { transform: rotate(5deg); } 55% { transform: rotate(2deg); } }
+@keyframes x6-bar { 0% { opacity: 1; } 50% { opacity: 0.25; } }
+@keyframes x6-glitch { 0% { opacity: 0; translate: 0 0; } 70% { opacity: 0.9; translate: 4px 0; } 78% { opacity: 0.9; translate: -3px -9px; } 84% { opacity: 0; translate: 0 0; } }
+@keyframes x6-load { from { transform: scaleX(0.3); } to { transform: scaleX(1.6); } }
+
+/* --- the body takes their posture --- */
+.muc-own[data-cast="59"] .muc-body { animation: none; transform: rotate(-5deg); }
+.muc-own[data-cast="60"] .muc-body { animation: x6-jolt 2.4s step-end infinite; }
+@keyframes x6-jolt { 45% { transform: rotate(-3deg); } 52% { transform: rotate(3deg) translateY(-2px); } 60% { transform: none; } }
+
+/* --- what their tricks set down (trick/x6.ts) --- */
+.seat[data-bare] .x6-screen { visibility: hidden; }
+.x6-chalk { fill: none; stroke: var(--son-1); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 4 3; }
+.x6-case { fill: #2e2823; font-size: 30px; }
+.x6-tag { fill: var(--son-1); }
+.x6-tag-no { fill: #fff; font-size: 6px; dominant-baseline: central; }
+.x6-pct { fill: #2e2823; font-size: 6px; }
+.x6-fill { fill: var(--x6-led); transform-origin: 6px 0; }
+.x6-ha { fill: var(--ink-1); font-size: 16px; dominant-baseline: central; }

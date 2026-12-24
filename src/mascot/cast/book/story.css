@@ -10,6 +10,10 @@
 .cast-acts [data-read] .cast-act-n { background: var(--ink); color: var(--paper); }
 .cast-acts [data-next] .cast-act-n { background: var(--seal); color: var(--seal-ink); }
 
+.cast-shelf { margin: var(--space-6) 0 var(--space-1); font-family: var(--font-display); font-size: var(--text-xl); }
+.cast-shelf + .cast-sub { margin: 0; }
+.cast-act-n[lang='zh'] { font-family: var(--font-han); }
+
 /* ---------- the stage ---------- */
 .cast-play { display: flex; flex-direction: column; gap: var(--space-4); padding: 0; cursor: pointer; -webkit-user-select: none; user-select: none; }
 .cast-stage-art {
@@ -27,6 +31,28 @@
 html.dark .cast-stage-art { --light: #8f7b4c; }
 .cast-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cast-scene .s1 { fill: var(--s1); } .cast-scene .s2 { fill: var(--s2); } .cast-scene .s3 { fill: var(--s3); } .cast-scene .s4 { fill: var(--s4); }
+html.dark .cast-stage-art { --s5: #0d0b08; }
+.cast-stage-art { --s5: color-mix(in srgb, var(--ink) 88%, var(--paper-2)); }
+.cast-scene .s5 { fill: var(--s5); }
+.cast-scene .s-arc { fill: none; stroke-width: 96; }
+.cast-scene .s-arc.is-thin { stroke-width: 20; transform-origin: 320px 262px; }
+.cast-stage-art[data-turned] .s-arc.is-thin { animation: tale-part 900ms var(--ease-out) backwards; }
+@keyframes tale-part { from { scale: calc(1 - (2 - var(--i)) * 0.07); } }
+.cast-scene .s-arc.s1 { stroke: var(--s2); } .cast-scene .s-arc.s2 { stroke: var(--s3); } .cast-scene .s-arc.s3 { stroke: var(--s4); } .cast-scene .s-arc.s4 { stroke: color-mix(in srgb, var(--ink) 68%, var(--paper-2)); } .cast-scene .s-arc.s5 { stroke: var(--s5); }
+.cast-scene .s-drop { fill: color-mix(in srgb, var(--tone-1) 55%, var(--paper-2)); }
+.cast-scene .s-torn { fill: color-mix(in srgb, var(--light) 60%, var(--sheet)); stroke: var(--s3); stroke-width: 2; stroke-linejoin: round; }
+/* What the learner wrote, on the page that was blank. */
+.cast-scene .s-name { fill: var(--ink); font: 46px/1 var(--font-han-brush); text-anchor: middle; dominant-baseline: central; transition: opacity 900ms var(--ease); }
+.cast-stage-art:not([data-named]) .s-name { opacity: 0; }
+.cast-stage-art[data-named] .s-torn { opacity: 0; }
+.cast-scene .s-space { fill: #1d1a24; }
+.cast-scene .s-star { fill: #f3dfa9; }
+.cast-scene .s-ring { fill: none; stroke: #8d83a6; stroke-width: 9; opacity: 0.55; }
+.cast-scene .s-ring.is-near { stroke: #d9b877; stroke-width: 12; opacity: 0.8; }
+.cast-scene .s-void { fill: #060509; }
+.cast-scene .s-comet { fill: none; stroke: #cfe0e8; stroke-width: 4; stroke-linecap: round; opacity: 0.8; }
+.cast-scene .s-pull { transform-origin: 320px 118px; animation: tale-pull 4.6s ease-in-out infinite alternate; }
+@keyframes tale-pull { to { scale: 1.035; } }
 .cast-scene .s-floor { fill: color-mix(in srgb, var(--ink) 12%, var(--paper)); }
 .cast-scene .s-page { fill: var(--sheet); }
 .cast-scene .s-light { fill: var(--light); }
@@ -55,6 +81,8 @@ html.dark .cast-stage-art { --light: #8f7b4c; }
 @keyframes tale-blow { from { translate: -240px -10px; } to { translate: 520px 40px; } }
 
 .cast-actor { position: absolute; left: 50%; bottom: 9%; translate: -50% 0; animation: tale-in 320ms var(--ease-out) backwards; }
+.cast-actor[data-side='left'] { left: calc(50% - 72px); }
+.cast-actor[data-side='right'] { left: calc(50% + 72px); }
 .cast-actor[data-from='left'] { --from: -40px; }
 .cast-actor[data-from='right'] { --from: 40px; }
 @keyframes tale-in { from { opacity: 0; transform: translateX(var(--from)); } }
@@ -63,8 +91,32 @@ html.dark .cast-stage-art { --light: #8f7b4c; }
 @keyframes tale-fade { from { opacity: 0; } }
 .cast-big-one { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); padding: var(--space-3) var(--space-5) var(--space-3); border-radius: var(--radius-md); background: var(--sheet); box-shadow: var(--e2); color: var(--ink); }
 .cast-big-one > [lang='zh'] { font-family: var(--font-han); font-size: 88px; line-height: 1.15; }
-.cast-big-read { font-size: var(--text-lg); }
-.cast-big-read b { margin-left: var(--space-1); font-family: var(--font-display); color: var(--seal); text-transform: uppercase; }
+
+/* The upper half comes down on the lower one, and they are one character. */
+.cast-big-one > [lang='zh'] { position: relative; }
+[data-joined] > [lang='zh'] { animation: tale-ink 260ms var(--ease) 1500ms backwards; }
+@keyframes tale-ink { from { color: transparent; } }
+.cast-big-one i { position: absolute; inset: 0; font-style: normal; color: var(--ink); opacity: 0; }
+.cast-big-one i:first-of-type { --off: -34%; --at: -13%; --sy: 0.74; animation: tale-join 1760ms var(--ease) backwards; }
+.cast-big-one i:last-of-type { --off: 46%; --at: 31%; --sy: 0.42; animation: tale-join 1760ms var(--ease) backwards; }
+@keyframes tale-join {
+  0% { opacity: 0; transform: translateY(var(--off)) scale(0.8, var(--sy)); }
+  18%, 40% { opacity: 1; transform: translateY(var(--off)) scale(0.8, var(--sy)); }
+  66%, 86% { opacity: 1; transform: translateY(var(--at)) scale(0.92, var(--sy)); }
+  100% { opacity: 0; transform: translateY(var(--at)) scale(0.92, var(--sy)); }
+}
+
+/* The brush is in the learner's hand. */
+.cast-play[data-writing] { container-type: inline-size; align-items: center; justify-content: safe center; padding: var(--space-4); cursor: default; }
+.cast-play[data-writing] .cast-tell { margin: 0; text-align: center; }
+.cast-watching { position: absolute; right: calc(100% - 26px); bottom: calc(var(--touch) + var(--space-3)); pointer-events: none; }
+
+/* Chinese, with its sound over each character. */
+.cast-say .cast-zh { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; margin-inline: auto; font-family: var(--font-han); font-size: 30px; line-height: 1.25; animation: tale-fade 200ms var(--ease) backwards; }
+.cast-zh ruby { display: inline-flex; flex-direction: column-reverse; align-items: center; min-width: 1.3em; }
+.cast-zh rt { font-family: var(--font-ui); font-size: var(--text-sm); line-height: 1.4; text-align: center; }
+.cast-zh-help { display: flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--touch); cursor: default; }
+.cast-say .cast-zh-means { max-width: 34ch; font-size: var(--text-md); line-height: 1.4; color: var(--ink-2); text-align: left; text-wrap: pretty; }
 
 /* Room for the longest line at once, so nothing jumps from one to the next. */
 .cast-say { flex: none; display: flex; flex-direction: column; gap: var(--space-1); min-height: 124px; padding: var(--space-2) var(--space-5) 0; text-align: center; }
@@ -81,11 +133,14 @@ html.dark .cast-stage-art { --light: #8f7b4c; }
 
 @media (max-width: 599px) {
   .cast-stage-art { height: min(330px, 40dvh); }
+  /* No room beside the square: he peeps over its edge. */
+  .cast-watching { right: auto; left: -6px; bottom: calc(100% - 26px); }
+  .cast-play[data-writing] .cast-writing { margin-top: 56px; }
 }
 @media (max-height: 520px) {
   .cast-play { gap: var(--space-2); }
   .cast-say { min-height: 76px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cast-scene *, .cast-actor, .cast-big, .cast-line, .cast-tell { animation: none !important; }
+  .cast-scene *, .cast-actor, .cast-big, .cast-big *, .cast-line, .cast-tell, .cast-zh { animation: none !important; }
 }

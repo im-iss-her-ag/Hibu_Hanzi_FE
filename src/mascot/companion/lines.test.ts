@@ -90,6 +90,9 @@ test('study view: each line is built from its own fact, with its action', () => 
   assert.match(lines[2].text, /2 chữ khác.*HỌC/)
   assert.match(lines[3].text, /8 nét/)
   assert.match(studyLines(study({ due: 42 }))[0].text, /^42 thẻ.*làm cảnh/)
+  // His own character: he changes the subject until it has been written for him.
+  assert.match(studyLines(study({ his: 'unknown', due: 3 }))[0].text, /quen quen/)
+  assert.match(studyLines(study({ his: 'named' }))[0].text, /là mình/)
 })
 
 test('library and stats speak about real numbers only', () => {

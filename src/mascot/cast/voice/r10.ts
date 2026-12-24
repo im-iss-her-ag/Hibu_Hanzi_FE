@@ -85,6 +85,7 @@ export const VOICES: Record<number, Voice> = {
     of: {
       82: 'Chị Nguyệt vừa đi ạ? Chị hay đứng cạnh cho em đỡ sợ.',
       97: 'Bác Hố Đen đi rồi ạ? Bác từng nín thở cho em đi qua.',
+      100: 'Bạn Vô vừa ngồi đây ạ? Em soi mãi, chỉ thấy nụ cười.',
     },
     dear: 'Nhìn một lần là đủ rồi ạ. Thế mà bạn còn ở lại.',
     about: 'Nhỏ nhất cả họ, gắn một ngôi sao giữa trán. Chỉ mong có người ngước lên nhìn, dù một lần.',
@@ -203,7 +204,7 @@ export const VOICES: Record<number, Voice> = {
     slips: [
       'Ai mỏi thì ngả lưng, ai còn sức thì ngó lại chữ.',
       'Đất đỡ đây. Thở vào, thở ra.',
-      'Chữ này như núi, đi vòng cũng tới.',
+      'Phía này dốc thì vòng phía kia. Trái đất này tròn mà.',
       'Nghỉ nửa vòng quay rồi tính tiếp, không sao.',
     ],
     done: [
@@ -238,7 +239,7 @@ export const VOICES: Record<number, Voice> = {
       'Bên kia có đứa tập nói. Vui ghê.',
       'Chóng mặt thì bảo, mà quay thì không dừng được đâu.',
       'Trăng đi đâu cũng lẽo đẽo theo. Út mà.',
-      'Còn {due} hạt chưa tưới, ai rảnh thì tưới.',
+      'Còn {due} thẻ, nửa bên sáng, nửa bên tối. Xoay tới rồi.',
       'Nửa này ru ngủ, nửa kia thổi cơm sáng. Chả lúc nào rảnh.',
     ],
     quen: [
@@ -294,7 +295,7 @@ export const VOICES: Record<number, Voice> = {
       'Chữ này hóc rồi. Chiếu chậm từng nét rồi.',
     ],
     done: [
-      'Xong rồi. Gói lại rồi. Về thôi.',
+      'Xong rồi. Từ tám phút trước rồi. Giờ mới sáng tới đây.',
       '{done} chữ. Đích rồi. Cùng tới nơi rồi.',
       'Đủ rồi. Tắt đèn được rồi.',
     ],
@@ -331,7 +332,7 @@ export const VOICES: Record<number, Voice> = {
       'Tới đúng lúc người ta còn đang nhìn chỗ khác rồi.',
       'Gõ cửa thì chậm quá, lọt qua kính luôn rồi.',
       'Có lần kẹt trong giọt mưa, ra thành bảy màu rồi.',
-      'Chưa nghe ai bảo "đợi mãi". Chắc nói sau khi đi rồi.',
+      'Chưa nghe ai bảo “đợi mãi”. Chắc nói sau khi đi rồi.',
       'Bóng tối tưởng đến trước. Thật ra là tia này đi rồi.',
       'Còn {left} chữ. Nán thêm rồi, hiếm đấy.',
     ],
@@ -379,7 +380,7 @@ export const VOICES: Record<number, Voice> = {
       'Hít vào. Môn này thời nào cũng có.',
     ],
     done: [
-      'Xong. Hồ sơ thêm một ngày đẹp.',
+      'Xong. Sử chép hôm nay là… thôi, bạn tự xem sau.',
       '{done} chữ. Chuyện này sau sẽ được kể… thôi.',
       'Người đến sau xin phép ngắm khoảnh khắc này.',
     ],
@@ -533,7 +534,7 @@ export const VOICES: Record<number, Voice> = {
       '{done} chữ còn nằm ngoài bụng hố. Chiến công.',
     ],
     run: [
-      'Ngon. Đúng là ngon.',
+      'Ực. Ngon. À… xin phép, nuốt xong mới được khen.',
       'Trơn tuột, như nuốt sao chổi.',
       'Liền một chuỗi, hố này nuốt nước miếng.',
     ],
@@ -598,6 +599,7 @@ export const VOICES: Record<number, Voice> = {
     ],
     of: {
       91: 'Ngôi Sao vừa đi à? Vì nó, hố này từng nín thở.',
+      99: 'Vong vừa đi à? Cũng giữ đồ, mà hố này không biết trả.',
       98: 'Ngân Hà vừa đi? Giữa bụng họ cũng có một đứa họ nhà hố.',
     },
     dear: 'Lạ thật. Ngồi cạnh vật thể lạ, hố này không thấy đói.',
@@ -666,7 +668,7 @@ export const VOICES: Record<number, Voice> = {
       'Một, hai, ba… tới trăm tỉ đếm lại.',
       'Ai vội cứ lên trước, Ngân Hà nhường.',
       'Còn {due} thẻ đang chờ lượt.',
-      'Đứng chờ cũng vui, được ngắm đằng trước.',
+      'Trước mặt còn trăm tỉ số. Vui, ai cũng ngắm gáy nhau.',
       'Ngôi sao kia, lùi lại nửa bước, đúng rồi.',
     ],
     quen: [

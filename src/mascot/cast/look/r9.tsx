@@ -1,4 +1,4 @@
-// Realm 9, Trời. 81 rays all round, 82 a crescent to sit in, 83 boots far too big, 84 a plug on a lightning cord,
+// Realm 9, Trời. 81 rays all round, 82 a crescent to sit in, 83 boots and a raincoat far too big, 84 a plug on a lightning cord,
 // 85 a body of cloud, 86 a mail bag, 87 an ice crown and a quilt, 88 an umbrella twice his size.
 import { useId, type ReactNode } from 'react'
 import { BODY, DOWN_L, DOWN_R, UP_L, UP_R, type Arm } from '../../shape'
@@ -147,6 +147,15 @@ function Boots({ mood }: LookPart) {
     </g>
   )
 }
+
+/** A thin bat-wing raincoat, hood and all, bought to be grown into. */
+const Poncho = () => (
+  <g className="r9-poncho">
+    <path d="M16 74C16 44 34 22 48 9 45-2 36-5 23 1 34-17 59-17 71 2 88 22 104 45 104 74Z" />
+    <path d="M24 66C8 84-4 100-16 118q9 7 17 0 8 9 18 1 9 8 19 0 11 7 22 0 11 7 22 0 10 8 19 0 10 8 18-1 8 7 17 0C124 100 112 84 96 66Z" />
+    <path className="r9-crease" d="M22 92 8 112M98 92l14 20" />
+  </g>
+)
 
 /** Bawling: two fountains, one mouth. */
 const Wail = () => (
@@ -553,6 +562,7 @@ export const LOOKS: Record<number, RigLook> = {
     mouths: { smile: 'pity', flat: 'wobble' },
     face: { eyes: 'none', mouth: 'none', arms: [LIMP_L, LIMP_R], blush: 'big', Extra: Wail },
     near: { eyes: 'open', lid: 0.22, gaze: [1, 0.9], mouth: 'smile', arms: [DOWN_L, DOWN_R] },
+    Back: Poncho,
     Item: Boots,
   },
   84: {

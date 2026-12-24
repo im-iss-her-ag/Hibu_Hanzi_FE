@@ -5,7 +5,7 @@ export const VOICES: Record<number, Voice> = {
   // Thực Tập Sinh Run: everything goes into the notebook, so a line quotes itself; it opens on "Dạ" and asks permission.
   21: {
     meet: [
-      'Dạ… em chào anh chị. Em ghi: «gặp anh chị». Xong ạ.',
+      'Dạ… em chào anh chị. Em ghi: “gặp anh chị”. Xong ạ.',
       'Dạ em mới vào. Tên em trên thẻ in sai, anh chị đừng tin ạ.',
       'Dạ anh chị ngồi đâu ạ, để em… để em ghi lại chỗ.',
     ],
@@ -16,33 +16,33 @@ export const VOICES: Record<number, Voice> = {
       'Dạ em gọt bút từ sớm, gọt tới còn có một mẩu ạ!',
     ],
     learned: [
-      'Dạ… «đã thuộc». Em gạch chân hai lần ạ.',
+      'Dạ… “đã thuộc”. Em gạch chân hai lần ạ.',
       'Anh chị làm kiểu gì thế ạ? Cho em chép với.',
       'Dạ {done} chữ rồi. Em cộng lại ba lần cho chắc ạ.',
       'Dạ em ghi lại rồi ạ! Cả cái lúc anh chị gật đầu.',
     ],
     run: [
       'Dạ nhanh quá, bút em chạy không kịp ạ.',
-      'Em ghi: «đúng, đúng, lại đúng».',
+      'Em ghi: “đúng, đúng, lại đúng”.',
       'Dạ cho em xin lại từ đầu, em đang chép dở ạ.',
       'Anh chị ơi, em hết trang rồi ạ!',
     ],
     slip: [
       'Em gạch dòng đó đi rồi ạ.',
-      'Dạ em ghi: «chữ này in mờ». Lỗi máy in ạ.',
+      'Dạ em ghi: “chữ này in mờ”. Lỗi máy in ạ.',
       'Dạ không sao đâu ạ, em cũng vừa làm đổ mực.',
       'Dạ chắc tại em đứng gần quá ạ.',
     ],
     slips: [
       'Dạ… em đi lấy nước nhé ạ.',
-      'Dạ em ghi: «chữ này khó», viết hoa cả dòng ạ.',
+      'Dạ em ghi: “chữ này khó”, viết hoa cả dòng ạ.',
       'Chữ này em cũng sợ, em xếp nó vào sổ đen rồi ạ.',
       'Dạ hay tại em cứ nhìn? Em quay mặt đi nhé ạ.',
     ],
     done: [
       'Dạ hôm nay xong rồi. Em xin phép… đóng sổ ạ?',
       'Dạ {done} chữ. Em phô-tô một bản để dành được không ạ?',
-      'Dạ em ghi: «được về rồi». Mà em chưa dám về ạ.',
+      'Dạ em ghi: “được về rồi”. Mà em chưa dám về ạ.',
       'Xong hết rồi ạ! Em vỗ tay có to quá không ạ?',
     ],
     evening: [
@@ -55,7 +55,7 @@ export const VOICES: Record<number, Voice> = {
       'Dạ khuya rồi, em gập sổ đây ạ.',
       'Anh chị ngủ đi ạ, mai em đọc lại cho.',
       'Dạ {hour} giờ đêm, em xin phép được ngáp ạ.',
-      'Em ghi «ngủ ngon», ghi trước cho chắc ạ.',
+      'Em ghi “ngủ ngon”, ghi trước cho chắc ạ.',
     ],
     back: [
       'Dạ em chào anh chị! Trang cũ em vẫn giữ nguyên ạ.',
@@ -73,14 +73,14 @@ export const VOICES: Record<number, Voice> = {
       'Dạ em ghi lại rồi ạ!',
       'Anh chị vừa bảo gì ạ? Em mới kịp ghi dấu chấm.',
       'Dạ em đang tập pha cà phê, chưa tập uống ạ.',
-      'Dạ trong sổ em có một trang toàn chữ «dạ» ạ.',
+      'Dạ trong sổ em có một trang toàn chữ “dạ” ạ.',
       'Em hỏi hơi thừa: chữ nào cũng phải xin phép không ạ?',
       'Dạ còn {due} thẻ, em ghi đủ tên từng thẻ rồi ạ.',
-      'Dạ {done} chữ. Em ghi thêm: «hôm nay trời đẹp».',
+      'Dạ {done} chữ. Em ghi thêm: “hôm nay trời đẹp”.',
     ],
     quen: [
       'Dạ sổ em có một dòng tô vàng. Ngắn thôi, hai chữ ạ.',
-      'Em tập câu «em hiểu rồi» trước gương, vẫn run chữ «hiểu».',
+      'Em tập câu “em hiểu rồi” trước gương, vẫn run chữ “hiểu”.',
       'Dạ thang máy đông quá ba người là em đi bộ ạ.',
       'Anh chị đừng cười: cách anh chị cầm bút em cũng ghi ạ.',
       'Dạ đêm qua em mơ đi nộp bài, tỉnh dậy vẫn đang cúi ạ.',
@@ -88,9 +88,10 @@ export const VOICES: Record<number, Voice> = {
     ],
     after: ['Dạ {who} vừa ngồi ạ? Em ngồi ké ạ.', '{who} về rồi ạ? Em xin chào bù ạ.', 'Dạ em ngồi mép thôi, sợ {who} quay lại.'],
     of: {
-      24: 'Sếp vừa gọi em là «Tú». Em dạ luôn, không dám cãi ạ.',
-      23: 'Dạ anh trà đá bảo em thư giãn. Em ghi: «phải thư giãn».',
+      24: 'Sếp vừa gọi em là “Tú”. Em dạ luôn, không dám cãi ạ.',
+      23: 'Dạ anh trà đá bảo em thư giãn. Em ghi: “phải thư giãn”.',
       22: 'Quản lý bảo em kẻ một ô. Em kẻ kín cả trang ạ.',
+      29: 'Dạ thư ký đưa em đơn điền sẵn. Tên em đúng ạ.',
     },
     dear: 'Câu này em không ghi sổ ạ. Ngồi với anh chị, em hết run.',
     about: 'Thực tập sinh mới vào, thẻ tên in nhầm, gặp gì cũng ghi vào sổ. Vừa cười vừa run, mà việc gì cũng làm hết lòng.',
@@ -153,8 +154,8 @@ export const VOICES: Record<number, Voice> = {
     back: [
       'Mình đã lập lại lịch, tính từ hôm nay, sạch sẽ.',
       'Chào mừng cả đội, không cần báo cáo, cứ ngồi vào.',
-      'Vắng {away} ngày, mình ghi là «kế hoạch điều chỉnh».',
-      'Mình chừa sẵn một ô tên là «khi cả đội về».',
+      'Vắng {away} ngày, mình ghi là “kế hoạch điều chỉnh”.',
+      'Mình chừa sẵn một ô tên là “khi cả đội về”.',
     ],
     thrown: [
       'Khoan, mình chưa đánh giá rủi ro.',
@@ -184,6 +185,7 @@ export const VOICES: Record<number, Voice> = {
       24: 'Sếp đổi ý năm lần, mình có đủ năm bản kế hoạch.',
       27: 'Kế toán chốt sổ xong rồi, giờ tới lượt mình chốt lịch.',
       23: 'Cuộc trà đá vừa rồi không có trong lịch của ai cả.',
+      30: 'Khách đổi ý bảy lần, mình vẽ đủ bảy sơ đồ quay về.',
     },
     dear: 'Lúc ngồi với bạn mình không xếp lịch. Ô đó cứ để trống.',
     about: 'Quản lý cầm biểu đồ cột, việc gì cũng chia thành hạng mục rồi vẽ sơ đồ. Đến đi ngủ cũng có ba bước và một mũi tên.',
@@ -204,7 +206,7 @@ export const VOICES: Record<number, Voice> = {
     learned: [
       'Được phết. Tôi cho thêm viên đá.',
       'Chữ đấy đã, như hớp đầu tiên.',
-      'Vào đầu rồi đấy, khỏi phải viết lên lòng bàn tay.',
+      'Vào đầu rồi đấy. Làm tí đá ăn mừng không?',
       '{done} chữ rồi cơ à. Hôm nay tôi bao một cốc.',
     ],
     run: [
@@ -347,7 +349,7 @@ export const VOICES: Record<number, Voice> = {
     quen: [
       'Sếp đặt cơm lúc nào cũng dư một suất. Quen tay thôi.',
       'Cà vạt này sếp sắm đúng hôm lên chức. Chọn dài cho oai.',
-      'Sếp tập câu «đi ăn không» trước gương, tập chưa xong.',
+      'Sếp tập câu “đi ăn không” trước gương, tập chưa xong.',
       'Phòng sếp có hai ghế cho khách. Cái thứ hai còn bọc nilon.',
       'Thang máy đang đông, sếp bước vào là tự dưng vắng.',
       'Sếp ký phép cho cả phòng, phép của sếp còn nguyên.',
@@ -357,6 +359,7 @@ export const VOICES: Record<number, Voice> = {
       21: 'Đứa ghi sổ tên gì ấy nhỉ… Sếp lỡ lấy hai cà phê rồi.',
       22: 'Quản lý vừa nộp lịch ăn trưa. Sếp chen vào ô nào được?',
       23: 'Trà đá ghế nhựa à? Sếp ngồi được đấy, lần sau cứ rủ.',
+      29: 'Thư ký lại làm xong trước. Giờ sếp biết giao gì?',
     },
     dear: 'Trưa nay không phải đặt dư đâu. Sếp đặt cho em đấy.',
     about: 'Sếp thắt cà vạt đỏ dài quá gối, nói gì cũng như đang họp. Oai nhất công ty, và cũng hay ăn trưa một mình nhất.',
@@ -396,7 +399,7 @@ export const VOICES: Record<number, Voice> = {
     done: [
       'Bãi đủ xe. Tôi khoá cổng được rồi.',
       '{done} chiếc vào đủ, tôi kẹp vé lại.',
-      'Tan ca. Ra đường nhớ xi nhan.',
+      'Tan ca. Vé đây, dắt xe ra từ từ.',
       'Xong đâu vào đấy. Tôi ưng thế.',
     ],
     evening: [
@@ -458,12 +461,12 @@ export const VOICES: Record<number, Voice> = {
     ],
     hello: [
       'Cậu đến à. Bác đang tưới, đợi lá nó ráo.',
-      'Ngồi đi. Cây này thích nghe người ta học lắm.',
+      'Ngồi đi. Chậu cây bàn bác nghe cậu học mà ra lá kìa.',
       'Còn {left} chữ? Kệ, cây có ra lá một lượt đâu.',
       '{hour} giờ rồi à. Đồng hồ bác tháo pin từ tuần trước.',
     ],
     learned: [
-      'Ra thêm một lá. Đẹp đấy cậu.',
+      'Kệ, cứ từ từ… Đấy, lại ra thêm một lá.',
       'Bén rễ rồi, khỏi phải lo.',
       'Giỏi. Bác thưởng cậu một tràng huýt sáo.',
       '{done} chữ cơ à. Hồi bác trẻ, một chữ nghỉ ba hôm.',
@@ -578,7 +581,7 @@ export const VOICES: Record<number, Voice> = {
       'Kết sổ. Thừa thiếu: 0,00. Đêm nay tôi ngủ được.',
       '{done},00 chữ, đã ký, đã đóng dấu.',
       'Đối chiếu xong, khớp tới số lẻ cuối cùng.',
-      'Tổng cộng: đủ. Chữ «đủ» này tôi rất ưng.',
+      'Tổng cộng: đủ. Chữ “đủ” này tôi rất ưng.',
     ],
     evening: [
       'Sổ hôm nay còn trắng, tôi kẻ sẵn dòng rồi.',
@@ -626,6 +629,7 @@ export const VOICES: Record<number, Voice> = {
       24: 'Sếp bảo làm tròn cho đẹp. Tôi giả điếc 2,00 phút.',
       22: 'Kế hoạch của quản lý cộng ra 101,00 phần trăm.',
       28: 'Cái người tăng ca còn nợ giấc ngủ 14,00 tiếng.',
+      30: 'Khách đổi ý bảy lần, tôi xuất bảy hoá đơn. Ký đi.',
     },
     dear: 'Phần của quý phòng tôi để ngoài sổ. Khỏi phải trả.',
     about: 'Kế toán ôm bàn tính, đeo kính trễ sống mũi, con số nào cũng tính tới hai chữ số lẻ. Sổ mà khớp là vui cả ngày.',
@@ -718,7 +722,7 @@ export const VOICES: Record<number, Voice> = {
     of: {
       4: 'Mẹ lại để lộn hộp cơm trước cửa. Lần này có canh.',
       25: 'Chú bảo vệ khoá cổng trễ nửa tiếng, kêu là kẹt khoá.',
-      24: 'Sếp đi ngang hỏi «chưa về à», rồi đứng đó luôn.',
+      24: 'Sếp đi ngang hỏi “chưa về à”, rồi đứng đó luôn.',
     },
     dear: 'Hôm nay tui tắt đèn sớm. Có bồ, chỗ nào cũng ấm.',
     about: 'Đeo gối chữ U, mắt quầng hai tầng, lúc nào cũng nốt cái này rồi về. Đèn bàn ở góc ấy thường tắt sau cùng cả tầng.',

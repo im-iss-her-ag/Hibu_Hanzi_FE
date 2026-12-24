@@ -2,16 +2,20 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import type { RevlogEntry, SrsCard } from '../../learn/srs'
 import { NO_DEEDS, type Deeds } from './deeds'
-import { READY, ROSTER } from './roster'
-import { charsOf, hasExtra, isLearned, learnedSince, PEOPLE, unlocks, type Candidate, type Life, type Unlock } from './unlock'
+import { ROSTER } from './roster'
+import { ACTS } from './book/acts'
+import { charsOf, GATE_AT, hasExtra, isLearned, learnedSince, lessonsOf, PEOPLE, unlocks, type Candidate, type Life, type Unlock } from './unlock'
 
 const DAY = 86_400_000
 const NOW = 1_000 * DAY
 const card = (reps: number, added = 1, more: Partial<SrsCard> = {}): SrsCard => ({ state: 'review', step: 0, interval: 1, due: 0, reps, lapses: 0, lastReview: null, added, ...more })
 const data = (cards: Record<string, SrsCard> = {}, known: Record<string, number> = {}, revlog: RevlogEntry[] = []) => ({ cards, known, revlog })
-const life = (more: Partial<Life> = {}): Life => ({ learn: data(), cast: { met: {} }, deeds: NO_DEEDS, passed: false, goals: 0, words: 0, now: NOW, ...more })
+const life = (more: Partial<Life> = {}): Life => ({ learn: data(), cast: { met: {} }, deeds: NO_DEEDS, passed: false, goals: 0, words: 0, studied: 0, tet: false, now: NOW, ...more })
 const who = (id: number): Candidate => PEOPLE.find((p) => p.id === id)!
 const know = (...ids: number[]) => Object.fromEntries(ids.flatMap((id) => charsOf(ROSTER[id - 1].hanzi)).map((h) => [h, NOW]))
+const EXTRAS = PEOPLE.map((p) => p.id).filter(hasExtra)
+const meet = (...ids: number[]) => ({ met: Object.fromEntries(ids.map((id) => [id, 1])) })
+const range = (from: number, n: number) => Array.from({ length: n }, (_, i) => from + i)
 const one = (id: number, l: Partial<Life>): Unlock => unlocks(life(l), [who(id)])[0]
 
 test('a word is learnt one distinct character at a time', () => {
@@ -53,7 +57,7 @@ test('Đạm: learnt is not enough, it has to last a week', () => {
 })
 
 test('Trọng: every one of them asks for one more thing, and only they do', () => {
-  assert.deepEqual(READY.filter(hasExtra), READY.filter((id) => ROSTER[id - 1].tier === 'trong'))
+  assert.deepEqual(EXTRAS, PEOPLE.filter((p) => p.tier === 'trong').map((p) => p.id))
 })
 
 test('Trọng: each condition opens its own person, and not a step earlier', () => {
@@ -83,7 +87,7 @@ test('Trọng: each condition opens its own person, and not a step earlier', () 
     97: [{ learn: data({}, { ...know(97), ...Object.fromEntries(list(90).map((h) => [h, 1])) }) }, { learn: data({}, { ...know(97), ...Object.fromEntries(list(100).map((h) => [h, 1])) }) }],
     98: [{ cast: { met: { 2: 1, 12: 1 } } }, { cast: { met: { 2: 1, 12: 1, 22: 1, 32: 1, 42: 1, 52: 1, 62: 1, 72: 1, 82: 1, 92: 1 } } }],
   }
-  for (const id of READY.filter(hasExtra)) {
+  for (const id of EXTRAS) {
     const [no, yes] = cases[id]
     const learn = data({}, know(id))
     assert.equal(one(id, { learn, ...no }).state, 'locked', `${id} too early`)
@@ -93,10 +97,69 @@ test('Trọng: each condition opens its own person, and not a step earlier', () 
   }
 })
 
+test('a character without a page of its own is written, but not asked for', () => {
+  assert.deepEqual(lessonsOf('宇宙'), ['宇'])
+  for (const p of PEOPLE) assert.ok(lessonsOf(p.hanzi).length > 0, p.hanzi)
+})
+
+test('Nồng: seven friends of the realm, then its gate, and the character all the same', () => {
+  for (const p of PEOPLE.filter((x) => x.tier === 'nong')) {
+    const realm = Math.ceil(p.id / 10)
+    const others = range(realm * 10 - 9, 10).filter((id) => id !== p.id)
+    const learn = data({}, know(p.id))
+    const six = one(p.id, { learn, cast: meet(...others.slice(0, GATE_AT - 1), (realm % 10) * 10 + 1) })
+    assert.deepEqual(six.state === 'locked' && [six.need?.have, six.need?.of, six.need?.go], [6, 7, undefined], `${p.id}`)
+    const seven = one(p.id, { learn, cast: meet(...others.slice(0, GATE_AT)) })
+    assert.equal(seven.state === 'locked' && seven.need?.go, 'gate')
+    const wrongGate = one(p.id, { learn, cast: meet(...others), deeds: { ...NO_DEEDS, gate: [(realm % 10) + 1] } })
+    assert.equal(wrongGate.state, 'locked')
+    const passed = { cast: meet(...others.slice(0, GATE_AT)), deeds: { ...NO_DEEDS, gate: [realm] } }
+    assert.equal(one(p.id, { learn, ...passed }).state, 'ready')
+    assert.equal(one(p.id, passed).state, 'locked')
+  }
+})
+
+test('Tiêu: only a hint until it is found, then a name, and never a step too early', () => {
+  const deeds = (d: Partial<Deeds>) => ({ deeds: { ...NO_DEEDS, ...d } })
+  const earth = data({}, Object.fromEntries(Array.from('土地坏块在坐场墙堂').map((h) => [h, 1])))
+  const earthy = { learn: { ...earth, known: { ...earth.known, 城: 1 } } }
+  const cases: Record<number, [no: Partial<Life>, yes: Partial<Life>]> = {
+    10: [deeds({ riddle: [70] }), deeds({ riddle: [10] })],
+    30: [deeds({ again: 6 }), deeds({ again: 7 })],
+    40: [deeds({ edges: 3 }), deeds({ edges: 4 })],
+    50: [{ cast: meet(...range(41, 8)) }, { cast: meet(...range(41, 9)) }],
+    60: [{ studied: 99 }, { studied: 100 }],
+    70: [deeds({ riddle: [10] }), deeds({ riddle: [70] })],
+    80: [{ ...earthy, ...deeds({}) }, { ...earthy, ...deeds({ laid: true }) }],
+    90: [{ cast: meet(1, 5, 7, 9) }, { cast: meet(1, 5, 7, 9, 10) }],
+    100: [deeds({ story: ACTS.length }), deeds({ story: ACTS.length, calm: true })],
+  }
+  const hidden = PEOPLE.filter((p) => p.tier === 'tieu').map((p) => p.id)
+  assert.deepEqual([...Object.keys(cases).map(Number), 20].sort((a, b) => a - b), hidden)
+  for (const [key, [no, yes]] of Object.entries(cases)) {
+    const id = Number(key)
+    const learn = { ...data(), ...no.learn, known: { ...no.learn?.known, ...know(id) } }
+    const early = one(id, { ...no, learn })
+    assert.ok(early.state === 'locked' && early.hint && early.need, `${id} too early`)
+    // The hint gives away neither the character nor the name.
+    for (const secret of [...charsOf(ROSTER[id - 1].hanzi), ROSTER[id - 1].name]) assert.ok(!early.hint.includes(secret), early.hint)
+    assert.equal(one(id, { ...yes, learn }).state, 'ready', `${id} never opens`)
+    const found = one(id, id === 80 ? { ...yes, learn: { ...learn, known: { ...learn.known, 土: 1 } } } : yes)
+    if (id !== 80) assert.ok(found.state === 'locked' && !found.hint && !found.need && found.missing.length, `${id} found: now the character`)
+  }
+})
+
+test('the far relative comes by himself at Tết, or when his name is learnt', () => {
+  const now = one(20, {})
+  assert.ok(now.state === 'locked' && !now.hint && now.or)
+  assert.equal(one(20, { tet: true }).state, 'ready')
+  assert.equal(one(20, { learn: data({}, know(20)) }).state, 'ready')
+})
+
 test('nobody is ready before a lesson, and the way there is always said', () => {
   for (const u of unlocks(life(), PEOPLE)) {
     assert.ok(u.state === 'locked' && u.missing.length > 0)
-    assert.equal(!!u.need, u.tier !== 'thanh')
+    assert.equal(!!u.need, u.tier !== 'thanh' && u.id !== 20, `${u.id}`)
     if (u.need) assert.ok(u.need.have < u.need.of && u.need.text.length <= 60, u.need.text)
   }
 })

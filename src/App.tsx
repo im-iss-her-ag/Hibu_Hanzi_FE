@@ -959,6 +959,11 @@ export function App() {
     return () => window.clearTimeout(t)
   }, [])
 
+  // The book of the family, with the other dialogs' code; nothing of it when Mực is switched off.
+  useEffect(() => {
+    if (mascot && idleReady) CastBook.preload()
+  }, [mascot, idleReady])
+
   // Mực's faces and flight come after the page is usable.
   useEffect(() => {
     if (!mascot) return
