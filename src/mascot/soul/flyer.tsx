@@ -6,19 +6,22 @@ import { prefersReducedMotion } from '../../hooks/useSwipe'
 import { sfx } from '../../motion/sfx'
 import { haptic } from '../../utils/haptic'
 import { isModalOpen } from '../../utils/useModalA11y'
+import { onSeat } from '../cast/people'
 import type { Box, Seat, Trip } from '../seats'
-import { bubble, inkTheScreen, splat, squirt } from './ink'
+import { bubble, inkTheScreen, puff, splat, squirt } from './ink'
 import { clamp, fall, shaker, SPLAT, swim, swing, turn, type Body, type Point, type Side, type Swim, type Swing } from './motion'
-import { LivingMuc, type RigProps, type SoulMood } from './rig'
+import { isLeading, LivingMuc, setLead, type RigLook, type RigProps, type SoulMood } from './rig'
 import { temper } from './temper'
 
-type Phase = 'home' | 'held' | 'air' | 'stuck' | 'pause' | 'swim' | 'led'
+type Phase = 'home' | 'held' | 'air' | 'stuck' | 'pause' | 'swim' | 'blink' | 'led'
 
 const RATIO = 120 / 130
 /** Small seats would leave him hidden under the finger. */
 const HELD_MIN = 88
 const HELD_MAX = 128
 const THROW_SPEED = 520
+/** Gone here, there again: out, the jump, back in (ms). */
+const BLINK_MS = 170
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t
 /** Pointing up or down he leans along with the arm, away from it or over it: steeper than the arm can go alone. */
@@ -74,6 +77,10 @@ function createFlyer() {
   let goal: () => Point | null = () => null
   let swamFrom = 100
   let lastBubble = 0
+  /** The tour has let go of him, but he is not home yet. */
+  let releasing = false
+  /** Blinking home: already there. */
+  let jumped = false
 
   function blank(kind: Trip['kind']): Trip {
     return { kind, splats: 0, shaken: false, caught: 0, heldMs: 0, mood: 'fun' }
@@ -381,11 +388,42 @@ function createFlyer() {
     const r = seat?.rect()
     return r ? centre(r) : null
   }
+  /** Some do not swim home: they are simply there (Vô Ảnh). Never while it is Mực leading the way. */
+  const blinks = () => {
+    const look: RigLook | null | undefined = rig.cast === undefined ? (isLeading() ? null : onSeat()?.look) : rig.cast
+    return !!look?.blink
+  }
   function setOff(now: number, jet: boolean) {
     goal = home
     const to = goal()
     if (!to) return vanish()
-    swimTo(to, now, jet, seat!.tilt())
+    if (!blinks()) return swimTo(to, now, jet, seat!.tilt())
+    against = null
+    act('idle')
+    puff(b.x, b.y, size)
+    sfx.squirt()
+    haptic.tap()
+    jumped = false
+    enter('blink', now)
+  }
+  /** t in blinks: fades out (0..1), is elsewhere, fades in (1.2..2.2), looks at you, sits down. */
+  function blink(_dt: number, now: number) {
+    const to = home()
+    if (!to) return vanish()
+    const t = (now - since) / BLINK_MS
+    if (t >= 1 && !jumped) {
+      jumped = true
+      size = seat?.rect()?.height ?? size
+      angle = seat?.tilt() ?? 0
+      puff(to.x, to.y, size)
+      // His own face: the eyes come first.
+      act('own')
+    }
+    if (jumped) Object.assign(b, to)
+    const seen = jumped ? clamp(t - 1.2, 0, 1) : clamp(1 - t, 0, 1)
+    sx = sy = mix(0.7, 1, seen)
+    el.style.opacity = seen.toFixed(2)
+    if (t >= 4.2) arrive()
   }
   function swimTo(to: Point, now: number, jet: boolean, tilt: number) {
     path = swim(b, to, { tilt, floor: window.innerHeight - size / 2 })
@@ -444,12 +482,19 @@ function createFlyer() {
     relax(dt)
   }
 
+  function settle() {
+    el.style.opacity = ''
+    if (!releasing) return
+    releasing = false
+    setLead(false)
+  }
   function arrive() {
     const s = seat
     trip.mood = trip.mood === 'fed-up' ? 'fed-up' : temper.mood()
     // Same frame: the page draws him again before the puppet goes.
     flushSync(() => s?.setAway(false))
     enter('home')
+    settle()
     s?.land(trip)
     after?.()
     after = null
@@ -459,11 +504,12 @@ function createFlyer() {
     letGo()
     seat?.setAway(false)
     enter('home')
+    settle()
     after?.()
     after = null
   }
 
-  const steps: Record<Exclude<Phase, 'home'>, (dt: number, now: number) => void> = { held, air, stuck, pause, swim: swimming, led }
+  const steps: Record<Exclude<Phase, 'home'>, (dt: number, now: number) => void> = { held, air, stuck, pause, swim: swimming, blink, led }
   function frame(now: number) {
     raf = 0
     if (phase === 'home') return
@@ -485,6 +531,11 @@ function createFlyer() {
       if (layer) return
       mount()
       paint()
+    },
+    /** The tour leads as Mực himself, whoever is on duty; let go, and the persona is back once he is home. */
+    lead(on: boolean) {
+      releasing = !on && phase !== 'home'
+      if (!releasing) setLead(on)
     },
     /** The learner has pulled him off his seat: from here on the flyer follows that pointer by itself. */
     grab(s: Seat, e: PointerEvent | React.PointerEvent) {
@@ -515,7 +566,7 @@ function createFlyer() {
       start(to, from, tilt, 'moved')
       const now = performance.now()
       paint()
-      act('zoom')
+      act(blinks() ? 'idle' : 'zoom')
       draw()
       enter('pause', now)
       trip.mood = 'fun'

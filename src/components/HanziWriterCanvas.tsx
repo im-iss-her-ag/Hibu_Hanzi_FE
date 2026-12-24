@@ -23,6 +23,10 @@ interface HanziWriterCanvasProps {
   onBusyChange?: (busy: boolean) => void
   /** Transform/opacity applied to a wrapper around the glyph only (swipe drag feedback); grid and controls stay put. */
   dragStyle?: React.CSSProperties
+  /** Writing to summon somebody (cast/book): only the square and the writing controls, no marking of mistakes. */
+  ritual?: boolean
+  /** A stroke was written right (its index). */
+  onStroke?: (index: number) => void
 }
 
 /** Re-renders when the <html class="dark"> flag flips so canvas colours follow the theme. */
@@ -50,7 +54,11 @@ export function HanziWriterCanvas({
   onCompleteQuiz,
   onBusyChange,
   dragStyle,
+  ritual = false,
+  onStroke,
 }: HanziWriterCanvasProps) {
+  const stroked = useRef(onStroke)
+  stroked.current = onStroke
   const boxRef = useRef<HTMLDivElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const writerRef = useRef<HanziWriter | null>(null)
@@ -78,6 +86,7 @@ export function HanziWriterCanvas({
       onCorrectStroke: (d: { strokeNum: number }) => {
         haptic.tap()
         setCurrentStrokeIndex(d.strokeNum + 1)
+        stroked.current?.(d.strokeNum)
       },
       onMistake: (d: { totalMistakes: number }) => {
         haptic.error()
@@ -306,12 +315,12 @@ export function HanziWriterCanvas({
         {/* Only quiz (Viết) takes input. In display/animate the svg is inert (study.css: .st-writer:not([data-mode='quiz']) { pointer-events: none }) so taps fall through to the glyph/tabs (animate svg is also shifted past the stage by st-writer-align) and vertical swipes scroll the page. */}
         <div ref={containerRef} className={`st-writer${mode === 'animate' ? ' st-writer-align' : ''}`} data-mode={mode} hidden={showStatic} />
         </div>
-        {mode === 'quiz' && quizResult?.mistakes === 0 && (
+        {mode === 'quiz' && quizResult?.mistakes === 0 && !ritual && (
           <span ref={splash} className="st-praise" lang="zh" aria-hidden="true">对</span>
         )}
       </div>
 
-      <div className="st-segmented slide-ind" ref={segRef} role="group" aria-label="Chế độ chữ Hán">
+      {!ritual && <div className="st-segmented slide-ind" ref={segRef} role="group" aria-label="Chế độ chữ Hán">
         <button type="button" className={mode === 'display' ? 'active' : ''} aria-pressed={mode === 'display'} onClick={() => setMode('display')} title="Xem chữ">
           Chữ
         </button>
@@ -321,7 +330,7 @@ export function HanziWriterCanvas({
         <button type="button" className={mode === 'quiz' ? 'active' : ''} aria-pressed={mode === 'quiz'} aria-disabled={noData || undefined} disabled={noData} onClick={() => (mode === 'quiz' ? setMode('quiz') : handleStartQuiz())} title={noData ? 'Chưa có dữ liệu nét viết cho chữ này' : 'Tập viết lên ô kẻ'}>
           Viết
         </button>
-      </div>
+      </div>}
 
       <div className={`st-controls${mode === 'display' && !noData ? '' : ' on'}${waiting && status === 'failed' ? ' is-msg' : ''}`} aria-live="polite" aria-hidden={mode === 'display' && !noData ? true : undefined} {...(mode === 'display' && !noData ? { inert: true } : {})}>
         {waiting && status === 'loading' && <span className="st-stroke-status">Đang tải nét…</span>}
@@ -355,7 +364,7 @@ export function HanziWriterCanvas({
             </span>
           </>
         )}
-        {!!charData && mode === 'quiz' && (
+        {!!charData && mode === 'quiz' && !(ritual && quizResult) && (
           <>
             {quizResult ? (
               <>
@@ -376,7 +385,7 @@ export function HanziWriterCanvas({
                   Gợi ý
                 </button>
                 <span className="st-stroke-status">
-                  {totalStrokes > 0 ? <><b>Nét {Math.min(currentStrokeIndex + 1, totalStrokes)}/{totalStrokes}</b>{liveMistakes > 0 && ` · sai ${liveMistakes}`}</> : 'Vẽ từng nét'}
+                  {totalStrokes > 0 ? <><b>Nét {Math.min(currentStrokeIndex + 1, totalStrokes)}/{totalStrokes}</b>{liveMistakes > 0 && !ritual && ` · sai ${liveMistakes}`}</> : 'Vẽ từng nét'}
                 </span>
               </>
             )}

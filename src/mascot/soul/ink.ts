@@ -56,6 +56,22 @@ export function squirt(x: number, y: number, angle: number, power = 1): void {
   }
 }
 
+/** Gone in smoke, or out of it: fat puffs rolling outwards from a point. Solid to the end, so that they read as one cloud of ink. */
+export function puff(x: number, y: number, size: number): void {
+  if (skip()) return
+  for (let i = 0; i < 11; i++) {
+    const a = (i / 10) * Math.PI * 2 + rnd(-0.25, 0.25)
+    const far = i ? size * rnd(0.24, 0.5) : 0
+    const dx = Math.cos(a) * far
+    const dy = Math.sin(a) * far
+    drop(x, y, size * (i ? rnd(0.28, 0.5) : 0.7), (at) => [
+      { transform: at(0, 0, 0.5) },
+      { transform: at(dx * 0.8, dy * 0.8, 1.15), offset: 0.3, easing: 'ease-in' },
+      { transform: at(dx * 1.2, dy * 1.2 - 10, 0) },
+    ], { duration: rnd(300, 560), easing: 'cubic-bezier(.1,.8,.3,1)' })
+  }
+}
+
 /** A bubble in his wake. */
 export function bubble(x: number, y: number): void {
   if (skip()) return

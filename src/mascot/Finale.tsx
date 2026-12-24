@@ -1,12 +1,14 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { haptic } from '../utils/haptic'
 import { inkBurst } from '../motion/fx'
 import { sfx } from '../motion/sfx'
 import { prefersReducedMotion } from '../hooks/useSwipe'
 import { usePlayPrefs } from '../motion/prefs'
+import { DoorRow } from './cast/book/Door'
+import { useCast } from './cast/duty'
 import { Muc, type MucMood } from './Muc'
 import { MucSeat } from './seat'
-import { PLAIN } from './seats'
+import { PLAIN, useSeated } from './seats'
 import { useDress } from './session/useDress'
 import type { SoulMood } from './soul/rig'
 import { Son } from './Son'
@@ -57,6 +59,8 @@ export function Finale({ kind, onLand, className = '' }: FinaleProps) {
   }, [calm, good])
 
   const { mascot } = usePlayPrefs()
+  const cast = useCast()
+  const who = useSeated()
   // A hard session: he yawns first, like you, then waves you on.
   const mood: SoulMood = !landed ? 'idle' : !good ? (settled ? 'sleepy' : 'yawn') : settled ? (kind === 'full' ? 'proud' : 'happy') : 'cheer'
   const look = { x: 0.8, y: landed ? 0.4 : -0.6 }
@@ -66,7 +70,7 @@ export function Finale({ kind, onLand, className = '' }: FinaleProps) {
     <div className={`finale ${className}`}>
       <div className="finale-stage">
         {mascot
-          ? <MucSeat mood={mood} wear={wear} ink={ink} className="finale-muc" look={look} button={{ 'aria-label': 'Mực', tabIndex: -1 }} />
+          ? <MucSeat mood={mood} wear={wear} ink={ink} className="finale-muc" look={look} button={{ 'aria-label': who?.persona.name ?? 'Mực', tabIndex: -1 }} />
           : <Muc mood={PLAIN[mood] ?? (mood as MucMood)} className="finale-muc" look={look} />}
         <span className="finale-print" ref={print}>
           <SealMark kind={kind} size={84} animate={!calm} />
@@ -76,6 +80,7 @@ export function Finale({ kind, onLand, className = '' }: FinaleProps) {
       <p className="finale-cap" aria-hidden="true">
         <span lang="zh">{m.han}</span> <b>{m.hanViet}</b>, {m.meaning}
       </p>
+      {mascot && <Suspense fallback={null}><DoorRow cast={cast} lesson /></Suspense>}
     </div>
   )
 }

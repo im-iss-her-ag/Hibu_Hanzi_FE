@@ -12,12 +12,15 @@ import { cachedStrokeData } from '../../utils/strokeData'
 import { isModalOpen } from '../../utils/useModalA11y'
 import { MucSeat, type Poke } from '../seat'
 import { onMuc } from '../bus'
-import { getSoul } from '../seats'
-import { DWELL } from '../soul/brain'
+import type { Person } from '../cast/people'
+import { getSoul, useSeated } from '../seats'
+import { AWAY_DAYS, DWELL, isNight } from '../soul/brain'
 import type { SoulMood } from '../soul/rig'
 import { dayNumber, daysAway, todayInk, type Line } from './lines'
+import { choose, greet, greeted, remember as keepLine } from './persona'
 import { createBrowseWatch, dwellLine } from './reactions'
 import { libraryLines, statsLines, studyLines, unsaid } from './screenLines'
+import { fill, type Facts } from './speak'
 import { useMind } from './useMind'
 import './companion.css'
 
@@ -126,6 +129,35 @@ function linesFor({ view, character, characters, words }: CompanionProps): Line[
   })
 }
 
+/**
+ * A persona's side of the corner: its words, and the same buttons Mực's lines offer (the fact is on the button).
+ */
+function personaLines(who: Person, props: CompanionProps, facts: Facts): Line[] {
+  // Mực's labels point back at what Mực just said: these stand on their own.
+  const actions = linesFor(props).flatMap(({ action }): NonNullable<Line['action']>[] => {
+    if (!action) return []
+    if (action.to === 'review') return [{ ...action, label: `Ôn ${facts.due} thẻ` }]
+    return [action.to === 'homophones' ? { ...action, label: 'Xem chữ đồng âm' } : action]
+  })
+  const id = who.persona.id
+  const first = !greeted(id) ? 'hello' : isNight(facts.hour) ? 'late' : (facts.away ?? 0) >= AWAY_DAYS ? 'back' : 'idle'
+  const idle = who.voice.idle
+  const out: string[] = []
+  for (const list of [who.voice[first], idle, idle, idle]) {
+    const line = choose(list.filter((l) => !out.includes(l)), facts)
+    if (line) out.push(line)
+  }
+  return out.map((line, i) => ({ text: fill(line, facts)!, action: actions[i] }))
+}
+
+/** Said out loud: not again soon, and a hello counts as today's. */
+function heard(who: Person, text: string, facts: Facts) {
+  const line = Object.values(who.voice).flat().find((l) => fill(l, facts) === text)
+  if (!line) return
+  keepLine(line)
+  if ((who.voice.hello as readonly string[]).includes(line)) greet(who.persona.id)
+}
+
 const strokesOf = (c: BundleCharacter | null) => (c ? (c.strokeCount ?? cachedStrokeData(c.hanzi)?.strokes.length ?? null) : null)
 
 /** The column Mực lives in, and whether there is free paper beside the content for a whole squid. */
@@ -211,11 +243,32 @@ export default function Companion(props: CompanionProps) {
   const plan = useMemo(() => buildTodayPlan(learn, daily, props.characters, now), [learn, daily, props.characters, now])
   const { done, ink } = todayInk(plan)
   const hanzi = character?.hanzi ?? null
+  const gone = daysAway(Object.keys(daily.days).filter((k) => isActive(daily.days[k])), dayKey(now))
+  // null = Mực himself; undefined = a persona is on the way: nothing is said meanwhile.
+  const who = useSeated()
+  const facts: Facts = { hour: new Date(now).getHours(), done, left: plan.newQueue.length, due: plan.dueLeft, away: gone }
+  const self = useRef({ who, facts })
+  self.current = { who, facts }
+  /** What can be said on this screen, by whoever is here. */
+  const sayings = (): Line[] => {
+    const { who: here, facts: f } = self.current
+    return here === null ? linesFor(latest.current) : here ? personaLines(here, latest.current, f) : []
+  }
+  /** Something about the character being stared at. */
+  const verdict = (): string | null => {
+    const { who: here, facts: f } = self.current
+    if (here === null) return dwellLine(strokesOf(latest.current.character), mind.dwellSeconds())
+    const line = here ? choose(here.voice.idle, f) : null
+    return line && fill(line, f)
+  }
   const mind = useMind({
     view,
     ink,
     done,
-    daysAway: daysAway(Object.keys(daily.days).filter((k) => isActive(daily.days[k])), dayKey(now)),
+    left: facts.left,
+    due: facts.due,
+    stage: () => button.current,
+    daysAway: gone,
     firstVisit: !Object.keys(learn.cards).length && !Object.keys(learn.known).length && !Object.keys(daily.days).length,
     subject: hanzi,
     paused: hidden,
@@ -259,7 +312,8 @@ export default function Companion(props: CompanionProps) {
   // Staring at one character: bored, then a word about it, then he turns away.
   useEffect(() => {
     if (mind.dwell < DWELL.bored || mind.dwell >= DWELL.nap) return
-    if (mind.dwell === DWELL.scorn) speakUp.current(dwellLine(strokesOf(latest.current.character), mind.dwellSeconds()))
+    const text = mind.dwell === DWELL.scorn ? verdict() : null
+    if (text) speakUp.current(text)
     else lean()
   }, [mind.dwell])
 
@@ -271,7 +325,8 @@ export default function Companion(props: CompanionProps) {
       window.clearTimeout(timer)
       timer = window.setTimeout(() => {
         const line = browsing.line(Date.now())
-        if (line) speakUp.current(line)
+        // Mực's own joke about flicking through; a persona keeps quiet.
+        if (line && self.current.who === null) speakUp.current(line)
       }, BROWSE_PAUSE_MS)
     })
     return () => {
@@ -314,11 +369,12 @@ export default function Companion(props: CompanionProps) {
       const s = state.current
       if (s.hidden || s.bubble || !s.calm || getSoul()?.flyer.busy || document.hidden || isModalOpen()) return
       if (view === 'studio' && sinceSpoke < EVERY_N_CHARS) return
-      const line = unsaid(linesFor(latest.current), saidLines())
+      const line = unsaid(sayings(), saidLines())
       if (!line) return
       sinceSpoke = 0
       if (s.roomy) {
         remember(line.text)
+        if (self.current.who) heard(self.current.who, line.text, self.current.facts)
         setBubble({ line, asked: false })
       } else if (!prefersReducedMotion()) {
         // No room to speak without covering the page: only lean in, a tap tells the rest.
@@ -329,7 +385,7 @@ export default function Companion(props: CompanionProps) {
       }
     }, ARRIVE_MS)
     return () => window.clearTimeout(t)
-  }, [view, hanzi])
+  }, [view, hanzi, who?.persona.id])
   useEffect(() => setTucked(false), [view])
   useEffect(() => {
     if (hidden) setBubble(null)
@@ -412,15 +468,16 @@ export default function Companion(props: CompanionProps) {
   }, [hidden])
   const speak = () => {
     // What is on his mind comes first: the line he held back, or how long this has gone on.
-    const own = pending.current ?? (mind.dwell >= DWELL.bored ? dwellLine(strokesOf(latest.current.character), mind.dwellSeconds()) : null)
+    const own = pending.current ?? (mind.dwell >= DWELL.bored ? verdict() : null)
     pending.current = null
     if (own && bubble?.line.text !== own) asked.current = 0
-    const lines: Line[] = [...(own ? [{ text: own }] : []), ...linesFor(latest.current)]
+    const lines: Line[] = [...(own ? [{ text: own }] : []), ...sayings()]
     if (!lines.length) return
     if (bubble && lines.length === 1) return close()
     let line = lines[asked.current++ % lines.length]
     if (line.text === bubble?.line.text) line = lines[asked.current++ % lines.length]
     remember(line.text)
+    if (who) heard(who, line.text, facts)
     setBubble({ line, asked: true })
   }
 
@@ -442,16 +499,18 @@ export default function Companion(props: CompanionProps) {
   }
 
   if (!geo) return null
+  const name = who?.persona.name ?? 'Mực'
 
   const w = (geo.size * 120) / 130
   const peekShows = phone ? 30 : 34
-  // A lantern or an envelope sticks out past his right side: at the right edge he steps in to make room for it.
-  const propRoom = mind.prop && side === 'right' ? Math.round(w * 0.16) : 0
+  // What he wears or holds sticks out past his side (a lantern, an envelope, a scarf): he steps in to make room for it.
+  const jut = who ? { left: 0.34, right: 0.2 }[side] : mind.prop && side === 'right' ? 0.16 : 0
+  const room = Math.round(w * jut)
   // Dried on its line he cannot lean: at the edge he just hangs there, half in view.
   const dry = mind.mood === 'dry'
   const restAt = (at: Side, fully: boolean) =>
     fully
-      ? { x: at === 'right' ? geo.width - w - geo.gap - propRoom : geo.gap, y: geo.floor - geo.size - 6 }
+      ? { x: at === 'right' ? geo.width - w - geo.gap - room : geo.gap + room, y: geo.floor - geo.size - 6 }
       : { x: at === 'right' ? geo.width - peekShows : peekShows - w, y: geo.floor - geo.size - 14 }
   const home = restAt(side, out)
   const tilt = out || dry ? 0 : side === 'right' ? -PEEK_TILT : PEEK_TILT
@@ -521,7 +580,7 @@ export default function Companion(props: CompanionProps) {
             onPoke={onPoke}
             onGrab={onGrab}
             onLand={mind.land}
-            button={{ 'aria-label': 'Trò chuyện với Mực', 'aria-expanded': !!bubble, title: 'Mực (kéo, ném thử xem)', onKeyDown }}
+            button={{ 'aria-label': `Trò chuyện với ${name}`, 'aria-expanded': !!bubble, title: `${name} (kéo, ném thử xem)`, onKeyDown }}
           />}
         </span>
         {bubble && (

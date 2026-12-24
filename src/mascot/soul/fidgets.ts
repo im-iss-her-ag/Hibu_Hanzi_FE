@@ -43,9 +43,10 @@ const YAWN_HEARD_MS = 60_000
 /**
  * The habit he is busy with, or null. Nothing while `active` is false, the tab is hidden, a dialog covers the page,
  * he is off his seat or the system asks for less motion. `touchedAt` is when the learner last touched him: only
- * then is a yawn worth a sound.
+ * then is a yawn worth a sound. `instead` may take a turn for something of its own (a persona showing off): true =
+ * it did. Both functions must be stable.
  */
-export function useFidget(active: boolean, list: readonly FidgetName[], touchedAt: () => number): Fidget | null {
+export function useFidget(active: boolean, list: readonly FidgetName[], touchedAt: () => number, instead?: () => boolean): Fidget | null {
   const [fidget, setFidget] = useState<Fidget | null>(null)
   const key = list.join()
   useEffect(() => {
@@ -56,7 +57,7 @@ export function useFidget(active: boolean, list: readonly FidgetName[], touchedA
     const wait = () => {
       timer = window.setTimeout(() => {
         const name = nextFidget(habits, last, Math.random())
-        if (!name || isModalOpen() || getSoul()?.flyer.busy) return wait()
+        if (!name || isModalOpen() || getSoul()?.flyer.busy || instead?.()) return wait()
         last = name
         setFidget(FIDGETS[name])
         if (name === 'yawn' && Date.now() - touchedAt() < YAWN_HEARD_MS) sfx.yawn()
@@ -78,6 +79,6 @@ export function useFidget(active: boolean, list: readonly FidgetName[], touchedA
       document.removeEventListener('visibilitychange', visibility)
       setFidget(null)
     }
-  }, [active, key, touchedAt])
+  }, [active, key, touchedAt, instead])
   return active ? fidget : null
 }

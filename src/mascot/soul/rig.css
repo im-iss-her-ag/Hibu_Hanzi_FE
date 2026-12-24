@@ -21,6 +21,13 @@ html.dark .rig-on-pale { --muc-line: #cdbfa6; --rig-lid: #cdbfa6; }
 .rig-spiral { fill: none; stroke: var(--muc-dark); stroke-width: 2.8; stroke-linecap: round; }
 
 /* --- worn and held --- */
+.rig-water { fill: none; stroke: #6fa8c9; stroke-width: 3; stroke-linecap: round; }
+.rig-teeth { fill: var(--muc-white); stroke: #8d2a22; stroke-width: 2.4; }
+.rig-gums { fill: none; stroke: #8d2a22; stroke-width: 2.2; stroke-linejoin: round; }
+.rig-kiss { fill: #8d2a22; stroke: var(--muc-blush); stroke-width: 3; }
+.rig-vein { fill: none; stroke: var(--son-1); stroke-width: 4.2; stroke-linecap: round; }
+.rig-fume { fill: var(--ink-4); }
+.rig-heart-2 { fill: var(--muc-blush); }
 .rig-red { fill: var(--son-1); }
 .rig-red-2 { fill: var(--son-2); }
 .rig-cream { fill: var(--rig-cream); }
@@ -46,6 +53,116 @@ html.dark .rig-on-pale { --muc-line: #cdbfa6; --rig-lid: #cdbfa6; }
 .rig-mask { transform-origin: 60px 65px; transition: transform var(--dur-soft) var(--spring-soft); }
 .rig-mask-up { transform: translateY(-25px) rotate(-5deg) scale(0.74, 0.7); }
 .rig-mask-peek { transform: translate(4px, -9px) rotate(19deg); }
+
+/* --- the cast (cast/look/*): one thing each, in ink, paper, seal and at most one accent --- */
+:root { --cast-edge: #8a7a62; --cast-silver: #d9d3c6; --cast-hair: #a89f8f; }
+html.dark { --cast-edge: #8f7f63; --cast-silver: #e4dfd4; }
+.cast-ink { fill: var(--muc-ink); }
+.cast-chin { animation: cast-chin 2.4s ease-in-out infinite; }
+.cast-nod-marks { fill: none; stroke: var(--ink-3); stroke-width: 3; stroke-linecap: round; }
+.cast-ink-2 { fill: var(--muc-ink-2); }
+.cast-grip { fill: none; stroke: var(--muc-ink); stroke-width: 7.5; stroke-linecap: round; }
+.cast-paper { fill: var(--rig-cream); stroke: var(--cast-edge); stroke-width: 2.4; stroke-linejoin: round; }
+:is(.cast-rule, .cast-print, .cast-hair, .cast-strand, .cast-glint, .cast-tick, .cast-rod, .cast-whisker, .cast-wisp, .cast-brows, .cast-stripe, .cast-fold, .cast-streak) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.cast-rule { stroke: var(--rig-cream-2); stroke-width: 3; }
+.cast-print { stroke: var(--cast-edge); stroke-width: 2.4; }
+.cast-print-box { fill: var(--cast-edge); }
+.cast-silver { fill: var(--cast-silver); stroke: var(--cast-edge); stroke-width: 2; stroke-linejoin: round; }
+.cast-hair { stroke: var(--cast-hair); stroke-width: 2.6; }
+.cast-strand { stroke: var(--cast-silver); stroke-width: 5.5; }
+.cast-glint { stroke: #fff; stroke-width: 2.6; }
+.cast-twinkles { fill: var(--rig-gold); transform-box: fill-box; transform-origin: center; animation: cast-glisten 1.2s ease-in-out infinite; }
+.cast-board { fill: var(--rig-straw); stroke: var(--rig-straw-2); stroke-width: 2.4; }
+.cast-tick { stroke: #6b4a22; stroke-width: 2.4; }
+.cast-lens { fill: #fffdf8; fill-opacity: 0.16; }
+.cast-frame { stroke-width: 4; }
+.cast-knot { fill: var(--son-2); }
+.cast-stripe { stroke: var(--son-2); stroke-width: 4; }
+.cast-violet { fill: var(--tone-4); }
+.cast-violet-2 { fill: var(--tone-4); filter: brightness(0.78); }
+.cast-fold { stroke: #000; stroke-opacity: 0.22; stroke-width: 3.5; }
+.cast-wisp { stroke: var(--muc-line); stroke-width: 2.4; opacity: 0.55; }
+.cast-jade { fill: var(--tone-2); }
+.cast-brows { stroke: var(--cast-silver); stroke-width: 5; }
+.cast-coin-hole { fill: #6b4a22; }
+.cast-bun-edge { stroke: var(--cast-edge); stroke-width: 2; }
+.cast-ribbon { stroke-width: 4; }
+.cast-rod { stroke: #a9743b; stroke-width: 6; }
+.cast-eyeball { fill: var(--muc-white); stroke: var(--muc-ink); stroke-width: 3; }
+.cast-pink { fill: var(--muc-blush); }
+.cast-whisker { stroke: var(--muc-ink); stroke-width: 2.6; }
+.cast-glass { fill: var(--tone-1); fill-opacity: 0.05; stroke: var(--tone-1); stroke-width: 3.6; }
+.cast-sea { fill: var(--tone-1); opacity: 0.09; }
+.cast-surface { fill: none; stroke: var(--tone-1); stroke-width: 2.6; stroke-linecap: round; opacity: 0.7; }
+.cast-shine { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; opacity: 0.75; }
+.cast-rim { fill: none; stroke: var(--tone-1); stroke-width: 9; stroke-linecap: round; }
+:is(.cast-bubbles, .cast-blub) circle { fill: #fffdf8; fill-opacity: 0.35; stroke: var(--tone-1); stroke-width: 2.2; }
+.cast-lips { fill: #8d2a22; stroke: var(--muc-blush); stroke-width: 4.5; }
+.cast-nostril { fill: var(--muc-line); }
+.cast-streak { stroke: #fff; stroke-width: 3; opacity: 0.2; }
+.cast-crater { fill: var(--rig-straw-2); }
+.cast-lit { fill: #ffefc4; opacity: 0.34; }
+.cast-shade { fill: #0b0908; opacity: 0.66; }
+.cast-star { fill: var(--rig-gold); stroke: var(--rig-straw-2); stroke-width: 3; stroke-linejoin: round; }
+
+/* How the things live: each follows the body and adds a little of its own. */
+.cast-bob { transform-origin: 60px 14px; animation: cast-bob 3.2s ease-in-out infinite; }
+.cast-held { transform-origin: 108px 100px; animation: cast-swing 3.6s ease-in-out infinite; }
+.cast-tap { transform-origin: 108px 102px; animation: cast-tap 620ms ease-in-out infinite; }
+.cast-glisten { animation: cast-glisten 1.4s ease-in-out infinite; }
+.cast-dangle { transform-origin: 60px 100px; animation: cast-swing 3.4s ease-in-out infinite; }
+.cast-flap { transform-origin: 60px 100px; animation: cast-flap 520ms ease-in-out infinite; }
+.cast-flow { transform-origin: 34px 94px; animation: cast-flow 1.9s ease-in-out infinite; }
+.cast-whip { transform-origin: 34px 94px; animation: cast-flow 320ms ease-in-out infinite; }
+.cast-plume { transform-origin: 108px 34px; animation: cast-swing 4.6s ease-in-out infinite; }
+.cast-tap .cast-plume { animation: cast-flap 620ms ease-in-out infinite; }
+.cast-hug { animation: cast-hug 2.4s ease-in-out infinite; }
+.cast-hug-2 { animation-delay: -800ms; }
+.cast-hug-3 { animation-delay: -1600ms; }
+.cast-jig .cast-hug { animation-duration: 420ms; }
+.cast-tail { transform-origin: 88px 100px; animation: cast-swing 2.8s ease-in-out infinite; }
+.cast-puffed { stroke-width: 15; }
+.cast-water, .cast-slosh { transform-origin: 60px 55px; animation: cast-swing 4s ease-in-out infinite; }
+.cast-slosh { animation: cast-slosh 700ms ease-in-out infinite; }
+.cast-bubbles circle, .cast-blub circle { animation: cast-rise 2.6s ease-in infinite; }
+.cast-bubbles circle:nth-child(2), .cast-blub circle:nth-child(2) { animation-delay: 300ms; }
+.cast-bubbles circle:nth-child(3), .cast-blub circle:nth-child(3) { animation-delay: 600ms; }
+.cast-mane { transform-origin: 66px 16px; animation: cast-swing 1.1s ease-in-out infinite; }
+.cast-gallop { transform-origin: 70px 14px; animation: cast-gallop 260ms ease-in-out infinite; }
+.cast-rock { transform-origin: 62px 138px; animation: cast-rock 5.5s ease-in-out infinite; }
+.cast-shimmer { transform-origin: 60px 12px; animation: cast-shimmer 2.6s ease-in-out infinite; }
+.cast-blaze { transform-origin: 60px 12px; animation: cast-blaze 1.1s ease-in-out infinite; }
+.cast-dim .cast-star { fill: var(--rig-straw-2); stroke: #9a7a45; }
+.cast-sparks { animation: cast-glisten 1.7s ease-in-out infinite; }
+.cast-twinkle { animation: cast-twinkle 900ms ease-in-out infinite; }
+.cast-nod { animation: cast-nod 2.4s ease-in-out infinite; }
+.cast-nod-marks { animation: cast-nod-marks 2.4s linear infinite; }
+.cast-first { animation: cast-appear 160ms ease-out both; }
+.cast-late { animation: cast-appear 180ms 400ms ease-out both; }
+.cast-bulge { transform-origin: 60px 62px; animation: cast-throb 640ms ease-in-out infinite; }
+.cast-neigh { transform-origin: 60px 90px; animation: cast-neigh 150ms linear infinite; }
+@keyframes cast-bob { 50% { transform: translateY(-1.8px) rotate(2deg); } }
+@keyframes cast-swing { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes cast-tap { 0%, 100% { transform: rotate(-7deg); } 45% { transform: rotate(9deg); } 60% { transform: rotate(6deg); } }
+@keyframes cast-flap { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes cast-flow { 0%, 100% { transform: rotate(-4deg) scaleX(0.97); } 50% { transform: rotate(5deg) scaleX(1.04); } }
+@keyframes cast-hug { 50% { transform: translateY(-2.5px); } }
+@keyframes cast-slosh { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes cast-rise { 0% { translate: 0 8px; opacity: 0; } 25%, 70% { opacity: 1; } 100% { translate: 2px -12px; opacity: 0; } }
+@keyframes cast-gallop { 0%, 100% { transform: rotate(-3deg) scaleX(1.02); } 50% { transform: rotate(3deg) scaleX(1.1); } }
+@keyframes cast-rock { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+@keyframes cast-shimmer { 0%, 100% { transform: none; } 50% { transform: scale(1.05) rotate(4deg); } }
+@keyframes cast-blaze { 0%, 100% { transform: rotate(-9deg); } 50% { transform: scale(1.14) rotate(9deg); } }
+@keyframes cast-glisten { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+@keyframes cast-twinkle { 0%, 100% { transform: none; } 50% { transform: scale(0.68) rotate(24deg); } }
+@keyframes cast-nod { 0%, 30%, 100% { transform: translateY(0); } 40%, 62% { transform: translateY(6px); } 72% { transform: translateY(0); } }
+@keyframes cast-chin { 0%, 30%, 72%, 100% { translate: 0 0; } 42%, 62% { translate: 0 4px; } }
+@keyframes cast-nod-marks { 0%, 38%, 72%, 100% { opacity: 0; } 42%, 62% { opacity: 1; } }
+@keyframes cast-appear { from { opacity: 0; scale: 1.25; } }
+@keyframes cast-throb { 50% { transform: scale(1.05); } }
+@keyframes cast-neigh { 0%, 100% { transform: translate(-1.2px, 0.8px) scaleY(1.04); } 50% { transform: translate(1.2px, -0.8px) scaleY(0.95); } }
+/* In flight, what hangs off him trails behind (--lag, from its speed: flyer.tsx). */
+.fly :is(.cast-scarf, .cast-mane, .cast-gallop, .cast-tail) { rotate: calc(var(--lag, 0) * 0.5deg); transform-origin: 60px 94px; }
 
 /* --- signs around the head --- */
 .rig-dots { fill: var(--ink-3); }
@@ -122,6 +239,37 @@ html.dark .rig-on-pale { --muc-line: #cdbfa6; --rig-lid: #cdbfa6; }
 .rig-tails { transform-origin: 89px 45px; animation: muc-fin-r 1.9s ease-in-out infinite; }
 .rig-lantern { transform-origin: 112px 72px; animation: rig-swing 2.6s ease-in-out infinite; }
 
+/* Thương: the head on one side, swaying. Giận: shaking with it. Buồn: gone soft and low. */
+.muc-tender .muc-body { transform: rotate(7deg); animation: rig-fond 3s ease-in-out infinite; }
+.muc-angry .muc-body { animation: rig-fume-shake 1.3s linear infinite; }
+.muc-sad .muc-body { transform: scale(1.04, 0.93); animation: rig-sigh 4.2s ease-in-out infinite; }
+.muc-sad .muc-fin-l { rotate: -22deg; }
+.muc-sad .muc-fin-r { rotate: 22deg; }
+.muc-angry .muc-fin-l { rotate: 16deg; }
+.muc-angry .muc-fin-r { rotate: -16deg; }
+.rig-tear { animation: rig-weep 2.6s ease-in infinite; }
+.rig-fume { animation: rig-steam 900ms ease-out infinite; }
+.rig-fond path { animation: rig-steam 2.4s ease-out infinite; }
+.rig-fond path:last-child { animation-delay: -1.2s; }
+@keyframes rig-fond { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(9deg) scale(1.02, 0.98); } }
+@keyframes rig-fume-shake { 0%, 34%, 100% { transform: scale(1.03, 0.97); } 4%, 12%, 20%, 28% { transform: scale(1.03, 0.97) translateX(-2px); } 8%, 16%, 24% { transform: scale(1.03, 0.97) translateX(2px); } }
+@keyframes rig-sigh { 0%, 100% { transform: scale(1.04, 0.93); } 40% { transform: scale(1.02, 0.96); } 55% { transform: scale(1.05, 0.92); } }
+@keyframes rig-weep { 0% { translate: 0 -5px; opacity: 0; } 15%, 70% { opacity: 1; } 100% { translate: 0 13px; opacity: 0; } }
+
+/* Change of shift: a squash under a puff of ink (soul/rig.tsx). */
+.rig-puffs { opacity: 0; animation: rig-puff-fade 440ms ease-in forwards; }
+.rig-puffs circle { fill: var(--muc-ink-2); animation: rig-puff-away 440ms cubic-bezier(.2,.7,.3,1) forwards; }
+.rig-pop { transform-origin: 60px 112px; animation: rig-pop 440ms ease-out; }
+@keyframes rig-puff-fade { 0% { opacity: 0.94; } 35% { opacity: 0.8; } 100% { opacity: 0; } }
+@keyframes rig-puff-away { 0% { scale: 0.65; } 40% { scale: 1.05; } 100% { scale: 1.18; translate: var(--x) var(--y); } }
+@keyframes rig-pop { 0% { scale: 0.7 0.7; } 30% { scale: 0.82 0.9; } 68% { scale: 1.09 0.92; } 100% { scale: 1 1; } }
+
+/* A persona's own quickness (CastLook.tweak.tempo): only the idle loops; moods keep their timing. */
+.rig-tempo :where(.muc-body) { animation-duration: calc(3.2s / var(--tempo)); }
+.rig-tempo :where(.muc-leg) { animation-duration: calc(2.4s / var(--tempo)); }
+.rig-tempo :where(.muc-fin) { animation-duration: calc(2.8s / var(--tempo)); }
+.rig-tempo :where(.muc-eyes) { animation-duration: calc(4.6s / var(--tempo)); }
+
 /* Swimming: long and narrow, limbs trailing. */
 .muc-zoom .muc-legs { transform-origin: 60px 98px; transform: scale(0.62, 1.3); }
 .muc-zoom .muc-leg { animation-duration: 260ms; }
@@ -149,3 +297,10 @@ html.dark .rig-on-pale { --muc-line: #cdbfa6; --rig-lid: #cdbfa6; }
 .fly .muc-legs { transform-origin: 60px 96px; transform: rotate(calc(var(--lag, 0) * 1deg)) scaleY(var(--reach, 1)); }
 .fly .muc-dizzy .muc-body { animation: rig-sway 900ms ease-in-out infinite; }
 .fly .muc-charge .muc-body { animation: rig-shiver 90ms linear infinite; }
+
+/* --- tricks (cast/tricks.ts): small things set down beside the seat --- */
+.cast-stage { position: fixed; left: 0; top: 0; z-index: 1970; pointer-events: none; }
+.cast-stage > span { position: absolute; }
+.cast-stage svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.cast-drop-bubble { fill: #fffdf8; fill-opacity: 0.5; stroke: var(--tone-1); stroke-width: 2.6; }
+.seat[data-bare] .cast-scarf { visibility: hidden; }

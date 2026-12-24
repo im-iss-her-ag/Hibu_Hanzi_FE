@@ -5,6 +5,7 @@ import { Collapse } from './Collapse'
 import { setPlayPrefs, usePlayPrefs } from '../motion/prefs'
 import { sfx } from '../motion/sfx'
 import { startTour } from '../mascot/tour/start'
+import { openBook } from '../mascot/cast/book/open'
 import type { BundleCharacter } from '../core'
 import type { AppMode } from '../flashcard/engine/types'
 import { BarChart3, BookMarked, DatabaseBackup, Moon, Sun, Search, MoreHorizontal, Keyboard, ChevronDown, LayoutGrid, Volume2, VolumeX, Signpost } from 'lucide-react'
@@ -57,6 +58,7 @@ const SHORTCUTS: { keys: string[]; desc: string }[] = [
   { keys: ['F', 'Ctrl+K'], desc: 'Tìm kiếm' },
   { keys: ['P'], desc: 'Bảng Pinyin' },
   { keys: ['V'], desc: 'Nói thử thanh điệu' },
+  { keys: ['H'], desc: 'Sổ Họ Mực' },
   { keys: ['Esc'], desc: 'Đóng cửa sổ' },
 ]
 
@@ -379,6 +381,12 @@ export function Navbar({
                 <span className="sh-switch" aria-hidden="true" />
               </button>
               {play.mascot && (
+                <button type="button" className="sh-menu-item" data-menu-close onClick={() => openBook()}>
+                  <span className="sh-glyph" lang="zh" aria-hidden="true">族</span>
+                  <span>Sổ Họ Mực</span>
+                </button>
+              )}
+              {play.mascot && (
                 <button
                   type="button"
                   className="sh-menu-item"
@@ -428,7 +436,7 @@ export function Navbar({
               </button>
               <Collapse open={showShortcuts} lazy>
                 <ul className="sh-shortcuts">
-                  {SHORTCUTS.map((s) => (
+                  {SHORTCUTS.filter((s) => play.mascot || s.keys[0] !== 'H').map((s) => (
                     <li key={s.desc}>
                       <span className="sh-keys">
                         {s.keys.map((k) => (

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from 'react'
 import { MucSeat, type Poke } from '../../mascot/seat'
-import { getSoul } from '../../mascot/seats'
+import { getSoul, useSeated } from '../../mascot/seats'
 import { markFor, SealMark } from '../../mascot/SealMark'
 import { nightWear } from '../../mascot/session/session'
 import { useDress } from '../../mascot/session/useDress'
@@ -41,6 +41,7 @@ function PathMuc({ lookX }: { lookX: number }) {
   const look = useMemo(() => ({ x: lookX, y: 0.3 }), [lookX])
   const mask = nightWear(new Date().getHours())
   const { ink, wear } = useDress(mask ? [mask] : undefined)
+  const who = useSeated()
   useEffect(() => {
     if (!react) return
     const t = window.setTimeout(() => setReact(null), REACT_MS)
@@ -53,7 +54,7 @@ function PathMuc({ lookX }: { lookX: number }) {
   }
   return (
     <div className="fc-muc">
-      <MucSeat size={84} mood={react ?? 'idle'} wear={wear} ink={ink} look={look} onPoke={poke} button={{ 'aria-label': 'Mực', 'data-testid': 'path-muc' }} />
+      <MucSeat size={84} mood={react ?? 'idle'} wear={wear} ink={ink} look={look} onPoke={poke} button={{ 'aria-label': who?.persona.name ?? 'Mực', 'data-testid': 'path-muc' }} />
     </div>
   )
 }

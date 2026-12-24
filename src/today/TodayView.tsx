@@ -3,7 +3,7 @@ import { ArrowRight, BarChart3, ChevronDown, Flame, Sprout } from 'lucide-react'
 import type { BundleCharacter, Component, HskLevel, Word } from '../core'
 import { primaryReading } from '../core/lookup'
 import { TonePinyin } from '../components/TonePinyin'
-import { dayKey, isWordKey, nextDueAt, useLearnData } from '../learn/srs'
+import { buildQueue, dayKey, isWordKey, nextDueAt, useLearnData } from '../learn/srs'
 import {
   GOAL_OPTIONS,
   buildTodayPlan,
@@ -15,9 +15,10 @@ import {
   useNow,
   type DailyGoal,
 } from '../learn/daily'
+import { CastDoor } from '../mascot/cast/book/Door'
 import { Muc } from '../mascot/Muc'
 import { MucSeat, type Poke } from '../mascot/seat'
-import { useSoul } from '../mascot/seats'
+import { useSeated, useSoul } from '../mascot/seats'
 import { lastSession } from '../mascot/bus'
 import { badSession, dayNumber, daysAway, todayInk, todayLines } from '../mascot/companion/lines'
 import type { TodayFace, TodayHands } from '../mascot/companion/TodayMind'
@@ -116,13 +117,9 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
   const reviewFirst = hasDue && (oldDue > 0 || plan.newQueue.length === 0)
   const upcoming = plan.newQueue.slice(0, 6)
   const dueTop = useMemo(() => {
-    const items: string[] = []
+    // The same queue the number counts: cards from a lesson that has just ended are due later today, not yet at `now`.
     const inNew = new Set(plan.newQueue)
-    for (const [h, c] of Object.entries(learn.cards)) {
-      if (!isWordKey(h) && c.due <= now && !inNew.has(h)) items.push(h)
-      if (items.length >= 4) break
-    }
-    return items
+    return buildQueue(learn, now).filter((h) => !isWordKey(h) && !inNew.has(h)).slice(0, 4)
   }, [learn.cards, now, plan.newQueue])
 
   const doneSummary = [plan.newDone > 0 && `học ${plan.newDone} chữ mới`, plan.reviewedToday > 0 && `ôn ${plan.reviewedToday} thẻ`]
@@ -167,6 +164,9 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
   }, [seen.active])
 
   const { mascot } = usePlayPrefs()
+  // null = Mực himself; a persona speaks through TodayMind; undefined = on the way, so nobody speaks yet.
+  const seated = useSeated()
+  const muc = seated === null
   const lines = todayLines({
     firstVisit: fresh,
     due: reviewFirst ? plan.dueLeft : 0,
@@ -192,6 +192,7 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
   const hands = useRef<TodayHands>(null)
   const [face, setFace] = useState<TodayFace | null>(null)
   const said = mascot ? (face?.said ?? null) : null
+  const bubble = said?.text ?? (muc ? line.text : seated && face?.head)
   const poke = (how: Poke) => {
     const remarked = hands.current?.poke(how)
     if (how !== 'tap') return
@@ -202,7 +203,7 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
     window.clearTimeout(hopTimer.current)
     hopTimer.current = window.setTimeout(() => setHop(false), 1400)
   }
-  const plain = hop ? 'happy' : ((mascot ? line.mood : undefined) ?? (seen.ink >= 1 ? 'happy' : 'idle'))
+  const plain = hop ? 'happy' : ((mascot && muc ? line.mood : undefined) ?? (seen.ink >= 1 ? 'happy' : 'idle'))
   const mood = cheer ? 'cheer' : ((mascot ? face?.mood : undefined) ?? plain)
 
   const sourceValue = daily.track === 'hanviet' ? 'hanviet' : `hsk-${daily.level}`
@@ -321,10 +322,10 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
               <div className={`td-hero-top${mascot ? ' has-says' : ''}`}>
                 {mascot && (
                   <div className="td-says">
-                    <p key={said?.text ?? line.text} className="td-says-text">{said?.text ?? line.text}</p>
+                    {bubble && <p key={bubble} className="td-says-text">{bubble}</p>}
                   </div>
                 )}
-                <div className={`td-muc${mascot && face?.prop ? ' has-prop' : ''}`} ref={mucRef}>
+                <div className={`td-muc${mascot && (face?.prop || seated) ? ' has-prop' : ''}`} ref={mucRef}>
                   <div
                     className={mascot ? 'sr-only' : undefined}
                     role="progressbar"
@@ -350,7 +351,7 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
                       onPoke={poke}
                       onGrab={() => hands.current?.grab()}
                       onLand={(trip) => hands.current?.land(trip)}
-                      button={{ 'aria-label': 'Trò chuyện với Mực' }}
+                      button={{ 'aria-label': `Trò chuyện với ${seated?.persona.name ?? 'Mực'}` }}
                     />
                   )}
                 </div>
@@ -366,7 +367,7 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
                   </p>
                   <p className="td-sub">{total > 0 ? `Đã học ${doneN}/${total} chữ mới` : `Mục tiêu ${plan.goal} chữ mới`}</p>
                 </div>
-                <span className="sr-only" role="status">{said ? (said.asked ? said.text : '') : mascot && tap > 0 ? line.text : ''}</span>
+                <span className="sr-only" role="status">{said ? (said.asked ? said.text : '') : mascot && muc && tap > 0 ? line.text : ''}</span>
               </div>
 
               {nextChar && (
@@ -413,6 +414,8 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
                 </div>
               )}
             </section>
+
+            {mascot && <CastDoor />}
 
             {upcoming.length > 1 && (
               <section className="td-upnext" aria-labelledby="td-up-h">
@@ -479,6 +482,8 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
             onFace={setFace}
             ink={seen.ink}
             done={seen.done}
+            left={plan.newQueue.length}
+            due={reviewFirst ? plan.dueLeft : 0}
             daysAway={seen.away}
             firstVisit={fresh}
             paused={learnOpen}

@@ -1,15 +1,21 @@
 // The part of Mực that is the same on every screen: how he rests (brain), his small habits, and what he does when he
 // is poked, petted, picked up or thrown. The screen owns the bubble; this hands it the words.
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { prefersReducedMotion } from '../../hooks/useSwipe'
 import { useNow } from '../../learn/daily'
 import { lastSession, onMuc } from '../bus'
+import { baseline, faceFor, halfLife, moved, restingMood, type Happening, type Point } from '../cast/feel'
+import { warm } from '../cast/intent'
+import { playTrick } from '../cast/tricks'
+import type { Moment } from '../cast/types'
 import type { Poke } from '../seat'
-import { getSoul, type Trip } from '../seats'
+import { getSoul, useSeated, type Trip } from '../seats'
 import { AWAY_DAYS, DWELL, isNight, NAP, restingLook, type Rest, type View } from '../soul/brain'
 import { festival } from '../soul/calendar'
 import { useFidget } from '../soul/fidgets'
 import type { SoulMood, Wear } from '../soul/rig'
 import { badSession } from './lines'
+import { decide, speak, takeOwnFace, tricked, trickRested } from './persona'
 import { createTeller, tripReaction, type Reaction } from './reactions'
 
 /** One teller for the whole visit: a line heard on Hôm nay is not repeated in the corner. */
@@ -20,6 +26,21 @@ const SULK_MS = 8000
 const TICKLE_WINDOW_MS = 5000
 const TICKLE = 5
 const ANNOYED = 10
+const OWN_MS = 2600
+/** Now and then, in the middle of nothing, a persona shows off: its trick one idle moment in five, its face rarer. */
+const TRICK_CHANCE = 0.2
+const OWN_CHANCE = 0.08
+
+/** Which of a persona's moments stands in for Mực's reaction, and whether it has to be said. The rest: face only. */
+const CUE: Partial<Record<Reaction, { moment: Moment; always?: boolean }>> = {
+  grab: { moment: 'thrown', always: true },
+  pet: { moment: 'idle' },
+  wake: { moment: 'late', always: true },
+  wakeDone: { moment: 'late', always: true },
+  dry: { moment: 'back', always: true },
+  revive: { moment: 'learned', always: true },
+  forgot: { moment: 'slips', always: true },
+}
 
 export interface MindInput {
   view: View
@@ -27,8 +48,13 @@ export interface MindInput {
   done: number
   daysAway: number
   firstVisit: boolean
+  /** New characters still to learn today / review cards waiting: a persona may name them. */
+  left?: number
+  due?: number
   /** Study view: the character on screen. Staring at it too long is noticed. */
   subject?: string | null
+  /** The seat's element, for a persona's trick. */
+  stage?: () => HTMLElement | null
   /** Covered by a dialog or a session: nothing moves and nobody is staring. */
   paused: boolean
   /** A passing remark is showing: no habits on top of it. */
@@ -56,6 +82,8 @@ export interface Mind {
   poke: (how: Poke) => boolean
   grab: () => void
   land: (trip: Trip) => void
+  /** The persona's own face, if it has not worn it too often lately. */
+  showOwn: () => void
 }
 
 /** A flag that drops by itself. */
@@ -176,8 +204,16 @@ function useDwell(subject: string | null | undefined, paused: boolean, onBreak: 
   return { stage: subject && !paused ? stage : 0, seconds }
 }
 
-export function useMind({ view, ink, done, daysAway, firstVisit, subject, paused, talking, say, onHop, onRevive }: MindInput): Mind {
+export function useMind({ view, ink, done, daysAway, firstVisit, left, due, subject, paused, talking, stage, say, onHop, onRevive }: MindInput): Mind {
   const now = useNow()
+  // null = Mực himself; undefined = somebody else is on the way, so not a word from Mực.
+  const who = useSeated()
+  const facts = useRef({ hour: 0, done, left, due, away: daysAway })
+  facts.current = { hour: new Date(now).getHours(), done, left, due, away: daysAway }
+  const seated = useRef(who)
+  seated.current = who
+  const scene = useRef(stage)
+  scene.current = stage
   const idle = useIdle(NAP[view] * 1000)
   const [sulking, sulk] = useBrief()
   const [peeked, peek] = useBrief()
@@ -190,13 +226,78 @@ export function useMind({ view, ink, done, daysAway, firstVisit, subject, paused
   }, [])
   useEffect(() => () => window.clearTimeout(actTimer.current), [])
 
+  // ---------- how a persona feels about it ----------
+
+  /** Where the last event pushed it; it cools from there. */
+  const [felt, setFelt] = useState<{ id: number; at: Point; since: number } | null>(null)
+  const stir = useCallback((event: Happening) => {
+    const p = seated.current
+    if (!p) return null
+    setFelt({ id: p.persona.id, at: moved(p.persona, event), since: Date.now() })
+    return faceFor(p.persona, event)
+  }, [])
+  // Look again as it wears off.
+  const [, setCooling] = useState(0)
+  useEffect(() => {
+    if (!felt || !who) return
+    let times = 0
+    const timer = window.setInterval(() => {
+      setCooling((n) => n + 1)
+      if (++times === 8) window.clearInterval(timer)
+    }, (halfLife(who.persona) * 1000) / 2)
+    return () => window.clearInterval(timer)
+  }, [felt, who])
+
+  const [pose, setPose] = useState<SoulMood | null>(null)
+  const showOwn = useCallback(() => {
+    if (seated.current && takeOwnFace()) face('own', OWN_MS)
+  }, [face])
+  /** Its trick, or failing that its own face. */
+  const showOff = useCallback((): boolean => {
+    const p = seated.current
+    const el = scene.current?.()
+    if (p && el && trickRested() && !prefersReducedMotion() && playTrick(p.persona.id, { seat: el, pose: setPose })) {
+      tricked()
+      return true
+    }
+    if (!p || !takeOwnFace()) return false
+    face('own', OWN_MS)
+    return true
+  }, [face])
+  const idleMoment = useCallback(() => {
+    if (!seated.current) return false
+    const roll = Math.random()
+    if (roll < TRICK_CHANCE) return trickRested() && showOff()
+    if (roll > 1 - OWN_CHANCE && takeOwnFace()) {
+      face('own', OWN_MS)
+      return true
+    }
+    return false
+  }, [face, showOff])
+
   const words = useRef(say)
   words.current = say
+  /** True when it has been dealt with, even by keeping quiet. */
   const remark = useCallback((kind: Reaction, asked = false, n = 0): boolean => {
-    const text = tell(kind, n)
+    const p = seated.current
+    if (p === null) {
+      const text = tell(kind, n)
+      if (text) words.current(text, asked)
+      return !!text
+    }
+    const cue = CUE[kind]
+    if (!p || !cue) return true
+    const { moment, always } = cue
+    const intent = decide(p, { hour: facts.current.hour, struggling: moment === 'slips', back: moment === 'back' })
+    if (!always && intent === 'im') return true
+    if (!always && !asked && intent === 'tro') {
+      showOff()
+      return true
+    }
+    const text = speak(p, moment, facts.current, { warm: warm(intent) })
     if (text) words.current(text, asked)
-    return !!text
-  }, [])
+    return true
+  }, [showOff])
 
   const jump = useRef(onHop)
   jump.current = onHop
@@ -212,10 +313,14 @@ export function useMind({ view, ink, done, daysAway, firstVisit, subject, paused
   useEffect(
     () =>
       onMuc((e) => {
-        if (e.type === 'learned') sulk(0)
+        if (e.type === 'learned') {
+          sulk(0)
+          stir('learned')
+        }
+        if (e.type === 'session') stir(badSession(lastSession) ? 'slips' : 'done')
         if (e.type === 'learned' || e.type === 'session') setNews((n) => n + 1)
       }),
-    [sulk],
+    [sulk, stir],
   )
 
   const at = new Date(now)
@@ -249,22 +354,30 @@ export function useMind({ view, ink, done, daysAway, firstVisit, subject, paused
         return
       }
       setReviving(false)
-      face('cheer', 2200)
+      face(stir('back') ?? 'cheer', 2200)
       remark('revive')
       revived.current?.()
     }
     timer = window.setTimeout(greet, 80)
     return () => window.clearTimeout(timer)
-  }, [reviving, face, remark])
+  }, [reviving, face, remark, stir])
 
   const touched = useRef(0)
   const touchedAt = useCallback(() => touched.current, [])
-  const fidget = useFidget(!paused && !talking && !act && !idle, rest.fidgets, touchedAt)
+  const fidget = useFidget(!paused && !talking && !act && !pose && !idle, rest.fidgets, touchedAt, idleMoment)
 
   const nightAsleep = isNight(hour) && !peeked && rest.mood === 'sleep'
   // Dried stays dried, and a sleeper does not pull faces.
-  const acting = act && rest.mood !== 'dry' && !nightAsleep ? act : null
-  const mood = acting ?? fidget?.mood ?? rest.mood
+  const acting = (pose ?? act) && rest.mood !== 'dry' && !nightAsleep ? (pose ?? act) : null
+  // With nothing going on, a persona wears what is left of its last feeling.
+  const mine = who && felt?.id === who.persona.id ? felt : null
+  const own = !who ? rest.mood
+    : rest.mood === 'idle' ? restingMood(who.persona, mine?.at ?? baseline(who.persona), mine ? (Date.now() - mine.since) / 1000 : Infinity)
+    // Mực nags in the evening and sneers at a long stare. Each of the others takes that in its own way.
+    : rest.mood === 'nag' ? faceFor(who.persona, 'evening')
+    : dwell && dwell < DWELL.nap && !sulking ? faceFor(who.persona, 'stuck')
+    : rest.mood
+  const mood = acting ?? fidget?.mood ?? own
   const wear = fidget?.wear && !acting ? [...rest.wear, fidget.wear] : rest.wear
 
   const taps = useRef<number[]>([])
@@ -272,7 +385,7 @@ export function useMind({ view, ink, done, daysAway, firstVisit, subject, paused
     touched.current = Date.now()
     if (how === 'pet') {
       sulk(0)
-      face('shy', 2600)
+      face(stir('petted') ?? 'shy', 2600)
       return remark('pet')
     }
     if (how === 'squirt') {
@@ -286,7 +399,7 @@ export function useMind({ view, ink, done, daysAway, firstVisit, subject, paused
       return remark(ink >= 1 ? 'wakeDone' : 'wake', true)
     }
     if (sulking) return remark('sulk', true)
-    if (dwell >= DWELL.back) return remark('turned', true)
+    if (dwell >= DWELL.back && !seated.current) return remark('turned', true)
     // Hôm nay already says this in its own bubble.
     if (view !== 'today' && badSession(lastSession) && remark('forgot', true)) return true
     taps.current = [...taps.current.filter((t) => Date.now() - t < TICKLE_WINDOW_MS), Date.now()]
@@ -312,10 +425,14 @@ export function useMind({ view, ink, done, daysAway, firstVisit, subject, paused
     if (kind === 'ink') sulk(SULK_MS)
     else if (kind === 'shaken') face('dizzy', 2200)
     else if (kind === 'splat') face('dizzy', 1600)
-    else if (kind === 'thrownCross') face('pout', 2600)
-    else face(kind === 'thrown' ? 'cheer' : 'happy', 1800)
+    else {
+      // A persona takes a throw in its own way; put down gently, it is as glad as Mực.
+      const thrown = kind === 'thrown' || kind === 'thrownCross' ? stir('thrown') : undefined
+      if (kind === 'thrownCross') face(thrown ?? 'pout', 2600)
+      else face(thrown ?? (kind === 'thrown' ? 'cheer' : 'happy'), 1800)
+    }
     remark(kind)
   }
 
-  return { mood, wear, prop: rest.prop, look: fidget?.look, acting: !!acting, dwell, dwellSeconds, poke, grab, land }
+  return { mood, wear, prop: rest.prop, look: fidget?.look, acting: !!acting, dwell, dwellSeconds, poke, grab, land, showOwn }
 }

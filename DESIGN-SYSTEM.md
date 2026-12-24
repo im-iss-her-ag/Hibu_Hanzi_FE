@@ -115,7 +115,7 @@ Hiệu ứng gọi bằng code nằm ở `src/motion/fx.ts`: `inkBurst` (tia m�
 - Âm thanh ở `src/motion/sfx.ts`: tổng hợp, không tải file, không phát trước lần chạm đầu, tắt được trong menu ⋯ (`src/motion/prefs.ts`).
 
 ## 5b. Nhân vật (`src/mascot`)
-Kế hoạch đầy đủ: `docs/ke-hoach-muc-song.md`.
+Kế hoạch đầy đủ: `docs/ke-hoach-muc-song.md`. Cả họ nhà Mực: `docs/vu-tru-muc.md`.
 
 **Mực** là con mực hoạt hình, cũng là mực viết, và là điểm nhấn của sản phẩm. **Son** là con dấu, chỉ xuất hiện khi xong một việc, qua `<Finale kind>` (lời phê ở `marks.ts`, luôn kèm âm Hán Việt).
 
@@ -127,6 +127,8 @@ Kế hoạch đầy đủ: `docs/ke-hoach-muc-song.md`.
 - **Diễn:** nhún lấy đà, giãn khi bay, bẹp khi chạm, khựng một nhịp rồi mới phản ứng. Trò nào lặp quá nhiều là hết vui: phải giới hạn tần suất.
 - **Giọng:** xưng "mình", gọi "bạn", ngắn, đanh đá mà thương. Ghẹo thói quen (học ít, học khuya, ngắm một chữ quá lâu), không ghẹo năng lực, ngoại hình, tiền bạc. Số nào nói ra cũng là số thật. Ghẹo xong có lối ra. Trả lời sai thì Mực đứng về phía người học. Không dọa mất chuỗi.
 - **Dẫn đường** (`tour/`): nút được chỉ mang thuộc tính `data-tour`. Thêm một bước là thêm một dòng ở `steps.ts`; bước nào không thấy nút trên màn hình thì tự bỏ qua.
+- **Họ Mực** (`cast/`): mỗi con mực sinh ra từ một chữ Hán, học chữ thì gặp. Cùng một thân, khác nhau ở *một* món nhận dạng, *một* mặt ruột, vài con số chỉnh mặt (`cast/look/r<vực>.tsx`) và giọng nói (`cast/voice/r<vực>.ts`). Tô đen ở 60px vẫn phải nhận ra. Thêm người mới: điền hai file ấy, thêm số vào `READY`, thêm một dòng ở `cast/book/about.ts`; bài soát trùng và soát lời nằm trong `npm test`.
+- Ai đang ngồi ghế: `useSeated()` (`seats.ts`). `null` là Mực, `undefined` là đang tải: lúc ấy không nói gì, đừng để Mực nói thay. Nút là nhân vật thì mang tên nhân vật. Tour luôn do Mực dẫn.
 - App báo chuyện vừa xảy ra bằng `tellMuc()` (`bus.ts`); không phần nào của app phụ thuộc vào việc Mực có nghe hay không.
 
 ## 6. Bề mặt trình duyệt

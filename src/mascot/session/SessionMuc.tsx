@@ -1,12 +1,15 @@
 // Mực in the header of a session: he watches the card, reacts to the answers, and now and then says a few words.
 // The screen only tells him which card is up; the answers reach him over the bus.
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { dayKey } from '../../learn/srs'
 import { prefersReducedMotion } from '../../hooks/useSwipe'
 import { usePlayPrefs } from '../../motion/prefs'
 import { onMuc, type Where } from '../bus'
 import { MucSeat, type Poke } from '../seat'
-import { getSoul, type Trip } from '../seats'
-import { advance, newSession, nextChange, view, type Noun, type SessionEvent } from './session'
+import { getSoul, useSeated, type Trip } from '../seats'
+import { advance, LINE_MAX, newSession, nextChange, view, type Noun, type SessionEvent } from './session'
+import { countDay } from '../cast/duty'
+import type { Actor } from '../companion/actor'
 import { useDress } from './useDress'
 import './session.css'
 
@@ -21,6 +24,8 @@ export interface SessionMucProps {
 
 /** The card is below him and to the left. */
 const AT_CARD = { x: -0.6, y: 0.8 }
+/** Somebody else is on the way: no words of Mực's in their place. */
+const QUIET: Actor = { words: () => null, face: (mood) => mood }
 
 export function SessionMuc(props: SessionMucProps) {
   return usePlayPrefs().mascot ? <Seated {...props} /> : null
@@ -28,21 +33,43 @@ export function SessionMuc(props: SessionMucProps) {
 
 function Seated({ where, noun, card, left }: SessionMucProps) {
   const [session, setSession] = useState(() => newSession(noun, Date.now()))
-  const send = useCallback((e: SessionEvent) => setSession((s) => advance(s, e, Date.now(), new Date().getHours())), [])
+  // undefined = Mực himself.
+  const who = useSeated()
+  const [actor, setActor] = useState<Actor>()
+  useEffect(() => {
+    let on = true
+    setActor(who === null ? undefined : QUIET)
+    if (who) void import('../companion/actor').then((m) => on && setActor(m.sessionActor(who, LINE_MAX)), () => {})
+    return () => {
+      on = false
+    }
+  }, [who])
+  const acting = useRef(actor)
+  acting.current = who === null ? undefined : (actor ?? QUIET)
+  // Not an updater: a persona draws its words by lot, once.
+  const latest = useRef(session)
+  const send = useCallback((e: SessionEvent) => {
+    latest.current = advance(latest.current, e, Date.now(), new Date().getHours(), acting.current?.words)
+    setSession(latest.current)
+  }, [])
   const host = useRef<HTMLSpanElement>(null)
   /** Off his seat in the learner's hand: no words over an empty chair. */
   const [out, setOut] = useState(false)
 
+  // The first card waits for a persona's voice: what it has to say comes with that card.
+  const ready = who === null || (!!actor && actor !== QUIET)
   const seen = useRef<number | null>(null)
   useEffect(() => {
     const was = seen.current
-    if (was === card) return
+    if (!ready || was === card) return
     seen.current = card
     if (was !== null && card < was) send({ type: 'undo' })
     else send({ type: 'card', left })
-  }, [card, left, send])
+  }, [card, left, send, ready])
 
   useEffect(() => onMuc((e) => {
+    // A day with whoever is on the seat.
+    if (acting.current && (e.type === 'answer' || e.type === 'learned')) countDay(dayKey())
     if (e.type === 'answer' && e.where === where) send({ type: 'answer', right: e.right })
     else if (e.type === 'learned' && where === 'learn') send({ type: 'added' })
   }), [where, send])
@@ -103,11 +130,12 @@ function Seated({ where, noun, card, left }: SessionMucProps) {
   const look = view(session, Date.now(), new Date().getHours())
   // In a lesson he darkens with every character learned.
   const { ink, wear } = useDress(look.wear)
+  const mood = acting.current?.face(look.mood) ?? look.mood
   return (
-    <span ref={host} className="smuc" data-mood={look.mood} data-tilt={look.tilt ? '' : undefined}>
+    <span ref={host} className="smuc" data-mood={mood} data-tilt={look.tilt ? '' : undefined}>
       {look.say && !out && <span key={look.say} className="smuc-say" aria-hidden="true">{look.say}</span>}
       <MucSeat
-        mood={look.mood}
+        mood={mood}
         wear={wear}
         ink={ink}
         look={AT_CARD}
@@ -117,7 +145,7 @@ function Seated({ where, noun, card, left }: SessionMucProps) {
         onGrab={() => setOut(true)}
         onLand={onLand}
         // Keep the focus where it was: Space and Enter go on answering the card.
-        button={{ 'aria-label': 'Mực', onMouseDown: (e) => e.preventDefault(), 'data-testid': 'session-muc' }}
+        button={{ 'aria-label': who?.persona.name ?? 'Mực', onMouseDown: (e) => e.preventDefault(), 'data-testid': 'session-muc' }}
       />
     </span>
   )

@@ -1,6 +1,8 @@
 // There is one Mực in the whole app. Every screen offers him a seat; he sits on the newest one and swims over when
 // that changes. This file is the light part (first load): who has seats, and when his soul (faces, flight) arrives.
 import { useSyncExternalStore } from 'react'
+import { getCast, subscribeCast } from './cast/duty'
+import type { Person } from './cast/people'
 import type { RigProps, SoulMood } from './soul/rig'
 
 export interface Box { left: number; top: number; width: number; height: number }
@@ -39,10 +41,13 @@ export interface Soul {
   flyer: typeof import('./soul/flyer').flyer
   temper: typeof import('./soul/temper').temper
   ink: typeof import('./soul/ink')
+  onSeat: typeof import('./cast/people').onSeat
+  subscribeSeat: typeof import('./cast/people').subscribeSeat
 }
 
 let soul: Soul | null = null
 let asked = false
+let missing = false
 const listeners = new Set<() => void>()
 
 /** Fetch faces and flight. Call when the page is idle; until then (or offline) the plain drawing sits there. */
@@ -51,9 +56,12 @@ export function loadSoul(): void {
   asked = true
   import('./soul').then((m) => {
     soul = m.soul
+    missing = false
     listeners.forEach((l) => l())
   }, () => {
     asked = false
+    missing = true
+    listeners.forEach((l) => l())
   })
 }
 
@@ -63,6 +71,26 @@ const subscribe = (l: () => void) => {
 }
 export const getSoul = (): Soul | null => soul
 export const useSoul = (): Soul | null => useSyncExternalStore(subscribe, getSoul, getSoul)
+
+/**
+ * Who is on the seat, for first-load code. null = Mực himself; undefined = somebody the learner chose, still on the
+ * way: say nothing yet rather than let Mực speak in their place.
+ */
+const seated = (): Person | null | undefined => (!getCast().on || missing ? null : soul?.onSeat())
+export const useSeated = (): Person | null | undefined =>
+  useSyncExternalStore((l) => {
+    let off = soul?.subscribeSeat(l)
+    const arrived = subscribe(() => {
+      off ??= soul?.subscribeSeat(l)
+      l()
+    })
+    const chosen = subscribeCast(l)
+    return () => {
+      off?.()
+      arrived()
+      chosen()
+    }
+  }, seated, seated)
 
 // ---------- seats ----------
 
@@ -102,5 +130,5 @@ export function openSeat(seat: Seat): () => void {
 
 /** The plain drawing knows eight moods; the others fall back to the closest one until the soul has arrived. */
 export const PLAIN: Partial<Record<SoulMood, 'sleep' | 'happy' | 'oops' | 'think' | 'cheer'>> = {
-  sleepy: 'sleep', yawn: 'sleep', scorn: 'think', nag: 'think', bored: 'think', proud: 'happy', shy: 'happy', munch: 'happy', sip: 'happy', splat: 'oops', dizzy: 'oops', scared: 'oops',
+  tender: 'happy', angry: 'think', sad: 'oops', own: 'happy', sleepy: 'sleep', yawn: 'sleep', scorn: 'think', nag: 'think', bored: 'think', proud: 'happy', shy: 'happy', munch: 'happy', sip: 'happy', splat: 'oops', dizzy: 'oops', scared: 'oops',
 }

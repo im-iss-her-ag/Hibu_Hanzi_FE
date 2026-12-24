@@ -73,8 +73,8 @@
 .td-hero-top { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'muc text'; align-items: center; column-gap: var(--space-4); row-gap: var(--space-3); }
 .td-hero-top.has-says { grid-template-areas: 'says says' 'muc text'; }
 .td-muc { grid-area: muc; position: relative; --muc-h: 116px; }
-/* A lantern or a lucky envelope is held out past his side: the numbers make room. */
-.td-muc.has-prop { margin-right: var(--space-3); }
+/* What sticks out past his side (a lantern, an envelope, a cat's tail): the numbers make room. */
+.td-muc.has-prop { margin-right: var(--space-4); }
 /* A scolding wags for a few beats and then holds the pose: longer and it stops being funny. */
 .td-muc .muc-nag :is(.muc-arm-r, .rig-tut) { animation-iteration-count: 7; }
 /* The day's progress deserves to be watched: slower than the mascot default, and not front-loaded. */
@@ -84,7 +84,8 @@
 .td-big b { font-size: var(--text-3xl); color: var(--seal); }
 /* Speech bubble. The row always holds two lines, so tapping through lines never moves the button below. */
 .td-says { grid-area: says; display: flex; align-items: flex-end; min-height: calc(2 * 1.45 * var(--text-md) + 2 * var(--space-2) + 2px); }
-.td-says-text { position: relative; margin: 0; max-width: 36ch; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--surface-sunken); font-size: var(--text-md); line-height: 1.45; color: var(--ink); text-wrap: pretty; animation: td-say var(--dur-2) var(--ease-out); }
+/* min-width: room for the tail under a two-letter answer. */
+.td-says-text { position: relative; margin: 0; min-width: 72px; max-width: 36ch; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--surface-sunken); font-size: var(--text-md); line-height: 1.45; color: var(--ink); text-wrap: pretty; animation: td-say var(--dur-2) var(--ease-out); }
 /* The tail: a rotated square corner on the bubble's own surface, pointing down at Mực. */
 .td-says-text::after { content: ''; position: absolute; left: 44px; bottom: -5px; width: 12px; height: 12px; border-radius: 0 0 3px 0; background: inherit; rotate: 45deg; }
 @keyframes td-say { from { opacity: 0; translate: 0 4px; } }

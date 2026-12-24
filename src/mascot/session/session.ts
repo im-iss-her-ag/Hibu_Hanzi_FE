@@ -37,6 +37,11 @@ export const LINES = {
 }
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1)
 
+export type Occasion = keyof typeof LINES
+/** What is said for an occasion, null = nothing: Mực says `own`, a persona on the seat has its own words or none. */
+export type Words = (occasion: Occasion, own: () => string) => string | null
+const MUC: Words = (_, own) => own()
+
 type Step = readonly [mood: SoulMood, ms: number]
 interface Tally { run: number; answers: number; wrongs: number }
 
@@ -82,9 +87,11 @@ export function newSession(noun: Noun, now: number): Session {
 export const isLate = (hour: number) => hour >= 23 || hour < 5
 const forgetting = (s: Tally) => s.answers >= 5 && s.wrongs * 2 > s.answers
 
-/** Rare words: one line per 45 s, four a session, none twice. */
-function say(s: Session, text: string, now: number, wait = 0): Session {
-  if (s.said.length >= SAY_MAX || now - s.saidAt < SAY_GAP_MS || s.said.includes(text)) return s
+/** Rare words: one line per 45 s, four a session, none twice. Asked for only when there is room for one. */
+function say(s: Session, words: Words, occasion: Occasion, own: () => string, now: number, wait = 0): Session {
+  if (s.said.length >= SAY_MAX || now - s.saidAt < SAY_GAP_MS) return s
+  const text = words(occasion, own)
+  if (!text || s.said.includes(text)) return s
   return { ...s, bubble: { text, from: now + wait }, said: [...s.said, text], saidAt: now }
 }
 
@@ -102,11 +109,11 @@ function playing(s: Session, now: number): { mood: SoulMood; left: number } | nu
 }
 
 /** Any sign of life. Woken from a doze, he starts. */
-function stir(s: Session, now: number): Session {
+function stir(s: Session, words: Words, now: number): Session {
   const slept = now - s.since >= SLEEP_MS
   const bubble = s.bubble && now - s.bubble.from < SAME_PRESS_MS ? s.bubble : null
   const next = { ...s, since: now, bubble }
-  return slept ? say(beat(next, now, ['scared', WAKE_MS]), LINES.wake(), now) : next
+  return slept ? say(beat(next, now, ['scared', WAKE_MS]), words, 'wake', LINES.wake, now) : next
 }
 
 /** A reaction to an answer keeps the tail of a wake-up start in front of it. */
@@ -115,55 +122,55 @@ function react(s: Session, now: number, ...steps: Step[]): Session {
   return p?.mood === 'scared' ? beat(s, now, ['scared', p.left], ...steps) : beat(s, now, ...steps)
 }
 
-function answered(s: Session, right: boolean, now: number): Session {
+function answered(s: Session, words: Words, right: boolean, now: number): Session {
   const before: Tally = { run: s.run, answers: s.answers, wrongs: s.wrongs }
   const next: Session = { ...s, before, answers: s.answers + 1, run: right ? s.run + 1 : 0, wrongs: s.wrongs + (right ? 0 : 1) }
   if (right) {
     const { run } = next
-    if (run % 10 === 0) return say(react(next, now, ['proud', 1400]), LINES.ten(next.noun, run), now)
-    if (run === BAND_AT) return say(react(next, now, ['cheer', 1000]), LINES.band(next.noun), now)
+    if (run % 10 === 0) return say(react(next, now, ['proud', 1400]), words, 'ten', () => LINES.ten(next.noun, run), now)
+    if (run === BAND_AT) return say(react(next, now, ['cheer', 1000]), words, 'band', () => LINES.band(next.noun), now)
     return react(next, now, run === 3 ? ['cheer', 1000] : ['happy', 700])
   }
   // Much more forgotten than not: he nods off along with the learner, and yawns now and then.
   if (forgetting(next) && (!forgetting(before) || next.wrongs % 3 === 0)) {
-    return say(react(next, now, ['oops', 600], ['yawn', 1800]), LINES.forgetful(), now)
+    return say(react(next, now, ['oops', 600], ['yawn', 1800]), words, 'forgetful', LINES.forgetful, now)
   }
   const reacted = react(next, now, ['oops', 700], ['think', 1600])
-  if (before.run >= 3) return say(reacted, LINES.streakLost(), now)
-  return next.wrongs === 1 ? say(reacted, LINES.slip(next.noun), now) : reacted
+  if (before.run >= 3) return say(reacted, words, 'streakLost', LINES.streakLost, now)
+  return next.wrongs === 1 ? say(reacted, words, 'slip', () => LINES.slip(next.noun), now) : reacted
 }
 
-export function advance(s: Session, e: SessionEvent, now: number, hour: number): Session {
+export function advance(s: Session, e: SessionEvent, now: number, hour: number, words: Words = MUC): Session {
   switch (e.type) {
     case 'card': {
       // The answer that brought this card has already stirred him.
       const next: Session = { ...s, cards: s.cards + 1, writing: false, since: now }
-      if (s.cards === 0) return isLate(hour) ? say(next, LINES.night(), now, ARRIVE_MS) : next
-      return e.left === 1 ? say({ ...next, hops: s.hops + 1 }, LINES.last(s.noun), now) : next
+      if (s.cards === 0) return isLate(hour) ? say(next, words, 'night', LINES.night, now, ARRIVE_MS) : next
+      return e.left === 1 ? say({ ...next, hops: s.hops + 1 }, words, 'last', () => LINES.last(s.noun), now) : next
     }
-    case 'answer': return answered(stir(s, now), e.right, now)
-    case 'added': return react(stir(s, now), now, ['write', 800])
-    case 'undo': return { ...stir(s, now), ...s.before, before: null, beat: null }
-    case 'act': return stir(s, now)
+    case 'answer': return answered(stir(s, words, now), words, e.right, now)
+    case 'added': return react(stir(s, words, now), now, ['write', 800])
+    case 'undo': return { ...stir(s, words, now), ...s.before, before: null, beat: null }
+    case 'act': return stir(s, words, now)
     case 'write': return s.writing === e.on ? s : { ...s, writing: e.on }
     case 'poke': {
-      const next = stir(s, now)
+      const next = stir(s, words, now)
       if (e.how === 'pet') return react(next, now, ['shy', 1200])
       return react(next, now, e.cross && e.how === 'tap' ? ['pout', 1200] : ['happy', 700])
     }
     case 'landed': {
       if (!e.thrown) return s
-      const next = stir(s, now)
+      const next = stir(s, words, now)
       const steps: Step[] = e.splats ? [['dizzy', 1000]] : []
       if (e.cross) steps.push(['pout', 1200])
-      return say(steps.length ? react(next, now, ...steps) : next, LINES.thrown(), now)
+      return say(steps.length ? react(next, now, ...steps) : next, words, 'thrown', LINES.thrown, now)
     }
     case 'tick': {
       const idle = now - s.since
       const stale = s.bubble && now >= s.bubble.from + BUBBLE_MS
       const next = stale ? { ...s, bubble: null } : { ...s }
       // Said once when the stare passes the mark; `say` refuses the same words again.
-      return idle >= SCORN_MS && idle < SLEEP_MS ? say(next, LINES.stare(s.noun, SCORN_MS / 1000), now) : next
+      return idle >= SCORN_MS && idle < SLEEP_MS ? say(next, words, 'stare', () => LINES.stare(s.noun, SCORN_MS / 1000), now) : next
     }
     case 'back': return { ...s, since: now, bubble: null }
   }

@@ -1,0 +1,183 @@
+/* Sổ Họ Mực and the summoning. Ink on paper: no boxes around the family, they stand on a brushed line. */
+
+/* Whoever sits under the book keeps still. */
+html:has(.cast-backdrop) .seat * { animation-play-state: paused !important; }
+
+/* A brush line: thin where the brush lands and lifts. */
+.cast-me::after, .cast-people::after, .cast-hero::after {
+  content: '';
+  position: absolute;
+  height: 3px;
+  background: var(--rule-strong);
+  clip-path: polygon(0 55%, 6% 15%, 38% 0, 74% 30%, 100% 45%, 97% 75%, 66% 100%, 30% 80%, 5% 95%);
+}
+
+/* ---------- the register ---------- */
+.cast-list { padding: var(--space-3) var(--space-4) var(--space-5); }
+.cast-me {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  width: 100%;
+  padding: var(--space-1) var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.cast-me::after { left: var(--space-2); right: var(--space-2); bottom: 0; }
+.cast-me-text { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+.cast-me-name { font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1.2; }
+.cast-realms { display: flex; flex-wrap: wrap; gap: var(--space-5) var(--space-4); margin-top: var(--space-4); }
+.cast-realm { flex: var(--n) 1 calc(var(--n) * 140px); min-width: 0; }
+.cast-realm-name { margin: 0 0 var(--space-1) var(--space-2); font-family: var(--font-display); font-size: var(--text-md); font-weight: 700; color: var(--ink-2); }
+.cast-people { position: relative; display: flex; margin: 0; padding: 0; list-style: none; }
+.cast-people::after { left: var(--space-2); right: var(--space-2); top: 108px; pointer-events: none; }
+.cast-people li { flex: 1 1 0; min-width: 0; }
+.cast-one {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  padding: 0 var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+}
+.cast-one:hover:enabled, .cast-me:hover { background: var(--hover); }
+.cast-one.is-ready { background: var(--seal-soft); }
+.cast-stand { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 108px; padding-bottom: var(--space-1); margin-bottom: var(--space-2); }
+.cast-han { font-family: var(--font-han-brush); font-size: 56px; line-height: 1.1; white-space: nowrap; color: var(--ink); }
+.cast-han[data-long] { font-size: 40px; }
+.cast-one.is-ready .cast-stand { align-items: center; }
+.cast-one.is-locked .cast-han { color: color-mix(in srgb, var(--ink) 50%, transparent); }
+.cast-drip { position: absolute; left: calc(50% - 6px); top: 80px; width: 12px; height: 12px; border-radius: 0 50% 50% 50%; background: var(--ink); rotate: 45deg; animation: book-hang 2.4s ease-in-out infinite; }
+/* It swells, trembles, and nearly lets go. */
+@keyframes book-hang {
+  0% { translate: 0 -4px; scale: 0.6; }
+  55% { translate: 0 2px; scale: 1.05; }
+  62% { translate: -1px 2px; scale: 1.05; }
+  68% { translate: 1px 3px; scale: 1.08; }
+  74% { translate: -1px 3px; scale: 1.08; }
+  82% { translate: 0 6px; scale: 1.12 1.18; }
+  100% { translate: 0 -4px; scale: 0.6; }
+}
+.cast-name-sm { font-family: var(--font-display); font-size: var(--text-md); }
+.cast-sub { font-size: var(--text-sm); color: var(--ink-3); }
+.cast-tag { font-size: var(--text-sm); font-weight: 700; color: var(--seal); }
+.cast-call { margin-top: auto; font-size: var(--text-md); font-weight: 700; color: var(--seal); }
+.cast-more { margin: var(--space-6) 0 0; text-align: center; font-size: var(--text-sm); color: var(--ink-3); }
+
+/* ---------- one of them ---------- */
+.cast-page { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); text-align: center; touch-action: pan-y; }
+.cast-hero { position: relative; flex: none; display: flex; align-items: flex-end; justify-content: center; width: 100%; max-width: 380px; height: 256px; padding-bottom: var(--space-2); }
+.cast-hero::after { left: calc(50% - 110px); width: 220px; bottom: 2px; }
+.cast-figure { position: relative; border-radius: var(--radius-lg); cursor: pointer; transform-origin: 50% 92%; user-select: none; -webkit-user-select: none; }
+.cast-figure .cast-han { font-size: 120px; }
+.cast-turn { position: absolute; top: 50%; }
+.cast-turn.is-prev { left: 0; }
+.cast-turn.is-next { right: 0; }
+.cast-bubble { max-width: 30ch; margin: 0; padding: 8px 14px; border-radius: var(--radius-md); background: var(--surface-sunken); font-size: var(--text-md); line-height: 1.45; color: var(--ink); text-wrap: balance; }
+.cast-hero .cast-bubble { position: absolute; z-index: 1; bottom: calc(100% - 44px); width: max-content; max-width: min(30ch, 100%); opacity: 0; translate: 0 6px; pointer-events: none; transition: opacity var(--dur-2) var(--ease), translate var(--dur-2) var(--ease); }
+.cast-hero .cast-bubble[data-on] { opacity: 1; translate: 0 0; }
+.cast-seal { position: absolute; left: calc(50% + 72px); bottom: var(--space-3); display: grid; place-items: center; width: 38px; height: 38px; border-radius: var(--radius-xs); background: var(--seal); color: var(--seal-ink); font: 700 24px/1 var(--font-han); rotate: -7deg; animation: book-stamp 420ms var(--ease-out) backwards; }
+@keyframes book-stamp { 0%, 30% { opacity: 0; scale: 1.7; } 70% { opacity: 1; scale: 0.94; } }
+.cast-text { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); max-width: 44ch; }
+.cast-text p { margin: 0; }
+.cast-name { margin: 0; font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1.25; }
+.cast-char { display: inline-flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: var(--space-2); min-height: var(--touch); padding: var(--space-1) var(--space-4); border: 0; border-radius: var(--radius-pill); background: var(--surface-sunken); color: var(--ink); font: inherit; cursor: pointer; }
+.cast-char:hover:enabled { background: var(--press); }
+.cast-char:disabled, .cast-one:disabled { cursor: default; }
+.cast-char [lang='zh'] { font-family: var(--font-han); font-size: var(--text-2xl); }
+.cast-py { font-size: var(--text-md); color: var(--ink-2); }
+.cast-char b, .cast-summon-word b { font-family: var(--font-display); color: var(--seal); }
+.cast-tier { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--ink-3); }
+.cast-tier [lang='zh'] { font-family: var(--font-han); font-size: var(--text-md); }
+.cast-swatch { width: 14px; height: 14px; border-radius: var(--radius-round); background: color-mix(in srgb, var(--ink) 28%, transparent); }
+.cast-swatch[data-tier='dam'] { background: color-mix(in srgb, var(--ink) 45%, transparent); }
+.cast-swatch[data-tier='trong'] { background: color-mix(in srgb, var(--ink) 62%, transparent); }
+.cast-swatch[data-tier='nong'] { background: color-mix(in srgb, var(--ink) 80%, transparent); }
+.cast-swatch[data-tier='tieu'] { background: var(--ink); }
+.cast-catch { font-family: var(--font-display); font-size: var(--text-xl); font-style: italic; line-height: 1.4; text-wrap: balance; }
+.cast-about { font-size: var(--text-lg); line-height: 1.6; color: var(--ink-2); text-wrap: pretty; }
+.cast-bond { font-size: var(--text-md); color: var(--ink-2); }
+.cast-secret { font-size: var(--text-md); color: var(--ink-3); text-wrap: pretty; }
+.cast-book .pm-foot .pm-btn[aria-disabled] { background: var(--surface-sunken); filter: none; box-shadow: none; color: var(--ink-2); cursor: default; }
+.cast-book .pm-foot { justify-content: center; }
+.cast-book .pm-foot .pm-btn-primary { min-width: 200px; }
+
+/* Room side by side: the figure stays put while its page is read. */
+@media (min-width: 768px) {
+  .cast-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: center; align-items: center; justify-items: center; gap: var(--space-6); }
+  .cast-hero { height: 300px; }
+}
+
+/* ---------- the summoning ---------- */
+.cast-summon { overflow-x: hidden; container-type: inline-size; display: flex; flex-direction: column; justify-content: safe center; align-items: center; gap: var(--space-4); text-align: center; -webkit-user-select: none; user-select: none; }
+.cast-summon p { margin: 0; }
+.cast-summon-word { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: var(--space-2); }
+.cast-summon-word [lang='zh'] { font-family: var(--font-han); font-size: var(--text-2xl); }
+/* Two lines held, so the square never jumps. */
+.cast-summon-note { min-height: 3em; font-size: var(--text-sm); line-height: 1.5; color: var(--ink-3); text-wrap: balance; }
+.cast-writing { --box: min(100cqw - 16px, 340px, max(208px, 100dvh - 420px)); position: relative; flex: none; width: var(--box); min-height: calc(var(--box) + var(--touch) + var(--space-3)); }
+.cast-writing .st-tianzige { transition: border-color var(--dur-4) var(--ease); }
+.cast-writing .st-tianzige-grid { transition: opacity var(--dur-4) var(--ease); }
+.cast-writing .st-tianzige-grid path { fill: none; stroke: var(--grid); stroke-width: 1; stroke-dasharray: 2 5; opacity: 0.65; vector-effect: non-scaling-stroke; }
+/* The writing controls sit under the square here, at every width. */
+.cast-writing .st-controls { position: static; visibility: visible; width: 100%; height: auto; min-height: var(--touch); flex-flow: row nowrap; justify-content: center; align-items: center; gap: var(--space-2); padding: 0; background: none; pointer-events: auto; }
+.cast-writing .st-controls::after { content: none; }
+.cast-writing .st-controls .st-ctl { order: 0; flex-direction: row; gap: var(--space-1); width: auto; min-width: var(--touch); height: var(--touch); padding: 0 var(--space-3); background: var(--surface-sunken); font-size: var(--text-sm); }
+.cast-writing .st-controls .st-stroke-status { position: static; order: 1; flex: 0 0 auto; margin: 0; white-space: nowrap; font-size: var(--text-sm); }
+.cast-layer { position: absolute; top: 1px; left: 1px; pointer-events: none; }
+.cast-inked, .cast-melt { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cast-inked { fill: var(--ink); }
+.cast-inked text { font-family: var(--font-han); text-anchor: middle; dominant-baseline: central; }
+.cast-bead { animation: book-bead 640ms var(--ease-out) both; }
+@keyframes book-bead { 0% { scale: 0.3; } 45% { scale: 1.25; opacity: 1; } 100% { scale: 0.5; opacity: 0; } }
+.cast-melt.is-called { animation: book-fade 220ms var(--ease) backwards; }
+.cast-melt.is-leaving { animation: book-gone 300ms var(--ease) forwards; }
+@keyframes book-fade { from { opacity: 0; } }
+@keyframes book-gone { to { opacity: 0; } }
+.cast-summon:is([data-phase='born'], [data-phase='done']) .st-tianzige { border-color: transparent; }
+.cast-summon:is([data-phase='born'], [data-phase='done']) .st-tianzige-grid { opacity: 0; }
+.cast-born { position: absolute; display: block; }
+/* The eyes open, the cheeks come up, and the thing that says who it is drops into place. */
+.cast-born:not(.is-calm) .muc-eyes { animation: book-eyes 380ms var(--ease-out) backwards, muc-blink 4.6s linear 500ms infinite; }
+@keyframes book-eyes { 0%, 30% { transform: scaleY(0.06); } 75% { transform: scaleY(1.12); } 100% { transform: scaleY(1); } }
+.cast-born:not(.is-calm) :is(.muc-cheek, .muc-shine, .muc-mouth-open) { animation: book-fade 320ms var(--ease) 160ms backwards; }
+.cast-born:not(.is-calm) .cast-item-in { animation: book-drop 460ms var(--spring-pop) 200ms backwards; }
+.cast-born:not(.is-calm) .cast-back-in { animation: book-fade 360ms var(--ease) 240ms backwards; }
+@keyframes book-drop { 0% { opacity: 0; translate: 0 -38px; } 25% { opacity: 1; } }
+.cast-born.is-calm { animation: book-fade 300ms var(--ease) both; }
+.cast-words { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); min-height: 92px; }
+.cast-words-name { margin: 0; font-family: var(--font-display); font-size: var(--text-2xl); line-height: 1.2; animation: book-rise 260ms var(--ease-out) backwards; }
+.cast-words .cast-bubble { animation: book-rise 260ms var(--ease-out) 90ms backwards; }
+@keyframes book-rise { from { opacity: 0; translate: 0 8px; } }
+.cast-foot-note { font-size: var(--text-sm); color: var(--ink-3); }
+.cast-foot-wait { min-height: calc(var(--dlg-btn-h) + var(--space-3) * 2 + 1px); border-top-color: transparent; }
+/* "Gọi ra" keeps to the right of its question, also on phones. */
+.cast-book .pm-foot .pm-foot-start { margin-right: auto; }
+
+/* Wide but short (a phone on its side, a small laptop window): the square on the left, what is said beside it. */
+@media (max-height: 820px) and (min-width: 600px) {
+  .cast-summon { display: grid; grid-template: 'square head' auto 'square words' auto / auto minmax(0, 320px); place-content: safe center; column-gap: var(--space-6); }
+  .cast-summon-head { grid-area: head; align-self: end; }
+  .cast-writing { grid-area: square; --box: min(340px, max(150px, 100dvh - 225px)); }
+  .cast-words { grid-area: words; align-self: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cast-drip, .cast-seal, .cast-words-name, .cast-words .cast-bubble { animation: none; }
+  .cast-drip { translate: 0 0; }
+}

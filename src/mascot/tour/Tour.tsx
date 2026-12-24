@@ -173,6 +173,14 @@ export default function Tour({ screen, phone, busy, fresh }: TourProps): ReactNo
     return () => window.clearTimeout(t)
   }, [asked, walk, end])
 
+  // It is Mực who shows the way, whoever is on duty.
+  const leading = !!scene
+  useEffect(() => {
+    if (!soul || !leading) return
+    soul.flyer.lead(true)
+    return () => soul.flyer.lead(false)
+  }, [soul, leading])
+
   // A new screen, or a dialog over this one: whatever he was showing is over. An offer left like that means "later".
   useEffect(() => {
     return () => {

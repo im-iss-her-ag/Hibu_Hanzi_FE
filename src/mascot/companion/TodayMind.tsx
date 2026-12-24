@@ -1,8 +1,17 @@
 // Hôm nay's side of Mực's soul. Loaded after the page is usable, so it draws nothing: it works out the face and the
 // words and hands them to TodayView, which keeps the one seat (swapping seats would make him blink).
-import { useEffect, useImperativeHandle, useRef, useState, type Ref, type RefObject } from 'react'
+import { useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref, type RefObject } from 'react'
 import { prefersReducedMotion } from '../../hooks/useSwipe'
+import { useNow } from '../../learn/daily'
+import { dayKey } from '../../learn/srs'
 import { inkBurst } from '../../motion/fx'
+import { lastSession } from '../bus'
+import { warm } from '../cast/intent'
+import { useSeated } from '../seats'
+import { AWAY_DAYS, isNight } from '../soul/brain'
+import { badSession } from './lines'
+import { choose, decide, greet, greeted, remember } from './persona'
+import { fill, todayMoment, type Facts } from './speak'
 import { useMind, type Mind, type MindInput } from './useMind'
 
 export interface TodayFace {
@@ -12,13 +21,19 @@ export interface TodayFace {
   look: Mind['look']
   /** A passing remark that takes the bubble's place for a few seconds. */
   said: { text: string; asked: boolean } | null
+  /** A persona's headline, in place of Mực's. '' while there is none. */
+  head: string
 }
 
 export type TodayHands = Pick<Mind, 'poke' | 'grab' | 'land'>
 
 const SAID_MS = 5000
+/** The own face waits for the arrival (and for the cheer, on the day's last character). */
+const OWN_AFTER_MS = { hello: 900, done: 2800 }
 
-type Props = Omit<MindInput, 'view' | 'talking' | 'say' | 'subject'> & {
+type Props = Omit<MindInput, 'view' | 'talking' | 'say' | 'subject' | 'stage' | 'left' | 'due'> & {
+  left: number
+  due: number
   ref: Ref<TodayHands>
   onFace: (face: TodayFace | null) => void
   /** Where he sits, for the burst and the swelling when he comes back to life. */
@@ -31,6 +46,7 @@ export default function TodayMind({ ref, onFace, seat, ...facts }: Props) {
     ...facts,
     view: 'today',
     talking: !!said,
+    stage: () => seat.current?.querySelector<HTMLElement>('.seat') ?? null,
     say: (text, asked) => setSaid({ text, asked }),
     onRevive: () => {
       const el = seat.current
@@ -43,7 +59,56 @@ export default function TodayMind({ ref, onFace, seat, ...facts }: Props) {
       inkBurst(el, { count: 20, spread: 120 })
     },
   })
-  useImperativeHandle(ref, () => ({ poke: mind.poke, grab: mind.grab, land: mind.land }))
+
+  // ---------- a persona's headline ----------
+
+  const who = useSeated()
+  const id = who?.persona.id ?? 0
+  const now = useNow()
+  const hour = new Date(now).getHours()
+  const day = dayKey(now)
+  const { done, left, due, daysAway, paused } = facts
+  const numbers: Facts = { hour, done, left, due, away: daysAway }
+  const [opened] = useState(done)
+  const toGreet = useMemo(() => !!id && !greeted(id), [id, day])
+  const moment = todayMoment({
+    hour, night: isNight(hour), done, left, away: daysAway >= AWAY_DAYS, learnedNow: done > opened,
+    forgot: badSession(lastSession, now), greet: toGreet,
+  })
+  // Drawn by lot once per moment, then only its numbers change.
+  const headline = useMemo(() => (who ? choose(who.voice[moment], numbers) : null), [id, moment, !left, !due])
+  const head = (headline && fill(headline, numbers)) || ''
+  useEffect(() => {
+    if (headline) remember(headline)
+  }, [headline])
+  useEffect(() => {
+    setSaid(null)
+    if (!id || paused) return
+    if (moment === 'hello') greet(id)
+    if (moment !== 'hello' && moment !== 'done') return
+    const t = window.setTimeout(mind.showOwn, OWN_AFTER_MS[moment])
+    return () => window.clearTimeout(t)
+  }, [id, moment, paused])
+
+  /** A tap asks for another one: from this moment, or passing the time. */
+  const another = () => {
+    if (!who) return
+    const intent = decide(who, { hour, back: moment === 'back' })
+    const line = choose([...who.voice[moment].filter((l) => l !== headline), ...(moment === 'idle' ? [] : who.voice.idle)], numbers, { warm: warm(intent) })
+    if (!line) return
+    remember(line)
+    setSaid({ text: fill(line, numbers)!, asked: true })
+  }
+  useImperativeHandle(ref, () => ({
+    poke: (how) => {
+      const dealt = mind.poke(how)
+      if (dealt || !id || how !== 'tap') return dealt
+      another()
+      return true
+    },
+    grab: mind.grab,
+    land: mind.land,
+  }))
 
   useEffect(() => {
     if (!said) return
@@ -54,7 +119,7 @@ export default function TodayMind({ ref, onFace, seat, ...facts }: Props) {
     if (facts.paused) setSaid(null)
   }, [facts.paused])
 
-  const face: TodayFace = { mood: mind.mood, wear: mind.wear, prop: mind.prop, look: mind.look, said }
+  const face: TodayFace = { mood: mind.mood, wear: mind.wear, prop: mind.prop, look: mind.look, said, head }
   const key = JSON.stringify(face)
   const latest = useRef(face)
   latest.current = face

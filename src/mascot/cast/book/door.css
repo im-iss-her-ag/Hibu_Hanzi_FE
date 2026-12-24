@@ -1,0 +1,40 @@
+/* The quiet line on Hôm nay, and the one at the end of a lesson. */
+.cast-door {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: var(--touch);
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--text-md);
+  text-align: left;
+  cursor: pointer;
+}
+.cast-door:hover { background: var(--hover); color: var(--ink); }
+.cast-door[data-ready] { background: var(--surface-1); box-shadow: var(--e1); color: var(--ink); font-weight: 600; }
+.cast-door-text { flex: 1; min-width: 0; text-wrap: balance; }
+.cast-door-more { display: block; font-weight: 400; color: var(--ink-3); }
+.cast-door [lang='zh'], .cast-meet [lang='zh'] { font-family: var(--font-han); font-size: var(--text-lg); }
+.cast-door svg { flex: none; color: var(--ink-3); }
+
+/* One drop of ink: a square with three round corners, the sharp one turned upwards. */
+.cast-door-drop { flex: none; width: 11px; height: 11px; border-radius: 0 50% 50% 50%; background: var(--ink); rotate: 45deg; }
+.cast-door[data-ready] .cast-door-drop { animation: book-tremble 2.6s ease-in-out infinite; }
+@keyframes book-tremble {
+  0%, 62%, 100% { translate: 0 0; scale: 1; }
+  68% { translate: 0 2px; scale: 1.12; }
+  72% { translate: -1px 1px; }
+  76% { translate: 1px 1px; }
+  80% { translate: 0 0; scale: 0.96; }
+}
+
+.cast-meet { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2); margin: 0; font-size: var(--text-md); color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cast-door[data-ready] .cast-door-drop { animation: none; }
+}
