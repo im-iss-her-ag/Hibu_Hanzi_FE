@@ -1,0 +1,3 @@
+// Bảng ảnh kho hình. Dùng: node chup.cjs "v1|w=vat&a=0&b=200|1500"   (w: vat | cam | deo | tt, a..b thứ tự, số cuối là chiều cao ảnh)
+const {mo,trang,ra}=require('./chrome.cjs')
+;(async()=>{const b=await mo();await Promise.all(process.argv.slice(2).map(async a=>{const [out,qs,h]=a.split('|');const p=await b.newPage({viewport:{width:1400,height:+(h||900)}});p.on('pageerror',e=>console.log(out,'ERR',e.message));p.on('console',m=>m.type()==='error'&&console.log(out,m.text()));await p.goto(trang('thu.html')+'?'+qs);await p.waitForTimeout(500);await p.screenshot({path:ra(out),fullPage:true});console.log(out,await p.evaluate(()=>[...(window.THIEU??[])].join(' ')))}));process.exit(0)})()

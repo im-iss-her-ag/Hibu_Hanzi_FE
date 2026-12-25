@@ -1,0 +1,383 @@
+# Phiếu H1. Mỗi dòng: chữ|pinyin Hán Việt|nghĩa|mảnh + khung x0-x1/y0-y1 theo % sân (chỉ số nét)|mẹo nhớ của app
+读|dú độc|đọc; học|讠6-39/10-82(0-1) 卖36-89/8-88(2-9)|Ông bán 卖 sách cất lời 讠 đọc to cho khách nghe.
+很|hěn ngận|rất|彳4-37/7-90(0-2) 艮38-96/10-90(3-8)|Chân 彳 bước đi mà mắt 艮 cứ ngoái lại trừng trừng: rất bướng.
+叫|jiào khiếu|gọi; tên là; kêu|口14-45/24-61(0-2) 丩47-83/7-92(3-4)|Miệng 口 gọi to, tiếng kêu như sợi dây 丩 quăng ra kéo người quay lại.
+觉|jué giác|cảm thấy (觉得)|⺍27-70/7-29(0-2) 冖13-85/23-49(3-4) 见20-90/34-91(5-8)|Ngủ dưới mái 冖, nắng ⺍ rọi vào mặt, chưa mở mắt thấy 见 gì đã cảm thấy chói.
+跑|pǎo bào|chạy|𧾷6-44/17-79(0-6) 包42-94/5-90(7-11)|Ôm bọc 包 trong tay, chân 𧾷 cắm đầu chạy cho kịp xe.
+钱|qián tiền|tiền|钅5-47/8-88(0-4) 戋43-91/8-91(5-9)|Kim loại 钅 đúc thành những đồng xu nhỏ 戋, xếp thành xấp: tiền.
+诉|sù tố|kể, nói (告诉 bảo cho biết)|讠5-43/6-74(0-1) 斥32-89/8-93(2-6)|Bị mắng 斥 oan, về nhà kể lể 讠 với mẹ cả buổi.
+请|qǐng thỉnh|mời; xin, làm ơn|讠2-42/9-82(0-1) 青35-93/6-93(2-9)|Người trẻ 青 nói lời 讠 lễ phép: mời bác vào nhà chơi.
+爱|ài ái|yêu, thương; thích|爫29-72/5-32(0-3) 冖13-87/29-56(4-5) 友13-88/35-91(6-9)|Bàn tay 爫 kéo chăn 冖 đắp cho người bạn 友 đang ngủ. Có thương mới làm vậy.
+八|bā bát|số tám|0:7-41/40-77(2)|Giơ ngón cái và ngón trỏ ra, bàn tay thành đúng hình 八. Người Trung Quốc ra dấu số tám như vậy.
+爸|bà ba|bố, cha|父5-96/8-56(0-3) 巴25-81/44-91(4-7)|Cha 父 đứng trên, đứa nhỏ 巴 bám chặt lấy chân, đòi bố bế.
+吧|ba ba|trợ từ cuối câu: nhé, đi, chứ (đề nghị, phỏng đoán)|口6-38/26-63(0-2) 巴38-99/18-85(3-6)|Cái miệng 口 cứ bám 巴 lấy người ta mà rủ: đi chơi nhé, đi đi mà.
+白|bái bạch|trắng; sáng; uổng công|0:28-56/7-38(5)|Mặt trời 日 nhú thêm một tia nắng trên đầu, rọi tới đâu sáng trắng tới đó.
+百|bǎi bách|trăm; nhiều, mọi|一12-90/10-25(0) 白27-72/18-86(1-5)|Cụ già trăm tuổi tóc bạc trắng 白, con cháu quấn lên đầu một 一 vành khăn mừng thọ.
+班|bān ban|lớp; ca, kíp|王9-39/22-77(0-3) 刂28-58/9-88(4-5) 王50-93/18-77(6-9)|Con dao 刂 đứng giữa chia hai khối ngọc 王 王 ra, như chia người thành từng lớp, từng ca.
+半|bàn bán|một nửa; rưỡi|八27-79/9-30(0-1) 牛8-93/4-96(2-4)|Hai nhát dao bổ dọc con bò 牛, chia làm hai nửa bằng nhau.
+包|bāo bao|gói, bọc; túi, bao; bao gồm|勹19-77/7-68(0-1) 巳22-93/38-92(2-4)|Mẹ cuộn tấm tã 勹 bọc kín em bé 巳 nằm gọn bên trong.
+杯|bēi bôi|cốc, chén|木5-43/4-88(0-3) 不37-93/19-91(4-7)|Uống cạn chén gỗ 木 rồi úp xuống bàn: không 不 còn giọt nào.
+北|běi bắc|phía bắc|0:32-42/17-80(5)|Hai người ngồi quay lưng vào nhau, cùng quay lưng về phía bắc lạnh giá.
+备|bèi bị|chuẩn bị, sắp sẵn|夂11-96/7-63(0-2) 田24-74/54-91(3-7)|Trước mùa cấy, người ta lội 夂 ra ruộng 田 sắp sẵn nước, phân, giống.
+本|běn bản|gốc, vốn; quyển (lượng từ cho sách)|木6-98/5-95(0-3) 一28-65/65-73(4)|Một vạch 一 ngang ngay dưới thân cây 木, chỉ đúng chỗ gốc rễ.
+比|bǐ tỉ|so sánh; hơn|匕13-45/23-83(0-1) 匕47-94/10-81(2-3)|Hai người 匕 匕 đứng sát nhau, cùng nhìn một hướng để so xem ai cao hơn.
+边|biān biên|bên, phía; cạnh, mép|辶8-93/10-92(2-4) 力40-83/9-77(0-1)|Gắng sức 力 bước 辶 men theo mép đường, đi sát một bên.
+我|wǒ ngã|tôi|0:19-46/22-38(7)|Tay cầm cây giáo răng cưa chĩa ra trước, như muốn nói: ai đụng vào tôi thì biết tay.
+五|wǔ ngũ|số năm|0:27-75/12-24(4)|Nhìn kỹ, phần giữa chữ giống con số 5 bị kẹp giữa hai vạch ngang trên dưới.
+午|wǔ ngọ|trưa|0:21-46/7-39(4)|Cái chày giã gạo dựng đứng giữa sân lúc trưa nắng, bóng chày thẳng tắp không ngả bên nào.
+别|bié biệt|đừng; khác; chia tay|另10-53/14-87(0-4) 刂57-85/9-94(5-6)|Cầm dao 刂 cắt riêng 另 phần mình rồi đi. Người ở lại níu áo: đừng!
+病|bìng bệnh|bệnh, ốm|疒5-80/6-88(0-4) 丙33-87/35-87(5-9)|Nằm bẹp trên giường 疒, người nóng hầm hập như có lửa 丙 trong người.
+不|bù bất|không|0:17-87/12-28(4)|Một gạch ngang chắn ngay trên đầu, mầm cây bên dưới không mọc lên được.
+菜|cài thái|rau; món ăn|艹18-81/4-28(0-2) 采14-92/24-94(3-10)|Tay hái 采 nắm lá xanh 艹 ngoài vườn về luộc rau ăn cơm.
+车|chē xa|xe|0:24-74/18-30(4)|Nét sổ dài là trục xe, các nét ngang là bánh và thùng xe nhìn từ trên xuống.
+吃|chī ngật|ăn|口8-37/28-63(0-2) 乞37-95/5-93(3-5)|Người ăn xin 乞 há miệng 口 chờ được cho miếng ăn.
+出|chū xuất|ra, đi ra; xuất hiện|0:21-75/28-55(5)|Mầm cây đâm thẳng lên khỏi cái chậu 凵, nhú hai tầng lá ra ngoài.
+穿|chuān xuyên|mặc (quần áo); xuyên qua|穴17-87/2-39(0-4) 牙15-82/36-96(5-8)|Chuột lấy răng 牙 gặm thủng cái lỗ 穴 xuyên qua vách, như chui đầu qua cổ áo lúc mặc.
+床|chuáng sàng|giường|广4-77/3-90(0-2) 木23-98/26-95(3-6)|Dưới mái nhà 广 kê một tấm gỗ 木 để nằm ngủ.
+开|kāi khai|mở; lái (xe); bắt đầu|一28-72/14-25(0) 廾8-92/19-93(1-3)|Hai tay 廾 nâng thanh cài 一 lên, cửa mở ra.
+次|cì thứ|lần; thứ bậc|冫10-34/24-75(0-1) 欠22-92/7-86(2-5)|Hai chấm 冫 bên trái đếm số lần người kia ngáp 欠: lần một, lần hai.
+从|cóng tòng|từ (nơi, lúc); theo|人4-46/17-84(0-1) 人34-97/12-86(2-3)|Một người 人 đi trước, người 人 kia lẽo đẽo theo sau.
+错|cuò thác|sai, nhầm|钅6-46/8-87(0-4) 昔41-93/8-90(5-12)|Trả bằng tiền đồng 钅 theo giá ngày xưa 昔 thì tính sai bét.
+答|dá đáp|trả lời|⺮15-83/5-38(0-5) 合7-96/31-91(6-11)|Thầy ghi câu hỏi lên thẻ tre ⺮, trò viết câu trả lời cho khớp 合 với câu hỏi.
+打|dǎ đả|đánh; gọi (điện thoại); chơi (bóng)|扌4-46/7-89(0-2) 丁46-91/29-93(3-4)|Tay 扌 cầm búa đánh cây đinh 丁 vào tường.
+大|dà đại|to, lớn|0:18-81/31-47(3)|Một người dang tay dang chân hết cỡ, khoe mình to cỡ này.
+蛋|dàn đản|trứng|疋11-90/10-55(0-4) 虫19-78/45-93(5-10)|Con rắn 虫 cuộn mình bên dưới, ấp ổ trứng nằm phía trên.
+到|dào đáo|đến, tới|至11-51/12-81(0-5) 刂55-84/10-91(6-7)|Đeo dao 刂 bên hông, người lính đi một mạch tới 至 nơi mới dừng.
+道|dào đạo|đường; đạo lý; nói|辶8-92/13-91(9-11) 首37-86/5-76(0-8)|Ngẩng đầu 首 nhìn thẳng phía trước mà bước 辶 trên con đường mình chọn.
+地|dì địa|đất; nơi, chỗ|土7-38/16-79(0-2) 也32-96/7-86(3-5)|Đi đâu cũng 也 giẫm lên đất 土, chỗ nào cũng có đất.
+的|de đích|trợ từ: của; (cái) mà|白12-44/10-77(0-4) 勺45-87/4-90(5-7)|Tâm bia sơn trắng 白, ném cái muôi 勺 trúng ngay giữa đích.
+等|děng đẳng|đợi, chờ; vân vân; bậc, hạng|⺮17-81/3-30(0-5) 寺9-90/22-95(6-11)|Ngồi dưới bóng tre ⺮ trước cổng chùa 寺, đợi người hẹn mãi chưa thấy tới.
+弟|dì đệ|em trai|0:32-45/10-22(7)|Thằng em để hai chỏm tóc trên đầu, tay cầm cây cung 弓 đồ chơi chạy khắp sân.
+六|liù lục|số sáu|0:42-58/13-26(4)|Chóp nhọn trên đầu, một mái ngang, hai chân choãi ra hai bên như căn lều nhỏ.
+喜|xǐ hỉ|vui; thích|壴8-93/3-71(0-8) 口28-74/66-94(9-11)|Trống 壴 đánh rộn ràng, miệng 口 hát vang: nhà đang có chuyện vui.
+系|xì hệ|hệ; khoa (đại học)|0:28-69/4-20(7)|Nét phẩy trên như bàn tay nắm chùm sợi tơ bên dưới, thắt lại thành một nút buộc.
+第|dì đệ|thứ (đứng trước số thứ tự)|⺮15-82/5-34(0-5) 弟15-85/29-95(6-10)|Dưới rặng tre ⺮, sợi dây quấn quanh cọc từng vòng: vòng thứ nhất, vòng thứ hai.
+点|diǎn điểm|giờ; chấm, điểm; một chút; gọi (món)|占30-75/7-64(0-4) 灬15-88/63-87(5-8)|Thầy bói 占 nhìn mấy đốm lửa 灬 lấm tấm để đoán giờ lành.
+电|diàn điện|điện|0:19-33/31-71(5)|Tia chớp xé ngang cánh đồng 田, cái đuôi ngoằn ngoèo móc xuống đất.
+店|diàn điếm|cửa hàng, quán|广6-78/4-89(0-2) 占33-83/28-94(3-7)|Dưới mái hiên 广, ông chủ chiếm 占 một góc bày hàng ra bán.
+东|dōng đông|phía đông|0:15-81/21-36(5)|Dạng phồn thể 東 là mặt trời 日 nhô lên sau rặng cây 木, hướng mặt trời mọc.
+着|zhe trước|trợ từ: đang, (đang trong trạng thái)|𦍌7-87/3-83(0-5) 目34-68/51-93(6-10)|Mắt 目 cứ dõi theo con dê 𦍌 đang gặm cỏ, không rời.
+真|zhēn chân|thật|0:24-77/12-24(10)|Có con mắt 目 to ở giữa chữ: tận mắt nhìn thấy thì mới tin là thật.
+正|zhèng chính|đúng, ngay; đang|一27-75/13-25(0) 止7-90/21-82(1-4)|Bàn chân 止 bước thẳng tới vạch 一 đích, không lệch sang bên nào.
+知|zhī tri|biết|矢8-54/8-85(0-4) 口53-91/35-76(5-7)|Ai biết rõ thì miệng 口 trả lời nhanh như tên 矢 bắn, không cần nghĩ.
+中|zhōng trung|giữa; Trung Quốc|口17-83/22-59(0-2) 丨42-55/5-91(3)|Mũi tên 丨 cắm trúng ngay chính giữa tấm bia 口.
+重|zhòng trọng|nặng; quan trọng|0:30-67/7-23(9)|Như người còng lưng vác bao hàng nặng, hai chân lún xuống mặt đất.
+帮|bāng bang|giúp đỡ; bang, nhóm|邦12-81/5-62(0-5) 巾29-72/46-95(6-8)|Cả làng 邦 mỗi nhà góp một tấm vải 巾 may áo giúp nhà bị cháy.
+得|dé đắc|được, đạt được|彳4-38/8-89(0-2) 旦43-80/8-46(3-7) 寸34-94/41-93(8-10)|Đi 彳 từ sáng sớm 旦, cuối cùng bàn tay 寸 cũng nắm được thứ mình muốn.
+动|dòng động|động, chuyển động|云9-50/20-74(0-3) 力41-89/9-86(4-5)|Mây 云 trôi được là nhờ sức 力 gió đẩy đi.
+都|dōu đô|đều, cả|者4-60/4-83(0-7) ⻏59-90/17-96(8-9)|Ai 者 cũng kéo về kinh thành ⻏, cả nước đều đổ lên thủ đô.
+对|duì đối|đúng; đối với; đôi, cặp|又8-48/24-73(0-1) 寸44-92/8-89(2-4)|Hai bàn tay 又 寸 áp vào nhau thành một đôi, khớp đúng từng ngón.
+多|duō đa|nhiều; bao nhiêu|夕23-73/5-52(0-2) 夕18-79/38-94(3-5)|Đêm 夕 này qua đêm 夕 khác, ngày tháng cứ chồng chất nhiều thêm.
+饿|è ngạ|đói|饣4-47/8-86(0-2) 我38-93/6-92(3-9)|Tôi 我 thèm ăn 饣 lắm rồi, bụng đói cồn cào.
+儿|ér nhi|con, trẻ con; hậu tố "儿 hoá" (er)|0:12-40/23-83(2)|Hai cái chân nhỏ lon ton chạy, đứa bé mới tập đi.
+二|èr nhị|số hai|0:25-74/22-35(2)|Đặt hai que tính nằm ngang, một que trên, một que dưới: đếm được hai.
+饭|fàn phạn|cơm; bữa ăn|饣4-47/8-85(0-2) 反33-96/14-87(3-6)|Ăn 饣 xong lật 反 cái bát úp xuống: hết bữa cơm.
+过|guò quá|qua, đi qua; trải qua|辶10-93/12-91(3-5) 寸37-87/9-76(0-2)|Bàn tay 寸 vẫy chào khi bước chân 辶 đi ngang qua.
+还|hái hoàn|còn, vẫn; vẫn còn|辶8-93/11-91(4-6) 不34-85/17-77(0-3)|Bước 辶 tới cửa mà không 不 đi nữa, vì trong nồi vẫn còn cơm.
+孩|hái hài|trẻ con|子6-48/15-87(0-2) 亥40-90/8-88(3-8)|Đứa bé 子 mũm mĩm như chú heo con 亥, lăn lóc chơi khắp nhà.
+汉|hàn hán|người Hán; tiếng Hán|氵12-36/12-86(0-2) 又28-95/23-83(3-4)|Tay 又 vốc nước 氵 sông Hán lên uống. Người Hán xưa sống dọc con sông này.
+好|hǎo hảo|tốt, hay|女4-46/9-79(0-2) 子42-95/16-89(3-5)|Mẹ 女 ôm con 子 vào lòng, có mẹ có con là đủ đầy, tốt đẹp.
+号|hào hiệu|số; ngày (trong tháng); cỡ|口29-71/9-38(0-2) 丂10-89/35-91(3-4)|Miệng 口 há to ở trên, hơi 丂 dồn gập xuống dưới: người bán vé gào gọi từng số.
+喝|hē hát|uống|口8-38/25-59(0-2) 曷35-89/8-92(3-11)|Miệng 口 há to, tu ừng ực cả bình nước cho đã khát.
+和|hé hoà|và, với; hoà, êm|禾5-52/7-92(0-4) 口51-91/33-72(5-7)|Lúa 禾 đầy kho, miệng 口 nào cũng no, cả nhà ngồi ăn hoà thuận với nhau.
+后|hòu hậu|sau|0:31-71/8-28(6)|Người khom lưng, mái tóc phẩy dài ra sau, há miệng 口 gọi người đi phía sau.
+候|hòu hậu|chờ; lúc (时候)|亻5-36/9-88(0-1) 侯33-94/9-88(2-9)|Người hầu 亻 đứng cạnh ông quan 侯 cả buổi, chờ đến lúc được gọi.
+花|huā hoa|hoa; tiêu (tiền, thời gian)|艹14-84/4-36(0-2) 化8-93/37-91(3-6)|Cây cỏ 艹 biến hoá 化 qua một đêm, sáng ra đã nở đầy hoa.
+话|huà thoại|lời nói, câu nói|讠6-42/10-82(0-1) 舌38-92/13-86(2-7)|Lưỡi 舌 đưa đẩy, lời 讠 tuôn ra thành câu nói.
+坏|huài hoại|hỏng, xấu|土7-40/10-70(0-2) 不27-92/18-91(3-6)|Đất 土 không 不 nén chặt thì sụt lở, nhà xây lên cũng hỏng.
+欢|huān hoan|vui mừng|又6-43/27-72(0-1) 欠33-94/9-86(2-5)|Vỗ tay 又, há miệng 欠 cười thật to vì vui quá.
+回|huí hồi|về, quay lại; lần|0:12-28/22-78(6)|Ô vuông nhỏ nằm gọn trong ô vuông lớn, như vòng nước xoáy cứ quay về chỗ cũ.
+会|huì hội|biết (làm); sẽ; cuộc họp|人8-98/7-58(0-1) 云18-78/41-90(2-5)|Người 人 mới tập thì mù mờ như mây 云 phủ, tập vài hôm là biết làm ngay.
+火|huǒ hoả|lửa|0:20-33/35-52(4)|Ngọn lửa bùng lên ở giữa, hai đốm tàn lửa bắn ra hai bên.
+机|jī cơ|máy; cơ hội|木5-43/8-92(0-3) 几34-97/26-85(4-5)|Khung gỗ 木 ráp với cái bàn nhỏ 几 thành cỗ máy dệt ngày xưa.
+鸡|jī kê|gà|又8-43/26-69(0-1) 鸟30-90/5-92(2-6)|Con chim 鸟 mà tay 又 tóm được dễ nhất ngoài sân nhà là con gà.
+几|jǐ kỷ|mấy|0:12-40/18-85(2)|Cái bàn nhỏ thấp có hai chân, trên bày mấy cái chén.
+记|jì ký|nhớ; ghi chép|讠6-42/9-84(0-1) 己46-96/18-85(2-4)|Tự mình 己 chép lại lời 讠 thầy giảng cho khỏi quên.
+家|jiā gia|nhà, gia đình; chuyên gia|宀14-87/3-40(0-2) 豕17-97/28-95(3-9)|Dưới mái nhà 宀 có con lợn 豕, nhà nào ở quê cũng nuôi heo.
+假|jià giá|kỳ nghỉ (放假 nghỉ lễ)|亻4-35/8-88(0-1) 叚32-96/16-86(2-10)|Người 亻 mượn 叚 đồ của kẻ khác rồi khoe như của mình: toàn đồ giả. Kỳ nghỉ cũng là thời gian mượn tạm.
+间|jiān gian|khoảng, giữa; gian, phòng|门15-83/9-91(0-2) 日34-65/31-69(3-6)|Nắng 日 lọt qua khe giữa hai cánh cửa 门, rọi vào gian phòng.
+见|jiàn kiến|thấy, gặp|0:28-37/14-59(4)|Một con mắt mở to đặt trên đôi chân người, đi tới đâu nhìn thấy tới đó.
+教|jiāo giáo|dạy|孝7-57/5-92(0-6) 攵43-94/8-85(7-10)|Tay cầm roi 攵 dạy đứa trẻ biết hiếu thảo 孝 với ông bà.
+姐|jiě thư|chị gái|女4-46/8-83(0-2) 且38-95/21-85(3-7)|Cô gái 女 lớn nhất nhà đứng lo bàn thờ tổ tiên 且: chị cả.
+介|jiè giới|ở giữa; giới thiệu (介绍)|人7-96/7-58(0-1) 丿16-41/45-86(2) 丨52-62/39-97(3)|Một người 人 đứng ở giữa hai người 丿 丨, giới thiệu họ làm quen.
+今|jīn kim|nay, hiện nay|0:4-53/4-60(4)|Dưới mái nhà nhọn có một vạch ngang và cái móc nhỏ, như đánh dấu ngày hôm nay lên lịch.
+进|jìn tiến|vào; tiến lên|辶8-93/12-92(4-6) 井36-86/9-76(0-3)|Bước chân 辶 tiến thẳng vào sân, tới tận cái giếng 井 giữa làng.
+京|jīng kinh|kinh đô (北京 Bắc Kinh)|亠10-92/3-30(0-1) 口30-74/29-58(2-4) 小17-84/51-93(5-7)|Mái 亠 nhọn, cửa 口 rộng, dựng trên hàng cột 小: toà lầu cao chỉ kinh đô mới có.
+净|jìng tịnh|sạch|冫9-29/20-78(0-1) 争29-92/5-92(2-7)|Hai người tranh nhau 争 dội nước lạnh 冫 kỳ cọ, đồ đạc sạch bóng.
+九|jiǔ cửu|số chín|0:6-50/6-84(2)|Cánh tay vươn ra rồi co khuỷu móc lên, gập lại khi đếm tới ngón thứ chín.
+就|jiù tựu|thì, liền; chính là|京7-49/10-84(0-7) 尤37-95/8-89(8-11)|Lên tới kinh đô 京, thấy chỗ nào hay nhất 尤 là ở lại liền.
+看|kàn khán|nhìn, xem; thăm|手7-88/5-83(0-3) 目34-71/46-92(4-8)|Đưa tay 手 lên che ngang mắt 目 để nhìn ra xa.
+考|kǎo khảo|thi; kiểm tra|耂9-92/4-73(0-3) 丂36-72/46-93(4-5)|Ông lão 耂 chống gậy 丂 đi từng bàn, xem tụi nhỏ làm bài thi.
+渴|kě khát|khát|氵12-34/12-81(0-2) 曷32-88/7-92(3-11)|Cổ họng khô rát, chỉ mong có ngụm nước 氵 để uống.
+客|kè khách|khách|宀13-86/2-40(0-2) 各8-97/25-93(3-8)|Mỗi người 各 từ một ngả, ghé ở tạm dưới mái nhà 宀 mình mấy hôm.
+课|kè khoá|bài học; tiết học|讠5-40/12-81(0-1) 果29-95/11-93(2-9)|Nghe lời 讠 thầy giảng từng tiết, cuối năm hái được quả 果 ngọt.
+口|kǒu khẩu|miệng; cửa, lối; nhân khẩu|0:21-36/29-75(3)|Cái miệng há ra vuông vức, trông như một cái cửa để đi vào.
+块|kuài khối|miếng, cục; đồng (đơn vị tiền)|土6-39/12-72(0-2) 夬32-95/8-89(3-6)|Đất 土 bị chẻ 夬 ra thành từng cục, từng miếng.
+快|kuài khoái|nhanh; sắp; vui sướng|忄9-42/9-92(0-2) 夬31-95/10-88(3-6)|Lòng 忄 đã quyết 夬 thì làm thật nhanh, xong việc thấy sướng.
+来|lái lai|đến, tới|0:26-72/18-29(7)|Cây lúa mì trổ hai bông hai bên thân, người làng kéo đến gặt.
+老|lǎo lão|già, cũ; tiền tố thân mật (老师 thầy)|耂7-93/4-80(0-3) 匕40-85/50-90(4-5)|Người tóc bạc 耂 lưng còng gập 匕, chống gậy đi chậm: ông cụ đã già.
+了|le liễu|trợ từ: rồi, đã|0:21-77/10-36(2)|Sợi dây buông thõng, đầu dưới móc lại như nút buộc cuối cùng: việc xong rồi.
+累|lèi luỵ|mệt|田24-77/6-37(0-4) 糸19-82/30-92(5-10)|Sáng ra ruộng 田, tối về kéo sợi 糸, làm cả ngày mệt rã rời.
+冷|lěng lãnh|lạnh|冫8-28/17-78(0-1) 令26-97/7-93(2-6)|Trời đóng băng 冫 mà có lệnh 令 vẫn phải ra ngoài, lạnh cắt da.
+里|lǐ lý|trong; dặm|田22-81/11-52(0-3) 土9-94/17-86(4-6)|Ruộng 田 ở trên, đất 土 ở dưới: làng quê nằm gọn bên trong.
+两|liǎng lưỡng|hai (đứng trước lượng từ)|0:24-75/13-25(7)|Dưới một thanh ngang là cái khung, bên trong có hai người 人 đứng sát nhau.
+零|líng linh|số không; lẻ|雨14-86/5-44(0-7) 令6-96/39-92(8-12)|Mưa 雨 rơi lẻ tẻ vài giọt rồi tạnh hẳn, gần như bằng không.
+楼|lóu lâu|tầng; toà nhà|木6-42/8-90(0-3) 娄36-92/6-91(4-12)|Gỗ 木 chồng lớp lớp 娄 lên nhau thành toà nhà nhiều tầng.
+路|lù lộ|đường|足5-45/14-77(0-6) 各34-97/6-91(7-12)|Chân 足 mỗi người 各 đi một ngả, giẫm mãi thành đường.
+妈|mā ma|mẹ|女4-44/10-83(0-2) 马40-89/11-91(3-5)|Người phụ nữ 女 làm lụng cả ngày như con ngựa 马 không ngơi nghỉ: mẹ mình.
+马|mǎ mã|ngựa; ngay (马上 lập tức)|0:27-70/11-47(3)|Con ngựa nhìn nghiêng: bờm phất trên cổ, thân cong, chân gập lại phi nước đại.
+吗|ma ma|trợ từ hỏi: không?|口10-40/27-61(0-2) 马26-89/9-93(3-5)|Miệng 口 hỏi với theo người cưỡi ngựa 马: đi đâu đấy, có về không?
+买|mǎi mãi|mua|乛21-81/13-31(0) 头15-85/24-89(1-5)|Mua xong, đặt túi hàng 乛 lên đầu 头 đội về nhà.
+慢|màn mạn|chậm|忄6-39/7-91(0-2) 曼35-93/8-93(3-13)|Lòng 忄 cứ thong thả kéo dài 曼 ra, làm gì cũng chậm.
+忙|máng mang|bận|忄8-43/6-90(0-2) 亡35-91/13-75(3-5)|Bận đến mức tâm 忄 như mất 亡, chẳng còn nghĩ được gì khác.
+毛|máo mao|lông; hào (1/10 tệ)|0:25-62/7-28(4)|Một chùm lông: thân cong ở giữa, ba nét ngang như sợi lông xoè ra.
+么|me ma|(什么 cái gì; 怎么 thế nào)|丿16-55/10-52(0) 厶25-83/31-83(1-2)|Một nét phẩy 丿 lấp ló trên cái túi nhỏ 厶, ai nhìn cũng hỏi: cái gì vậy?
+没|méi một|không (có), chưa|氵13-37/10-84(0-2) 殳31-96/11-88(3-6)|Tay cầm sào 殳 chọc xuống nước 氵, sào chìm mất, chẳng còn gì.
+明|míng minh|sáng, rõ|日13-42/15-63(0-3) 月30-84/9-89(4-7)|Mặt trời 日 và mặt trăng 月 đứng cạnh nhau, ngày hay đêm cũng sáng rõ.
+拿|ná nã|cầm, lấy|合6-97/4-51(0-5) 手16-85/44-98(6-9)|Các ngón tay 手 khép 合 lại, nắm chặt món đồ để cầm lên.
+哪|nǎ na|nào|口5-31/23-53(0-2) 那22-94/11-93(3-8)|Chỉ tay về phía kia 那 rồi mở miệng 口 hỏi: cái nào?
+那|nà na|kia, đó|冄8-51/12-75(0-3) ⻏54-89/9-93(4-5)|Đứng bên này sông, chỉ tay sang thành ấp ⻏ ở tít đằng kia.
+奶|nǎi nãi|sữa; bà nội (奶奶)|女5-47/8-80(0-2) 乃38-91/21-89(3-4)|Người phụ nữ 女 bế con cho bú, nét 乃 cong cong như bầu sữa căng.
+男|nán nam|nam, con trai|田24-82/9-44(0-4) 力14-80/41-93(5-6)|Ngoài ruộng 田, người bỏ sức 力 kéo cày thường là cánh đàn ông.
+南|nán nam|phía nam|0:28-69/18-29(9)|Trông như cái chuông treo trên móc 十, đặt ở cổng nhà quay mặt về hướng nam đón nắng.
+难|nán nan|khó|又6-43/27-72(0-1) 隹40-95/6-92(2-9)|Tay 又 vừa chộp tới thì con chim 隹 vụt bay mất. Bắt chim khó thật.
+脑|nǎo não|não, óc|月6-42/14-84(0-3) 亠44-89/12-39(4-5) 凶43-90/36-80(6-9)|Cạnh khối thịt 月 là cái đầu có nắp 亠 đậy, bên trong 凶 chằng chịt nếp nhăn của bộ não.
+呢|ne ni|trợ từ: còn…thì sao; đang|口9-38/24-57(0-2) 尼17-95/12-87(3-7)|Miệng 口 quay sang hỏi ni cô 尼: còn cô thì sao?
+能|néng năng|có thể; năng lực|0:12-45/8-42(10)|Nhìn như con gấu: đầu 厶, thân 月, hai cặp chân 匕 bên phải. Gấu khỏe, việc gì cũng làm được.
+年|nián niên|năm|0:19-45/4-34(6)|Người nông dân khom lưng vác bó lúa chín về nhà. Mỗi năm chỉ được một mùa gặt như thế.
+您|nín nâm|ngài, ông, bà (kính ngữ của 你)|你10-85/7-61(0-6) 心15-88/59-90(7-10)|Gọi người lớn, mình đặt cả tấm lòng 心 dưới chữ bạn 你 cho thêm kính trọng.
+牛|niú ngưu|bò, trâu|0:18-39/18-46(4)|Đầu con bò nhìn thẳng: nét trên là sừng, nét dưới là tai, nét sổ dài là cái mặt.
+女|nǚ nữ|nữ, con gái|0:31-79/7-89(3)|Người phụ nữ quỳ gối, hai tay khoanh trước ngực, dáng hiền lành.
+你|nǐ nễ|bạn, anh, chị (ngôi thứ hai)|亻5-40/7-86(0-1) 尔36-89/5-93(2-6)|Chỉ vào người 亻 đứng trước mặt, xưa gọi là mày 尔, nay gọi là bạn.
+朋|péng bằng|bạn (朋友)|月8-46/12-84(0-3) 月44-85/11-88(4-7)|Hai chữ 月 giống hệt nhau đứng sát vai, như hai người bạn khoác tay nhau.
+票|piào phiếu|vé; phiếu|覀22-80/4-45(0-5) 示12-91/45-93(6-10)|Tấm vé kẹp dưới nắp 覀, tới cổng thì lấy ra 示 cho người soát xem.
+七|qī thất|số bảy|0:9-88/36-60(2)|Lộn ngược số 7 rồi gạch một nét ngang qua thân, ra số bảy 七.
+期|qī kỳ|kỳ, thời kỳ; mong đợi|其6-56/4-82(0-7) 月40-87/17-90(8-11)|Trăng 月 tròn rồi khuyết đúng hẹn mỗi tháng, ai cũng ngóng tới kỳ trăng rằm.
+起|qǐ khởi|dậy; bắt đầu; lên|走4-92/6-91(0-6) 己55-92/24-67(7-9)|Tự mình 己 đứng dậy trước, rồi mới bước đi 走 được.
+气|qì khí|khí, hơi; thời tiết; tức giận|0:14-42/5-38(4)|Mấy nét ngang như làn hơi bốc lên, nét cuối cong vút như cuộn khói bay đi.
+汽|qì khí|hơi nước (汽车 ô tô)|氵11-32/14-87(0-2) 气30-97/5-90(3-6)|Nước 氵 đun sôi bốc thành hơi 气 cuồn cuộn từ miệng ấm.
+前|qián tiền|trước|䒑10-95/3-35(0-2) 月21-50/36-86(3-6) 刂55-78/31-93(7-8)|Mũi thuyền 䒑 nhọn, thân thuyền 月 như lưỡi dao 刂 rẽ nước tiến về phía trước.
+球|qiú cầu|quả bóng; quả cầu|王7-38/21-76(0-3) 求32-97/6-91(4-10)|Ai cũng mong 求 có viên ngọc 王 tròn như quả bóng.
+去|qù khứ|đi; đã qua|土6-93/6-59(0-2) 厶22-76/52-89(3-4)|Xách cái túi nhỏ 厶 bước ra con đường đất 土, rời nhà mà đi.
+热|rè nhiệt|nóng; nhiệt tình|执12-91/8-67(0-5) 灬14-86/66-88(6-9)|Tay cầm 执 miếng thịt hơ trên bếp lửa 灬, nóng rát cả tay.
+人|rén nhân|người|0:6-56/14-79(2)|Hai nét tựa vào nhau như một người đang bước đi, chân trước chân sau.
+日|rì nhật|ngày; mặt trời|0:26-36/20-83(4)|Khung chữ nhật có vạch giữa, như mặt trời tròn có lõi sáng. Mặt trời mọc một lần là một ngày.
+肉|ròu nhục|thịt|0:18-29/24-85(6)|Miếng thịt cắt vuông, bên trong lộ hai lớp thớ thịt chồng lên nhau.
+山|shān sơn|núi|0:44-56/13-71(3)|Ba đỉnh núi nhô lên trên cùng một chân núi, đỉnh giữa cao nhất.
+商|shāng thương|buôn bán; bàn bạc|0:42-56/3-14(11)|Dưới mái hiên là gian hàng, người bán đứng bên trong mở miệng 口 mời chào, mặc cả.
+上|shàng thượng|trên; lên; trước|0:42-54/9-78(3)|Nét ngang là mặt đất, cây cọc dựng thẳng đứng ở phía trên.
+少|shǎo thiểu|ít|小19-85/8-56(0-2) 丿16-72/40-91(3)|Đã nhỏ 小 lại còn bị nét phẩy 丿 xén mất một miếng, còn lại chẳng bao nhiêu.
+绍|shào thiệu|(介绍 giới thiệu)|纟12-46/10-81(0-2) 召43-86/17-87(3-7)|Gọi 召 hai người lại gần, mình như sợi chỉ 纟 nối họ quen nhau.
+身|shēn thân|thân thể|0:36-55/3-23(7)|Người nhìn nghiêng có cái bụng to nhô ra, như bà bầu đang ôm lấy thân mình.
+什|shén thập|(什么 cái gì)|亻6-41/7-86(0-1) 十35-92/5-95(2-3)|Một người 亻 đứng trước mười 十 món hàng lạ, gãi đầu hỏi: cái gì đây?
+生|shēng sinh|sinh, đẻ; sống; sống, tươi (chưa chín); lạ (陌生)|0:15-38/23-56(5)|Mầm cây nhú lên khỏi mặt đất: nét ngang dưới là đất, các nét trên là thân lá đang lớn.
+师|shī sư|thầy|丨17-24/26-59(0) 丿14-41/15-86(1) 帀43-86/14-93(2-5)|Người thầy 丨 丿 đứng một bên, học trò vây quanh 帀 nghe giảng.
+十|shí thập|số mười|0:9-93/33-50(2)|Một nét ngang, một nét dọc bắt chéo như dấu cộng. Người Trung Quốc bắt chéo hai ngón trỏ để ra dấu số mười.
+时|shí thời|thời gian; giờ, lúc|日12-39/18-74(0-3) 寸38-90/7-92(4-6)|Nhìn bóng mặt trời 日 nhích từng tấc 寸 trên mặt đất mà đoán giờ.
+识|shí thức|biết (认识 quen biết)|讠5-44/8-80(0-1) 只34-89/21-84(2-6)|Chỉ 只 cần nói 讠 dăm câu là biết người ta thế nào.
+事|shì sự|việc, chuyện|0:13-86/11-24(8)|Nét sổ dài như cây sào, bàn tay nắm giữa thân sào đi lo công việc.
+试|shì thí|thử; thi|讠6-41/11-82(0-1) 式36-95/7-90(2-7)|Nói 讠 thử theo đúng khuôn mẫu 式 xem đạt chưa, như lúc đi thi vấn đáp.
+视|shì thị|nhìn (电视 tivi)|礻5-43/10-89(0-3) 见35-97/14-88(4-7)|Đứng trước bàn thờ 礻, mở mắt 见 nhìn chăm chú.
+是|shì thị|là; đúng|日32-71/9-41(0-3) 正11-90/38-91(4-8)|Dưới ánh mặt trời 日, chuyện ngay thẳng 正 ai nhìn cũng thấy đúng.
+手|shǒu thủ|tay|0:30-69/5-22(4)|Bàn tay xòe ngón: hai nét ngang là các ngón, nét sổ có móc là cổ tay.
+书|shū thư|sách|0:29-75/24-50(4)|Như bàn tay nắm cây bút dựng đứng, chấm nhỏ bên cạnh là giọt mực rơi xuống trang sách.
+树|shù thụ|cây|木4-39/8-89(0-3) 对31-91/8-93(4-8)|Trồng cây 木 xong, hai tay 对 đỡ cho thân cây đứng thẳng.
+谁|shéi thuỳ|ai|讠4-39/10-82(0-1) 隹33-91/6-92(2-9)|Ngoài cửa có tiếng nói 讠 ríu rít như chim 隹, mình hỏi vọng ra: ai vậy?
+水|shuǐ thuỷ|nước|0:34-56/6-92(4)|Dòng nước chảy ở giữa, hai bên là những tia nước bắn tung tóe.
+睡|shuì thuỵ|ngủ|目9-35/20-80(0-4) 垂34-93/9-85(5-12)|Mắt 目 díp lại, mí mắt rủ 垂 xuống là ngủ lúc nào không hay.
+说|shuō thuyết|nói|讠5-41/9-82(0-1) 兑32-96/5-88(2-8)|Người 兑 há miệng cười, lời 讠 cứ thế tuôn ra không dứt.
+四|sì tứ|số bốn|0:11-25/27-74(5)|Khung cửa sổ vuông 囗 có bốn góc, bên trong rủ hai tấm rèm.
+送|sòng tống|tặng; tiễn; đưa|辶9-94/13-91(6-8) 关38-85/8-72(0-5)|Bước chân 辶 tiễn bạn ra tận cửa 关, dúi thêm món quà mang về.
+岁|suì tuế|tuổi|山23-78/6-39(0-2) 夕16-72/31-93(3-5)|Mỗi lần mặt trời lặn sau núi 山 vào buổi tối 夕, mình lại lớn thêm một chút.
+他|tā tha|anh ấy, ông ấy|亻7-38/9-86(0-1) 也31-95/10-80(2-4)|Nhắc tới một người 亻 đàn ông không có mặt ở đây, mình gọi là anh ấy.
+她|tā tha|cô ấy, bà ấy|女4-42/11-84(0-2) 也39-95/9-85(3-5)|Đổi người 亻 bên trái thành phụ nữ 女 thì anh ấy 他 hóa thành cô ấy.
+太|tài thái|quá; rất|大12-94/7-87(0-2) 丶36-51/68-83(3)|Đã to 大 rồi còn thêm một chấm, to quá mức.
+体|tǐ thể|thân thể; thể|亻5-37/10-87(0-1) 本27-95/6-92(2-6)|Gốc 本 của mỗi người 亻 là tấm thân, có khỏe mới làm gì cũng được.
+天|tiān thiên|trời; ngày|一29-73/12-24(0) 大12-93/20-85(1-3)|Người dang tay 大 đứng thẳng, nét ngang 一 trên đầu là bầu trời.
+条|tiáo điều|lượng từ cho vật dài; điều khoản|夂16-93/6-55(0-2) 木19-82/46-93(3-6)|Bước chân 夂 đi dọc hàng cây 木 bên con đường dài.
+听|tīng thính|nghe|口8-37/26-60(0-2) 斤23-90/11-95(3-6)|Ngoài chợ, người bán hô miệng 口 bao nhiêu cân 斤, mình đứng nghe cho kỹ.
+同|tóng đồng|giống, cùng|冂34-65/39-66(3-4) 一39-61/55-62(5) 口18-82/8-91(0-2)|Mọi người dưới một mái 冂 cùng nói một 一 câu như chung một miệng 口.
+图|tú đồ|tranh, hình; bản đồ|囗16-83/10-90(0,1,7) 冬27-77/20-74(2-6)|Khung tranh 囗 bao lấy bức vẽ cảnh mùa đông 冬 tuyết rơi.
+外|wài ngoại|ngoài|夕8-51/15-79(0-2) 卜54-92/4-95(3-4)|Tối 夕 mịt mà còn ngồi xem bói 卜 ngoài đường.
+玩|wán ngoạn|chơi|王9-42/17-75(0-3) 元26-97/13-86(4-7)|Cầm viên ngọc 王 vân vê trong tay, chơi mãi không chán.
+晚|wǎn vãn|tối; muộn|日8-34/20-76(0-3) 免27-96/7-92(4-10)|Mặt trời 日 đã trốn 免 mất, trời tối rồi, về kẻo muộn.
+网|wǎng võng|lưới; mạng|0:17-28/18-88(6)|Hai cọc 冂 căng tấm lưới, bên trong hai dấu chéo là mắt lưới.
+忘|wàng vong|quên|亡18-79/6-54(0-2) 心13-94/54-90(3-6)|Chuyện gì đã mất 亡 khỏi trái tim 心 thì người ta dần quên.
+文|wén văn|chữ; văn; văn hoá|0:37-53/5-19(4)|Người đứng dang chân, trên ngực xăm hai nét chéo làm hoa văn, như viết chữ lên da.
+问|wèn vấn|hỏi|门16-86/10-91(0-2) 口34-70/34-65(3-5)|Đứng ngoài cửa 门, ghé miệng 口 vào hỏi: có ai ở nhà không?
+西|xī tây|phía tây|0:21-74/12-24(6)|Cái tổ chim có nắp. Chiều mặt trời lặn đằng tây là lúc chim bay về tổ.
+息|xī tức|hơi thở; nghỉ; tin tức|自29-73/3-63(0-5) 心12-92/54-89(6-9)|Hít một hơi qua mũi 自 xuống tận tim 心, rồi thở ra thật chậm cho người được nghỉ.
+习|xí tập|học, luyện tập|0:25-78/11-86(3)|Một cánh chim với hai nét lông bên trong. Chim non phải vỗ cánh tập đi tập lại mới bay được.
+下|xià hạ|dưới; xuống; sau|0:10-91/10-27(3)|Một vạch ngang làm mốc, nét sổ thòng xuống bên dưới chỉ phía dưới. Lật ngược lên là 上.
+现|xiàn hiện|hiện, bây giờ; xuất hiện|王6-38/19-76(0-3) 见28-96/10-91(4-7)|Viên ngọc 王 lấp lánh, vừa nhìn 见 đã thấy nó hiện ra ngay trước mắt.
+想|xiǎng tưởng|nghĩ; muốn; nhớ|相11-80/4-63(0-8) 心14-89/61-92(9-12)|Ngồi xem ảnh 相 người thân, trong lòng 心 lại nghĩ, lại nhớ.
+小|xiǎo tiểu|nhỏ|0:34-58/10-90(3)|Nét sổ đứng giữa, hai hạt cát nhỏ xíu rơi lấm tấm hai bên.
+方|fāng phương|phương, hướng; vuông; cách|0:42-59/6-21(4)|Người đội nón, vác cái cày trên vai, đi thẳng về một phương.
+放|fàng phóng|đặt, để; thả; nghỉ (放假)|方5-51/11-87(0-3) 攵42-97/7-86(4-7)|Tay cầm roi 攵 lùa đàn vịt về phương 方 xa rồi thả cho chúng tự kiếm ăn.
+飞|fēi phi|bay|0:10-94/18-89(3)|Con chim dang cánh vút lên, hai chiếc lông nhỏ còn bay theo sau.
+非|fēi phi|không phải; rất (非常)|0:34-45/14-87(8)|Hai cánh chim xòe ra hai phía ngược nhau, không cùng một hướng.
+校|xiào hiệu|trường học|木5-41/6-91(0-3) 交35-94/10-87(4-9)|Dưới bóng cây 木 sân trường, lũ trẻ chơi đùa và kết bạn 交 với nhau.
+笑|xiào tiếu|cười|⺮15-83/5-39(0-5) 夭16-93/38-89(6-9)|Rặng tre ⺮ trên đầu, người 夭 bên dưới ngửa cổ cười ngặt nghẽo.
+些|xiē ta|một vài, một số|此12-92/7-64(0-5) 二18-85/61-87(6-7)|Mấy cái này 此, thêm hai 二 cái nữa, tính ra cũng chỉ một vài.
+写|xiě tả|viết|冖18-83/12-39(0-1) 与15-81/25-93(2-4)|Ngồi dưới mái 冖, cầm bút viết thư gửi 与 cho người ở xa.
+谢|xiè tạ|cảm ơn|讠4-35/13-79(0-1) 射29-93/6-91(2-11)|Mở lời 讠, cúi mình 身, đưa tay 寸 ra bắt: cảm ơn anh nhiều.
+新|xīn tân|mới|亲6-53/6-84(0-8) 斤45-92/13-95(9-12)|Rìu 斤 vừa bổ vào thân cây 亲 bên trái, thớ gỗ mới chặt còn tươi rói.
+干|gàn cán|làm (việc)|0:28-74/7-19(3)|Áo vắt lên cây sào hai thanh ngang, xắn tay vào làm việc.
+分|fēn phân|chia; phút; điểm; xu|八8-96/8-52(0-1) 刀14-69/42-91(2-3)|Con dao 刀 bổ xuống, chiếc bánh tách làm hai 八.
+风|fēng phong|gió|几12-94/14-90(0-1) 㐅30-63/29-77(2-3)|Cánh buồm 几 căng phồng, sợi dây 㐅 bên trong buộc chéo để chịu gió.
+服|fú phục|quần áo; phục vụ; phục, chịu|月5-42/13-83(0-3) 𠬝44-96/10-86(4-7)|Tấm áo ôm sát thân mình 月, bàn tay 𠬝 kéo vạt cài cúc.
+高|gāo cao|cao|0:41-55/3-14(10)|Toà lầu mấy tầng, mái nhọn, cửa sổ, cổng lớn dưới chân, nhìn lên thấy cao vút.
+告|gào cáo|bảo, báo cho biết|牛6-94/6-59(0-3) 口28-75/58-91(4-6)|Con bò 牛 lạc đàn rống to hết cỡ miệng 口 để báo cho chủ biết.
+星|xīng tinh|ngôi sao|日27-77/9-41(0-3) 生10-93/38-91(4-8)|Những đốm sáng 日 nhỏ mọc 生 ra khắp bầu trời đêm.
+行|xíng hành|đi; được, ổn|彳6-39/7-87(0-2) 亍38-96/17-94(3-5)|Chân trái 彳 bước, chân phải 亍 bước theo, cứ thế mà đi trên đường.
+兴|xìng hứng|hứng thú (高兴 vui)|0:20-36/26-40(6)|Mấy nét trên như tay giơ lên reo hò, hai chân 八 bên dưới nhún nhảy: ai cũng hào hứng.
+休|xiū hưu|nghỉ ngơi|亻4-37/12-88(0-1) 木29-95/6-93(2-5)|Người 亻 tựa lưng vào gốc cây 木 ngồi nghỉ.
+学|xué học|học|⺍28-75/7-28(0-2) 冖13-88/27-53(3-4) 子15-89/39-92(5-7)|Đứa trẻ 子 ngồi dưới mái 冖, ba nét ⺍ trên mái như ngọn đèn sáng: chăm chỉ học bài.
+样|yàng dạng|kiểu, dáng|木4-42/7-90(0-3) 羊37-92/6-95(4-9)|Thợ khắc con dê 羊 bằng gỗ 木 làm mẫu để người khác làm theo đúng kiểu dáng.
+要|yào yếu|muốn; cần; sắp|覀22-79/6-49(0-5) 女10-92/43-92(6-8)|Cô gái 女 thắt lưng 覀 ngang eo, hai tay chống nạnh đòi cho bằng được thứ mình muốn.
+爷|yé gia|ông (爷爷 ông nội)|父10-95/7-56(0-3) 卩23-76/49-96(4-5)|Ông là cha 父 của cha mình. Tết đến, con cháu quỳ 卩 bên dưới chúc thọ ông.
+也|yě dã|cũng|0:7-77/29-68(3)|Như cái muôi múc nước có cán cong. Nhà nào cũng có một cái.
+页|yè hiệt|trang|0:17-84/8-21(6)|Người có cái đầu to cúi xuống, mắt dán vào trang sách mở trước mặt.
+衣|yī y|áo, quần áo|0:40-56/5-17(6)|Cổ áo ở trên, hai tay áo dang ra, vạt áo xòe ở dưới: cái áo phơi trên dây.
+医|yī y|chữa bệnh; bác sĩ|匚15-84/10-89(0,6) 矢29-80/22-72(1-5)|Thầy thuốc mở hộp 匚 cứu thương, cất mũi tên 矢 vừa gắp ra khỏi vết thương.
+影|yǐng ảnh|bóng; phim (电影)|景9-58/8-90(0-11) 彡48-89/9-92(12-14)|Nắng chiếu vào cảnh vật 景, những tia sáng 彡 xiên xiên in bóng xuống đất.
+用|yòng dụng|dùng|0:12-32/12-83(5)|Cái thùng gỗ đóng đai, nhà nào cũng dùng để đựng nước, đựng gạo.
+友|yǒu hữu|bạn|𠂇7-77/5-80(0-1) 又27-92/40-90(2-3)|Hai bàn tay 𠂇 又 nắm lấy nhau thật chặt, như hai người bạn thân.
+有|yǒu hữu|có|𠂇7-88/4-70(0-1) 月32-70/35-94(2-5)|Tay 𠂇 cầm miếng thịt 月: trong tay đã có đồ ăn.
+右|yòu hữu|bên phải|𠂇6-92/9-83(0-1) 口33-79/51-89(2-4)|Tay 𠂇 đưa cơm lên miệng 口. Người ta thường cầm đũa bằng tay phải.
+雨|yǔ vũ|mưa|0:28-75/13-24(8)|Vạch trời trên cùng, đám mây bên dưới, bốn hạt mưa lộp độp rơi xuống.
+语|yǔ ngữ|lời; ngôn ngữ|讠3-40/11-82(0-1) 吾33-93/12-89(2-8)|Mình 吾 mở lời 讠 nói tiếng mẹ đẻ của mình.
+远|yuǎn viễn|xa|辶10-94/10-91(4-6) 元37-91/16-74(0-3)|Lội bộ 辶 từ đầu 元 làng ra tới cuối làng, đường xa mỏi chân.
+院|yuàn viện|sân; viện (医院 bệnh viện)|阝13-39/14-86(0-1) 完29-96/7-89(2-8)|Tường đất 阝 bao quanh ngôi nhà 完 đã xây xong, phía trong là khoảng sân rộng.
+月|yuè nguyệt|tháng; mặt trăng|0:13-41/11-87(4)|Vầng trăng khuyết treo nghiêng, hai vệt trong lòng như bóng mờ trên mặt trăng.
+再|zài tái|lại, nữa|0:23-77/8-19(6)|Đan cái giỏ xong lại đan thêm một lớp nữa, nét ngang chồng lên nét ngang.
+在|zài tại|ở; đang|才3-75/4-91(0-2) 土34-88/35-82(3-5)|Mầm cây 才 đang nằm yên ở trong đất 土, chờ ngày nhú lên.
+早|zǎo tảo|sớm; buổi sáng|日27-76/9-42(0-3) 十9-93/37-91(4-5)|Mặt trời 日 vừa nhô lên đỉnh cây cột 十, trời hãy còn sớm.
+怎|zěn chẩm|sao, thế nào (怎么)|乍21-76/4-60(0-4) 心13-93/55-91(5-8)|Lòng 心 chợt 乍 thấy bất an, tự hỏi: sao thế nhỉ, giờ làm thế nào?
+站|zhàn trạm|đứng; trạm, ga|立9-46/12-78(0-4) 占44-88/11-88(5-9)|Đứng 立 chiếm 占 lấy một chỗ ngoài ga, chờ tàu tới.
+这|zhè giá|này|辶10-94/11-90(4-6) 文41-85/8-73(0-3)|Đi 辶 tới bên tấm bảng, chỉ vào dòng chữ 文: cái này đây.
+住|zhù trú|ở, sống|亻7-41/11-90(0-1) 主32-92/12-83(2-6)|Người 亻 đến ở trọ, sống chung một mái nhà với ông chủ 主.
+准|zhǔn chuẩn|chuẩn; cho phép|冫11-30/21-83(0-1) 隹31-92/4-91(2-9)|Con chim 隹 đứng thẳng trên mặt băng 冫 phẳng lì, chuẩn như kẻ bằng thước.
+桌|zhuō trác|bàn|⺊43-72/5-29(0-1) 日27-73/23-53(2-5) 木12-91/49-93(6-9)|Chân gỗ 木 bên dưới đỡ mặt bàn 日 phẳng phiu, trên mặt bàn có cái ống cắm bút ⺊.
+子|zǐ tử|con|0:27-72/11-35(3)|Em bé quấn tã, đầu tròn, hai tay vung ra hai bên.
+字|zì tự|chữ|宀15-87/4-43(0-2) 子12-90/30-93(3-5)|Đứa trẻ 子 ngồi trong nhà 宀, nắn nót tập viết từng chữ.
+走|zǒu tẩu|đi; rời đi|0:28-69/21-32(7)|Phía trên người vung tay, phía dưới đôi chân sải bước đi.
+最|zuì tối|nhất|曰31-71/7-35(0-3) 取14-93/32-93(4-11)|Ai cũng muốn lấy 取 phần nằm trên cùng 曰, phần ngon nhất.
+昨|zuó tạc|hôm qua (昨天)|日11-38/18-69(0-3) 乍37-88/3-93(4-8)|Mặt trời 日 chợt 乍 lặn mất, ngày hôm qua trôi qua lúc nào không hay.
+左|zuǒ tả|bên trái|𠂇6-76/6-85(0-1) 工26-88/51-86(2-4)|Tay trái 𠂇 giữ cây thước 工 cho tay phải kẻ đường.
+作|zuò tác|làm; tác phẩm|亻6-41/8-86(0-1) 乍37-91/6-94(2-6)|Người 亻 chợt 乍 nảy ra ý hay, bắt tay vào làm ngay.
+坐|zuò toạ|ngồi; đi (xe, tàu)|人14-43/24-57(0-1) 人54-83/20-53(2-3) 土16-90/8-88(4-6)|Hai người 人 人 ngồi bệt trên đất 土, đối mặt nhau nói chuyện.
+做|zuò tố|làm|亻5-35/11-86(0-1) 故28-96/10-85(2-10)|Người 亻 cứ làm theo cách cũ 故, việc gì cũng tự tay làm lấy.
+馆|guǎn quán|quán; toà nhà công cộng (图书馆 thư viện)|饣4-48/6-86(0-2) 官46-93/8-93(3-10)|Quán của quan 官 nấu sẵn cơm 饣 đãi khách đi đường, ai cũng ghé vào được.
+哥|gē ca|anh trai|可28-76/7-43(0-4) 可8-94/36-94(5-9)|Hai chữ 可 chồng lên nhau, như anh trai cõng em trên vai.
+歌|gē ca|bài hát|哥5-52/11-93(0-9) 欠43-97/8-83(10-13)|Anh trai 哥 há miệng 欠 ngân nga một bài hát.
+给|gěi cấp|cho, đưa; giúp, hộ|纟9-43/10-80(0-2) 合41-98/9-88(3-8)|Đậy nắp hộp cho khớp 合, buộc sợi dây 纟 rồi đưa quà cho bạn.
+跟|gēn căn|với, cùng; theo; gót chân|足6-43/13-76(0-6) 艮40-97/7-92(7-12)|Bàn chân 足 bước sát gót người đi trước, theo hoài không rời.
+工|gōng công|công việc; thợ, công nhân|0:26-77/18-30(3)|Cây thước thợ hình chữ I, người thợ cầm theo đi làm mỗi ngày.
+关|guān quan|đóng, tắt; liên quan; cửa ải|丷32-73/8-26(0-1) 天14-88/27-85(2-5)|Cài hai cái then 丷 lên cánh cửa, đóng lại lúc trời 天 tối.
+贵|guì quý|đắt; quý|中28-74/4-41(0-3) 一8-93/32-48(4) 贝25-72/44-95(5-8)|Món đồ đặt ngay chính giữa 中 kệ 一, phải chất cả đống tiền 贝 bên dưới mới mua nổi. Vừa quý vừa đắt.
+国|guó quốc|nước, quốc gia|囗17-86/10-90(0,1,7) 玉29-74/27-71(2-6)|Tường thành 囗 bao kín bốn phía, che chở viên ngọc 玉 quý của cả nước.
+果|guǒ quả|quả; kết quả|田24-75/8-43(0-3) 木11-94/12-93(4-7)|Trái cây tròn có múi 田 treo lủng lẳng trên cây 木.
+常|cháng thường|thường, hay; bình thường|尚12-89/4-54(0-7) 巾26-74/47-95(8-10)|Chiếc khăn 巾 cũ vẫn còn 尚 dùng, ngày nào cũng lấy lau mặt như thường lệ.
+茶|chá trà|trà, chè|艹18-82/5-31(0-2) 人8-96/28-65(3-4) 木22-78/44-94(5-8)|Người 人 len giữa luống chè 木, hái búp lá non 艹 trên ngọn về pha trà.
+差|chà sai|kém; thiếu|羊9-83/4-88(0-5) 工27-84/59-89(6-8)|Bắt con cừu 羊 đi làm thợ 工, làm đâu sai đó, kém hẳn người ta.
+场|chǎng trường|sân, bãi; buổi, trận|土9-43/12-73(0-2) 𠃓33-92/12-89(3-5)|Bãi đất 土 rộng chan hoà nắng 𠃓, cả làng kéo ra sân tụ họp.
+唱|chàng xướng|hát|口9-39/26-60(0-2) 昌36-90/11-89(3-10)|Miệng 口 cất tiếng hát, giọng sáng rực như hai mặt trời 昌.
+妹|mèi muội|em gái|女3-43/11-83(0-2) 未40-97/5-94(3-7)|Cô bé 女 như cây non chưa 未 lớn hẳn, đứa em gái út trong nhà.
+门|mén môn|cửa|0:28-41/11-25(3)|Khung cửa đứng sừng sững, chấm nhỏ trên góc là cái then cài.
+们|men môn|hậu tố số nhiều (我们 chúng tôi)|亻4-37/8-88(0-1) 门32-85/18-91(2-4)|Một người 亻 đứng ở cửa 门 nhìn cả đám người kéo vào.
+米|mǐ mễ|gạo; mét|0:25-39/22-35(6)|Bông lúa đập xong, hạt gạo văng ra bốn phía quanh chữ thập ở giữa.
+面|miàn diện|mặt; mì (面条)|0:26-75/11-22(9)|Khuôn mặt nhìn thẳng: khung ngoài là đầu, ô ở giữa là mũi và mắt.
+名|míng danh|tên; nổi tiếng|夕3-75/6-81(0-2) 口34-83/56-89(3-5)|Trời tối 夕 không thấy mặt nhau, phải mở miệng 口 xưng tên.
+房|fáng phòng|nhà; phòng|户3-75/3-83(0-3) 方20-92/37-96(4-7)|Mở cánh cửa 户 ra là gian phòng vuông vức 方.
+旁|páng bàng|bên cạnh|亠30-71/3-25(0-1) 丷37-64/18-38(2-3) 冖11-92/30-60(4-5) 方17-75/40-94(6-9)|Mái hiên 冖 vươn rộng ra hai bên, khách đứng bên cạnh ở phía 方 nào cũng không bị ướt.
+个|gè cá|cái, chiếc (lượng từ chung); cá nhân|人10-96/8-58(0-1) 丨44-53/38-90(2)|Một người 人 chống cây gậy 丨 đứng đó. Đếm người hay đếm đồ đều tính từng cái một.
+认|rèn nhận|nhận biết, nhận ra|讠2-41/10-83(0-1) 人32-96/13-88(2-3)|Nghe giọng nói 讠 là nhận ra người 人 quen ngay.
+先|xiān tiên|trước|0:23-41/18-44(6)|Phần trên như bàn chân bước tới, đôi chân người 儿 theo sau: ai bước trước thì tới trước.
+一|yī nhất|một|0:10-92/41-56(1)|Một que tính đặt nằm ngang trên bàn: đếm được đúng một que.
+找|zhǎo trảo|tìm|扌6-44/8-91(0-2) 戈40-91/7-92(3-6)|Tay 扌 cầm ngọn giáo 戈 vạch bụi rậm, lùng tìm con thú đang trốn.
+三|sān tam|số ba|0:28-72/17-28(3)|Ba que tính nằm ngang xếp chồng lên nhau, đếm được ba.
+洗|xǐ tẩy|rửa, giặt|氵11-33/17-85(0-2) 先27-97/6-90(3-8)|Múc nước 氵 rửa trước 先 đôi chân lấm bùn rồi mới vào nhà.
+元|yuán nguyên|đồng (tiền); đầu tiên|二15-75/12-48(0-1) 儿10-95/38-85(2-3)|Hai nét 二 đặt trên đôi chân 儿 như cái đầu người. Đầu bao giờ cũng đi trước tiên.
+# Khung từng nét của các chữ một mảnh (chỉ số nét: x0-x1/y0-y1)
+八 0:7-41/40-77 1:43-96/19-74
+白 0:28-56/7-38 1:16-30/34-81 2:19-83/28-85 3:24-63/49-58 4:27-67/69-77
+北 0:32-42/17-80 1:14-38/42-51 2:11-36/68-81 3:56-86/30-52 4:50-94/10-85
+我 0:19-46/22-38 1:14-74/34-52 2:23-40/31-89 3:8-49/54-74 4:46-90/7-94 5:43-77/46-76 6:63-78/17-28
+五 0:27-75/12-24 1:34-51/20-75 2:25-74/38-74 3:4-96/68-83
+午 0:21-46/7-39 1:34-73/18-29 2:9-94/42-57 3:46-57/25-93
+不 0:17-87/12-28 1:10-64/19-73 2:43-53/33-92 3:61-89/45-70
+车 0:24-74/18-30 1:26-74/6-55 2:10-90/57-73 3:45-54/36-94
+出 0:21-75/28-55 1:71-83/22-51 2:44-58/5-79 3:22-79/60-89 4:72-83/58-91
+大 0:18-81/31-47 1:12-52/7-85 2:45-94/43-86
+弟 0:32-45/10-22 1:51-71/3-22 2:30-77/22-40 3:27-72/36-47 4:20-88/40-78 5:47-53/27-95 6:13-52/52-87
+六 0:42-58/13-26 1:10-92/32-48 2:14-43/53-80 3:59-80/54-80
+系 0:28-69/4-20 1:26-56/14-42 2:28-70/24-61 3:62-73/43-56 4:37-56/53-92 5:18-31/66-85 6:65-83/63-80
+电 0:19-33/31-71 1:24-78/26-68 2:32-60/43-51 3:30-63/58-66 4:39-93/9-90
+东 0:15-81/21-36 1:24-74/5-63 2:36-57/38-93 3:17-32/66-86 4:64-85/63-84
+真 0:24-77/12-24 1:46-56/4-34 2:32-40/30-70 3:34-70/27-68 4:38-58/39-45 5:37-58/48-53 6:36-59/56-61 7:10-92/61-75 8:17-45/74-93 9:58-77/73-92
+重 0:30-67/7-23 1:12-88/23-38 2:26-37/40-67 3:28-77/36-65 4:39-61/48-54 5:34-65/56-64 6:44-54/17-88 7:33-66/69-77 8:18-85/81-91
+儿 0:12-40/23-83 1:50-97/14-86
+二 0:25-74/22-35 1:11-92/58-72
+后 0:31-71/8-28 1:5-35/22-83 2:30-87/33-47 3:31-42/58-89 4:35-82/52-79 5:39-76/75-84
+回 0:12-28/22-78 1:17-89/16-79 2:34-43/38-60 3:38-67/35-55 4:40-62/51-57 5:25-73/64-73
+火 0:20-33/35-52 1:56-80/26-47 2:16-54/10-85 3:48-92/48-87
+几 0:12-40/18-85 1:36-97/12-85
+见 0:28-37/14-59 1:32-71/10-57 2:14-53/25-89 3:49-96/50-90
+今 0:4-53/4-60 1:46-97/13-52 2:41-54/37-50 3:25-69/54-93
+九 0:6-50/6-84 1:14-97/28-88
+口 0:21-36/29-75 1:26-83/24-65 2:32-74/61-71
+来 0:26-72/18-29 1:29-41/33-44 2:55-71/27-42 3:14-86/43-56 4:43-54/5-94 5:12-50/46-81 6:50-93/49-83
+了 0:21-77/10-36 1:35-60/30-89
+两 0:24-75/13-25 1:16-25/39-83 2:21-86/33-89 3:26-43/22-64 4:33-46/51-62 5:42-61/19-71 6:53-71/50-67
+马 0:27-70/11-47 1:30-85/24-93 2:11-69/61-75
+毛 0:25-62/7-28 1:21-64/31-46 2:7-74/47-69 3:35-98/21-87
+南 0:28-69/18-29 1:41-55/4-43 2:14-23/41-84 3:17-89/35-92 4:34-42/45-55 5:49-61/39-58 6:31-65/53-62 7:29-69/63-72 8:43-51/58-87
+能 0:12-45/8-42 1:38-48/22-36 2:14-25/45-87 3:21-45/42-90 4:21-36/54-59 5:20-36/65-70 6:54-79/12-29 7:52-86/8-44 8:56-82/51-67 9:52-94/46-87
+年 0:19-45/4-34 1:35-73/13-23 2:30-73/31-43 3:26-36/36-59 4:7-93/49-65 5:46-57/20-96
+牛 0:18-39/18-46 1:30-73/25-37 2:9-92/44-61 3:45-58/5-96
+女 0:31-79/7-89 1:22-69/35-83 2:6-95/36-52
+七 0:9-88/36-60 1:34-79/12-82
+气 0:14-42/5-38 1:32-70/14-25 2:28-60/27-37 3:17-93/38-90
+人 0:6-56/14-79 1:44-97/38-81
+日 0:26-36/20-83 1:31-73/16-86 2:31-58/43-51 3:30-65/71-78
+肉 0:18-29/24-85 1:24-81/19-92 2:32-55/5-47 3:46-65/32-46 4:31-53/44-69 5:44-65/54-71
+山 0:44-56/13-71 1:16-81/47-82 2:74-88/38-84
+商 0:42-56/3-14 1:12-90/12-29 2:33-42/26-37 3:52-65/18-40 4:20-31/39-87 5:26-78/33-95 6:31-46/45-61 7:53-65/45-56 8:35-43/61-80 9:38-63/58-75 10:40-60/71-77
+上 0:42-54/9-78 1:48-77/36-45 2:12-93/71-85
+身 0:36-55/3-23 1:31-39/18-58 2:34-68/16-95 3:36-56/30-36 4:35-56/40-46 5:14-64/50-65 6:14-83/29-86
+生 0:15-38/23-56 1:28-75/32-44 2:30-70/53-64 3:46-58/6-82 4:12-92/74-89
+十 0:9-93/33-50 1:43-56/6-93
+事 0:13-86/11-24 1:26-35/26-44 2:28-72/20-36 3:31-67/32-41 4:25-75/40-66 5:12-88/49-63 6:26-70/62-71 7:33-55/3-94
+手 0:30-69/5-22 1:28-70/25-36 2:9-92/41-56 3:36-58/16-91
+书 0:29-75/24-50 1:15-88/44-83 2:44-54/8-93 3:70-82/15-27
+水 0:34-56/6-92 1:10-45/34-78 2:54-82/20-46 3:50-97/36-72
+四 0:11-25/27-74 1:15-89/20-75 2:28-43/28-58 3:49-73/26-54 4:22-73/62-70
+网 0:17-28/18-88 1:23-82/14-92 2:28-47/29-68 3:29-47/39-67 4:46-67/26-73 5:49-70/39-69
+文 0:37-53/5-19 1:16-76/22-38 2:11-58/31-80 3:26-95/45-86
+西 0:21-74/12-24 1:13-27/39-81 2:18-88/33-85 3:30-43/21-63 4:49-72/19-59 5:24-70/68-77
+习 0:25-78/11-86 1:30-43/28-40 2:19-53/43-66
+下 0:10-91/10-27 1:46-54/18-90 2:50-76/36-53
+小 0:34-58/10-90 1:14-29/41-63 2:68-89/38-59
+方 0:42-59/6-21 1:12-91/25-41 2:40-73/42-89 3:10-54/33-82
+飞 0:10-94/18-89 1:60-81/29-48 2:55-81/49-66
+非 0:34-45/14-87 1:16-41/29-38 2:19-41/45-53 3:11-41/59-72 4:53-66/4-92 5:60-86/23-30 6:60-85/40-47 7:60-91/56-64
+干 0:28-74/7-19 1:9-93/33-50 2:43-55/15-93
+高 0:41-55/3-14 1:20-81/13-25 2:33-42/28-46 3:34-66/22-40 4:39-62/37-43 5:16-26/52-88 6:21-87/45-94 7:33-42/60-80 8:36-67/57-74 9:38-62/70-76
+兴 0:20-36/26-40 1:37-52/16-31 2:53-75/13-50 3:8-93/42-58 4:15-43/60-85 5:56-82/58-86
+也 0:7-77/29-68 1:41-52/7-67 2:23-94/33-85
+页 0:17-84/8-21 1:41-52/15-33 2:29-38/29-70 3:33-70/25-68 4:19-53/39-90 5:53-76/70-92
+衣 0:40-56/5-17 1:16-76/19-35 2:5-46/28-71 3:31-55/47-91 4:55-76/35-57 5:39-93/37-78
+用 0:12-32/12-83 1:28-79/9-89 2:35-63/31-39 3:34-65/46-55 4:43-54/15-80
+雨 0:28-75/13-24 1:15-25/37-81 2:18-90/30-88 3:43-54/20-76 4:30-41/48-55 5:29-41/61-68 6:57-70/44-51 7:57-69/58-66
+月 0:13-41/11-87 1:37-72/7-89 2:37-59/30-36 3:36-59/47-54
+再 0:23-77/8-19 1:25-37/29-86 2:32-74/25-90 3:45-54/14-59 4:38-62/40-48 5:8-93/51-66
+子 0:27-72/11-35 1:34-57/30-90 2:10-93/38-54
+走 0:28-69/21-32 1:45-55/6-44 2:14-84/35-51 3:46-54/42-76 4:50-74/53-61 5:9-40/53-90 6:33-94/60-92
+工 0:26-77/18-30 1:45-57/26-70 2:9-95/63-77
+门 0:28-41/11-25 1:14-26/18-86 2:49-83/10-92
+米 0:25-39/22-35 1:56-77/13-32 2:13-82/36-50 3:42-54/4-94 4:10-50/42-81 5:49-94/43-79
+面 0:26-75/11-22 1:35-51/18-40 2:13-27/38-83 3:17-87/30-84 4:34-42/38-79 5:54-62/35-77 6:39-54/48-54 7:39-54/60-66 8:24-75/72-80
+先 0:23-41/18-44 1:32-70/24-35 2:45-56/6-49 3:17-82/40-56 4:12-46/53-88 5:50-96/47-91
+一 0:10-92/41-56
+三 0:28-72/17-28 1:30-70/41-51 2:10-95/63-78

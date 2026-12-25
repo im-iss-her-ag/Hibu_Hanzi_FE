@@ -1,0 +1,300 @@
+部|D|M.day@22,92,56 manhghep~ghep@68,58,58||Mực đẩy mảnh ghép đỏ trượt khít vào chỗ trống của cả hình: bộ phận.
+惯|D|0-2:lich~lat@20,28,34 3-10:M.danhrang+banchaito*@54,93,72|zzz~nhun@84,22,24|Lịch lật từng tờ, mực còn ngái ngủ mà bàn chải đỏ vẫn tự đưa đều: quen.
+急|D|M.giam@50,64,58 ^ tim*~dapnhanh@50,80,32|_lua4@50,90,64 dongho~quay@84,22,22|Mực giậm chân liên hồi, kim đồng hồ quay tít, trái tim đỏ nóng như ngồi trên lửa: gấp.
+理|G|ngocvan*!~lapl@30,52,50 M.lau+khantay<@74,92,60||Mực lau viên ngọc đỏ xuôi theo đường vân, thuận thớ nên sáng bóng, gật gù: có lý.
+利|G|=~catngang M.chem+liem*<@75,92,56||Lưỡi liềm đỏ lia một nhát, bó lúa 禾 đứt ngọt làm đôi: sắc và lợi.
+数|G|bao3~demnhip@32,62,52 M.dem+roi<@78,92,54|dem3*@50,14,28|Mực gõ que vào từng bao gạo, gõ tới đâu hạt đỏ sáng tới đó: đếm số.
+碗|B|M.duc+duc@22,92,52 bat*!~nhun@66,62,62||Mực đục khoét hòn đá cho lòng cong lại, ra cái bát đỏ tròn xoe hai mắt: bát.
+狗|B|cho~nay@48,58,74 ^|songam*@88,26,20|Cả chữ hoá thành con chó canh cổng, thấy người lạ là sủa, tiếng đỏ dội ra: chó.
+猫|B|meo!~rung@34,60,60 =~lac|chuot*~chay@80,88,18|Con mèo nằm im trong ruộng mạ 苗, mông nhún nhún, rình con chuột đỏ chạy ngang: mèo.
+喂|D|M.nghe+dienthoai*@26,92,58 M.giatminh+dienthoai@74,92,56|songam@50,30,18|Mực gọi to vào điện thoại đỏ, đầu dây bên kia đang lơ mơ giật bắn mình: alô.
+办|D|M.dongdau+condau*@46,92,66 2:giot~roi@14,48,12 3:giot~roi:0.5@88,44,12|chonggiay@78,84,28|Mực nện con dấu đỏ xuống từng tờ, mồ hôi nhỏ hai bên, chồng việc vơi dần: xử lý.
+饱|D|chongbat~rung@22,68,46 M.no+bungtron*@66,92,66||Chồng bát ăn sạch cao ngất, cái bụng đỏ tròn căng, mực ngả người xoa: no rồi.
+报|D|M.chay+toibao*@28,92,60 M.giatminh@76,92,56|songam@50,22,18|Mực giơ tờ báo đỏ vừa chạy vừa hô tin nóng, con kia nghe xong tròn mắt: báo tin.
+背|D|M.hat+sachlung*@50,92,72 ^|bongchu~phong@84,22,24|Cuốn sách đỏ giấu sau lưng, mực nhắm mắt đọc vanh vách: học thuộc.
+笔|B|= butlong!~viet@50,62,72|netmuc@84,86,20|Rặng tre bên trên góp cái cán, chùm lông đỏ góp ngòi, cây bút tự lượn mấy nét mực: bút.
+必|G|0-2:M.dapngang+bua@25,94,66 3-4:dinh*~lun@78,61,32|_goccat@78,80,42|Mực đóng cây đinh đỏ ngập sâu vào gốc gỗ, chắc như đinh đóng cột: nhất định.
+变|D|bienhoa*@50,28,46 M.vay+duathan@50,95,50||Mực vẩy đũa thần, bông hoa đỏ hoá cá, cá hoá sao, sao hoá chim: biến đổi.
+便|G|M.keo@27,92,50 =~xoc|xeday*@70,90,52|Chữ 更 nặng trịch, mực đặt lên xe đẩy đỏ kéo cái là đi: tiện hẳn.
+遍|G|= bien4~demnhip@64,28,48|M.di@58,80,34 vongve*@88,70,18|Mực đi dọc phố đọc từng tấm biển, hết tấm cuối thì vòng đỏ khép lại: trọn một lượt.
+表|G|M.dang+aolong*@50,92,74 ^|lapl@86,22,16|Mực khoác áo lông đỏ lộn mặt ra ngoài, dang tay cho ai cũng thấy: biểu thị, bày ra.
+才|G|0:= 1:=~rung 2:M.ngoicho@20,93,42|mam*!~moc@50,16,32 dongho~quay@82,72,24|Nét ngang là mặt đất, mực đợi kim quay mấy vòng, giờ mầm đỏ mới chịu nhú: giờ mới.
+参|G|saodoi*^2 M.nhay@50,90,62 ^|M.mua@17,94,36 M.mua<@83,94,36|Mực đội ngôi sao đỏ nhảy vào giữa hàng đang múa: cho tham gia với.
+餐|D|M.moi+mubep@22,92,54 ^ banan*~nhun@66,68,62||Mực đầu bếp dọn bàn trải khăn đỏ, cơm canh bốc khói, mời ngồi vào bữa: bữa ăn.
+草|B|bamco!~lac@50,58,80 ^|borua*~bo@60,42,14|Cả chữ mọc thành bụi cỏ rung rinh, con bọ rùa đỏ bò lên tận ngọn: cỏ.
+层|D|0-2:= 3-6:banhlop~xeplen@58,64,52||Bánh, mứt đỏ, bánh, kem đỏ, cứ lớp này chồng lên lớp kia: từng lớp.
+查|G|= _mattroi~moc@50,62,30|M.soi+kinhlup<@84,95,42 sau*~bo@34,28,16|Trời vừa sáng mực đã soi từng gốc cây, phát hiện con sâu đỏ đang bò: kiểm tra.
+长|G|0-3:M.gia+tocdai*+gay@60,92,72||Mái tóc đỏ của cụ mực dài thượt, bay phấp phới ra tận mép khung: dài.
+超|D|M.chay@44,94,42 M.bay+aochoang*~vuot@54,56,46|gio@14,34,18|Mực khoác áo choàng đỏ vụt qua đầu con đang chạy, bỏ lại phía sau: vượt, siêu.
+晨|G|mattroi*!~moc@50,22,42 M.vac+cuoc+non@50,94,56||Mặt trời đỏ vừa ló, mực đội nón vác cuốc ra đồng, sương còn ướt chân: sáng sớm.
+称|G|bolua~nhun@30,34,40 M.goi<@78,92,56|canban*@30,74,46|Bó lúa đặt lên cái cân đỏ, kim nhích từng vạch, mực gọi tên người tới nhận: cân, gọi tên.
+成|G|nha!~nhun@68,50,62 dinh*~lun@44,78,24|M.dap+bua@20,94,48|Mực nện chiếc đinh đỏ cuối cùng, căn nhà đứng vững, mở mắt: thành rồi.
+楚|G|=~nghieng M.nhinxa+kinh*@50,96,50|lapl@84,56,14|Mực bước ra khỏi rừng rậm, đeo cặp kính đỏ vào, mọi thứ bỗng rõ mồn một: rõ ràng.
+处|G|M.chixuong@32,92,60 ghim*!~cam@70,52,46||Mực dừng chân, chiếc ghim bản đồ đỏ rơi xuống cắm phập: đúng chỗ này.
+船|B|tauthuy*!~lac@50,50,80 ^|song@50,90,92|Cả chữ hoá thành con tàu thân đỏ, nhả khói, nhún theo từng nhịp sóng: tàu thuyền.
+吹|D|M.thoi@26,92,58 nencay*@72,62,56||Mực phồng má thổi phù, ngọn lửa đỏ trên cây nến rạp xuống rồi lại bùng lên: thổi.
+春|D|canhdao*~no@50,34,80 mattroi!~nhun@50,76,36|chimbay@84,60,16|Cành đào bung từng bông đỏ, mặt trời ấm mở mắt, chim én chao qua: xuân về.
+带|G|0-8:M.di+dolung*@50,92,74||Mực thắt chiếc đai đỏ, giắt đủ thứ đồ quanh hông rồi mới ra khỏi cửa: mang theo, đai.
+单|G|0-7:M.ngoi@24,76,46|_ghebang*@50,80,92|Chiếc ghế băng đỏ dài thượt, mỗi mình mực ngồi một đầu: đơn độc.
+但|G|M.chay@28,92,58 mattroi~moc@68,36,36|muitenbe*@70,76,36|Dậy từ lúc mặt trời mới mọc, nhưng tới nơi vẫn trễ, mũi tên đỏ bẻ ngoặt lại: nhưng.
+当|G|vat3~roi@50,20,48 M.nang+ro*@50,94,56||Việc gì rơi xuống mực cũng giơ chiếc rổ đỏ hứng lấy: làm, đảm nhận.
+倒|D|M.nga@26,92,52 =~ngabang|amnuoc*~doc@50,24,24|Mực vấp một cái, chữ 到 đổ rầm theo, ấm nước đỏ trên tay đổ hết: đổ.
+灯|B|denlong*!~dua@34,58,54 =||Chiếc đèn lồng đỏ treo trên cây đinh 丁, lắc lư toả sáng hai bên: đèn.
+低|D|M.rap@28,93,44 =|vachngang*~nhun@28,66,46|Thanh chắn đỏ hạ xuống sát đất, mực cúi rạp người bò qua: thấp lè tè.
+典|B|tudien*!~mo@50,40,68 =|M.tomo<@88,95,32|Cuốn từ điển đỏ dày cộp đặt trên giá hai chân 八, mực vịn mép ngó vào: từ điển.
+掉|D|M.vo@26,92,60 =~rung|coc*~roi@54,46,22|Mực với lên chỗ cao, trượt tay, cái cốc đỏ rơi tuột xuống: rơi mất.
+定|D|= M.nghiem@44,94,54|okhoa*~dong@78,74,34|Dưới mái nhà mọi thứ đã ngay ngắn, ổ khoá đỏ bấm tách một tiếng: đã định.
+冬|B|nguoituyet!~nhun@50,40,54 =~rung|tuyet|Tuyết rơi, hai mảng băng dưới chân, người tuyết quàng khăn đỏ đứng cười: mùa đông.
+懂|D|tim~dap@20,54,32 M.aha@64,92,62|gomoi*@64,14,34|Mớ chỉ rối đỏ trên đầu mực bỗng duỗi thẳng thành một đường: hiểu rồi.
+度|G|= thuocdo*#phai@58,93,66 M.dogang@58,87,46||Dưới mái hiên, mực dang tay đo từng gang dọc cây thước đỏ: độ, mức độ.
+短|D|haiten~nhun@26,56,58 M.tixiu@72,92,60||Đặt cạnh mũi tên dài, mũi tên đỏ cụt ngủn, mực chụm hai tay đo: ngắn.
+段|G|0-4:bakhuc~tach@26,62,54 5-8:M.chemngang+riu<@76,93,60||Mực bổ rìu, khúc gỗ dài rời ra làm ba, khúc đỏ lăn ra trước: đoạn, khúc.
+发|G|0-4:M.giuong+cung@34,92,66|tenban*~vut@74,40,30|Mực kéo căng dây cung rồi buông, mũi tên đỏ vụt đi: phát, gửi đi.
+法|G|M.dap+buatoa*+kinh@28,88,58 M.len+matna~lui@74,88,46|_vungnuoc@50,89,96|Quan toà mực gõ búa đỏ, kẻ gian lủi thủi đi ra: phép, luật.
+份|D|M.nhan@24,92,56 banhphan~ghep@66,54,58||Cái bánh chia đều từng phần, miếng đỏ trượt ra đúng tay mực: suất của mình.
+封|G|thu!~nhun@32,52,56 M.dongdau<@78,92,54|dauson*~dong@32,54,20|Mực ấn cục son đỏ lên mép thư, không ai mở trộm được: niêm phong, lá thư.
+复|G|= mattroi~quacung@50,30,26 M.di~qualai@50,93,48|vongve*@86,28,20|Mặt trời hết vòng này tới vòng khác, mực vẫn đi một lối, mũi tên đỏ khép vòng: lặp lại.
+该|G|M.chilen@28,92,64 M.ngap@74,92,44|dongho*~rung@70,24,28|Mẹ chỉ lên chiếc đồng hồ đỏ đang reo, mực con ngáp dài, tới giờ ngủ rồi: nên, phải.
+改|D|=~nhoa M.lau+cuctay*<@70,92,62|vun@30,90,14|Chữ 己 viết sai, mực cầm cục tẩy đỏ xoá đi, nét mới hiện lại ngay ngắn: sửa.
+感|D|M.xucdong@50,64,58 tim*~dap@50,82,32||Mực ôm ngực, mắt rưng rưng, trái tim đỏ dưới chân đập từng nhịp ấm: cảm động.
+刚|G|0-3:lobanh@27,64,50 4-5:M.nhan+banhmi*@74,94,56||Ổ bánh mì đỏ vừa ra khỏi lò, khói còn bốc nghi ngút: vừa mới.
+更|G|0-4:mattroi*!~nacthang@50,40,44 5-6:M.nang@50,94,46|bacthang@86,72,40|Mực đẩy mặt trời đỏ lên một nấc, rồi một nấc nữa: càng, hơn nữa.
+公|G|dubien*@50,42,80 M.vui@50,94,42|M.ngoi@22,94,36 M.ngoi<@78,94,36|Cây dù đỏ xoè thật rộng, ai đi qua cũng được vào ngồi: của chung.
+共|G|0-3:hop*~nhac@50,40,48 4:M.nang@30,94,44 5:M.nang@70,94,44||Hai mực đứng hai bên, cùng một nhịp nâng bổng cái thùng đỏ to: cùng.
+够|G|M.noi@24,92,54 M.ngan<@76,92,58|bongchu~phong@24,20,28 bongchu~phong:0.5@50,12,22 bantay*@52,54,24|Con này nói một tràng không dứt, con kia giơ bàn tay đỏ chặn lại: đủ rồi!
+故|G|M.ngoi@22,94,38 M.ke+rau<@72,92,62|bongxua*@34,26,42|Cụ mực vuốt râu kể chuyện ngày xưa, toà lâu đài đỏ hiện ra trong bong bóng: chuyện xưa.
+观|G|nui3@22,40,32 M.nhin+ongnhom*@64,92,68||Mực đưa ống nhòm đỏ lên, chậm rãi ngắm cảnh từ bên này sang bên kia: xem.
+广|D|0:M.chay~qualai@62,92,28 1-2:=|gianra*~gian@62,58,54|Dưới mái chỉ có một vách, mực tí hon chạy mãi không hết, mũi tên đỏ kéo dài: rộng.
+海|B|giot3~chay songbien!~troi@58,66,76|thuyen*~lac@58,24,26|Suối sông đổ về thành con sóng biển cuộn cao, chiếc thuyền đỏ bé tí nhấp nhô: biển.
+喊|D|M.goi@24,92,60 nhomgio~nhun@72,62,48|songam*~phong@46,28,30|Mực khum tay hét thật to, tiếng đỏ lan ra, cả đám đằng xa cùng giơ tay đáp: hét.
+合|G|nap*~dong@50,38,54 hu!@50,74,48||Cái nắp đỏ hạ xuống khít rịt miệng hũ, cạch một tiếng, không hở chút nào: hợp.
+河|B|giot3~chay songuon!@60,52,80|thuyengiay*~xuoidoc@58,50,20|Nước chảy thành dòng uốn khúc, chiếc thuyền giấy đỏ trôi xuôi: con sông.
+黑|G|0-7:M.khoe@50,68,60 8-11:lua4*~rung@50,86,68|khoi~len@84,20,24|Ngồi trên bốn ngọn lửa đỏ, khói hun đen thui, chỉ còn hai con mắt trắng: đen như mực.
+红|G|cuonchi*!~xoay@22,46,40 =*~nhuom|M.quet+butlong*@84,95,38<|Sợi tơ đỏ quay tít, mực quét tới đâu chữ 工 đỏ rực tới đó: đỏ.
+忽|D|M.giatminh@28,92,56 hopluxo*!~bat@70,60,60||Đang yên lành, chiếc hộp bật tung, lò xo đỏ vọt lên, mực giật bắn mình: bỗng nhiên.
+湖|G|_ho!@48,82,92 M.cauca+rau+can<@72,74,50|ca*~nhayvot@24,60,20|Nước đọng lại thành hồ, ông cụ râu ngồi câu bên bờ, con cá đỏ nhảy vọt: hồ.
+护|G|M.dung+khien*@32,92,62 cua@74,56,58|M.lo@74,84,32|Mực giơ tấm khiên đỏ đứng chắn trước cửa, mực con nấp phía trong: bảo vệ.
+划|G|M.cheothuyen+cheo*@46,74,54 song~troi@50,90,92|thuyencon@46,80,66|Mái chèo đỏ dài như cây giáo rạch mặt nước, con thuyền lướt băng băng: chèo.
+画|G|0:=* 1-5:tranhnui~nhun@50,46,40 6-7:=|M.ve+butlong<@88,95,34|Trong khung 凵, cảnh núi hiện dần, mực kéo một nét đỏ cuối cùng bên trên: bức tranh.
+换|D|M.tang@22,92,54 M.tang<@78,92,54|tao*~trao@50,52,18 bongda~trao:1@50,52,18|Con này đưa quả táo đỏ, con kia đưa quả bóng, hai món bay ngang qua nhau: đổi.
+黄|G|0-10:M.khoe+ngocdeo*#vang@50,92,74|lapl*#vang@82,30,18|Mực ưỡn bụng khoe miếng ngọc vàng óng đeo trước ngực, ánh vàng loé lên: vàng.
+活|G|giot3~roi@18,30,34 M.songlai+luoi*@62,92,64||Mực khô queo nằm bẹp, nước vừa thấm cái lưỡi đỏ là bật dậy nhảy: còn sống.
+或|G|M.canh+giao@66,90,60 bienhai*@24,54,48 =||Mực cầm giáo canh ngã ba, tấm biển đỏ chỉ hai ngả: lối này hoặc lối kia.
+级|D|M.nhay~lencap@20,84,34 cauthang@52,70,84|co*@86,18,22|Mực nhảy từng bậc thang, bậc cao nhất cắm lá cờ đỏ: lên thêm một cấp.
+己|G|0-2:M.om+dayquan*@50,92,70||Sợi dây đỏ uốn đúng ba khúc, cuộn quanh mực đang ôm lấy chính mình: mình.
+计|G|M.chi@24,92,56 kehoach*@68,52,60||Mực lẩm nhẩm đếm từng bước, đường đi đỏ trên tờ kế hoạch nối dần tới đích: kế hoạch.
+际|G|M.batay@22,92,52 cocmoc*~dong@50,64,40|M.batay<@78,92,52|Cột mốc đỏ cắm trên gò, hai mực đứng hai bên bắt tay: ở giữa hai nước.
+绩|G|cuonchi~xoay@20,54,36 M.nang+cup*@62,92,62|giaymau|Cuộn tơ ngày nào cũng xe, cuối năm mực nâng chiếc cúp đỏ: thành tích.
+加|G|0-1:chonghop@36,68,52 2-4:hop*~cam@36,33,24|M.tang<@82,94,48|Chồng hộp đã cao, bạn còn thả thêm một hộp đỏ lên trên cùng: thêm.
+检|G|hopgo~rung@26,72,42 M.chixuong+kinh@68,92,60|bangkiem*@88,24,24|Mở hộp gỗ ra, mực nhìn từng món, danh sách hiện đủ từng dấu tích đỏ: kiểm tra.
+件|G|M.dem@25,92,50 ao3*~demnhip@68,42,60||Ba chiếc áo đỏ phơi trên dây, mực giơ tay đếm: một chiếc, hai chiếc, ba chiếc.
+健|D|0-1:M.hitdat+bangdau*@46,95,56 2-9:=~moc||Mực buộc băng đỏ, chống đẩy phăm phăm mãi không mệt: khoẻ.
+讲|G|M.noi+khanvan*@20,92,54 =|bongchu~phong@40,18,30 M.ngoi<@86,95,34|Ngồi bên giếng 井, bà mực vấn khăn đỏ kể chuyện, trẻ con nghe say sưa: kể, giảng.
+交|G|0-1:M.di@26,72,40 2-3:M.di<@74,72,40 4-5:=|cham*@51,66,14|Hai con đường bắt chéo, hai mực từ hai ngả gặp nhau đúng chấm đỏ: giao nhau.
+角|B|0-6:sungthu*!~nhun@46,52,78|M.cham<@88,95,34|Cả chữ cong lên thành chiếc sừng đỏ nhọn hoắt, mực chạm thử rồi rụt tay: sừng, góc.
+饺|B|M.go+dua@20,92,48 suicao*!~nhun@64,58,60|khoi~len@64,16,20|Mép bánh gấp chéo kín nhân, chiếc sủi cảo đỏ béo tròn mở mắt, mực giơ đũa gắp: sủi cảo.
+脚|B|banchan*!~buocchan@52,54,74 ^|bui@16,90,14|Cả chữ hoá thành bàn chân đỏ to đùng, giậm tới một bước, lùi lại một bước: chân.
+接|G|M.moi@24,92,56 M.di+no*<@72,74,48|_thuyen@74,82,52|Mực chìa tay đón cô gái cài nơ đỏ bước từ thuyền xuống bờ: nhận.
+街|B|0-2:nhapho!@17,54,60 9-11:nhapho!@83,54,60 3-8:duong@50,72,62|oto*~den@50,72,24|Hai dãy nhà mở mắt đứng hai bên, giữa là con đường, chiếc xe đỏ chạy tới: phố.
+节|G|dayden*~dua@50,20,88 M.quy+hoa@50,94,50|giaymau|Dây đèn lồng đỏ giăng ngang, mực quỳ dâng hoa, giấy màu tung bay: ngày lễ.
+借|G|M.om+sach*@24,92,54 M.doilai<@76,92,58|lich~lat@50,20,24|Mượn cuốn sách đỏ, lịch lật mấy tờ rồi, chủ chìa tay đòi mà mực vẫn ôm khư khư: mượn.
+斤|G|0-3:candon~nghieng@50,48,84||Chiếc rìu treo lên móc hoá quả cân đỏ, cán cân nghiêng dần rồi thăng bằng: cân.
+近|D|0-3:M.cham@34,82,46 4-6:=|nha*@74,60,42|Vừa bước ra đường 辶, ngôi nhà đỏ đã ở ngay trước mũi, chìa tua là chạm: gần.
+经|G|cuonchi~xoay@18,58,32 M.batbat<@84,94,46 khungcui*@52,52,56||Con thoi chạy qua chạy lại giữa những sợi tơ căng dọc, tấm vải đỏ dài dần: trải qua.
+睛|B|conmat~nhun@26,34,40 trongmat*~dao@64,58,60||Trong con mắt lộ ra tròng mắt đỏ tròn xoe, trong veo, đảo qua đảo lại: tròng mắt.
+静|D|M.suyt@28,92,62 =|la*~roicham@70,20,18|Mực đưa tay lên miệng suỵt, yên tới mức nghe được chiếc lá đỏ chạm đất: yên tĩnh.
+久|D|0-2:M.ngoicho+namdau*@46,92,66|mangnhen@84,16,30 donghocat@86,80,28|Chờ lâu tới mức mạng nhện giăng góc nhà, cây nấm đỏ mọc luôn trên đầu mực: lâu.
+酒|B|giot3~roi@14,28,30 voruou!~lac@50,60,64|M.bitmui@84,95,38<|Nước ủ lâu trong vò bịt vải đỏ, mùi nồng xộc lên, mực phải bịt mũi: rượu.
+举|D|0-4:M.con+bim*@50,40,30 5-8:M.nang@50,94,58||Mực bố nâng bổng mực con quấn tã đỏ lên cao tít: giơ.
+句|G|bongcau!@56,36,74 M.noi@22,94,46|cham*~dong@78,40,14|Mực nói một hơi, lời xếp thành hàng, dấu chấm đỏ đóng cộp cuối dòng: trọn một câu.
+卡|G|0-2:= 3-4:M.giay+the*@55,93,48||Mực kẹt cứng dưới khe 上, giãy mãi chẳng lên chẳng xuống, tay vẫn giơ tấm thẻ đỏ: thẻ.
+康|G|0-2:= 3-10:M.sangao+sang*@58,92,58|hatgao4~roi@58,86,40|Dưới mái nhà, mực lắc cái sàng đỏ, gạo rơi lách tách, cả năm no đủ: khoẻ mạnh.
+靠|G|0-6:=~nhun 7-10:M.tualung<@31,94,46 11-14:M.tualung@69,94,46|goitua*@50,80,30|Hai mực tựa lưng vào chiếc gối đỏ ở giữa, thiu thiu ngủ: dựa vào.
+科|G|=~lac M.rot+daudong*@72,70,48<|bahu@66,88,50|Mực đong lúa bằng cái đấu đỏ, đổ vào từng hũ riêng, không lẫn loại nào: khoa, môn.
+可|G|M.hoi@36,86,48 =~gat|v*~dong@24,24,20|Mực ngẩng đầu hỏi, nét móc 丁 gật xuống cái rụp, dấu tích đỏ bật lên: được.
+克|G|0-4:canban@44,60,60 5-6:M.titeo<@86,95,38|kepgiay*~cam@44,26,27|Cái kẹp giấy đỏ rơi lên cân, kim chỉ nhích một tẹo: một gam.
+刻|G|trukhac!@28,54,68 M.duc+duc<@72,92,56|motkhac*@82,22,28|Mực đục từng vạch lên cây cột, trên mặt đồng hồ sáng đúng một góc đỏ: một khắc.
+空|D|= M.nhunvai@32,94,46|hoprong*~doc@72,72,34|Mực dốc ngược cái hộp đỏ lắc mãi, chẳng có gì rơi ra: trống không.
+拉|D|M.keo@24,92,56 =~nghieng|daythung*@44,64,24|Mực níu sợi dây đỏ kéo hết sức, chữ 立 nghiêng dần theo tay: kéo.
+蓝|G|chumla*#lam~lac@50,28,48 chau*#lam@50,76,62|M.nhung+khantay*#lam@86,95,40<|Lá chàm ngâm trong chậu, mực nhúng tấm vải vào, nhấc lên đã xanh lam: xanh lam.
+篮|B|= giotre*!@50,68,60|_bongro~nay@50,36,24|Rặng tre đan lại thành chiếc giỏ đỏ, quả bóng nảy lên rồi rơi tọt vào lòng: giỏ.
+乐|G|0-4:M.gay+dan*@46,92,66|notnhac~len@82,22,22 M.mua<@88,95,30|Mực ôm cây đàn đỏ gảy tưng tưng, nốt nhạc bay lên, ai nghe cũng nhún: vui.
+离|G|= luoi~rung@38,40,42 tho*!~xa@66,76,40|dauchan~di@24,84,24|Chú thỏ đỏ vùng khỏi tấm lưới, để lại dấu chân, chạy xa dần: rời đi.
+礼|G|0-3:M.cui+hopqua*@26,93,60 4:M.cui<@76,93,54||Gặp nhau, hai mực cùng cúi chào, trao hộp quà đỏ: lễ phép.
+力|B|0-1:M.khoe+taito*@46,92,72||Mực gồng tay lên, bắp tay đỏ cuộn phồng căng cứng: sức mạnh.
+例|G|0-1:M.gio+kinh+saomau*@20,93,54 2-4:M.gio+saomau@52,94,40 5-7:M.gio+saomau@80,94,40||Thầy giơ ngôi sao đỏ làm mẫu, hai trò giơ ngôi sao y hệt: ví dụ.
+脸|B|matmahong!~nhun@50,50,82 ^||Khuôn mặt mực ghé sát, chớp mắt cười, hai gò má ửng đỏ: mặt.
+练|G|dailua*~luon@24,46,46 M.mua@62,92,64|lich~lat@88,18,20|Lịch lật từng ngày, mực múa dải lụa đỏ, hôm trước còn rối, hôm nay uốn tròn: luyện tập.
+亮|D|0-8:haidang*!@50,54,84|_song@50,92,92|Cả chữ dựng thành ngọn hải đăng đỏ, luồng sáng quét một vòng, đâu cũng rõ: sáng.
+辆|D|oto*~chayqua@50,30,38 M.dem@50,95,52|oto~chayqua:0.5@50,54,24|Từng chiếc xe chạy ngang, chiếc đỏ dẫn đầu, mực giơ tay đếm: một chiếc, hai chiếc.
+量|G|mattroi~moc@50,22,32 M.dogang@50,95,52|thuocday*~gian@50,70,56|Sáng sớm ra đồng, mực kéo thước dây đỏ đo hết quãng này tới quãng khác: đo lượng.
+留|G|M.ngoi@46,56,48 =|nhommuc~xa@84,24,24 den*@74,42,18|Cả đám đã về, mực vẫn ngồi trên bờ ruộng 田, thắp chiếc đèn đỏ: ở lại, để lại.
+流|G|0-2:M.vay<@84,58,34 3-9:songuon@46,50,96|thuyengiay*~xuoisong@46,50,24|Dòng suối ngoằn ngoèo chảy mãi, chiếc thuyền giấy đỏ cứ thế trôi theo: chảy.
+旅|G|M.di+co<@20,92,54 6-7:M.di+vali*<@52,92,46 8-9:M.di+balo<@82,92,44|maybay~troi@62,18,24|Theo sau lá cờ của người dẫn đường, mực kéo va li đỏ đi khắp nơi: du lịch.
+卖|D|M.goi+ganh*@50,92,58 ^|songam@86,16,18|Mực gánh hai thúng hàng đỏ, vừa đi vừa cất tiếng rao bán: bán.
+满|D|giot3~roi@50,14,36 ^ binhnuoc*!~day@50,64,68||Nước rót mãi không ngừng, mức trong bình đỏ dâng lên tận miệng: đầy.
+末|G|= =*~dap|M.vay@62,22,20|Vạch đỏ nhấp nháy tận ngọn cây, mực leo hết cỡ lên đó vẫy: cuối, ngọn.
+目|B|0-4:conmat~khep@50,50,84||Khung chữ dựng đứng ngả xuống thành con mắt mở to, chớp một cái: mắt.
+弄|G|M.nan@50,95,62 ^|vienngoc*~qualai@50,60,22|Mực lăn viên ngọc đỏ từ tay này sang tay kia, mân mê mãi không chán: nghịch, làm.
+努|G|tangda!~rung@66,54,56 M.day+bangdau*@24,94,54|mohoi@30,30,14|Mực buộc khăn đỏ ngang trán, nghiến răng đẩy tảng đá nhích từng chút: gắng sức.
+爬|G|M.leo~bolen@28,84,44 thanlan*!~bolen@68,52,52||Con thằn lằn đỏ quẫy đuôi bò lên tường, mực giơ tua bám đuổi theo sau: bò.
+怕|G|tim*~dapnhanh@20,50,32 M.so#trang@64,92,64||Tim đỏ đập loạn, mực sợ tới mức trắng bệch cả người, run bần bật: sợ.
+排|G|0-2:M.nang@17,95,42 3-10:hangkhoi~thavao@64,58,62||Từ thấp tới cao, khối đỏ thả vào đúng chỗ của nó, thế là đều hàng: xếp.
+碰|D|hon!~huc@28,60,42 hon!~huct@72,60,42|va*~toe@50,48,30|Hai hòn đá lăn lại đụng nhau đánh cạch, tia đỏ toé ra, bốn mắt tròn xoe: chạm.
+篇|B|= thetre*!~nhun@50,64,72||Thẻ tre xâu bằng sợi chỉ đỏ, trải ra kín chữ: trọn một bài văn.
+片|D|0-1:M.chem+dao@24,94,56 2-3:latmong*~tach@66,72,52||Dao lia nhẹ, từng lát đỏ mỏng dính tách ra xếp hàng: từng miếng một.
+漂|G|giot3~chay@14,40,36 ve*!~boitren@58,52,46|songnuoc@52,86,90|Tấm phiếu đỏ sặc sỡ bập bềnh trên mặt nước, càng trôi càng đẹp: đẹp.
+平|G|0-4:can!~canbang@50,50,84|vachngang*@50,20,60|Hai đĩa cân nhấp nhô rồi dừng lại đúng vạch đỏ: bằng phẳng.
+瓶|B|chai~lac@26,62,50 chai*!~lac:0.5@66,56,66||Hai chiếc chai đứng cạnh nhau trên kệ, chiếc đỏ cao hơn mở mắt nhìn sang: chai.
+普|G|nhomgio~nhun@50,72,60 mattroi*!~nhun@50,22,36||Mặt trời đỏ rọi xuống cả đám, ai đứng dưới cũng được một phần nắng: phổ biến.
+骑|D|ngua!~phi@50,64,76 M.cuoingua+khan*@50,54,46|bui@10,88,14|Mực quàng khăn đỏ nhảy lên lưng ngựa, phi một vòng tung bụi: cưỡi.
+千|D|0-2:M.giatminh@50,95,44|_luoi1000*~demnhip@50,36,72|Mười tấm, mỗi tấm một trăm chấm, lần lượt sáng đỏ lên: đủ một nghìn.
+墙|B|M.lau+bay@20,92,52 tuonggach*!~xeplen@64,58,64||Mực trát vữa, từng hàng gạch đỏ xếp chồng lên nhau thành bức tường: tường.
+且|G|0-3:chonghop~xeplen@50,42,58 4:=|cong*~nhun@86,24,22|Hộp này chồng lên hộp kia, dấu cộng đỏ nháy: vả lại, hơn nữa.
+青|G|mam*#luc!~moc@50,30,54 trang~lac@50,76,36||Mầm cây nhú lên xanh mơn mởn dưới ánh trăng, càng nhìn càng xanh: xanh.
+轻|G|xedo~noi@32,66,42 M.thoi<@80,92,50|chumbong*~noi@32,26,40|Chiếc xe chở sợi tơ nhẹ tới mức chùm bóng bay đỏ nhấc bổng, mực thổi nhẹ cũng trôi: nhẹ.
+清|G|giot3~roi@14,36,34 beca*!@60,60,64||Nước trong veo, đếm được từng viên sỏi dưới đáy, con cá đỏ bơi rõ mồn một: trong veo.
+情|D|tim*!~dap@32,56,54 M.om<@68,92,58||Trái tim đỏ to bằng cả người, mực ôm chặt vào lòng lắc lư: tình cảm.
+晴|D|mattroi*!~nhun@28,38,52 M.dang+kinhram@70,92,56|may~lui@80,22,24|Đám mây dạt ra, mặt trời đỏ cười tươi, mực đeo kính râm dang tay đón nắng: trời nắng.
+秋|G|bolua~lac@24,56,54 M.quet+choi@66,92,58|laphong*~roicham@56,20,20 laphong*~roicham:0.5@84,16,16|Lúa chín trĩu bông, lá phong đỏ rụng đầy sân, mực quét hoài không hết: thu tới.
+求|G|0-6:M.vanxin@36,92,60|aolongtreo*~lac@76,40,50|Mực quỳ chắp tay năn nỉ, mắt dán vào chiếc áo lông đỏ treo trên cao: cầu xin.
+取|G|tai@24,40,58 M.cham<@79,93,60|nhan*~layve@26,75,20|Mực với tay lên cái tai, lấy chiếc khuyên đỏ đem về: lấy.
+全|G|= ngocghep*~rap@50,70,48||Dưới mái nhà, bốn mảnh ngọc đỏ khép lại thành một viên nguyên vẹn: đủ cả.
+确|G|0-4:hon!~rung@24,72,46 5-11:M.hucda+sungdo*<@88,94,54|tialua~toe@46,44,16|Mực đội cặp sừng đỏ húc cái cốp, đá với sừng đều y nguyên, không sứt một mẩu: chắc chắn.
+然|G|mieng_thit*~nhun@30,38,40 cho~nay@70,40,46 lua4~rung@50,84,68||Thịt đỏ đặt trên lửa là thơm, chó ngửi thấy là chạy tới: tự nhiên như thế.
+让|G|M.moi@22,92,56 M.gia+khanvan*+gay~tien@66,92,58||Mực né sang một bên, đưa tay nhường cụ mực quấn khăn đỏ lên trước: nhường.
+如|G|M.tapthe+no@30,92,66 M.tapthe@72,92,44|xapxi*@72,24,24|Mẹ làm động tác nào con làm y động tác đó, dấu gần bằng đỏ: giống như.
+入|D|0-1:_M.chui~chuivao@50,74,52|hu*@50,76,44|Mực chụm người lại thành mũi nhọn, lách tọt vào cái hũ đỏ miệng bé tí: vào.
+色|G|ran*~doimau@50,54,82 ^||Con rắn ngóc đầu lên, da chuyển từ đỏ sang vàng, sang lục, sang lam: đủ màu.
+声|G|khanhda~lac@50,20,40 =|M.go+dui@58,95,46 songam*@86,34,20|Mực gõ vào phiến khánh treo dưới mái, tiếng đỏ ngân vang từng vòng: tiếng.
+省|G|xu*~roi@50,20,20 heodat!~nhun@50,68,60|M.vui<@88,95,30|Từng đồng xu đỏ rơi leng keng vào con heo đất, xài ít để dành: tiết kiệm.
+实|G|= M.nhoira+mu*@50,95,50||Tưởng nhà trống, một cái đầu đội mũ đỏ thò ra thật: thật.
+食|G|= M.an+muoi@32,95,46|noicom*!@72,78,38|Mực ngồi dưới mái, múc từng muôi từ nồi cơm đỏ nóng hổi: ăn thôi.
+使|G|M.chixa@24,92,60 M.chay+muquan*~tien@70,92,46||Mực chỉ tay một cái, viên quan nhỏ đội mũ đỏ chạy đi làm ngay: sai khiến.
+示|G|0-4:M.gio+bienmuiten*@36,94,58|M.di@82,95,38|Mực giơ tấm biển mũi tên đỏ, bạn cứ thế đi theo: chỉ cho biết.
+市|G|= khan*~dua@50,56,50|M.vay@20,94,38 M.xach<@82,94,38|Dưới mái lều treo tấm vải đỏ, người bán vẫy, người mua xách giỏ tới: cái chợ.
+适|G|= M.an+muoi+luoi*@58,79,48|bat~nhun@84,84,16|Mực đi một quãng lại nếm một món, tới món này thì lưỡi đỏ liếm mép: hợp.
+室|G|0-2:= 3-8:M.ngoi@34,80,40|_rem*@72,60,38 _ghesofa@34,78,48|Dưới mái nhà có rèm đỏ, ghế êm, mực ngồi thu lu: căn phòng.
+收|G|cuonday*~xoay@24,64,42 M.cuon<@70,92,60||Mực kéo sợi dây đỏ về, cuộn lại từng vòng gọn gàng: thu vào.
+受|G|taytren~nhun@50,14,40 khay*~ha@50,44,46 M.nang@50,96,44||Bàn tay trên hạ chiếc khay đỏ xuống, mực bên dưới giơ hai tay đỡ lấy: nhận.
+舒|D|nha!@22,40,42 M.namnghi~dua@64,70,50|vongnam*~dua@64,70,72|Mực nằm duỗi trên chiếc võng đỏ đung đưa bên hiên nhà, thở phào: dễ chịu.
+熟|G|noi*!~rung@50,42,62 lua4~rung@50,84,72|khoi~len@82,18,22|Nồi đỏ sôi lục bục trên bốn ngọn lửa, nắp nảy từng nhịp: chín rồi.
+顺|G|=~luon _M.namnghi~xuoi@58,72,38|lathuyen*~xuoi@62,76,46|Mực gối đầu trên chiếc lá đỏ, thả mình xuôi theo dòng 川, chẳng cần chèo: xuôi.
+司|G|0:= 1-4:M.goi+cavat@36,94,52|congty*!@78,62,38|Ông chủ mực khum tay hô một tiếng, cả toà công ty mái đỏ răm rắp nghe theo: công ty.
+思|G|0-4:M.nghi@42,52,50 5-8:=~dap|banhrang*~quay@78,18,28 banhrang~quay:0.5@88,42,15|Trong đầu bánh răng đỏ quay lạch cạch, trái tim bên dưới đập theo: nghĩ.
+算|G|= bantinh*@50,48,52 M.batbat@50,97,40||Mắt dán vào bàn tính, hai tay mực gảy từng hạt đỏ lách cách: tính.
+虽|G|laan~can@50,30,56 sau*~bo@50,78,40||Con sâu đỏ tuy bé tí mà gặm trụi cả chiếc lá to đùng: tuy.
+随|G|0-1:= 2-7:M.di@58,79,46 8-10:=|gio~troi@58,16,22 la*~baylen@84,38,26|Gió thổi chiếc lá đỏ bay tới đâu, mực đi theo tới đó: theo, tuỳ.
+所|G|cua!@24,54,56 M.oai+riu*<@76,92,56||Cánh cửa mở mắt, mực tiều phu dựng chiếc rìu đỏ bên cạnh: nơi, chỗ.
+它|G|= ran*~lac@46,74,48|M.chi<@86,95,36|Dưới mái nhà có con rắn đỏ nằm cuộn, mực chỉ tay: nó kìa!
+态|G|0-3:M.vui@22,94,56 4-7:M.keke<@80,94,56|lynuoc*#5@51,74,34 bongcuoi~nhun@24,20,30 bonghoi~nhun@78,20,30|Cùng ly nước đỏ còn một nửa, con này cười vui, con kia băn khoăn: thái độ.
+讨|G|M.noi@24,92,56 M.chi<@76,92,56|bonghoi@28,20,26 bongv*~phong@72,18,28|Con này nêu câu hỏi, con kia chỉ tay đáp lại, bong bóng đỏ bật ra: thảo luận.
+套|G|aotrum*^2 M.dang@50,92,64||Mực chui vào chiếc áo trùm đỏ rộng thùng thình, che kín từ đầu tới chân: bộ, vỏ bọc.
+特|G|bo*~nhun@34,62,54 chua@76,44,46|bo@62,88,22 bo@86,88,22|Giữa sân chùa, một con bò đỏ được nuôi riêng, khác hẳn cả đàn: đặc biệt.
+疼|D|= M.omdau+cucu*@58,92,56|tialua~chop@84,40,14|Cục u đỏ sưng phập phồng trên đầu, mực ôm đầu xuýt xoa: đau quá.
+提|D|M.xach+thungnuoc*@28,86,58 =~nhun||Mực xách bổng thùng nước đỏ, chữ 是 nhích lên theo từng nhịp nhấc: xách.
+题|D|dethi*!~nhun@28,54,54 M.gai+but@70,92,58||Tờ đề mở mắt hỏi vặn lại bằng dấu hỏi đỏ, mực gãi đầu cắn bút: đề bài.
+铁|G|0-4:namcham*@28,50,52 5-9:dinhbay~hutdinh@72,50,46||Cục nam châm đỏ vừa đưa lại gần, đinh bay vèo tới dính chặt: sắt.
+庭|G|= M.vui@58,92,42|M.be+no@34,94,36 M.con@82,94,26 amnuoc*@58,40,20|Dưới mái hiên, cả nhà mực lớn bé ra sân quây quần quanh ấm trà đỏ: sân nhà.
+停|G|M.ngan@24,92,56 dinhnghi!@70,58,58|bienngan*@50,16,22|Mực đang đi, thấy cái đình thì khựng lại, tấm biển đỏ giơ lên: dừng.
+挺|G|M.uonnguc@30,92,64 =~nhun|thanhdo*#7@90,50,56|Mực chống hông ưỡn ngực khoe dáng thẳng tắp, thước đỏ dâng quá nửa: khá, rất.
+通|G|= ongthong*@58,48,54|_M.phong~quaong@58,60,28|Mực chui tọt vào đầu ống đỏ bên này, vọt ra đầu bên kia: thông suốt.
+头|G|0-1:=*~dap 2-4:M.omdau@36,97,54||Hai chấm đỏ gõ trúng chóp đầu, mực đưa tay ôm lấy: cái đầu.
+推|G|M.day@22,93,54 xeday*~tien@68,76,48|chimnon~nhun@72,58,22|Mực gồng mình dồn sức vào chiếc xe đỏ, chim non ngồi trên xe lướt tới: đẩy.
+腿|B|doichan*!~buoc@50,54,80 ^||Cả chữ hoá thành đôi chân đỏ chắc nịch, sải tới một bước, lùi lại một bước: chân.
+完|G|=~nhun M.phuitay@50,95,50|ngoi*~dong@50,10,42|Viên ngói đỏ cuối cùng rơi đúng chỗ trên nóc, mực phủi tay: xong.
+万|G|0-2:bocap*!~nhun@50,56,46|bocap~lac@16,24,18 bocap~lac:0.3@50,16,16 bocap~lac:0.6@84,24,18 bocap~lac:0.2@14,60,16 bocap~lac:0.5@86,60,16 bocap~lac:0.8@20,90,18 bocap~lac:0.4@52,93,16 bocap~lac:0.7@84,90,18|Một con bọ cạp đỏ, rồi cả đàn bọ cạp con bò ra đen đặc, đếm không xuể: hàng vạn.
+王|D|0-3:M.oai+vuongmien*@50,92,72|M.cui@14,95,30 M.cui<@86,95,30|Mực đội vương miện đỏ đứng oai vệ, hai bên thần dân cúi chào: vua.
+往|G|M.di@22,92,44 M.di+gay+mu@58,92,58|bienchi*@88,34,28|Ông chủ chống gậy đi theo biển chỉ đường đỏ, mực lon ton bước cùng: về phía.
+为|G|0:mohoi~roi@30,20,12 1-3:M.batbat+muoi@44,92,64|bongnha*~nhun@80,24,32|Mực làm việc toát mồ hôi, trong bong bóng đỏ là cả gia đình: vì người thân.
+位|G|M.nghiem@26,90,54 M.dentoi@70,90,54|_odung@26,92,34 _odung*@70,92,34|Mỗi mực một ô dưới chân, con cuối nhảy vào ô đỏ còn trống: đúng vị trí.
+味|G|M.nemvi+muoi*@34,93,66 noi~soi@80,78,34||Mỗi thìa đỏ một vẻ mặt: cười tít, nhăn nhó, tròn mắt: mùi vị.
+温|G|giot3~roi@14,34,30 mattroi*!~nhun@56,18,32 chau@56,80,64|_M.ngam@56,86,46 khoinho~len@86,42,18|Chậu nước phơi dưới mặt trời đỏ, mực ngâm mình lim dim: ấm quá.
+闻|G|= tai!~nhun@56,60,48|songam*~qualai@44,22,24|Tiếng động đỏ lọt qua khe cửa, cái tai bên trong rung lên đón lấy: nghe.
+务|G|M.dibanh+khaybung*~tien@50,92,64 ^||Mực một tay nâng khay đỏ, chân thoăn thoắt chạy từ bàn này sang bàn kia: phục vụ.
+物|G|bo~nhun@32,60,56 M.om<@74,92,54|thegia*~dua@44,72,18|Mực ôm chặt con bò đeo tấm thẻ đỏ, không cho ai dắt đi: vật.
+夏|D|0-6:mattroi!~nhun@50,24,46 7-9:M.an+duahau*@50,95,52||Mặt trời to đùng trên đầu, mực ngồi gặm miếng dưa hấu đỏ mát lịm: mùa hè.
+相|G|cay!~nghieng@30,54,58 conmat~nhun@74,46,44|haichieu*~nhun@52,16,28|Con mắt nhìn cái cây, cái cây mở mắt nhìn lại, mũi tên đỏ đi về hai phía: nhau.
+响|G|M.het@22,92,54 nui!@74,66,54|songam*~qualai@48,36,24|Mực hét về phía núi, tiếng đỏ bay đi, dội vào vách rồi vọng trở lại: vang.
+向|G|0:chonggio*~huong@44,16,36 1-2:= 3-5:M.lo@52,72,34||Mũi tên gió đỏ trên nóc quay quay rồi dừng, mực ló ô cửa nhìn theo hướng đó: hướng về.
+像|G|M.nan+voi*@26,92,50 voi~nhun@70,60,58||Mực nặn con voi đỏ bé xíu, giống y chang con voi thật đứng trước mặt: giống.
+鞋|B|giaythethao*!~nhun@50,56,80 ^||Cả chữ hoá thành chiếc giày đỏ, dây buộc nơ, giẫm nhịp tung tăng: giày.
+心|B|0-3:tim*!~dap@50,54,74||Bốn nét chụm lại thành trái tim đỏ có hai mắt, đập thình thịch: tim.
+信|G|M.chay+thu*@30,92,62 =~gat|maymua@30,14,26|Mưa to mực vẫn ôm lá thư đỏ chạy tới đúng hẹn, chữ 言 gật đầu: thư, tin.
+姓|G|M.be+no+thetem*@32,92,66 M.con+thetem*@74,92,42||Mẹ đeo tấm thẻ đỏ, con sinh ra cũng đeo tấm thẻ y hệt: cùng một họ.
+须|G|0-2:guong@19,44,42 3-8:M.caorau+botcao+daocaoto*@60,94,80|mattroi~moc@19,87,22|Mặt trời vừa mọc, bọt đã đầy mặt, sáng nào mực cũng phải cầm dao cạo đỏ: phải.
+许|G|M.gat+no@26,92,62 M.nhay@74,92,44|bongv*~phong@34,16,24 mattroi@80,16,22|Mẹ gật đầu, dấu tích đỏ bật lên, mực con nhảy cẫng: cho phép.
+选|G|= M.giotay@58,80,46|M.dung@34,80,30 M.dung@82,80,30 vongkhoanh*@58,58,52|Con bước lên trước giơ tay xung phong, vòng bút đỏ khoanh ngay lại: chọn.
+雪|G|may!~nhun@50,24,62 M.quet+choi*@50,95,50|tuyet|Mưa đông thành tuyết trắng xoá, mực cầm chổi đỏ quét lối đi trước cửa: tuyết.
+言|G|0-3:=*~demnhip 4-6:mieng!~ha@52,80,38||Từng vạch đỏ lần lượt tuôn ra từ cái miệng bên dưới: lời nói.
+颜|G|0-8:bangmau@26,58,46 9-14:M.ve+mamau+butlong*<@70,93,66||Mực cầm bút lông đỏ, hai má đổi hết đỏ, vàng, xanh lá, xanh lam: màu.
+眼|B|M.quaylai+matto*@50,92,74 ^||Mực quay phắt lại, con mắt to đùng sau vòng kính đỏ nhìn chằm chằm: mắt.
+阳|G|nui!@26,66,52 mattroi*!~moc@68,40,52|hoa@86,88,16|Mặt trời đỏ nhô lên rọi vào sườn núi, cả vùng ấm rực: mặt trời.
+养|G|0-4:de~gam@58,48,58 5-8:M.cui+bolua*@22,94,46||Ngày nào mực cũng chìa bó lúa đỏ, con dê có cặp sừng cúi xuống gặm: nuôi.
+业|G|0-1:giachuong*~rung@50,44,58 2:M.go+dui@16,84,40 3:M.go+dui<@84,84,40 4:=||Hai mực đứng hai bên giá chuông đỏ, gõ đều nhịp: nghề của mình.
+夜|G|= M.nhinlen@26,93,46 trang*!~lac@68,56,48|sao~chop@44,52,8 sao~chop:0.5@88,42,8|Dưới mái nhà, mực ngồi ngẩng nhìn vầng trăng khuyết đỏ giữa đêm: đêm.
+宜|G|= mamco*~dong@48,72,50|M.gat<@86,95,34|Mâm cơm đỏ đặt xuống vừa khít dưới mái nhà, mực gật gù: hợp.
+已|G|0-1:= 2:=*~dap|M.no@74,72,34|Nét đỏ khép lên được nửa đường, mực đã ăn xong từ lúc nào: đã.
+以|G|0-1:tao!~rung@24,16,24 2-3:M.chilen+sao*<@68,95,58||Quả treo cao quá, mực cầm cây sào đỏ khều xuống: dùng, lấy.
+椅|B|= ghe*!@64,60,74|M.ngoi@64,58,30|Gỗ 木 đóng thành chiếc ghế đỏ bốn chân, mực nhảy lên ngồi tựa lưng: ghế.
+亿|G|M.viet+but@22,92,52 tamkhong*~demnhip@62,42,66||Mực viết một vạch rồi thêm tám vòng tròn đỏ, mãi mới hết: một trăm triệu.
+意|G|0-8:M.nhaymat@42,60,58 9-12:=|bongtim*~nhun@82,20,30|Mực nháy mắt một cái, trái tim nằm gọn trong bong bóng đỏ: ý trong lòng.
+因|G|= M.nghi@50,82,48|bonghoi*@86,14,24|Mực ngồi bó gối trong bốn bức tường, dấu hỏi đỏ hiện ra, sao lại ở đây: nguyên nhân.
+阴|G|nui@26,68,50 trang!~lac@66,40,46|may*~qualai@56,34,38|Đám mây đỏ kéo ngang che mất trăng, sườn đồi tối sầm: âm u.
+音|G|M.nghe@50,60,52 mattroi~nhun@50,80,32|notnhac*~baylen@80,34,24 ga@14,88,22|Mặt trời vừa lên, mực đứng nghe gà gáy, nốt nhạc đỏ bay khắp sân: âm thanh.
+银|G|thoibac!~lapl@32,58,58 M.soi<@80,92,50|lapl*@16,26,18|Thỏi bạc trắng loá loé ánh đỏ, mực ghé soi thấy cặp mắt mình nhìn lại: bạc.
+印|B|0-4:condau*!~dong@50,38,60|dauin*@50,83,32|Con dấu to nện cộp xuống giấy, nhấc lên để lại hình đỏ: in.
+应|G|= nhommuc~gat@56,58,44 =|bongv*@86,16,24|Ba con mực nhỏ đứng trên vạch cùng gật đầu, bong bóng đỏ có dấu tích: nên.
+英|G|chumla~lac@50,22,54 M.oai+hoacai*@50,93,62||Giữa đám cỏ, mực cài bông hoa đỏ ngẩng cao đầu, nổi bật hơn hẳn: anh tài.
+迎|G|=* M.dang+hoa@60,79,50||Con đường hoá thành thảm đỏ, mực ôm hoa dang tay ra cổng đón khách: đón.
+永|G|0-4:vocuc@50,58,88|M.bo+muboi*~vocuc@50,56,28|Dòng nước chảy thành vòng số tám, mực đội mũ bơi đỏ bơi mãi không tới bờ: mãi mãi.
+油|B|giot3~roi@50,14,30 chaidau*!~lac@50,64,66|hatlac@18,88,20 hatlac@84,88,20|Hạt lạc ép ra từng giọt vàng óng, chảy đầy chai dầu đỏ: dầu.
+游|G|giot2~roi@10,36,22 codich*@84,40,54 ^ M.boi~tien@40,76,46|songnuoc@50,88,94|Mực con quẫy tay bơi, mắt nhắm thẳng lá cờ đỏ cắm trên bờ: bơi.
+又|G|0-1:M.anluot+banhquy@28,93,64|hubanh*~nhun@74,72,42|Vừa nhai xong một cái, mực đã thò tay vào hũ bánh đỏ lấy cái nữa: lại.
+于|G|0-1:= 2:M.treo@50,86,46|ghim*~nhun@84,66,26|Mực móc mình dưới hai thanh ngang, chiếc ghim đỏ chỉ đúng nơi: ở tại đây.
+鱼|B|0-7:cadung!~boi@50,51,92|bot@86,22,20|Cả chữ hoá thành con cá vẩy ô vuông, quẫy cái đuôi đỏ, nhả bong bóng: cá.
+育|G|M.lonlen+bim@50,48,42 M.nang@50,96,42|binhsua*@86,60,26|Em bé lộn đầu chào đời, mẹ giơ tay đỡ, bình sữa đỏ chờ sẵn để nuôi lớn: nuôi dạy.
+园|B|= cay!~lac@40,52,44|hoa*~lac@66,64,30 hoa*~lac:0.5@74,72,20|Bốn bức tường rào quanh, bên trong cây xanh và mấy khóm hoa đỏ: khu vườn.
+原|G|0-1:= 2-6:giot~nhun@54,34,24 7-9:giot3~roi@54,72,34|vongkhoanh*~nhun@54,34,42|Vòng đỏ khoanh đúng giọt nước đầu tiên rỉ ra dưới vách đá, rồi mới thành dòng: ban đầu.
+越|G|hangrao*@50,82,40 M.chay+riu~nhayqua@50,92,44||Mực vác rìu lấy đà vọt qua hàng rào đỏ, càng nhảy càng hăng: càng, vượt.
+云|B|may!~troi@50,54,86 ^|_mattroi*@76,30,30 M.namngu@46,42,34|Hai làn hơi cuộn lại thành đám mây bồng bềnh, mực nằm ngủ trên lưng, nắng đỏ ló sau: mây.
+租|G|M.tang+bolua@26,92,56 M.tang+chiakhoa*<@76,92,56|nha@50,22,28|Mực nộp bó lúa, chủ nhà trao chiếc chìa khoá đỏ: thuê.
+组|G|vonggop*~nhun@50,64,84 nhommuc~nhun@50,64,58||Sợi tơ đỏ quây một vòng, gom ba con mực đứng sát lại: một tổ.
+嘴|B|mieng!~ha@22,56,38 dauvit!~ha@66,52,60||Miệng người há, mỏ con vịt đỏ cũng há, đua nhau kêu và ăn: miệng.
+座|G|= dayghe~nhun@60,76,58|M.ngoi@41,74,24 M.ngoi@60,74,24 muiten*#xuong~nhac@79,50,14|Chỗ ngồi kê sẵn dưới mái, hai chỗ đã có người, mũi tên chỉ vào chiếc ghế đỏ còn trống: chỗ ngồi.
+啊|D|M.aha@26,92,58 =~nhun|bongthan*~phong@44,18,30|Mực vỗ trán, bong bóng đỏ bật dấu chấm than: à, ra là vậy!
+安|G|= M.thiu+tra*@50,92,50|_mua@50,52,98|Ngoài trời mưa rả rích, dưới mái nhà mực ôm chén trà đỏ lim dim: yên ổn.
+般|G|M.cheothuyen+sao@28,66,42 M.cheothuyen+sao@74,66,42|thuyencon*@28,72,46 thuyencon*@74,72,46 song@50,90,92|Hai chiếc thuyền đỏ giống hệt nhau, hai con mực chống sào y như nhau: kiểu, loại.
+板|G|= tamvan*!~lat@66,54,58||Khúc gỗ xẻ ra tấm ván đỏ, lật mặt nào lên cũng phẳng lì: tấm.
+词|G|M.noi+muquan@26,92,60 M.viet+but<@76,92,52|thetu*~nay@50,28,28|Quan mực nói một tiếng, một tấm thẻ đỏ nảy ra, thư ký chép từng từ một: từ.
+而|G|0-5:haitoa~xoc@50,62,96|bui@12,86,16|Hai toa xe khác nhau, một cái móc đỏ nối lại thành một đoàn: và, mà.
+队|D|quayhang*@20,58,42 M.dung<@46,92,48|M.dung<@66,92,44 M.ngoicho<@86,93,38|Trước quầy hàng đỏ, từng con mực nối đuôi nhau xếp thành một hàng: xếp hàng.
+顾|G|M.khoc+bangdan*@24,92,48 M.cui<@72,92,60||Nghe bạn khóc, mực ngoảnh lại, dán miếng băng đỏ lên trán, vỗ về chăm sóc: chăm sóc.
+结|G|=~rung nutmay*~dua@66,54,62||Sợi tơ luồn qua luồn lại rồi thắt thành chiếc nút may mắn đỏ: thắt nút.
+哭|D|0-2:tiale@30,70,36 3-5:tiale<@70,70,36 6-9:M.khoc+muido*@50,94,60|vungnuoc@50,95,70|Mực ngửa cổ gào, mũi đỏ ửng, nước mắt phun thành hai vòi: khóc.
+绿|G|cuonchi*#luc!~nhun@26,42,42 chau*#luc@66,76,52|la*#luc~roicham@66,24,20|Lá rơi vào chậu nhuộm, sợi tơ nhúng xuống rồi ngả dần sang xanh lá: xanh lá.
+论|G|M.hat+micro*@20,92,54 M.giotay@54,92,46|M.giotay@82,92,46 bongchu~phong@46,18,24|Con cầm micro đỏ nói trước, hai con sau giơ tay chờ lượt: bàn luận có thứ tự.
+药|G|chumla~lac@50,18,48 sieu*!~rung@46,72,50|khoi~len@82,40,20 M.chua<@88,95,30|Lá cỏ thuốc thả vào siêu đất đỏ, sắc đặc đắng ngắt, mực nhăn mặt: thuốc.
+由|G|0-2:= 3:mam!~moc@48,20,40 4:=|hat*~dap@48,66,9|Mầm cây nhô khỏi thửa ruộng, bên dưới hạt giống đỏ nhấp nháy: mọc ra từ đó.
+筷|B|= doidua*!~gap@50,62,64|suicao~nhac@50,84,20|Hai que tre hoá thành đôi đũa đỏ, kẹp lấy miếng ăn thật nhanh: đũa.
+凉|D|bang2~rung@18,56,40 M.quat+quat*@54,92,62|gio~troi@84,24,20|Cạnh hai tảng băng, mực phe phẩy chiếc quạt đỏ, nhắm mắt: mát rượi.
+鸟|B|0-4:chim*!~nhun@50,52,82|notnhac@86,18,18|Cả chữ hoá thành con chim đỏ nghiêng đầu, chấm nhỏ là mắt, nét cuối là đuôi: chim.
+其|G|0-5:nia*~nhun@50,42,64 6-7:=|M.chi<@88,95,34|Cái nia đỏ đan nan chéo kê trên hai chân, mực chỉ vào: chính cái đó.
+堂|B|cungdien*!~moc@50,40,78 =|M.diqua@50,97,20|Trên nền đất đắp cao mọc lên gian nhà lớn mái đỏ rộng thênh thang: nhà lớn.
+愿|D|M.chaptay@50,66,58 tim~dap@50,84,28|saobang*~vut@76,20,34|Ngôi sao băng đỏ vụt qua, mực chắp tay nhắm mắt thầm mong từ đáy lòng: muốn.
+运|G|= may!~troi@60,48,54|hop*~troi@60,24,22|Đám mây cõng kiện hàng đỏ trôi dọc con đường: vận chuyển.
+咱|D|M.khoacvai@34,92,58 M.khoacvai<@66,92,58|_vonggop*~nhun@50,66,88|Mực kéo cả người nghe vào khoác vai, vòng đỏ ôm trọn hai đứa: chúng ta.
+脏|G|0-3:M.bitmui@23,93,54 4-9:aoban*~dua@67,50,50|ruoi~quanh@72,12,11|Chiếc áo đỏ loang lổ vết bùn đen, mực bịt mũi quay đi: bẩn.
+澡|G|giot3~roi@50,14,40 _M.hat+mutam*@50,84,56|bontam@50,82,72 bot@82,46,20|Nước dội ào ào, mực đội mũ tắm đỏ ngồi trong bồn, hát vang như chim: tắm.
+占|D|co*~cam@50,26,40 M.tron@50,93,52|M.ngoicho<@90,95,28|Mực cắm phập lá cờ đỏ rồi nằm choài ra, giữ trọn cả chỗ: chiếm.
+照|G|M.chup+mayanh*@50,64,56 lua4~rung@50,86,72|tialua~chop@84,24,24|Bốn ngọn lửa hắt sáng, mực giơ máy ảnh đỏ bấm tách, cả phòng loé lên: chiếu, chụp.
+者|G|M.gia+rau+gay@28,92,56 mattroi!~nhun@74,24,30|M.di+mu*~chayqua@62,95,36|Cụ mực đứng phơi nắng, nhìn một con đội mũ đỏ đi qua: người ấy.
+直|G|quadoi*~dua@50,32,56 conmat@50,78,50||Sợi dây dọi đỏ thả xuống thẳng tắp, con mắt nheo lại ngắm: thẳng.
+只|G|chimnon!~ha@50,38,58 =~buoc|dem1*@86,24,18|Cái miệng há ra trên hai chân bé xíu, chờ mãi được đúng một hạt đỏ: chỉ.
+纸|G|=~rung giay!~phat@68,60,54|hacgiay*~vocanh@66,20,30|Sợi xơ ép phẳng thành tờ giấy, gấp vài nếp là hoá con hạc đỏ: giấy.
+钟|B|M.go+dui@20,92,52 chuong*!~dua@66,50,66|songam@88,86,18|Mực vung chày gõ, quả chuông đỏ treo giữa sân ngân nga báo giờ: chuông, giờ.
+周|D|0-1:= 2-7:vong7*~demnhip@50,50,54|M.tua@50,64,28|Bảy hạt đỏ xếp quanh mực, sáng lần lượt đủ một vòng: trọn một tuần.
+主|G|0:=*~dap 1-4:M.oai@50,94,64|M.cui@14,95,32 M.cui<@86,95,32|Chấm đỏ sáng ngay trên đỉnh đầu, mực chống nạnh đứng giữa: chủ.
+助|G|oto*~xoc@28,64,48 M.day<@66,92,52|M.day<@88,94,44|Chiếc xe đỏ chết máy, một con đẩy không nổi, thêm một con góp sức là lăn bánh: giúp.
+装|D|M.ngoi@50,60,46 valiphong*~rung@50,78,56||Mực nhét áo quần vào va li đỏ phồng căng, phải ngồi đè lên mới đóng được: đựng, xếp vào.
+自|G|0-5:M.chimui+muido*@50,92,72||Mực chỉ thẳng vào cái mũi đỏ của mình: tự, chính mình.

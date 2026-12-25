@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><style>:root{--nen:#f5f0e6;--muc:#1d1a16;--son:#c93a2e;--o:#fffcf5;--ke:#e7b8a8}body{margin:0;background:var(--o);font:11px system-ui;display:grid;grid-template-columns:repeat(14,1fr)}div{text-align:center;height:104px}svg{height:86px;width:86px;overflow:visible}</style><body>
+<script src="../muc.js"></script><script src="../kho.js"></script><script src="../vat.js"></script><script src="../san.js"></script><script src="../bo-sung/h3.js"></script><script src="../bo-sung/h4.js"></script><script src="../bo-sung/h5.js"></script><script src="../bo-sung/them.js"></script><script src="../bo-sung/h1.js"></script>
+<script>
+const q=new URLSearchParams(location.search), w=q.get('w')
+const o=(ten,html,vb='-56 -56 112 112')=>{const d=document.createElement('div');d.innerHTML=`<svg viewBox="${vb}">${html}</svg><br>${ten}`;document.body.append(d);return d.firstChild}
+if(w==='vat')(q.get('ten')?q.get('ten').split(',').filter(k=>VAT[k]):Object.keys(VAT).slice(+q.get('a'),+q.get('b'))).forEach((k,i)=>{const v=VAT[k],e=v[2]&&v[2][3]?[-1,1].map(s=>`<circle cx="${v[2][0]+s*v[2][2]}" cy="${v[2][1]}" r="${v[2][3]}" fill="${(v[2][4]??'$o')==='$m'?'var(--muc)':'var(--o)'}"/>`).join(''):'';o(k,mau(veVat(k),i%3===0)+e)})
+if(w==='cam')(q.get('ten')?q.get('ten').split(',').filter(k=>CAM[k]):Object.keys(CAM).slice(+(q.get('a')||0),+(q.get('b')||999))).forEach((k,i)=>{const s=o(k,'','-70 -150 170 170');new Muc(s,{x:0,y:0,s:1,tt:HAITAY.has(k)?'doc':'cam',seed:i+3,do:[{ten:k,do:i%2}]}).draw(.4)})
+if(w==='deo')(q.get('ten')?q.get('ten').split(',').filter(k=>DEO[k]):Object.keys(DEO).slice(+(q.get('a')||0),+(q.get('b')||999))).forEach((k,i)=>{const s=o(k,'','-80 -150 160 165');new Muc(s,{x:0,y:0,s:1,tt:'dung',seed:i+3,do:[{ten:k,do:i%2}]}).draw(.4)})
+if(w==='tt')(q.get('ten')?q.get('ten').split(',').filter(k=>TT[k]):Object.keys(TT).slice(+q.get('a'),+q.get('b'))).forEach((k,i)=>{const s=o(k,'','-105 -165 210 185');new Muc(s,{x:0,y:0,s:1,tt:k,seed:i+3}).draw(+(q.get('t')??.7))})
+</script>

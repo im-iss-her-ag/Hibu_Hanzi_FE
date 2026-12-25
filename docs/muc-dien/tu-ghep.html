@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mực ghép từ, bản xem thử</title>
+<link rel="stylesheet" href="../../src/assets/fonts/han.css">
+<style>
+@font-face { font-family: 'Be Vietnam Pro'; font-weight: 400; src: url(../../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-400-normal.woff2) format('woff2'); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+1EA0-1EF9; }
+@font-face { font-family: 'Be Vietnam Pro'; font-weight: 400; src: url(../../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+2000-206F; }
+@font-face { font-family: 'Noto Serif'; font-weight: 500; src: url(../../node_modules/@fontsource/noto-serif/files/noto-serif-vietnamese-500-normal.woff2) format('woff2'); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+1EA0-1EF9; }
+@font-face { font-family: 'Noto Serif'; font-weight: 500; src: url(../../node_modules/@fontsource/noto-serif/files/noto-serif-latin-500-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+2000-206F; }
+:root { --nen: #f5f0e6; --muc: #1d1a16; --son: #c93a2e; --chu: #1d1a16; --phu: #675f53; --o: #fffcf5; --vien: #cfc3ad; --ke: #ecd2c6; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not(.sang) { --nen: #191816; --muc: #ece7dc; --son: #dd5a43; --chu: #f1ebdf; --phu: #a59b8b; --o: #211f1c; --vien: #3f3b35; --ke: #3d2e28; color-scheme: dark; } }
+* { box-sizing: border-box; margin: 0; }
+html { scrollbar-color: var(--vien) transparent; }
+body { background: var(--nen); color: var(--chu); font: 400 16px/1.6 'Be Vietnam Pro', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--son); color: #fffaf2; }
+:focus-visible { outline: 2px solid var(--son); outline-offset: 3px; border-radius: 6px; }
+button, input { font: inherit; color: inherit; }
+main { max-width: 900px; margin: auto; padding: 30px 22px 90px; }
+h1 { font: 500 clamp(26px, 4vw, 38px)/1.2 'Noto Serif', Georgia, serif; letter-spacing: -0.02em; text-wrap: balance; }
+.dan { color: var(--phu); max-width: 60ch; margin: 6px 0 22px; }
+#san { position: relative; aspect-ratio: 2; background: var(--o); border: 1px solid var(--ke); border-radius: 4px; overflow: hidden; }
+#san > div { position: absolute; top: 0; width: 50%; height: 100%; }
+#san > div:nth-child(1) { left: 0; } #san > div:nth-child(2) { left: 50%; } #san > div:nth-child(3) { left: 25%; }
+.san { width: 100%; height: 100%; display: block; overflow: visible; }
+.ten { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
+.ten b { font: 700 44px/1 'Noto Serif SC', 'Noto Serif CJK SC', serif; color: var(--son); }
+.ten strong { font: 500 30px/1.1 'Noto Serif', Georgia, serif; }
+.ten span { color: var(--phu); }
+#nghia { font-size: 19px; margin-top: 4px; }
+#canh { margin-top: 10px; font-size: 17px; line-height: 1.7; text-wrap: pretty; min-height: 3.4em; }
+.nut { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.nut button { background: none; border: 1px solid var(--vien); border-radius: 12px; min-height: 44px; padding: 0 15px; cursor: pointer; font-size: 15px; }
+#tu { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--vien); }
+#tu button { font: 700 22px/1 'Noto Serif SC', 'Noto Serif CJK SC', serif; min-height: 50px; }
+.nut button:hover { background: var(--o); }
+.nut button[aria-pressed=true] { background: var(--son); border-color: var(--son); color: #fffaf2; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Hai cảnh gặp nhau thành một từ</h1>
+  <p class="dan">Bản xem thử cho từ ghép. Mỗi chữ diễn phần của mình, rồi hai cảnh chập lại thành nghĩa của cả từ.</p>
+  <div id="san"><div></div><div></div><div></div></div>
+  <div class="ten"><b id="chu"></b><strong id="py"></strong><span id="hv"></span></div>
+  <p id="nghia"></p>
+  <p id="canh"></p>
+  <div class="nut" id="buoc" role="group" aria-label="Chặng"></div>
+  <div class="nut" id="tu" role="group" aria-label="Chọn từ"></div>
+</main>
+<script src="muc.js"></script><script src="kho.js"></script><script src="vat.js"></script><script src="san.js"></script><script src="bo-sung/h3.js"></script><script src="bo-sung/h4.js"></script><script src="bo-sung/them.js"></script><script src="bo-sung/h1.js"></script><script src="bo-sung/tu.js"></script>
+<script src="du-lieu/h1.js"></script><script src="du-lieu/h2.js"></script><script src="du-lieu/h3.js"></script><script src="du-lieu/h4.js"></script>
+<script>
+const $ = (id) => document.getElementById(id), it = matchMedia('(prefers-reduced-motion: reduce)').matches, o = [...$('san').children]
+const tim = (c) => Object.values(DL).flat().find((d) => d.c === c), doan = (T, a, b) => muot(Math.min(1, Math.max(0, (T - a) / (b - a))))
+/* Các chặng: chữ → chữ trước diễn → chữ sau diễn → chập lại → cả từ → tách ra về hai chữ. */
+const CHANG = [['Hai chữ', 0], ['Chữ trước diễn', 2.4], ['Cả hai cùng diễn', 5.8], ['Cả từ', 8.6]]
+let q, s = [], T0 = 0, giu = null
+function chon(w) {
+  q = w; o.forEach((e) => (e.textContent = '')); const [a, b] = [...w.w].map(tim); s = [new San(o[0], a, false), new San(o[1], b, false), w.x ? new San(o[2], { c: w.w[0], net: ['M512 388L513 388L513 389Z'], m: [['=', [0]]], v: '=', x: w.x }, false) : null]
+  s[2]?.L.net.remove(); $('chu').textContent = w.w; $('py').textContent = w.py; $('hv').textContent = w.hv; $('nghia').textContent = w.n; $('canh').textContent = w.t
+  ;[...$('tu').children].forEach((e) => e.setAttribute('aria-pressed', e.textContent === w.w)); T0 = performance.now(); if (it) giu = w.x ? 8.6 : 5.8; if (it) ve(giu, 0.6); danh()
+}
+function ve(T, t) {
+  const co = !!s[2], het = co ? 13 : 8.8, k1 = T < het ? doan(T, 0.9, 2.1) : co ? 0 : 1 - doan(T, het, het + 1.3), k2 = T < het ? doan(T, 4.2, 5.4) : co ? 0 : 1 - doan(T, het, het + 1.3)
+  const gop = co ? (T < 12.2 ? doan(T, 7.6, 8.4) : 1 - doan(T, 12.9, 13.8)) : 0, no = co ? (T < 11 ? doan(T, 8, 8.7) : 1 - doan(T, 12.3, 12.9)) : 0
+  s[0].ve(t, k1); s[1].ve(t, k2); o[0].style.transform = `translateX(${gop * 50}%) scale(${1 - gop * 0.8})`; o[1].style.transform = `translateX(${gop * -50}%) scale(${1 - gop * 0.8})`; o[0].style.opacity = o[1].style.opacity = 1 - gop ** 4
+  if (co) { s[2].ve(t, no > 0 ? DOI + (1 - DOI) * no : 0); o[2].style.visibility = no > 0 ? '' : 'hidden' }
+  return co ? 14.6 : 11.2
+}
+const danh = () => { const T = giu ?? 0; [...$('buoc').children].forEach((e, i) => { e.hidden = i === 3 && !q.x; e.setAttribute('aria-pressed', giu !== null && CHANG[i]?.[1] === T) ; if (i === 4) e.setAttribute('aria-pressed', giu === null) }) }
+CHANG.forEach(([ten, T]) => { const b = document.createElement('button'); b.textContent = ten; b.onclick = () => { giu = T; if (it) ve(T, 0.6); danh() }; $('buoc').append(b) })
+{ const b = document.createElement('button'); b.textContent = 'Diễn cả vòng'; b.hidden = it; b.onclick = () => { giu = null; T0 = performance.now(); danh() }; $('buoc').append(b); if (it) b.remove() }
+TU.forEach((w) => { const b = document.createElement('button'); b.textContent = w.w; b.lang = 'zh'; b.onclick = () => chon(w); $('tu').append(b) })
+const nhip = (n) => { requestAnimationFrame(nhip); if (it || !q) return; const T = (n - T0) / 1000, V = ve(giu ?? T, n / 1000); if (giu === null && T > V) T0 = n }
+chon(TU.find((w) => w.w === decodeURIComponent(location.hash.slice(1))) ?? TU[0]); requestAnimationFrame(nhip)
+</script>
+</body>
+</html>

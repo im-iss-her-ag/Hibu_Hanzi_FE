@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mực diễn 1500 chữ</title>
+<link rel="stylesheet" href="../../src/assets/fonts/han.css">
+<style>
+@font-face { font-family: 'Be Vietnam Pro'; font-weight: 400; src: url(../../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-400-normal.woff2) format('woff2'); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+1EA0-1EF9; }
+@font-face { font-family: 'Be Vietnam Pro'; font-weight: 400; src: url(../../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+2000-206F; }
+@font-face { font-family: 'Noto Serif'; font-weight: 500; src: url(../../node_modules/@fontsource/noto-serif/files/noto-serif-vietnamese-500-normal.woff2) format('woff2'); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+1EA0-1EF9; }
+@font-face { font-family: 'Noto Serif'; font-weight: 500; src: url(../../node_modules/@fontsource/noto-serif/files/noto-serif-latin-500-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+2000-206F; }
+:root { --nen: #f5f0e6; --muc: #1d1a16; --son: #c93a2e; --chu: #1d1a16; --phu: #675f53; --o: #fffcf5; --vien: #cfc3ad; --ke: #ecd2c6; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not(.sang) { --nen: #191816; --muc: #ece7dc; --son: #dd5a43; --chu: #f1ebdf; --phu: #a59b8b; --o: #211f1c; --vien: #3f3b35; --ke: #3d2e28; color-scheme: dark; } }
+* { box-sizing: border-box; margin: 0; }
+html { scrollbar-color: var(--vien) transparent; }
+body { background: var(--nen); color: var(--chu); font: 400 16px/1.6 'Be Vietnam Pro', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--son); color: #fffaf2; }
+:focus-visible { outline: 2px solid var(--son); outline-offset: 3px; border-radius: 6px; }
+button, input { font: inherit; color: inherit; }
+.khung { display: grid; grid-template-columns: minmax(340px, 430px) minmax(0, 1fr); gap: 0 60px; max-width: 1400px; margin: auto; padding: 28px 28px 96px; }
+aside { position: sticky; top: 28px; align-self: start; }
+#san { width: 100%; aspect-ratio: 1; }
+.ten { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
+.ten b { font: 700 40px/1 'Noto Serif SC', 'Noto Serif CJK SC', serif; color: var(--son); }
+.ten strong { font: 500 30px/1.1 'Noto Serif', Georgia, serif; }
+.ten span { color: var(--phu); }
+#nghia { font-size: 18px; margin-top: 4px; }
+#canh { margin-top: 14px; font-size: 17px; line-height: 1.7; text-wrap: pretty; min-height: 5.1em; }
+#canh em { font-style: normal; color: var(--son); }
+#meo { margin-top: 8px; color: var(--phu); font-size: 15px; text-wrap: pretty; }
+#meo b, .han { font-family: 'Noto Serif SC', 'Noto Serif CJK SC', serif; font-weight: 700; color: var(--chu); }
+#ma { margin-top: 10px; font: 400 12px/1.5 ui-monospace, monospace; color: var(--phu); overflow-wrap: anywhere; }
+.keo { margin-top: 14px; }
+.keo div { display: flex; justify-content: space-between; color: var(--phu); font-size: 14px; }
+input[type=range] { width: 100%; height: 40px; accent-color: var(--son); cursor: grab; display: block; }
+.nut { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.nut button, .loc button { background: none; border: 1px solid var(--vien); border-radius: 12px; min-height: 42px; padding: 0 15px; cursor: pointer; font-size: 15px; }
+.nut button:hover, .loc button:hover { background: var(--o); }
+button[aria-pressed=true] { background: var(--son); border-color: var(--son); color: #fffaf2; }
+.nut button[aria-pressed=true]:hover, .loc button[aria-pressed=true]:hover { background: var(--son); }
+h1 { font: 500 clamp(26px, 2.6vw, 36px)/1.2 'Noto Serif', Georgia, serif; letter-spacing: -0.02em; text-wrap: balance; }
+.dan { color: var(--phu); max-width: 62ch; margin-top: 6px; }
+.loc { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
+.loc i { width: 1px; height: 24px; background: var(--vien); margin: 0 6px; }
+input[type=search] { flex: 1 1 220px; min-width: 0; height: 42px; padding: 0 14px; background: var(--o); border: 1px solid var(--vien); border-radius: 12px; caret-color: var(--son); }
+input[type=search]::placeholder { color: var(--phu); }
+#dem { color: var(--phu); font-size: 14px; margin: 14px 0 10px; font-variant-numeric: tabular-nums; }
+#luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 16px 12px; }
+.c { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; -webkit-tap-highlight-color: transparent; }
+.c > div { aspect-ratio: 1; border-radius: 3px; background: var(--o); }
+.c p { display: flex; gap: 7px; align-items: baseline; margin-top: 4px; font-size: 13.5px; color: var(--phu); white-space: nowrap; overflow: hidden; }
+.c p b { font: 700 20px/1.2 'Noto Serif SC', 'Noto Serif CJK SC', serif; color: var(--chu); }
+.c p span { overflow: hidden; text-overflow: ellipsis; }
+.c[aria-current=true] p b { color: var(--son); }
+.c[aria-current=true] > div { outline: 2px solid var(--son); outline-offset: 2px; }
+#luoi .c:not(.chay) .san * { animation-play-state: paused; }
+#trong { padding: 40px 0; color: var(--phu); }
+@media (max-width: 860px) {
+  .khung { grid-template-columns: 1fr; padding: 14px 16px 72px; gap: 30px; }
+  aside { position: static; } #san { max-width: 420px; margin: auto; }
+  #canh { min-height: 0; } #luoi { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; }
+  .loc i { display: none; } .c p span { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="khung">
+  <aside aria-label="Sân diễn">
+    <div id="san"></div>
+    <div class="ten"><b id="chu"></b><strong id="py"></strong><span id="hv"></span></div>
+    <p id="nghia"></p>
+    <p id="canh"></p>
+    <p id="meo"></p>
+    <p id="ma" hidden></p>
+    <div class="keo"><input type="range" id="k" min="0" max="1000" value="0" aria-label="Kéo từ chữ sang cảnh"><div><span>Chữ</span><span>Cảnh</span></div></div>
+    <div class="nut"><button id="truoc">Chữ trước</button><button id="dung">Tạm dừng</button><button id="sau">Chữ sau</button><button id="tu" aria-pressed="false">Tự chuyển chữ</button></div>
+  </aside>
+  <main>
+    <h1>Mực diễn 1500 chữ</h1>
+    <p class="dan">Nét chữ hoá thành mực hoặc đồ vật, diễn đúng nghĩa rồi chảy về nét. Rê chuột vào một ô để xem nhanh, bấm để xem lớn.</p>
+    <div class="loc" id="cap" role="group" aria-label="Cấp"></div>
+    <div class="loc" id="kieu" role="group" aria-label="Kiểu cảnh"></div>
+    <div class="loc"><input type="search" id="tim" placeholder="Tìm chữ, pinyin, nghĩa ở cả năm cấp" aria-label="Tìm chữ"><button id="ca" aria-pressed="false">Cả lưới cùng diễn</button></div>
+    <p id="dem" aria-live="polite"></p>
+    <div id="luoi"></div>
+    <p id="trong" hidden>Không có chữ nào khớp. Thử gõ pinyin không dấu, ví dụ xue.</p>
+  </main>
+</div>
+<script src="muc.js"></script><script src="kho.js"></script><script src="vat.js"></script><script src="san.js"></script><script src="bo-sung/h3.js"></script><script src="bo-sung/h4.js"></script><script src="bo-sung/h5.js"></script><script src="bo-sung/them.js"></script><script src="bo-sung/h1.js"></script>
+<script>
+const $ = (id) => document.getElementById(id), KIEU = { B: 'Mực hoá chữ', D: 'Mực dịch nghĩa', G: 'Mực giải thích' }
+const thoat = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]), han = (s) => thoat(s).replace(/[\u2e80-\u2fdf\u31c0-\u31ef\u3400-\u9fff]+/g, '<b>$&</b>')
+const tron_ = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').toLowerCase()
+const it = matchMedia('(prefers-reduced-motion: reduce)').matches, thamSo = new URLSearchParams(location.search)
+const cho = {}, nap = (L) => (cho[L] ??= new Promise((r, x) => { const s = document.createElement('script'); s.src = `du-lieu/h${L}.js`; s.onload = () => r(DL[L].filter((d) => d.v).map((d, i) => Object.assign(d, { L, i, dau: tron_(`${d.c} ${d.py} ${d.hv} ${d.n}`) }))); s.onerror = x; document.head.append(s) }))
+let cap = +(thamSo.get('h') || 1), kieu = '', ds = [], o = [], hien, tay = null, T0 = 0, dungLai = false, tuChuyen = false, caLuoi = false, khung = 0
+
+/* ---- sân lớn ---- */
+function chon(d, cuon) {
+  hien?.s.svg.remove(); $('san').textContent = ''; hien = { d, s: new San($('san'), d) }; tay = null; T0 = performance.now(); if (dungLai) batTat(false)
+  $('chu').textContent = d.c; $('py').textContent = d.py; $('hv').textContent = `${d.hv ? d.hv + ' · ' : ''}H${d.L} · ${KIEU[d.p] ?? ''}`; $('nghia').textContent = d.n
+  const i = d.t.lastIndexOf(':'); $('canh').innerHTML = i > 0 ? `${thoat(d.t.slice(0, i))}: <em>${thoat(d.t.slice(i + 1).trim())}</em>` : thoat(d.t)
+  $('meo').innerHTML = d.mn ? `Mẹo nhớ đang có: ${han(d.mn)}` : ''; if (thamSo.has('ma')) { $('ma').hidden = false; $('ma').textContent = `${d.v} | ${d.x}` }
+  for (const e of o) e.e.setAttribute('aria-current', e.d === d); history.replaceState(null, '', `${location.search}#${d.c}`)
+  if (it) { hien.s.tinh = 1; $('k').value = 1000; hien.s.ve(0.6, 1) }
+  if (cuon && innerWidth <= 860) $('san').scrollIntoView({ behavior: it ? 'auto' : 'smooth', block: 'start' })
+}
+const batTat = (v) => { dungLai = v; $('dung').textContent = v ? 'Diễn tiếp' : 'Tạm dừng'; $('san').classList.toggle('dung-yen', v) }
+const buoc = (n) => { const l = o.length ? o : ds.map((d) => ({ d })), i = l.findIndex((e) => e.d === hien.d); if (l.length) chon(l[(i + n + l.length) % l.length].d) }
+$('k').oninput = (e) => { tay = e.target.value / 1000; if (it) hien.s.ve(0.6, tay) }
+$('k').onchange = () => { if (!it) { T0 = performance.now() - (tay < 0.5 ? 0 : 3000); tay = null } }
+$('truoc').onclick = () => buoc(-1); $('sau').onclick = () => buoc(1); $('dung').onclick = () => { if (!dungLai) hien.giu = performance.now() - T0; else T0 = performance.now() - hien.giu; batTat(!dungLai) }
+$('tu').onclick = () => { tuChuyen = !tuChuyen; $('tu').setAttribute('aria-pressed', tuChuyen) }
+addEventListener('keydown', (e) => { if (e.target.matches('input')) return; if (e.key === 'ArrowRight') buoc(1); if (e.key === 'ArrowLeft') buoc(-1) })
+
+/* ---- lưới ---- */
+const nhin = new IntersectionObserver((l) => l.forEach(({ target, isIntersecting }) => { const q = target.o_; q.thay = isIntersecting; if (isIntersecting && !q.s) { q.s = new San(target.firstChild, q.d); yen(q) } else if (!isIntersecting && q.s) { q.s.svg.remove(); q.s = null; q.tu = 0 } }), { rootMargin: '240px' })
+const yen = (q) => { q.tu = 0; q.e.classList.toggle('chay', caLuoi); if (q.s) { q.s.tinh = 1; q.s.k0 = -1; q.s.ve(0.6, 1) } }
+const mo = (q) => { if (it || !q.s || caLuoi) return; q.tu = performance.now(); q.s.tinh = 0; q.e.classList.add('chay') }
+function veLuoi() {
+  nhin.disconnect(); const l = document.createDocumentFragment(); o = ds.map((d) => { const e = document.createElement('button'), q = { d, e }; e.className = 'c'; e.type = 'button'; e.innerHTML = `<div></div><p><b>${d.c}</b><span>${thoat(d.py)} ${thoat(d.n)}</span></p>`; e.o_ = q; e.setAttribute('aria-label', `${d.c}, ${d.py}, ${d.n}`); e.setAttribute('aria-current', d === hien?.d); e.onclick = () => chon(d, true); e.onpointerenter = (z) => z.pointerType === 'mouse' && mo(q); e.onpointerleave = () => q.tu && yen(q); l.append(e); return q })
+  $('luoi').replaceChildren(l); o.forEach((q) => nhin.observe(q.e)); $('trong').hidden = ds.length > 0
+}
+async function loc() {
+  const q = tron_($('tim').value.trim()), tat = q ? (await Promise.all([1, 2, 3, 4, 5].map(nap))).flat() : await nap(cap); if (q !== tron_($('tim').value.trim())) return
+  const khop = (d) => !q || d.c === $('tim').value.trim() || $('tim').value.includes(d.c) || (q.length > 1 ? d.dau.includes(q) : tron_(d.py) === q); ds = tat.filter((d) => (!kieu || d.p === kieu) && khop(d)); $('dem').textContent = `${ds.length} chữ${q ? ' khớp ở cả năm cấp' : `, cấp H${cap}`}`; veLuoi()
+}
+const nhom = (id, l, v, f) => { $(id).innerHTML = ''; l.forEach(([k, ten]) => { const b = document.createElement('button'); b.textContent = ten; b.setAttribute('aria-pressed', k === v()); b.onclick = () => { f(k); [...$(id).children].forEach((x) => x.setAttribute('aria-pressed', x === b)) }; $(id).append(b) }) }
+nhom('cap', [1, 2, 3, 4, 5].map((n) => [n, `H${n}`]), () => cap, (k) => { cap = k; $('tim').value = ''; loc().then(() => ds[0] && chon(ds[0])) })
+nhom('kieu', [['', 'Tất cả'], ...Object.entries(KIEU)], () => kieu, (k) => { kieu = k; loc() })
+let hen; $('tim').oninput = () => { clearTimeout(hen); hen = setTimeout(loc, 180) }
+$('ca').onclick = () => { caLuoi = !caLuoi && !it; $('ca').setAttribute('aria-pressed', caLuoi); o.forEach((q) => { if (q.s) { yen(q); q.s.tinh = caLuoi ? 0 : 1 } }) }
+
+/* ---- nhịp vẽ ---- */
+function nhip(n) {
+  requestAnimationFrame(nhip); if (it || !hien) return; khung++
+  if (!dungLai) { const T = (n - T0) / 1000, k = tay ?? vongDien(T); hien.s.ve(T, k); if (tay === null) $('k').value = k * 1000; if (tuChuyen && tay === null && T > VONG - 0.1) buoc(1) } else if (tay !== null) hien.s.ve(hien.giu / 1000, tay)
+  o.forEach((q, i) => { if (!q.s) return; if (caLuoi) { if (i % 2 === khung % 2) { q.s.tinh = 0; const T = n / 1000 + i * 1.37; q.s.ve(T, vongDien(T)) } } else if (q.tu) { const T = (n - q.tu) / 1000; q.s.ve(T, T < 0.1 ? 0 : muot((T - 0.1) / 1.1)) } })
+}
+;(async () => { const c = decodeURIComponent(location.hash.slice(1)); if (c) for (const L of [cap, 1, 2, 3, 4, 5]) if ((await nap(L)).some((d) => d.c === c)) { cap = L; break } [...$('cap').children].forEach((b, i) => b.setAttribute('aria-pressed', i + 1 === cap)); await loc(); chon(ds.find((d) => d.c === c) ?? ds[0]); requestAnimationFrame(nhip) })()
+</script>
+</body>
+</html>
