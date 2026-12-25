@@ -1,0 +1,6 @@
+/* Realm 5, Hai Cửa: sage and grey for the temple, ember and plum for the Asura town, ginkgo gold between them.
+   c5 is the ground both sides walk on: it stays light enough for ink squids at every hour. */
+.w-r5 { --sky-a: #93bccb; --sky-b: #fbe4c6; --c1: #c3d6d2; --c2: #9fbda6; --c3: #d6978c; --c4: #a7aba6; --c5: #ded2b4; --c6: #c4503a; --c7: #8b5872; --c8: #5d8c67; --c9: #e9ae36; --lamp: #fdeec2; }
+.w-r5[data-sky='dawn'] { --sky-a: #a7a9cb; --sky-b: #ffd6c2; --c1: #d8cbd2; --c2: #afbcae; --c3: #da9590; --c4: #aea5a6; --c5: #e3ccba; --c6: #bd5444; --c7: #8e5b76; --c8: #66876a; --c9: #e8a747; --lamp: #ffe8ac; }
+.w-r5[data-sky='dusk'] { --sky-a: #bd6274; --sky-b: #ffc486; --c1: #e8ab94; --c2: #ae9480; --c3: #cb6a68; --c4: #a98b86; --c5: #d9b08c; --c6: #bd4737; --c7: #834969; --c8: #717e52; --c9: #ee9d2a; --lamp: #ffd25c; }
+.w-r5[data-sky='night'] { --sky-a: #2a3866; --sky-b: #5b6c9c; --c1: #6c7ca4; --c2: #688791; --c3: #94698c; --c4: #8a95ac; --c5: #a0a6b2; --c6: #b0626a; --c7: #7c649c; --c8: #5c887c; --c9: #caab64; --lamp: #ffd06a; }

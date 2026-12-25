@@ -1,6 +1,6 @@
 /* Mực (squid / ink) and Son (vermilion seal). See docs/ke-hoach-muc-va-son.md.
    Every loop is transform / opacity only and stops under .muc-still, reduced motion. */
-:root {
+:root, .lit {
   --muc-ink: #2e2823;
   --muc-ink-2: #453c34;       /* fins, back legs: one step lighter so the shape reads */
   --muc-ink-3: #5d5145;       /* arms folded in front of the body */

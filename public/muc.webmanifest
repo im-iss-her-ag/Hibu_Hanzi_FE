@@ -1,0 +1,23 @@
+{
+  "id": "/muc",
+  "name": "Mực",
+  "short_name": "Mực",
+  "description": "Xứ Mực: một nghìn con mực, mỗi con là một chữ Hán.",
+  "lang": "vi",
+  "start_url": "/muc",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6b79a",
+  "theme_color": "#f5f0e6",
+  "categories": ["entertainment", "education"],
+  "icons": [
+    { "src": "/icons/muc-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/muc-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/muc-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Vực Biển", "url": "/muc?vuc=7", "icons": [{ "src": "/icons/muc-192.png", "sizes": "192x192" }] },
+    { "name": "Tiên Môn", "url": "/muc?vuc=4", "icons": [{ "src": "/icons/muc-192.png", "sizes": "192x192" }] },
+    { "name": "Vực Nhà", "url": "/muc?vuc=1", "icons": [{ "src": "/icons/muc-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -4,7 +4,7 @@ import { useEffect, useState, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import { sfx } from '../../../motion/sfx'
 import { cachedStrokeData } from '../../../utils/strokeData'
-import { openBook } from '../book/open'
+import { openWriting } from '../book/open'
 import { note } from '../deeds'
 import './eyes.css'
 
@@ -55,7 +55,7 @@ export default function Eyes({ hanzi }: { hanzi: string }) {
     if (state !== 'caught') return
     const t = window.setTimeout(() => {
       note({ found: true })
-      openBook(NINJA)
+      openWriting(NINJA)
     }, CAUGHT_MS)
     return () => window.clearTimeout(t)
   }, [state])

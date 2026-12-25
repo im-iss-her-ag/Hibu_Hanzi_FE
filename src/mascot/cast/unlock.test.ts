@@ -119,7 +119,7 @@ test('Nồng: seven friends of the realm, then its gate, and the character all t
   }
 })
 
-test('Tiêu: only a hint until it is found, then a name, and never a step too early', () => {
+test('Tiêu: what is asked, then the character, and never a step too early', () => {
   const deeds = (d: Partial<Deeds>) => ({ deeds: { ...NO_DEEDS, ...d } })
   const earth = data({}, Object.fromEntries(Array.from('土地坏块在坐场墙堂').map((h) => [h, 1])))
   const earthy = { learn: { ...earth, known: { ...earth.known, 城: 1 } } }
@@ -140,18 +140,16 @@ test('Tiêu: only a hint until it is found, then a name, and never a step too ea
     const id = Number(key)
     const learn = { ...data(), ...no.learn, known: { ...no.learn?.known, ...know(id) } }
     const early = one(id, { ...no, learn })
-    assert.ok(early.state === 'locked' && early.hint && early.need, `${id} too early`)
-    // The hint gives away neither the character nor the name.
-    for (const secret of [...charsOf(ROSTER[id - 1].hanzi), ROSTER[id - 1].name]) assert.ok(!early.hint.includes(secret), early.hint)
+    assert.ok(early.state === 'locked' && early.need, `${id} too early`)
     assert.equal(one(id, { ...yes, learn }).state, 'ready', `${id} never opens`)
     const found = one(id, id === 80 ? { ...yes, learn: { ...learn, known: { ...learn.known, 土: 1 } } } : yes)
-    if (id !== 80) assert.ok(found.state === 'locked' && !found.hint && !found.need && found.missing.length, `${id} found: now the character`)
+    if (id !== 80) assert.ok(found.state === 'locked' && !found.need && found.missing.length, `${id} found: now the character`)
   }
 })
 
 test('the far relative comes by himself at Tết, or when his name is learnt', () => {
   const now = one(20, {})
-  assert.ok(now.state === 'locked' && !now.hint && now.or)
+  assert.ok(now.state === 'locked' && now.or)
   assert.equal(one(20, { tet: true }).state, 'ready')
   assert.equal(one(20, { learn: data({}, know(20)) }).state, 'ready')
 })

@@ -1,0 +1,5 @@
+/* Realm 8, Đất: meadow green, wheat gold, red earth. c1 doubles as water, c5 is the ground they walk on. */
+.w-r8 { --sky-a: #7cc6ea; --sky-b: #fcefcb; --c1: #b3dbd2; --c2: #93c49a; --c3: #c3cc63; --c4: #76ac4f; --c5: #a6cb62; --c6: #c2603d; --c7: #94603a; --c8: #3c7c48; --c9: #f2bc3f; --lamp: #e8fbf2; }
+.w-r8[data-sky='dawn'] { --sky-a: #a3b2e2; --sky-b: #ffd8bd; --c1: #d8ccd8; --c2: #a9bea6; --c3: #cbc073; --c4: #83a85f; --c5: #b2c56c; --c6: #c0664c; --c7: #94644a; --c8: #477456; --c9: #efb457; --lamp: #fff0c0; }
+.w-r8[data-sky='dusk'] { --sky-a: #e47f69; --sky-b: #ffd995; --c1: #f2c3a0; --c2: #c2957a; --c3: #cfa046; --c4: #91934a; --c5: #bea94f; --c6: #ad4a33; --c7: #8a5036; --c8: #56673b; --c9: #ee9a32; --lamp: #ffd766; }
+.w-r8[data-sky='night'] { --sky-a: #1f2f5a; --sky-b: #6c86b6; --c1: #8db0c9; --c2: #547693; --c3: #678f94; --c4: #578480; --c5: #78a49a; --c6: #a06e78; --c7: #86758a; --c8: #47727f; --c9: #c0b07c; --lamp: #9ff5e4; }

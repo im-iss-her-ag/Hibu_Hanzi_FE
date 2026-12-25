@@ -1,0 +1,135 @@
+/* The land (Stage.tsx). --u = px of one unit, --wind = 0..2.4, --gloom = 0..1. The palettes are in scene/r<N>.css.
+   Only transform (translate, rotate, scale) and opacity move, on elements of their own: never inside a drawing. */
+/* clip, not hidden: focus must never scroll the picture itself. */
+.w-stage { position: relative; overflow: clip; width: 100%; height: 100%; isolation: isolate; background: var(--sky-b); --cloud: #fffdf8; user-select: none; -webkit-user-select: none; }
+.w-stage[data-sky='dusk'] { --cloud: #ffe1cb; }
+.w-stage[data-sky='dawn'] { --cloud: #fff0ea; }
+.w-stage[data-sky='night'] { --cloud: #8c9ac0; }
+
+/* ---------- sky ---------- */
+.w-sky { position: absolute; inset: 0; background: linear-gradient(var(--sky-a), var(--sky-b) 74%); }
+.w-stars, .w-stars svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.w-stars { fill: #fff6dc; opacity: 0; visibility: hidden; transition: opacity 900ms, visibility 900ms; }
+.w-stage:is([data-sky='night'], [data-air='space']) .w-stars { opacity: calc(0.95 - var(--gloom) * 0.8); visibility: visible; }
+.w-stage:is([data-sky='night'], [data-air='space']) .w-stars svg { animation: w-twinkle 5s ease-in-out calc(var(--k) * -1.7s) infinite alternate; }
+@keyframes w-twinkle { from { opacity: 1; } to { opacity: 0.35; } }
+.w-sun, .w-moon { position: absolute; width: calc(96 * var(--u)); aspect-ratio: 1; border-radius: 50%; opacity: calc(1 - var(--gloom) * 0.75); transition: opacity 900ms, translate 900ms var(--ease-out); }
+.w-sun { left: 68%; top: 9%; background: var(--sun, #fff3cf); box-shadow: 0 0 0 calc(18 * var(--u)) color-mix(in srgb, var(--sun, #fff3cf) 26%, transparent); }
+.w-stage[data-sky='dawn'] .w-sun { left: 16%; top: 40%; --sun: #ffd9b0; }
+.w-stage[data-sky='dusk'] .w-sun { left: 76%; top: 42%; --sun: #ffb98a; }
+.w-stage:is([data-weather='rain'], [data-weather='storm']) .w-moon { opacity: 0.12; }
+.w-moon { left: 72%; top: 9%; background: #fff4d6; box-shadow: inset calc(-14 * var(--u)) calc(-8 * var(--u)) 0 #ead9ae; }
+.w-cloud { position: absolute; left: 0; top: calc(6% + var(--i) * 7%); width: calc((190 - var(--i) * 18) * var(--u)); fill: var(--cloud); opacity: calc(0.42 + var(--gloom) * 0.5); animation: w-cross calc(150s - var(--i) * 14s) linear calc(var(--i) * -37s) infinite; }
+.w-stage:not([data-weather='clear'], [data-weather='petals'], [data-weather='meteors'], [data-weather='fireflies']) .w-cloud { width: calc((330 - var(--i) * 26) * var(--u)); }
+@keyframes w-cross { from { transform: translateX(-60vw); } to { transform: translateX(150vw); } }
+
+/* ---------- layers ---------- */
+.w-layer { position: absolute; left: 0; bottom: 0; width: calc(var(--span) * var(--u)); height: calc(900 * var(--u)); pointer-events: none; }
+.w-far, .w-mid, .w-front { will-change: transform; }
+.w-land { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* Its own stack: whoever stands far down the ground still passes behind what grows in front of everything. */
+.w-scroll { isolation: isolate; position: absolute; inset: 0; overflow: auto hidden; scrollbar-width: none; touch-action: pan-x; overscroll-behavior-x: contain; cursor: grab; outline: none; }
+.w-scroll::-webkit-scrollbar { display: none; }
+.w-scroll:active { cursor: grabbing; }
+.w-ground { position: absolute; overflow: clip; }
+.w-layer :is(.c1, .c2, .c3, .c4, .c5, .c6, .c7, .c8, .c9, .lamp) { transition: fill 900ms; }
+.w-stage .c1 { fill: var(--c1); } .w-stage .c2 { fill: var(--c2); } .w-stage .c3 { fill: var(--c3); }
+.w-stage .c4 { fill: var(--c4); } .w-stage .c5 { fill: var(--c5); } .w-stage .c6 { fill: var(--c6); }
+.w-stage .c7 { fill: var(--c7); } .w-stage .c8 { fill: var(--c8); } .w-stage .c9 { fill: var(--c9); }
+.w-stage :is(.k1, .k2, .k3, .k4, .k5, .k6, .k7, .k8, .k9, .ink) { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 5; }
+.w-stage .k1 { stroke: var(--c1); } .w-stage .k2 { stroke: var(--c2); } .w-stage .k3 { stroke: var(--c3); }
+.w-stage .k4 { stroke: var(--c4); } .w-stage .k5 { stroke: var(--c5); } .w-stage .k6 { stroke: var(--c6); }
+.w-stage .k7 { stroke: var(--c7); } .w-stage .k8 { stroke: var(--c8); } .w-stage .k9 { stroke: var(--c9); }
+.w-stage .ink { stroke: #2e2823; stroke-width: 3; }
+.w-stage .paper { fill: #fff6e6; }
+.w-stage .lamp { fill: var(--lamp); }
+.w-stage .han { font-family: var(--font-han); font-weight: 700; text-anchor: middle; }
+
+/* ---------- things ---------- */
+.w-thing { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); padding: 0; border: 0; background: none; pointer-events: none; }
+button.w-thing { pointer-events: auto; cursor: pointer; }
+button.w-thing:active > svg { scale: 0.96; }
+.w-thing > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.w-thing[data-off], .w-one[data-off] { visibility: hidden; }
+.w-thing[data-off] > svg, .w-one[data-off] * { animation: none !important; }
+.w-thing[data-move='sway'] > svg { transform-origin: 50% 100%; animation: w-sway 4.6s ease-in-out var(--d) infinite alternate; }
+.w-thing[data-move='flap'] > svg { transform-origin: 50% 0; animation: w-flap 2.6s ease-in-out var(--d) infinite alternate; }
+.w-thing[data-move='bob'] > svg { animation: w-bob 4.2s ease-in-out var(--d) infinite alternate; }
+.w-thing[data-move='drift'] { animation: w-drift 120s linear calc(var(--d) * 14) infinite; }
+.w-thing[data-move='turn'] > svg { animation: w-turn 16s linear infinite; }
+.w-thing[data-move='puff'] > svg { transform-origin: 50% 100%; animation: w-puff 5.4s ease-out var(--d) infinite; }
+.w-thing[data-move='hop'] > svg { transform-origin: 50% 100%; animation: w-jump 5s ease-in-out var(--d) infinite; }
+.w-thing[data-move='glow'] { opacity: 0; transition: opacity 900ms; }
+.w-stage:is([data-sky='dusk'], [data-sky='night']) .w-thing[data-move='glow'] { opacity: 1; }
+.w-stage[data-sky='night'] .w-thing[data-move='glow'] > svg { animation: w-glow 3.4s ease-in-out var(--d) infinite alternate; }
+.w-stage:is([data-weather='wind'], [data-weather='storm']) .w-thing:is([data-move='sway'], [data-move='flap']) > svg { animation-duration: 1.1s; }
+.w-stage[data-weather='wind'] .w-thing[data-move='turn'] > svg { animation-duration: 5s; }
+@keyframes w-sway { from { transform: rotate(calc(var(--wind) * -1.3deg)); } to { transform: rotate(calc(var(--wind) * 3deg)); } }
+@keyframes w-flap { from { transform: rotate(calc(var(--wind) * -2deg)) skewX(calc(var(--wind) * 2deg)); } to { transform: rotate(calc(var(--wind) * -6deg)) skewX(calc(var(--wind) * -4deg)); } }
+@keyframes w-bob { from { transform: translateY(-3%) rotate(-1.2deg); } to { transform: translateY(4%) rotate(1.4deg); } }
+@keyframes w-drift { from { transform: translateX(calc(-1 * (var(--x) + var(--w)) * var(--u))); } to { transform: translateX(calc((var(--span) - var(--x)) * var(--u))); } }
+@keyframes w-turn { to { transform: rotate(1turn); } }
+@keyframes w-puff { 0% { opacity: 0; transform: translateY(8%) scale(0.5); } 22% { opacity: 0.85; } 100% { opacity: 0; transform: translate(calc(var(--wind) * 16%), -70%) scale(1.25); } }
+@keyframes w-jump { 0%, 78%, 100% { transform: none; } 84% { transform: scale(1.06, 0.92); } 90% { transform: translateY(-12%) scale(0.97, 1.04); } 96% { transform: scale(1.04, 0.95); } }
+@keyframes w-glow { from { opacity: 1; } to { opacity: 0.72; } }
+
+/* ---------- people ---------- */
+.w-one { --k: calc(var(--u) * var(--s)); position: absolute; left: 0; top: 0; width: calc(100 * var(--k)); height: calc(126 * var(--k)); margin: calc(-122 * var(--k)) 0 0 calc(-50 * var(--k)); padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; transition: translate 0ms linear; touch-action: pan-x; -webkit-touch-callout: none; border-radius: 40%; }
+.w-one:focus-visible { outline: 3px solid var(--seal); outline-offset: 2px; }
+.w-one[data-as='held'] { cursor: grabbing; }
+.w-one > span { display: block; }
+.w-gait { position: absolute; left: calc(-10 * var(--k)); bottom: 0; transform-origin: 50% 96%; animation: w-breathe 3.4s ease-in-out var(--d) infinite alternate; }
+.w-muc { --muc-h: calc(130 * var(--k)); }
+.w-one[data-as='float'] .w-gait { animation: w-float 4.4s ease-in-out var(--d) infinite alternate; }
+.w-one[data-as='swim'] .w-gait { animation: w-float 2.6s ease-in-out var(--d) infinite alternate; }
+.w-one[data-as='held'] .w-gait { animation: w-dangle 420ms ease-in-out infinite alternate; }
+.w-one[data-walk] .w-gait { animation: w-step 520ms ease-in-out infinite; --lean: 3deg; }
+.w-one[data-walk='left'] .w-gait { --lean: -3deg; }
+.w-stage:is([data-weather='wind'], [data-weather='storm']):not([data-air='space']) .w-one:not([data-walk], [data-as='held']) .w-gait { animation: w-lean 1.3s ease-in-out var(--d) infinite alternate; }
+@keyframes w-breathe { from { transform: scale(1, 1); } to { transform: scale(1.018, 0.972); } }
+@keyframes w-float { from { transform: translateY(-5%) rotate(-2deg); } to { transform: translateY(4%) rotate(2.4deg); } }
+@keyframes w-dangle { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@keyframes w-step { 0%, 100% { transform: rotate(var(--lean)) scale(1.03, 0.97); } 25% { transform: translateY(-5%) rotate(calc(var(--lean) + 4deg)); } 50% { transform: rotate(var(--lean)) scale(1.03, 0.97); } 75% { transform: translateY(-5%) rotate(calc(var(--lean) - 4deg)); } }
+@keyframes w-lean { from { transform: rotate(4deg) skewX(-3deg); } to { transform: rotate(8deg) skewX(-7deg); } }
+.w-hop { transform-origin: 50% 100%; animation: w-leap 520ms var(--ease-out); }
+.w-one > .w-hop { position: absolute; inset: 0; }
+@keyframes w-leap { 0% { transform: scale(1.08, 0.88); } 38% { transform: translateY(-20%) scale(0.95, 1.06); } 72% { transform: scale(1.08, 0.9); } 100% { transform: none; } }
+.w-shadow { position: absolute; left: 8%; right: 8%; bottom: calc(-4 * var(--k)); height: calc(13 * var(--k)); border-radius: 50%; background: #1d1a16; opacity: 0.16; }
+.w-gear { position: absolute; left: 0; bottom: 0; width: calc(120 * var(--k)); height: calc(130 * var(--k)); overflow: visible; }
+.w-leaf { fill: #5f9a55; } .w-vein { fill: none; stroke: #3f7442; stroke-width: 3; stroke-linecap: round; }
+.w-stalk { fill: none; stroke: #6b7f3c; stroke-width: 5.5; stroke-linecap: round; }
+.w-rib { fill: none; stroke: var(--son-2); stroke-width: 2.4; stroke-linecap: round; }
+.w-snowcap { fill: #fff; stroke: #cfdbe8; stroke-width: 2; }
+.w-said { position: absolute; left: 50%; bottom: calc(100% + 12px); z-index: 1; width: max-content; max-width: min(230px, 62vw); translate: calc(-50% + var(--shift, 0px)) 0; padding: 8px 12px; border-radius: 16px; background: #fffdf8; color: #1d1a16; font: 500 13px/1.45 var(--font-ui); text-align: center; text-wrap: balance; box-shadow: var(--e2); pointer-events: none; animation: w-said 200ms var(--ease-out); }
+.w-said::after { content: ''; position: absolute; left: calc(50% - var(--shift, 0px)); top: 100%; width: 12px; height: 7px; translate: -50% -1px; background: inherit; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+@keyframes w-said { from { opacity: 0; transform: translateY(6px) scale(0.94); } }
+.w-one:has(.w-said) { z-index: 1500 !important; }
+
+/* ---------- over everything ---------- */
+.w-fall, .w-gloom, .w-fog, .w-bolt { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.w-gloom { background: #2f3c58; opacity: calc(var(--gloom) * 0.3); transition: opacity 900ms; }
+.w-stage[data-sky='night'] .w-gloom { opacity: calc(var(--gloom) * 0.2); }
+.w-fog { opacity: 0; transition: opacity 1200ms; }
+.w-stage[data-weather='fog'] .w-fog { opacity: 1; }
+.w-fog i { position: absolute; left: -30%; width: 160%; height: 26%; border-radius: 50%; background: var(--cloud); opacity: 0.5; animation: w-mist 26s ease-in-out infinite alternate; }
+.w-fog i:nth-child(1) { top: 34%; } .w-fog i:nth-child(2) { top: 54%; opacity: 0.38; animation-duration: 34s; animation-direction: alternate-reverse; } .w-fog i:nth-child(3) { top: 76%; opacity: 0.44; animation-duration: 41s; }
+/* Most of it lies behind them; a thin sheet in front, so that faces and words stay readable. */
+/* Over the people it has no edge: a line across them would cut the picture in two. */
+.w-fog.is-near i:nth-child(1) { top: 56%; height: 44%; border-radius: 0; background: linear-gradient(transparent, var(--cloud) 55%, transparent); opacity: 0.3; }
+.w-stage:not([data-weather='fog']) .w-fog i { animation: none; }
+@keyframes w-mist { from { transform: translateX(-9%); } to { transform: translateX(9%); } }
+/* One soft light, seconds apart: nothing that flickers. */
+.w-bolt { background: #eef3ff; opacity: 0; animation: w-bolt 900ms ease-out; }
+.w-bolt svg { position: absolute; top: -2%; height: 46%; fill: #fff7cf; }
+@keyframes w-bolt { 0% { opacity: 0; } 12% { opacity: 0.42; } 100% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .w-stage *, .w-stage *::after { animation: none !important; }
+  .w-one { transition: none; }
+}
+
+/* ---------- a realm in a small frame (Mini.tsx): nothing in it moves ---------- */
+.w-mini { container-type: inline-size; overflow: hidden; }
+.w-mini > .w-stage { --u: calc(100cqw / 1100); pointer-events: none; }
+.w-mini :is(.w-thing > svg, .w-gait) { animation: none !important; }
+.w-mini .w-one { cursor: inherit; }

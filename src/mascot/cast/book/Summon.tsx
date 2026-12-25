@@ -250,7 +250,7 @@ export function Summon({ writer: WriterCanvas, persona, reading, onSeated, onLat
           </p>
           <p className="cast-summon-note">
             {done
-              ? 'Đã có tên trong Sổ Họ Mực.'
+              ? 'Dấu của bạn đã đóng trong Sổ Họ Mực.'
               : chars.length > 1 && writing
                 ? `Viết chữ thứ ${at + 1} trên ${chars.length}: ${chars[at]}. Sai nét cũng không sao.`
                 : writing ? 'Viết chữ này để gọi người trong chữ ra. Sai nét cũng không sao.' : 'Chạm để xem ngay.'}

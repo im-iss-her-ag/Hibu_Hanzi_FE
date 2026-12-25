@@ -63,15 +63,16 @@ html:has(.cast-backdrop) .seat * { animation-play-state: paused !important; }
   cursor: pointer;
 }
 .cast-one:hover:enabled, .cast-me:hover { background: var(--hover); }
-.cast-one.is-ready { background: var(--seal-soft); }
 .cast-stand::after { left: 4px; right: 4px; bottom: 0; }
 .cast-stand { position: relative; align-self: stretch; display: flex; align-items: flex-end; justify-content: center; height: 108px; padding-bottom: var(--space-1); margin-bottom: var(--space-2); }
 .cast-han { font-family: var(--font-han-brush); font-size: 56px; line-height: 1.1; white-space: nowrap; color: var(--ink); }
 .cast-han[data-long] { font-size: 40px; }
 .cast-people .cast-han:not([data-long]) { font-size: 46px; }
-.cast-one.is-ready .cast-stand { align-items: center; }
-.cast-one.is-locked .cast-han { color: color-mix(in srgb, var(--ink) 50%, transparent); }
-.cast-drip { position: absolute; left: calc(50% - 6px); top: 80px; width: 12px; height: 12px; border-radius: 0 50% 50% 50%; background: var(--ink); rotate: 45deg; animation: book-hang 2.4s ease-in-out infinite; }
+/* The learner's seal. */
+.cast-stamp { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; border-radius: 4px; background: var(--seal); color: var(--seal-ink); font: 700 15px/1 var(--font-han); rotate: -7deg; }
+.cast-stand .cast-stamp { position: absolute; right: calc(50% - 54px); top: 6px; }
+/* Its name can be written now: a drop hangs beside it. */
+.cast-drip { position: absolute; right: calc(50% - 50px); top: 10px; width: 12px; height: 12px; border-radius: 0 50% 50% 50%; background: var(--seal); rotate: 45deg; animation: book-hang 2.4s ease-in-out infinite; }
 /* It swells, trembles, and nearly lets go. */
 @keyframes book-hang {
   0% { translate: 0 -4px; scale: 0.6; }
@@ -85,15 +86,10 @@ html:has(.cast-backdrop) .seat * { animation-play-state: paused !important; }
 .cast-name-sm { font-family: var(--font-display); font-size: var(--text-md); }
 .cast-sub { font-size: var(--text-sm); color: var(--ink-3); }
 .cast-tag { font-size: var(--text-sm); font-weight: 700; color: var(--seal); }
-.cast-call { margin-top: auto; font-size: var(--text-md); font-weight: 700; color: var(--seal); }
-/* Not met yet: faint characters in a row; a tap tells the way. */
-.cast-far { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0 var(--space-2); list-style: none; }
-.cast-chip { min-width: 52px; height: 48px; padding: 0 var(--space-3); border: 0; border-radius: var(--radius-pill); background: var(--surface-sunken); color: var(--ink-3); font: 26px/1 var(--font-han-brush); cursor: pointer; transition: background var(--dur-1) var(--ease), color var(--dur-1) var(--ease); }
-.cast-chip:hover { background: var(--press); }
-.cast-chip[data-near] { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--rule-strong); }
-.cast-chip[aria-expanded='true'] { background: var(--ink); color: var(--paper); }
-.cast-way { scroll-margin: var(--space-6); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin: var(--space-3) var(--space-2) 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--surface-1); box-shadow: var(--e1); font-size: var(--text-md); animation: book-rise 200ms var(--ease-out) backwards; }
-.cast-way ol { flex: 1 1 260px; display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; counter-reset: way; }
+.cast-way { align-self: stretch; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: var(--space-2); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--surface-1); text-align: left; box-shadow: var(--e1); font-size: var(--text-md); animation: book-rise 200ms var(--ease-out) backwards; }
+.cast-text .cast-way-name { flex: 1 1 auto; font-weight: 700; }
+.cast-text .cast-sealed { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-md); color: var(--ink-2); }
+.cast-way ol { flex: 1 1 100%; display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; counter-reset: way; }
 .cast-way li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
 .cast-way li:not([data-done])::before { counter-increment: way; content: counter(way) '.'; font-weight: 700; color: var(--seal); }
 .cast-way li[data-done] { color: var(--ink-3); }
@@ -103,8 +99,6 @@ html:has(.cast-backdrop) .seat * { animation-play-state: paused !important; }
 .cast-gauge i { width: 72px; height: 4px; border-radius: 2px; background: linear-gradient(var(--seal) 0 0) 0 / calc(var(--p) * 100%) 100% no-repeat var(--rule); }
 .cast-way .cast-or { color: var(--ink-3); }
 .cast-way .cast-or::before { content: none !important; }
-/* What is whispered about somebody nobody has seen. */
-.cast-whisper { flex: 1 1 100%; margin: 0; font-family: var(--font-display); font-size: var(--text-lg); font-style: italic; line-height: 1.45; text-wrap: balance; }
 /* One drop for each step closer. */
 .cast-drops { display: inline-flex; gap: 3px; margin-left: 6px; vertical-align: 1px; }
 .cast-drops i { width: 6px; height: 6px; border-radius: 0 50% 50% 50%; background: var(--seal); rotate: 45deg; }

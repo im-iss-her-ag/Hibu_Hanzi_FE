@@ -108,8 +108,8 @@ export default function Riddle({ u, characters, onSummon, onStudy, onBack }: {
         <p className="sr-only" role="status">{solved ? `Đúng rồi: ${make[0]} và ${make[1]} thành ${make[2]}. ${why}` : ''}</p>
       </div>
       <div className="pm-foot">
-        <button type="button" className="pm-btn pm-foot-start" onClick={onBack}>Về sổ</button>
-        {solved && u.state === 'ready' && <button type="button" ref={main} className="pm-btn pm-btn-primary" onClick={onSummon}>Viết để gọi</button>}
+        <button type="button" className="pm-btn pm-foot-start" onClick={onBack}>Quay lại</button>
+        {solved && u.state === 'ready' && <button type="button" ref={main} className="pm-btn pm-btn-primary" onClick={onSummon}>Viết tên</button>}
         {solved && lesson && onStudy && <button type="button" ref={main} className="pm-btn pm-btn-primary" onClick={() => onStudy(lesson)}>Mở chữ <span lang="zh">{lesson}</span></button>}
       </div>
     </>

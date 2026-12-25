@@ -6,6 +6,7 @@ import { speakChinese } from '../utils/speech'
 import { WordExamples } from './WordExamples'
 import { Collapse } from './Collapse'
 import { Py } from './ChietTu'
+import { KinSlot } from '../world/kin/Slot'
 import { POS_LABEL, senseGroups } from '../lib/wordSenses'
 
 const WORDS_PREVIEW = 8
@@ -185,6 +186,8 @@ export function RightBreakdown({
           )}
         </div>
       )}
+
+      <KinSlot at="page" hanzi={character.hanzi} />
 
       {browsable.length > 0 && onBrowseRadical && (
         <div className="anat-browse">

@@ -40,7 +40,8 @@ export function resolvePath(pathname: string, protocol = 'https:'): RouteKind {
     return null
   }
   p = p.replace(/\/+$/, '') || '/'
-  if (p === '/' || p === '/index.html') return 'app'
+  // /muc is Xứ Mực; main.tsx tells it from the lessons.
+  if (p === '/' || p === '/index.html' || p === '/muc') return 'app'
   if (p === '/admin') return 'admin'
   if (/^\/(?:c|hanzi)\/\p{Script=Han}$/u.test(p)) return 'app'
   // Stable addresses for the error pages themselves (review, custom error rules at the CDN).

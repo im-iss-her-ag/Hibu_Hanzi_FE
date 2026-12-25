@@ -1,11 +1,11 @@
-// Who sits on Mực's seat, whom the learner has met, and for how many days they have studied together. Light: may be
-// part of the first load. Device-only; everything but the choice itself can be worked out again from the lessons.
+// Who sits on Mực's seat, whose name the learner has written, and for how many days they have studied together. Anybody
+// of the hundred may sit here from the first day (docs/xu-muc.md). Light: may be part of the first load. Device-only.
 import { useSyncExternalStore } from 'react'
 
 export interface CastSave {
   /** 0 = Mực himself. */
   on: number
-  /** id → when they first met. Only ever grows. */
+  /** id → when the learner wrote its name: the red seal in the book. Only ever grows. */
   met: Record<number, number>
   /** id → days studied with it on the seat. Only ever grows. */
   days: Record<number, number>
@@ -13,7 +13,7 @@ export interface CastSave {
   day: string
   /** Who sat here before `on`, until the newcomer has had a word about it. */
   was?: number
-  /** The shade of ink Mực himself wears, 1 (pale) .. 5 (burnt); 4, how he was born, is left out. A gift of the rainbow (90). */
+  /** The shade of ink Mực himself wears, 1 (pale) .. 5 (burnt); 4, how he was born, is left out. */
   ink?: number
 }
 
@@ -33,9 +33,7 @@ export function parseCast(raw: string | null): CastSave {
   try {
     const o = raw ? (JSON.parse(raw) as Partial<CastSave> | null) : null
     if (!o || typeof o !== 'object') return EMPTY
-    const met = numbers(o.met)
-    // Nobody sits here before having been met.
-    return { on: typeof o.on === 'number' && met[o.on] ? o.on : 0, met, days: numbers(o.days), day: typeof o.day === 'string' ? o.day : '', ...(typeof o.was === 'number' && (!o.was || met[o.was]) && { was: o.was }), ...([1, 2, 3, 5].includes(o.ink as number) && { ink: o.ink }) }
+    return { on: typeof o.on === 'number' && isId(o.on) ? o.on : 0, met: numbers(o.met), days: numbers(o.days), day: typeof o.day === 'string' ? o.day : '', ...(typeof o.was === 'number' && (!o.was || isId(o.was)) && { was: o.was }), ...([1, 2, 3, 5].includes(o.ink as number) && { ink: o.ink }) }
   } catch {
     return EMPTY
   }
@@ -84,7 +82,7 @@ export function subscribeCast(l: () => void): () => void {
 }
 export const useCast = (): CastSave => useSyncExternalStore(subscribeCast, getCast, getCast)
 
-/** First meeting. Returns false when they already know each other. */
+/** Its name is written. Returns false when it was already. */
 export function meet(id: number, now = Date.now()): boolean {
   if (!isId(id) || save.met[id]) return false
   write({ ...save, met: { ...save.met, [id]: now } })
@@ -92,7 +90,7 @@ export function meet(id: number, now = Date.now()): boolean {
 }
 /** Let someone take the seat; 0 gives it back to Mực. */
 export function setOnDuty(id: number): void {
-  if (id === save.on || (id !== 0 && !save.met[id])) return
+  if (id === save.on || (id !== 0 && !isId(id))) return
   write({ ...save, on: id, was: save.on })
 }
 export function setInk(ink: number): void {

@@ -1,0 +1,7 @@
+/* Realm 10, Vũ Trụ: a small moon under an aubergine sky. Teal, mint, mustard and hot coral; space is never black here,
+   and the ground stays light enough for an ink squid at every hour. c1 is the blue of the Earth, c2..c4 the hills from far
+   to near, c5 the moon dust they walk on, c6 coral, c7 aubergine, c8 mint, c9 mustard. */
+.w-r10 { --sky-a: #2c1f4d; --sky-b: #3d9c9a; --c1: #66b6e0; --c2: #6f7fae; --c3: #9a8fc2; --c4: #bba6ce; --c5: #dccbdc; --c6: #f06a58; --c7: #654474; --c8: #7fd3ae; --c9: #ecb53f; --lamp: #e6fbf0; }
+.w-r10[data-sky='dawn'] { --sky-a: #35306a; --sky-b: #f7a48e; --c1: #7fb4dc; --c2: #b7789f; --c3: #c895b2; --c4: #daacba; --c5: #f3d5cb; --c6: #ea6a62; --c7: #74487a; --c8: #92cfae; --c9: #f2b84a; --lamp: #fff1c6; }
+.w-r10[data-sky='dusk'] { --sky-a: #421a4e; --sky-b: #f5924e; --c1: #6f9ccb; --c2: #9a4772; --c3: #c2677f; --c4: #da8b7c; --c5: #f0bd93; --c6: #e04f46; --c7: #5e2c58; --c8: #80bd99; --c9: #f6aa34; --lamp: #ffd766; }
+.w-r10[data-sky='night'] { --sky-a: #101a3e; --sky-b: #566cae; --c1: #5c93cc; --c2: #49599a; --c3: #7785ba; --c4: #8e9ac6; --c5: #adbada; --c6: #c2606e; --c7: #4e477c; --c8: #66aba2; --c9: #cfae5e; --lamp: #ffe07c; }

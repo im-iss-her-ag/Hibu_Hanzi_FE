@@ -3,6 +3,8 @@ import type { AppMode } from './engine/types'
 import { Muc } from '../mascot/Muc'
 import { inkBurst } from '../motion/fx'
 import { sfx } from '../motion/sfx'
+import { enterWorld, worldThere } from '../world/nav'
+import { getPlayPrefs } from '../motion/prefs'
 import './ModeChooser.css'
 
 // First visit. One idea in five seconds: a Vietnamese speaker already knows these words. Every pair below is a
@@ -48,6 +50,7 @@ export function ModeChooser({ onChoose }: { onChoose: (m: AppMode) => void }) {
             <button type="button" className="mc-btn" onClick={() => onChoose('flash')}>Học bằng flashcard</button>
           </div>
           <p className="mc-note">Miễn phí, không cần tài khoản.</p>
+          {getPlayPrefs().mascot && worldThere() && <button type="button" className="mc-next" style={{ padding: 0 }} onClick={() => enterWorld()}>Chưa muốn học vội? Vào xem mực đã.</button>}
         </div>
         <div className="mc-try">
           <span className="mc-muc" ref={muc}>

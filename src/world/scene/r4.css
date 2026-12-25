@@ -1,0 +1,10 @@
+/* Tiên Môn: jade, mist blue, peach pink and one vermilion. 1..3 ranges from far to near, 4 jade rock, 5 the terrace,
+   6 vermilion, 7 dark roof and wood, 8 pine, 9 peach blossom. */
+.w-r4 { --sky-a: #86c2e3; --sky-b: #fdece6; --c1: #b4cde3; --c2: #8bb0cc; --c3: #679a9f; --c4: #86bba6; --c5: #cbd8cd; --c6: #d5493a; --c7: #355a69; --c8: #3f8269; --c9: #f6a6b4; --lamp: #fff0c2; }
+.w-r4[data-sky='dawn'] { --sky-a: #a3b2df; --sky-b: #ffd7c4; --c1: #cdc0d9; --c2: #a9a3c4; --c3: #7e8fae; --c4: #94b5ab; --c5: #d8cbc8; --c6: #d05145; --c7: #49536f; --c8: #4f7f76; --c9: #fab2bc; --lamp: #ffe0a0; }
+.w-r4[data-sky='dusk'] { --sky-a: #7c79bd; --sky-b: #ffbd94; --c1: #d39fb2; --c2: #a67da3; --c3: #776b93; --c4: #8d9189; --c5: #cca79c; --c6: #b93a35; --c7: #433b5c; --c8: #46695f; --c9: #f2909d; --lamp: #ffd272; }
+.w-r4[data-sky='night'] { --sky-a: #1a2650; --sky-b: #6a84b6; --c1: #596f9f; --c2: #546a97; --c3: #5d7b9b; --c4: #6b97a0; --c5: #8c9fbb; --c6: #b85560; --c7: #3b4670; --c8: #4c7d80; --c9: #c491b4; --lamp: #ffd66f; }
+/* The sea of clouds takes the colour of the hour. */
+.w-r4[data-sky='dusk'] .w4-mist { fill: #ffdccb; }
+.w-r4[data-sky='dawn'] .w4-mist { fill: #fff0ea; }
+.w-r4[data-sky='night'] .w4-mist { fill: #a9b9e0; }

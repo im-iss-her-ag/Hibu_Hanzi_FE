@@ -1,0 +1,41 @@
+/* Realm 8, Đất: colours of the neighbours' things that no token has. */
+.f8-rind { fill: #4f8a4b; }
+.f8-rind-2 { fill: none; stroke: #2f5f36; stroke-width: 4.5; stroke-linecap: round; }
+.f8-mud { fill: #8a6242; }
+.f8-snout { fill: #ef9f95; }
+.f8-snout-2 { fill: #c96a62; }
+
+.f8-leaf { fill: #5aa346; }
+.f8-leaf2 { fill: #2f7040; }
+.f8-lime { fill: #9cc94f; }
+.f8-wood { fill: #b57d43; }
+.f8-wood2 { fill: #7d5028; }
+.f8-clay { fill: #c25a3c; }
+.f8-soil { fill: #95603d; }
+.f8-sack { fill: #cfae74; }
+.f8-stone { fill: #a5a9b3; }
+.f8-stone2 { fill: #6f737f; }
+.f8-gold { fill: #f2bd36; }
+.f8-gold2 { fill: #c98a1c; }
+.f8-orange { fill: #ee8a2c; }
+.f8-red { fill: #d8473a; }
+.f8-pink { fill: #f2a29b; }
+.f8-purple { fill: #7f4a8e; }
+.f8-blue { fill: #4d8ec4; }
+.f8-teal { fill: #2f9e96; }
+.f8-white { fill: #fffaf0; }
+.f8-jade { fill: #62b98c; stroke: #2d7a58; stroke-width: 2.6; }
+.f8-wing { fill: #dff1fb; stroke: #6d9ab8; stroke-width: 2.4; }
+.f8-trunk { fill: var(--muc-ink-3); }
+
+/* Lines: the width is on the element where it differs. */
+.f8-l, .f8-l-wood, .f8-l-leaf, .f8-l-rope, .f8-l-white, .f8-l-red, .f8-l-gold, .f8-l-steel { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
+.f8-l { stroke: var(--cast-edge); stroke-width: 2.6; }
+.f8-l-wood { stroke: #96602f; stroke-width: 6; }
+.f8-l-leaf { stroke: #3d8a45; stroke-width: 4; }
+.f8-l-rope { stroke: #b98f4e; stroke-width: 5; }
+.f8-l-white { stroke: #fffaf0; }
+.f8-l-red { stroke: #d8473a; stroke-width: 4; }
+.f8-l-gold { stroke: #e8ae2c; stroke-width: 4; }
+.f8-l-steel { stroke: #8d929e; stroke-width: 5; }
+.f8-beam { fill: #ffd75e; fill-opacity: 0.55; stroke: #e8ae2c; stroke-width: 2.4; stroke-linejoin: round; }

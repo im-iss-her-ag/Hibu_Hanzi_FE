@@ -1,0 +1,31 @@
+/* The squid of a character in the lessons. */
+.kin-squid { display: grid; place-items: center; min-width: var(--touch); min-height: var(--touch); padding: 0; border: 0; border-radius: var(--radius-md); background: none; cursor: pointer; }
+.kin-go { min-height: var(--touch); padding: 0 var(--space-4); border: 1px solid var(--rule-strong); border-radius: var(--radius-pill); background: none; color: var(--ink); white-space: nowrap; font: 600 var(--text-md) / 1 var(--font-ui); cursor: pointer; }
+.kin-go:hover { background: var(--hover); }
+.kin-go:active { background: var(--press); }
+
+/* character page */
+.kin-body { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: var(--space-4); align-items: center; min-height: 104px; }
+.kin-seat { display: grid; place-items: center; width: 72px; height: 80px; }
+.kin-body[aria-busy] .kin-seat { border-radius: var(--radius-md); background: var(--surface-sunken); }
+.kin-text { display: grid; gap: var(--space-1); justify-items: start; }
+.kin-text p { margin: 0; line-height: 1.45; }
+.kin-does { color: var(--ink-2); font-size: var(--text-md); }
+.kin-says { position: relative; margin-top: var(--space-2) !important; padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--surface-sunken); font-size: var(--text-md); }
+.kin-says::before { content: ''; position: absolute; top: -5px; left: 14px; width: 10px; height: 10px; rotate: 45deg; background: var(--surface-sunken); }
+@media (max-width: 599px) {
+  .kin-body { grid-template-columns: 72px minmax(0, 1fr); align-items: start; min-height: 156px; }
+  .kin-body .kin-go { grid-column: 2; justify-self: start; }
+}
+
+/* beside the answer of a card: no taller than the character it stands next to */
+.kin-card { display: flex; align-items: center; gap: var(--space-1); min-width: 0; height: 48px; margin-right: auto; }
+.kin-card .kin-squid { height: 48px; }
+.kin-tag { overflow: hidden; color: var(--ink-3); white-space: nowrap; text-overflow: ellipsis; font-size: var(--text-sm); }
+
+/* Hôm nay */
+.kin-banner { overflow: hidden; border-radius: var(--radius-md); background: var(--surface-1); box-shadow: var(--e1); }
+.kin-view { aspect-ratio: 2.2; background: var(--surface-sunken); cursor: pointer; }
+.kin-view .w-mini { height: 100%; }
+.kin-news { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); height: 72px; padding: 0 var(--space-4); }
+.kin-news p { margin: 0; line-height: 1.4; }

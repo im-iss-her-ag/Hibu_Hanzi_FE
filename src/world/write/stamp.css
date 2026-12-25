@@ -1,0 +1,5 @@
+.wr-stamp { display: inline-grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 4px; background: var(--seal); color: var(--seal-ink); font: 700 13px/1 var(--font-han); rotate: -7deg; vertical-align: -4px; }
+/* worn by whoever is out in the land; in the roll, pinned to the corner of its frame */
+.w-gait > .wr-stamp { position: absolute; right: calc(6 * var(--k)); bottom: calc(14 * var(--k)); width: calc(24 * var(--k)); height: calc(24 * var(--k)); font-size: calc(16 * var(--k)); box-shadow: 0 0 0 calc(2 * var(--k)) var(--seal-ink); pointer-events: none; }
+.wd-one { position: relative; }
+.wd-one > .wr-stamp { position: absolute; right: 6px; top: 6px; }

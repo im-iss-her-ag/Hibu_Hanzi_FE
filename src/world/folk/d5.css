@@ -1,0 +1,51 @@
+/* Realm 5, Hai Cửa: colours of the neighbours' things that no token has. Cool sage and grey from the temple side,
+   ember and plum from the Asura side, ginkgo gold between them. */
+.f5-gold { fill: #f0bd45; stroke: #a8741a; stroke-width: 2.4; stroke-linejoin: round; }
+.f5-gold-in { fill: #a8741a; }
+.f5-sage { fill: #9cc2a6; stroke: #4f7a61; stroke-width: 2.4; stroke-linejoin: round; }
+.f5-leaf { fill: #6fa15a; stroke: #3f6433; stroke-width: 2.4; stroke-linejoin: round; }
+.f5-plum { fill: #a25a86; stroke: #63304f; stroke-width: 2.4; stroke-linejoin: round; }
+.f5-sky { fill: #93c8e0; stroke: #4a84a3; stroke-width: 2.4; stroke-linejoin: round; }
+.f5-grey { fill: #c3c6c8; stroke: #6c737a; stroke-width: 2.4; stroke-linejoin: round; }
+.f5-wood { fill: #b37c45; stroke: #6e4626; stroke-width: 2.4; stroke-linejoin: round; }
+.f5-ember { fill: #ee7a3a; stroke: #a8431a; stroke-width: 2.4; stroke-linejoin: round; }
+.f5-foam { fill: #fff; stroke: #7fb0c8; stroke-width: 2.4; }
+
+.f5-l { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.f5-lr { stroke: #c9382f; }
+.f5-le { stroke: #82201a; }
+.f5-lg { stroke: #d99f2b; }
+.f5-lc { stroke: #fff6e6; }
+.f5-lk { stroke: #5c4a39; }
+.f5-lw { stroke: #a8703c; }
+.f5-lb { stroke: #5aa3c8; }
+.f5-ls { stroke: #8f979e; }
+.f5-li { stroke: var(--muc-ink); }
+.f5-lj { stroke: #5cab80; }
+.f5-lJ { stroke: #2e6a4a; }
+.f5-lv { stroke: #5f8a4a; }
+.f5-lp { stroke: #a25a86; }
+.f5-fog { fill: #fff; opacity: 0.62; }
+.f5-pink { fill: #f0a7b4; stroke: #b9596e; stroke-width: 2.4; stroke-linejoin: round; }
+.f5-pink2 { fill: #f7c4cc; stroke: #b9596e; stroke-width: 2.4; stroke-linejoin: round; }
+.f5-tear { fill: #8fcbe8; stroke: #4a84a3; stroke-width: 2.4; }
+.f5-note { fill: #a25a86; }
+.f5-pip { fill: #3b332c; }
+.f5-water { fill: #a9d8ea; stroke: #4a84a3; stroke-width: 2.4; }
+.f5-blush { fill: #e2705f; }
+.f5-spot { fill: #fff6e6; }
+.f5-glass { fill: #d5eef7; fill-opacity: 0.22; stroke: #5a9ab8; stroke-width: 3.4; stroke-linejoin: round; }
+.f5-tile { fill: #6f7f86; stroke: #404d53; stroke-width: 2.4; stroke-linejoin: round; }
+.f5-loop { fill: none; stroke: #c23a30; stroke-width: 6; }
+.f5-wool { fill: #fff6e6; stroke: #a9987c; stroke-width: 2.4; }
+.f5-crane { fill: #f6efe2; stroke: #8a7a62; stroke-width: 2.4; stroke-linejoin: round; }
+.f5-crane2 { fill: #f0a7b4; stroke: #b9596e; stroke-width: 2.4; stroke-linejoin: round; }
+.f5-word { fill: #fff6e6; font: 800 26px/1 var(--font-sans, sans-serif); text-anchor: middle; dominant-baseline: central; }
+.f5-word-dark { fill: #3a2408; }
+.f5-bone { fill: #fdf3dc; stroke: #a9987c; stroke-width: 2.6; stroke-linejoin: round; }
+.f5-soul { fill: #eef2ff; stroke: #7a82b8; stroke-width: 3; stroke-linejoin: round; }
+.f5-yield { fill: #c9382f; stroke: #82201a; stroke-width: 3; stroke-linejoin: round; }
+.f5-yield-in { fill: #fff6e6; }
+.f5-halo-o, .f5-halo { fill: none; }
+.f5-halo-o { stroke: #a8741a; stroke-width: 11; }
+.f5-halo { stroke: #f0bd45; stroke-width: 7; }

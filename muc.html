@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Xứ Mực · Mỗi chữ Hán là một con mực</title>
+    <meta name="description" content="Một nghìn con mực đi chợ, cãi nhau, trú mưa và ngủ gật. Con nào cũng là một chữ Hán. Vào chơi ngay, không cần học gì trước." />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f0e6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0e0c0a" />
+    <link rel="canonical" href="__SITE_URL__/muc" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Xứ Mực" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:url" content="__SITE_URL__/muc" />
+    <meta property="og:title" content="Xứ Mực · Mỗi chữ Hán là một con mực" />
+    <meta property="og:description" content="Vào xem một nghìn con mực đang sống đời của mình. Coi chừng, nhìn một lát là nhớ luôn chữ." />
+    <!-- Absolute when the build sets VITE_SITE_URL (chat apps need that). -->
+    <meta property="og:image" content="__SITE_URL__/og-muc.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hai mươi con mực đứng chung trước một phong cảnh, dưới chữ Xứ Mực" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="__SITE_URL__/og-muc.png" />
+    <link rel="icon" type="image/svg+xml" href="/icons/muc.svg" />
+    <link rel="apple-touch-icon" href="/icons/muc-apple-180.png" />
+    <meta name="apple-mobile-web-app-title" content="Mực" />
+    <link rel="manifest" href="/muc.webmanifest" />
+    <!-- First paint, before any script: the land at dawn, whatever the theme, with Mực waving.
+         Every rule is scoped to #still (or the page that holds it), so none outlives it. -->
+    <style>
+      html:has(#still) { background: #f6b79a; color-scheme: light; }
+      #still { position: fixed; inset: 0; z-index: 9999; overflow: hidden; background: linear-gradient(#f3a78f, #f9c7a0 45%, #fdebc6); color: #3a241d; text-align: center; font: 15px/1.6 'Be Vietnam Pro', system-ui, sans-serif; }
+      #still > svg { position: absolute; bottom: 0; left: 0; width: 100%; height: min(60vh, 560px); overflow: visible; }
+      #still h1 { margin: max(9vh, 24px) 16px 4px; font: 700 clamp(44px, 9vw, 72px)/1.1 'Noto Serif', Georgia, serif; }
+      #still p { margin: 0 auto; max-width: 30ch; padding: 0 16px; font-size: 17px; }
+      #still button { position: relative; z-index: 1; margin-top: 16px; min-height: 44px; padding: 0 24px; border: 0; border-radius: 999px; background: #3a241d; color: #fdebc6; font: 600 14px system-ui, sans-serif; cursor: pointer; }
+      #still .arm { transform-origin: 91px 84px; animation: muc-wave 1.5s ease-in-out infinite alternate; }
+      @keyframes muc-wave { from { transform: rotate(-9deg); } to { transform: rotate(12deg); } }
+      @media (max-height: 520px) { #still h1 { margin-top: 12px; font-size: 36px; } #still > svg { height: 58vh; } }
+      @media (prefers-reduced-motion: reduce) { #still .arm { animation: none; } }
+    </style>
+    <script>
+      // The saved theme, before the first paint.
+      ;(function () {
+        var saved = null
+        try {
+          saved = localStorage.getItem('hibu_theme')
+        } catch (e) {}
+        if (saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.classList.add('dark')
+      })()
+      // Kept for the "Cài Mực" card, which may arrive after this event.
+      addEventListener('beforeinstallprompt', function (event) {
+        event.preventDefault()
+        window.mucPrompt = event
+      })
+      // The app's script (or one it imports) did not load: say so instead of waving for ever.
+      addEventListener(
+        'error',
+        function (event) {
+          var words = document.getElementById('still-words')
+          if (!words || !event.target || event.target.tagName !== 'SCRIPT') return
+          words.setAttribute('role', 'alert')
+          words.innerHTML = 'Chưa gọi được cả xóm. Kiểm tra mạng rồi thử lại nhé.<br><button type="button">Tải lại trang</button>'
+          words.querySelector('button').onclick = function () {
+            location.reload()
+          }
+        },
+        true,
+      )
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <div id="still">
+      <h1>Xứ Mực</h1>
+      <p id="still-words">Mỗi chữ Hán là một con mực.</p>
+      <noscript><p>Cần bật JavaScript thì tụi mực mới đi lại được.</p></noscript>
+      <svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <circle cx="716" cy="176" r="92" fill="#ffe9ad" opacity=".45" />
+        <circle cx="716" cy="176" r="56" fill="#ffdf8c" />
+        <path fill="#d7999f" d="M0 250 130 150l90 70 120-110 130 130 90-60 110 75 120-95 130 100 110-80 170 110v130H0Z" />
+        <path fill="#a98097" d="M0 290q110-80 260-20t300-10q120-50 260 5t380-40v195H0Z" />
+        <path fill="#6f9d8a" d="M0 330q200-55 420-12t420-6q190-35 360-5v113H0Z" />
+        <path fill="#4f8577" d="M0 385q300-45 600-15t600-8v58H0Z" />
+        <g fill="#5b3c48">
+          <path d="M150 300h120v52H150Z" />
+          <path d="m132 306 30-40h96l30 40Z" />
+          <path d="M968 318h90v40h-90Z" />
+          <path d="m954 322 26-32h66l26 32Z" />
+        </g>
+        <path fill="#ffd27a" d="M178 318h22v22h-22ZM230 318h22v22h-22ZM1004 330h18v18h-18Z" />
+        <path stroke="#fdebc6" stroke-width="4" stroke-linecap="round" opacity=".55" d="M330 392h70m40 14h46M770 386h80m-20 18h40" />
+        <defs>
+          <g id="s">
+            <path fill="none" stroke="#2e2823" stroke-width="11" stroke-linecap="round" d="M36 97c-1 9-6 12-9 18M48 101c0 9-3 13-4 20M60 102v22M72 101c0 9 3 13 4 20M84 97c1 9 6 12 9 18" />
+            <path fill="#453c34" d="M44 21C33 15 19 19 13 31c-2 4 0 8 4 9 9 2 17 0 23-5ZM76 21c11-6 25-2 31 10 2 4 0 8-4 9-9 2-17 0-23-5Z" />
+            <path fill="#2e2823" d="M60 5c6 0 10.500 5 16 14 12 19 21 33 21 52 0 22-16 34-37 34S23 93 23 71c0-19 9-33 21-52C49.500 10 54 5 60 5Z" />
+            <g fill="#fffdf8">
+              <circle cx="44" cy="65" r="13" />
+              <circle cx="76" cy="65" r="13" />
+            </g>
+            <g fill="#17130f">
+              <circle cx="44" cy="65" r="8" />
+              <circle cx="76" cy="65" r="8" />
+            </g>
+            <g fill="#fffdf8">
+              <circle cx="46.800" cy="62" r="2.600" />
+              <circle cx="78.800" cy="62" r="2.600" />
+            </g>
+          </g>
+        </defs>
+        <use href="#s" transform="translate(444 268) scale(.5)" />
+        <use href="#s" transform="translate(708 282) rotate(8) scale(.42)" />
+        <ellipse cx="600" cy="392" rx="84" ry="10" fill="#2e2823" opacity=".22" />
+        <g transform="translate(498 188) scale(1.7)">
+          <path fill="none" stroke="#2e2823" stroke-width="8.500" stroke-linecap="round" d="M29 84C18 87 13 93 12 101" />
+          <circle cx="12" cy="102" r="7" fill="#2e2823" />
+          <g class="arm" fill="#2e2823">
+            <path fill="none" stroke="#2e2823" stroke-width="8.500" stroke-linecap="round" d="M91 82c13-2 20-12 20-25" />
+            <circle cx="111" cy="55" r="7" />
+          </g>
+          <use href="#s" />
+          <path fill="none" stroke="#fffdf8" stroke-width="3" stroke-linecap="round" d="M53 81c3 5 11 5 14 0M39 47c3-9 8-17 13-24" />
+          <g fill="#e2705f">
+            <ellipse cx="32" cy="81" rx="5.500" ry="3.800" />
+            <ellipse cx="88" cy="81" rx="5.500" ry="3.800" />
+          </g>
+        </g>
+      </svg>
+    </div>
+    <script>
+      // The still leaves when the first squid of the land is on the screen (or, on a page without one yet, soon
+      // after the app has drawn something).
+      ;(function () {
+        var root = document.getElementById('root')
+        var still = document.getElementById('still')
+        var timer = 0
+        var watch = new MutationObserver(function () {
+          if (!root.firstChild) return
+          if (root.querySelector('.w-muc, [role=alert]')) return gone()
+          if (!timer) timer = setTimeout(gone, 2500)
+        })
+        function gone() {
+          clearTimeout(timer)
+          watch.disconnect()
+          still.remove()
+        }
+        watch.observe(root, { childList: true, subtree: true })
+      })()
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

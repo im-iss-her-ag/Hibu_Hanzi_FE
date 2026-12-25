@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { serviceWorker } from './scripts/vite-plugin-sw.ts'
+import { preloadLessons } from './scripts/vite-plugin-lessons.ts'
 
 // The two faces almost every word of the first screen uses: ask for them with the HTML instead of
 // after the app has rendered.
@@ -49,14 +50,15 @@ export default defineConfig(({ command, mode }) => ({
     react(),
     woff2Only(),
     siteUrl(loadEnv(mode, process.cwd()).VITE_SITE_URL ?? ''),
-    ...(command === 'build' ? [preloadFonts(), serviceWorker()] : []),
+    ...(command === 'build' ? [preloadLessons(), preloadFonts(), serviceWorker()] : []),
   ],
   build: {
     // Small font slices stay separate files: inlined, every visitor would pay for them in the CSS.
     assetsInlineLimit: (file: string) => (file.endsWith('.woff2') ? false : undefined),
     rolldownOptions: {
       // widget.html is the desktop widget's page (see desktop/); it ships with the web build too.
-      input: { main: 'index.html', widget: 'widget.html' },
+      // muc.html is Xứ Mực as an app of its own, at /muc: same script, its own head and first paint.
+      input: { main: 'index.html', muc: 'muc.html', widget: 'widget.html' },
       output: {
         // Libraries and built-in data change rarely: their own files stay cached across deploys.
         codeSplitting: {

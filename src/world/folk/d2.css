@@ -1,0 +1,40 @@
+/* Realm 2, Xóm: colours of the neighbours' things that no token has. */
+.f2-teal { fill: #2f9e96; }
+.f2-teal2 { fill: #1d6d69; }
+.f2-mustard { fill: #e8a93a; }
+.f2-brick { fill: #c65f43; }
+.f2-wood { fill: #a87447; }
+.f2-wood2 { fill: #74492c; }
+.f2-sky { fill: #8ccbe0; }
+.f2-blue { fill: #4273ad; }
+.f2-leaf { fill: #63a152; }
+.f2-leaf2 { fill: #3f7a3a; }
+.f2-pink { fill: #f0a49a; }
+.f2-gray { fill: #8b8792; }
+.f2-orange { fill: #ee8b32; }
+:is(.f2-l-teal, .f2-l-wood, .f2-l-gray, .f2-l-red, .f2-l-gold, .f2-l-leaf, .f2-l-blue, .f2-l-cream, .f2-l-noodle, .f2-l-edge, .f2-l-road, .f2-l-orange) { fill: none; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+.f2-l-teal { stroke: #2f9e96; }
+.f2-l-wood { stroke: #a87447; }
+.f2-l-gray { stroke: #8b8792; }
+.f2-l-red { stroke: var(--son-1); }
+.f2-l-gold { stroke: #e0ad52; }
+.f2-l-leaf { stroke: #3f7a3a; }
+.f2-l-blue { stroke: #4273ad; }
+.f2-l-cream { stroke: var(--rig-cream); }
+.f2-l-noodle { stroke: #f4cf6a; }
+.f2-l-edge { stroke: var(--cast-edge); stroke-width: 2.6; }
+.f2-l-road { stroke: #8b8792; stroke-width: 13; }
+.f2-l-orange { stroke: #ee8b32; }
+.f2-thin { stroke-width: 2.6; }
+.f2-fat { stroke-width: 7.5; }
+.f2-glassdome { fill: #cfeaf2; fill-opacity: 0.1; stroke: #7fb7c9; stroke-width: 3.6; }
+.f2-beam { fill: #ffd95e; fill-opacity: 0.72; }
+/* A filled shape with a thin edge; the f2-l-* classes above are lines only. */
+.f2-e { stroke: var(--cast-edge); stroke-width: 2.4; stroke-linejoin: round; }
+/* Ink on ink would vanish: the little ones get a pale edge. */
+.f2-rim { stroke: var(--rig-cream-2); stroke-width: 4; }
+.f2-pct { fill: #2e2823; font: 800 26px/1 var(--font-ui, sans-serif); text-anchor: middle; dominant-baseline: central; }
+.f2-gram { fill: #5a3a16; font: 800 24px/1 var(--font-ui, sans-serif); text-anchor: middle; dominant-baseline: central; }
+.f2-num { fill: #63a152; }
+.f2-ask { fill: none; stroke: var(--son-1); stroke-width: 9; stroke-linecap: round; }
+.f2-askdot { fill: var(--son-1); }

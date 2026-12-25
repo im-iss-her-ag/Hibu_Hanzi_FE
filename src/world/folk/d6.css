@@ -1,0 +1,31 @@
+/* Realm 6, Xưởng Truyện: clear anime colours for the things of the neighbours. */
+.f6-sky, .f6-pink, .f6-sun, .f6-red, .f6-blue, .f6-leaf, .f6-wood, .f6-cream, .f6-stone, .f6-clay, .f6-violet { stroke: var(--cast-edge); stroke-width: 2.4; stroke-linejoin: round; }
+.f6-sky { fill: #6fcdea; }
+.f6-pink { fill: #f59ab8; }
+.f6-sun { fill: #ffd24a; }
+.f6-red { fill: var(--son-1); }
+.f6-blue { fill: #5f73d6; }
+.f6-leaf { fill: #69bd6c; }
+.f6-wood { fill: #bd8450; }
+.f6-cream { fill: var(--rig-cream); }
+.f6-stone { fill: #c3c0cf; }
+.f6-clay { fill: #d68e62; }
+.f6-violet { fill: #a98ae0; }
+.f6-board { fill: #3f7d5e; stroke: #a8713f; stroke-width: 6; stroke-linejoin: round; }
+.f6-glass { fill: #dff4fb; stroke: var(--cast-edge); stroke-width: 2.4; }
+.f6-dark { fill: #3a302a; }
+.f6-arm { fill: var(--muc-ink-3); stroke: var(--cast-edge); stroke-width: 2; }
+.f6-mini { fill: var(--muc-ink-2); stroke: var(--rig-cream); stroke-width: 2.4; }
+.f6-ghost { fill: #d9d4ee; fill-opacity: 0.85; stroke: #77719a; stroke-width: 4; stroke-dasharray: 7 6; stroke-linecap: round; }
+.f6-l { fill: none; stroke: var(--cast-edge); stroke-linecap: round; stroke-linejoin: round; }
+.f6-ld { stroke: #3a302a; }
+.f6-larm { stroke: var(--muc-ink-3); }
+.f6-lw { stroke: var(--rig-cream); }
+.f6-lred { stroke: var(--son-1); }
+.f6-lsky { stroke: #45b4dc; }
+.f6-lpink { stroke: #f07ba3; }
+.f6-lsun { stroke: #f2b824; }
+.f6-lviolet { stroke: #9672d8; }
+.f6-lgrey { stroke: #a9a6ba; }
+.f6-lwood { stroke: #a9743b; }
+.f6-lstraw { stroke: var(--rig-straw); }

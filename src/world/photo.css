@@ -1,0 +1,12 @@
+/* The postcard dialog (Photo.tsx) and a neighbour's sticker (DwellerSticker.tsx). */
+.pm-dialog.pm-lg.wd-photo { height: min(720px, calc(100dvh - var(--dlg-top) - var(--space-4))); }
+.wd-photo-body { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); text-align: center; }
+/* The picture takes what height is left and keeps its shape inside it. */
+.wd-photo-view { position: relative; flex: 1 1 220px; align-self: stretch; min-height: 180px; display: grid; place-items: center; }
+.wd-photo-view img { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; border-radius: var(--radius-sm); box-shadow: var(--e2); }
+.wd-photo-view p { display: grid; justify-items: center; gap: var(--space-2); margin: 0; padding: var(--space-4); color: var(--ink-2); }
+.wd-photo-view progress { width: 180px; accent-color: var(--seal); }
+.wd-photo-forms { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+.wd-photo-forms .pm-chip { min-width: 112px; min-height: var(--touch); justify-content: center; }
+.wd-photo-note { margin: 0; text-wrap: balance; font-size: var(--text-sm); color: var(--ink-3); }
+.wd-sticker .cast-sub { font-size: var(--text-sm); color: var(--ink-3); }

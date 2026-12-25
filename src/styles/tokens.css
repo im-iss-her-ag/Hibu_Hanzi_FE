@@ -3,7 +3,7 @@
    Loaded FIRST. Legacy variable names at the bottom are aliases so old rules follow the new palette.
    ========================================================================== */
 
-:root {
+:root, .lit {
   /* Paper (light) */
   --paper: #f5f0e6;          /* app background: warm rice paper */
   --paper-2: #efe8da;        /* sunken areas: rails, wells */

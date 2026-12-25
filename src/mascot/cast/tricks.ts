@@ -73,7 +73,8 @@ async function perform(trick: Trick, id: number, { seat, pose, say }: Stage): Pr
   const box = seat.getBoundingClientRect()
   const k = Math.max(0.6, Math.min(1.25, box.height / 96))
   const layer = document.createElement('div')
-  layer.className = 'cast-stage'
+  // In the land it is always the light theme (tokens.css).
+  layer.className = `cast-stage${seat.closest('.lit') ? ' lit' : ''}`
   layer.setAttribute('aria-hidden', 'true')
   document.body.append(layer)
 

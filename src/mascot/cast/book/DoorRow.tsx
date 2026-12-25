@@ -1,5 +1,5 @@
-// The two quiet lines that lead to the book. On Hôm nay: who is waiting to be written; with nobody waiting, a new
-// act of the story, or how many are in the book. At the end of a lesson that brought somebody: that one, and a button.
+// The two quiet lines that lead to the book. On Hôm nay: whose name can be written now; with nobody waiting, the next
+// act of the story once it has been begun, or how many bear the learner's seal. At the end of a lesson that brought somebody: that one, and a button.
 import { useEffect, useState } from 'react'
 import type { Word } from '../../../core'
 import { note } from '../deeds'
@@ -8,7 +8,7 @@ import { useLife } from '../life'
 import { learnedSince, PEOPLE, unlocks } from '../unlock'
 import { ACTS, nextAct } from './acts'
 import { Chevron } from './chevron'
-import { openBook, openStory } from './open'
+import { openBook, openStory, openWriting } from './open'
 import { AHEAD_MS, Story } from './parts'
 import './door.css'
 
@@ -32,7 +32,7 @@ export default function DoorRow({ cast, lesson, words }: { cast: CastSave; lesso
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [news])
 
-  const act = lesson || ready.length ? null : nextAct(cast.met, life.deeds.story)
+  const act = lesson || ready.length ? null : life.deeds.story ? nextAct(life.deeds.story) : null
   useEffect(() => {
     if (!act) return
     const t = window.setTimeout(Story.preload, AHEAD_MS)
@@ -44,14 +44,14 @@ export default function DoorRow({ cast, lesson, words }: { cast: CastSave; lesso
       <p className="cast-meet">
         <span className="cast-door-drop" aria-hidden="true" />
         <span><span lang="zh">{who.hanzi}</span> đang đợi bạn viết tên.</span>
-        <button type="button" className="pm-btn pm-btn-accent" onClick={() => openBook(who.id)}>Gặp ngay</button>
+        <button type="button" className="pm-btn pm-btn-accent" onClick={() => openWriting(who.id)}>Viết ngay</button>
       </p>
     ) : null
   }
   const met = Object.keys(cast.met).length
-  if (!ready.length && !met) return null
+  if (!ready.length && !met && !act) return null
   return (
-    <button type="button" className="cast-door" data-ready={ready.length || undefined} onClick={() => (act ? openStory() : openBook(ready.length === 1 ? ready[0].id : null))}>
+    <button type="button" className="cast-door" data-ready={ready.length || undefined} onClick={() => (act ? openStory() : ready.length === 1 ? openWriting(ready[0].id) : openBook())}>
       <span className="cast-door-drop" aria-hidden="true" />
       <span className="cast-door-text">
         {ready.length === 1 ? (
@@ -64,7 +64,7 @@ export default function DoorRow({ cast, lesson, words }: { cast: CastSave; lesso
         ) : act ? (
           <>Mực Mất Chữ, hồi {act}: {ACTS[act - 1]}</>
         ) : (
-          `Sổ Họ Mực: đã gặp ${met} người`
+          `Sổ Họ Mực: ${met} người có dấu của bạn`
         )}
       </span>
       <Chevron size={18} />

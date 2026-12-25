@@ -127,7 +127,7 @@ Kế hoạch đầy đủ: `docs/ke-hoach-muc-song.md`. Cả họ nhà Mực: `d
 - **Diễn:** nhún lấy đà, giãn khi bay, bẹp khi chạm, khựng một nhịp rồi mới phản ứng. Trò nào lặp quá nhiều là hết vui: phải giới hạn tần suất.
 - **Giọng:** xưng "mình", gọi "bạn", ngắn, đanh đá mà thương. Ghẹo thói quen (học ít, học khuya, ngắm một chữ quá lâu), không ghẹo năng lực, ngoại hình, tiền bạc. Số nào nói ra cũng là số thật. Ghẹo xong có lối ra. Trả lời sai thì Mực đứng về phía người học. Không dọa mất chuỗi.
 - **Dẫn đường** (`tour/`): nút được chỉ mang thuộc tính `data-tour`. Thêm một bước là thêm một dòng ở `steps.ts`; bước nào không thấy nút trên màn hình thì tự bỏ qua.
-- **Họ Mực** (`cast/`): mỗi con mực sinh ra từ một chữ Hán, học chữ thì gặp. Cùng một thân, khác nhau ở *một* món nhận dạng, *một* mặt ruột, vài con số chỉnh mặt (`cast/look/`), giọng nói (`cast/voice/`) và trò riêng (`cast/trick/`). Mỗi vực có hai file trong từng thư mục: `r<vực>` cho tám người đầu, `x<vực>` cho hai người đậm nhất; `fileOf(id)` cho biết ai ở đâu. Tô đen ở 60px vẫn phải nhận ra. Điều kiện gặp nằm ở `cast/unlock.ts`; bài soát trùng và soát lời nằm trong `npm test` (`REALM=4 npm test` chỉ soát một vực, `FILE=x4` chỉ soát hai người).
+- **Họ Mực** (`cast/`): mỗi con mực sinh ra từ một chữ Hán. Ai cũng gặp được ngay; viết tên nó thì có dấu son. Cùng một thân, khác nhau ở *một* món nhận dạng, *một* mặt ruột, vài con số chỉnh mặt (`cast/look/`), giọng nói (`cast/voice/`) và trò riêng (`cast/trick/`). Mỗi vực có hai file trong từng thư mục: `r<vực>` cho tám người đầu, `x<vực>` cho hai người đậm nhất; `fileOf(id)` cho biết ai ở đâu. Tô đen ở 60px vẫn phải nhận ra. Dấu son và bậc thân nằm ở `cast/unlock.ts`; bài soát trùng và soát lời nằm trong `npm test` (`REALM=4 npm test` chỉ soát một vực, `FILE=x4` chỉ soát hai người).
 - **Việc học dùng để mở khoá** mà lịch sử ôn không ghi (viết xong chữ, mở Đồng âm, xem chiết tự, đọc ví dụ) đi qua `tellMuc({ type: 'did', … })` và được đếm ở `cast/deeds.ts` (`hibu_deeds_v1`, chỉ tăng). Ném trúng mép màn hình là `hit`, đặt nhẹ xuống đáy là `laid`.
 - **Truyện** *Mực Mất Chữ*: lời ở `cast/book/story.ts`, cảnh ở `scenes.tsx`. Mỗi lúc một người trên sân khấu, câu dài nhất 100 ký tự. Không hồi nào trước hồi 8 được lộ mảnh của chữ 墨. Hồi nào cũng diễn trên một sân khấu chung (`Play.tsx`).
 - **Ngoại truyện:** `cast/book/tale/t<vực>.ts`, mỗi truyện hai người, câu tiếng Trung chỉ dùng chữ HSK 1 đến 3, pinyin ghi theo từ điển (不 luôn là bù, 一 luôn là yī) cho khớp với cả app. `tale.test.ts` soát chuyện này.
@@ -135,6 +135,16 @@ Kế hoạch đầy đủ: `docs/ke-hoach-muc-song.md`. Cả họ nhà Mực: `d
 - **Ngoặc kép trong lời** là “ ”, không dùng " " hay « ».
 - Ai đang ngồi ghế: `useSeated()` (`seats.ts`). `null` là Mực, `undefined` là đang tải: lúc ấy không nói gì, đừng để Mực nói thay. Nút là nhân vật thì mang tên nhân vật. Tour luôn do Mực dẫn.
 - App báo chuyện vừa xảy ra bằng `tellMuc()` (`bus.ts`); không phần nào của app phụ thuộc vào việc Mực có nghe hay không.
+
+## 5c. Xứ Mực (`src/world`)
+Kế hoạch và kết quả: `docs/xu-muc.md`.
+
+- **Đơn vị:** cảnh cao 900, đất rộng 3000; một đơn vị là `--u` px. Mặt đất ở khoảng y = 740. Vật mới đặt theo đơn vị này, không đặt theo px.
+- **Màu cảnh** là `--c1…--c9` đổi theo buổi. Trong cảnh dùng lớp `.lit`, nên mực luôn đen dù app ở nền tối; thanh nút và thẻ thì theo giao diện của app.
+- **Nút nổi trên cảnh:** `wd-pill` (có chữ), `wd-round` (chỉ hình, phải có `aria-label`), thanh `wd-dock` ở đáy. Màn hình thấp dưới 480 px thì thanh đáy chỉ còn hình.
+- **Một lúc một tấm thẻ.** Mở bằng bàn phím thì tiêu điểm vào thẻ, đóng thì về chỗ cũ. Các nút đứng trước cảnh trong thứ tự Tab.
+- **Đông mà không rối:** đồ trang trí ngày lễ tối đa bốn món một vực, đứng sau lưng người đi lại.
+- **Nặng thì để sau:** mỗi vực, mỗi trò, sự kiện, ảnh, tiếng là một gói riêng, chỉ tải khi dùng tới.
 
 ## 6. Bề mặt trình duyệt
 Selection màu son nhạt, caret và checkbox màu son, thanh cuộn mảnh `--rule-strong`, số đếm dùng `tabular-nums`.

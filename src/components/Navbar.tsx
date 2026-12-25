@@ -6,6 +6,7 @@ import { setPlayPrefs, usePlayPrefs } from '../motion/prefs'
 import { sfx } from '../motion/sfx'
 import { startTour } from '../mascot/tour/start'
 import { openBook } from '../mascot/cast/book/open'
+import { enterWorld, worldThere } from '../world/nav'
 import type { BundleCharacter } from '../core'
 import type { AppMode } from '../flashcard/engine/types'
 import { BarChart3, BookMarked, DatabaseBackup, Moon, Sun, Search, MoreHorizontal, Keyboard, ChevronDown, LayoutGrid, Volume2, VolumeX, Signpost } from 'lucide-react'
@@ -185,11 +186,12 @@ export function Navbar({
         {appMode && onChangeAppMode && (
           <div className="sh-mode" role="group" aria-label="Chế độ ứng dụng" data-mode={appMode}>
             <button type="button" aria-pressed={appMode === 'classic'} onClick={() => appMode !== 'classic' && onChangeAppMode('classic')}>
-              Truyền thống
+              <span className="sh-mode-long">Truyền thống</span><span className="sh-mode-short">Học</span>
             </button>
             <button type="button" aria-pressed={appMode === 'flash'} onClick={() => appMode !== 'flash' && onChangeAppMode('flash')}>
               Flashcard
             </button>
+            {worldThere() && <button type="button" onClick={() => enterWorld()}>Xứ Mực</button>}
           </div>
         )}
       </div>

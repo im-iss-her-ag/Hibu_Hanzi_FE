@@ -1,0 +1,28 @@
+/* Realm 7, Biển: colours of the neighbours' things that no token has. */
+.f7-blue { fill: #62bcd9; }
+.f7-pale { fill: #c8ecf5; }
+.f7-deep { fill: #2f74a8; }
+.f7-teal { fill: #35a595; }
+.f7-coral { fill: #ee7a68; }
+.f7-pink { fill: #f4a9b4; }
+.f7-sand { fill: #edcc8a; }
+.f7-yellow { fill: #f4c344; }
+.f7-wood { fill: #bb834e; }
+.f7-wood-2 { fill: #855733; }
+.f7-green { fill: #69ad5c; }
+.f7-slate { fill: #8b99ad; }
+.f7-dark { fill: #46506a; }
+.f7-white { fill: #fffaf0; }
+.f7-glass { fill: #bfe8f4; fill-opacity: 0.55; stroke: #4f9fc0; stroke-width: 2.6; stroke-linejoin: round; }
+.f7-o { stroke: var(--cast-edge); stroke-width: 2.4; stroke-linejoin: round; }
+:is(.f7-lb, .f7-ld, .f7-lw, .f7-le, .f7-lc, .f7-lt, .f7-lwood, .f7-ly, .f7-lg, .f7-ls) { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.f7-lb { stroke: #52b0d2; stroke-width: 4.2; }
+.f7-ld { stroke: #2f74a8; stroke-width: 3; }
+.f7-lw { stroke: #fff; stroke-width: 3; }
+.f7-le { stroke: var(--cast-edge); stroke-width: 3; }
+.f7-lc { stroke: #ee7a68; stroke-width: 4.5; }
+.f7-lt { stroke: #35a595; stroke-width: 5; }
+.f7-lwood { stroke: #9a6a40; stroke-width: 5; }
+.f7-ly { stroke: #f4c344; stroke-width: 4; }
+.f7-lg { stroke: #69ad5c; stroke-width: 4; }
+.f7-ls { stroke: #a9b4c4; stroke-width: 4.5; }

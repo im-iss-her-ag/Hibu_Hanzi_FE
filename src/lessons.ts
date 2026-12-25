@@ -1,0 +1,13 @@
+// The lessons as one chunk of their own. The stylesheets keep the order main.tsx had them in.
+export { App } from './App'
+import './styles/shell.css'
+import './styles/study.css'
+import './styles/anatomy.css'
+import './styles/library.css'
+import './styles/reference.css'
+import './styles/learn-known.css'
+import './styles/learn-review.css'
+import './styles/learn-backup.css'
+import './styles/learn.css'
+import './styles/homophones.css'
+import './styles/motion.css'

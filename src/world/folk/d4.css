@@ -1,0 +1,48 @@
+/* Realm 4, Tiên Môn: colours of the neighbours' things that no token has. Jade, mist blue, peach and one vermilion. */
+.f4-wood, .f4-jade, .f4-mist, .f4-peach, .f4-stone, .f4-iron, .f4-red, .f4-gold, .f4-hair, .f4-white, .f4-navy, .f4-tiger, .f4-duck { stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.f4-wood { fill: #bd8a55; stroke: #6e4522; }
+.f4-jade { fill: #6cbb9b; stroke: #2a6550; }
+.f4-mist { fill: #abc7e4; stroke: #4c6c94; }
+.f4-peach { fill: #f7abad; stroke: #b2545f; }
+.f4-stone { fill: #b9b2a6; stroke: #69645a; }
+.f4-iron { fill: #a3a6b1; stroke: #4b4e59; }
+.f4-red { fill: var(--son-1); stroke: #7c211b; }
+.f4-gold { fill: #efbe52; stroke: #95661a; }
+.f4-hair { fill: #9a5230; stroke: #5c2c17; }
+.f4-white { fill: #fffaf0; stroke: #8a7a62; }
+.f4-navy { fill: #4d6a9e; stroke: #25375c; }
+.f4-tiger { fill: #ee9a3c; stroke: #8a4a12; }
+.f4-duck { fill: #ffd95a; stroke: #a9781a; }
+.f4-d, .f4-w, .f4-r, .f4-g, .f4-rope, .f4-pole, .f4-ribbon, .f4-arrow { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.f4-d { stroke: #4a3626; stroke-width: 2.6; }
+.f4-w { stroke: #fffaf0; stroke-width: 3.4; }
+.f4-r { stroke: var(--son-1); stroke-width: 4; }
+.f4-g { stroke: #e3ae3f; stroke-width: 4; }
+.f4-rope { stroke: #b08a4e; stroke-width: 3.6; }
+.f4-pole { stroke: #a9743b; stroke-width: 6.5; }
+.f4-ribbon { stroke: #f39aa6; stroke-width: 10; }
+.f4-ribbon.f4-blue { stroke: #8fb8e0; stroke-width: 7; }
+.f4-arrow { stroke: #4fa886; stroke-width: 7.5; }
+.f4-scrib, .f4-ring, .f4-ring-b { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.f4-scrib { stroke: #9a5230; stroke-width: 4.2; }
+.f4-ring { stroke: var(--son-1); stroke-width: 18; }
+.f4-ring-b { stroke: var(--son-2); stroke-width: 14; }
+.f4-ring.f4-stripe { stroke: #fffaf0; stroke-dasharray: 18 22; stroke-linecap: butt; }
+.f4-ink { fill: #2e2823; }
+.f4-glow { fill: #ffd97a; opacity: 0.35; }
+.f4-dot { fill: #fffaf0; }
+.f4-skin { fill: #f8c9a8; stroke: #a9744f; stroke-width: 2.6; stroke-linejoin: round; }
+.f4-warn { fill: #ffce3a; stroke: #6b4a10; stroke-width: 4; stroke-linejoin: round; }
+.f4-orb { fill: #c7b2f0; stroke: #63479a; stroke-width: 3; }
+.f4-sea { fill: #6fa8d6; stroke: #2f5f8c; stroke-width: 3; stroke-linejoin: round; }
+.f4-tot { fill: #5a4c40; }
+.f4-sign { fill: #3a2408; font: 800 21px/1 var(--font-sans, sans-serif); text-anchor: middle; dominant-baseline: central; }
+.f4-net, .f4-post, .f4-post-o, .f4-loop, .f4-print, .f4-buoy, .f4-buoy-o { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.f4-net { stroke: #9aa0a8; stroke-width: 2.4; }
+.f4-post-o { stroke: #6f665a; stroke-width: 14; }
+.f4-post { stroke: #fffaf0; stroke-width: 9; }
+.f4-loop { stroke: var(--son-1); stroke-width: 8; }
+.f4-print { stroke: #a8362c; stroke-width: 3.6; }
+.f4-buoy-o { stroke: #7c211b; stroke-width: 19; }
+.f4-buoy { stroke: var(--son-1); stroke-width: 14; }
+.f4-buoy.f4-stripes { stroke: #fffaf0; stroke-dasharray: 17 17.5; stroke-linecap: butt; }

@@ -12,6 +12,7 @@ import { SessionMuc } from '../../mascot/session/SessionMuc'
 import type { Word, WordExample } from '../engine/types'
 import { Meanings, SpeakBtn } from '../shared'
 import { fling } from '../fling'
+import { KinSlot } from '../../world/kin/Slot'
 
 interface Props {
   words: Word[]
@@ -197,6 +198,7 @@ const Faces = memo(function Faces({ card, flipped, ex, single, parts, mnemonic, 
       <div className="fc-face fc-back" inert={!flipped || undefined}>
         <div className="fc-back-head">
           <span className="fc-back-han" lang="zh">{card.word}</span>
+          <KinSlot at="card" hanzi={card.word} />
           <SpeakBtn text={card.word} pinyin={card.pinyin} />
         </div>
         <div className="fc-back-py"><TonePinyin pinyin={card.pinyin} /></div>

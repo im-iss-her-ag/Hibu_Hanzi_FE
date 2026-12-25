@@ -456,6 +456,8 @@ Hai nhân vật ngồi cạnh nhau tốn công gấp đôi, nên họ không bao
 
 ## 11. Hệ mở khoá
 
+> **Đã đổi từ 24/12/2026.** Không phải học mới gặp được nhân vật: mọi người mở sẵn từ lần đầu, trong Sổ và ở [Xứ Mực](xu-muc.md). Viết tên một con thì được dấu son của nó. Phần dưới giữ lại làm gốc cho nghi thức viết chữ, bốn bậc thân và cảnh giới; chỗ nào nói "học xong thì gặp" thì hiểu là "viết xong thì có dấu son".
+
 ### Nghi thức triệu hồi
 
 Đây là khoảnh khắc đắt giá nhất của cả hệ thống, phải làm cho thật hay:

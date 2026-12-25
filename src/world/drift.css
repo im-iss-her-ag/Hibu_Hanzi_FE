@@ -1,0 +1,20 @@
+/* "Ngắm cảnh" (Drift.tsx): over the walking page. Everything of that page but the land itself goes away. */
+.wd-page:has(> .dr) .wd-walk > :not(.w-stage) { visibility: hidden; }
+.dr { position: absolute; inset: 0; z-index: 5; overflow: hidden; outline: none; touch-action: none; user-select: none; }
+.dr[data-idle] { cursor: none; }
+.dr-wash, .dr-veil { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.w-one[data-told]::before { content: ''; position: absolute; inset: 14% -8% -4%; border-radius: 50%; background: #fffb; box-shadow: 0 0 0 3px #fff, 0 0 28px 20px #fffc; animation: dr-in 900ms both; }
+.dr-card { position: absolute; width: max-content; max-width: min(240px, 56vw); margin: 12px; padding: 8px 18px; border-radius: var(--radius-md); background: var(--surface-1); color: var(--ink); box-shadow: var(--e3); text-align: center; font: 600 17px/1.35 var(--font-ui); animation: dr-in 900ms var(--ease-out) both; transition: opacity 800ms; }
+.dr-card b { display: block; font: 700 clamp(44px, 11vmin, 92px)/1.2 var(--font-han); }
+.dr-card p { margin: 0; color: var(--ink-2); font: 14px/1.35 var(--font-ui); }
+.dr-card[data-out] { opacity: 0; animation: none; }
+.dr-clock { position: absolute; top: max(16px, env(safe-area-inset-top)); left: 16px; color: #fff; font: 600 clamp(36px, 9vmin, 88px) var(--font-display); text-shadow: 0 1px 3px #0009; }
+.dr-wash { background: #000; opacity: 0; transition: opacity 4s; }
+.dr[data-night] .dr-wash { opacity: 0.4; }
+.dr-veil { opacity: 0; transition: opacity 1.4s ease; }
+.dr-veil[data-on] { opacity: 1; }
+.dr-bar { position: absolute; inset: auto 8px max(16px, env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
+.dr-bar:is([data-on], :focus-within) { opacity: 1; }
+.dr-bar:is([data-on], :focus-within) > * { pointer-events: auto; }
+.dr-bar [aria-pressed='true'] { box-shadow: inset 0 0 0 2px var(--seal); }
+@keyframes dr-in { from { opacity: 0; } }

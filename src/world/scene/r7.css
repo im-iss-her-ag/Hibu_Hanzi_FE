@@ -1,0 +1,7 @@
+/* Realm 7, Biển: turquoise water lit from above, coral pink, pale sand, deep ultramarine.
+   c1 farthest reef · c2 whale and near ridge · c3 rock · c4 coral pink · c5 sand · c6 ship wood · c7 coral red · c8 kelp · c9 ultramarine.
+   What stands behind the squids (c3..c9) keeps 3:1 against their ink at every hour. */
+.w-r7 { --sky-a: #b4f1ea; --sky-b: #3a9fc6; --c1: #55b6cc; --c2: #3f93bd; --c3: #6f93c4; --c4: #f4a09c; --c5: #f0d9a4; --c6: #bd8a66; --c7: #ee7b6c; --c8: #3fa384; --c9: #5a7fd0; --lamp: #fff3c4; }
+.w-r7[data-sky='dawn'] { --sky-a: #ffe3d2; --sky-b: #5f9fc2; --c1: #85b8c8; --c2: #6c9bbb; --c3: #8b97c2; --c4: #f8aa9e; --c5: #f4d6b0; --c6: #bf8b70; --c7: #ee8074; --c8: #56a58a; --c9: #6b83c8; --lamp: #ffe9b0; }
+.w-r7[data-sky='dusk'] { --sky-a: #ffbf9a; --sky-b: #51689f; --c1: #8a86b4; --c2: #6c74a8; --c3: #8d83b4; --c4: #ee8f98; --c5: #e3b898; --c6: #b07866; --c7: #e26b70; --c8: #4f9183; --c9: #7376c2; --lamp: #ffd878; }
+.w-r7[data-sky='night'] { --sky-a: #5d8cbb; --sky-b: #274675; --c1: #3f6494; --c2: #355a8c; --c3: #6480ae; --c4: #b67c9e; --c5: #94a6c4; --c6: #94787c; --c7: #c27288; --c8: #4a918c; --c9: #6b7fc4; --lamp: #ffd766; }

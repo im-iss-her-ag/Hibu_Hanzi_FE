@@ -1,0 +1,12 @@
+/* "Cài Mực lên máy": sticks to the foot of the scrolling map. */
+.wd-install { position: sticky; bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px)); z-index: 3; display: flex; align-items: center; gap: var(--space-3); width: min(520px, calc(100% - 24px)); margin: 0 auto var(--space-3); padding: var(--space-3); border-radius: var(--radius-lg); background: var(--surface-2); color: var(--ink); box-shadow: var(--e3); }
+.wd-install img { flex: none; }
+.wd-install p { flex: 1; min-width: 0; margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); text-wrap: pretty; }
+.wd-install p b { display: block; font-size: 15px; color: var(--ink); }
+.wd-install .wd-pill { flex: none; background: var(--surface-sunken); box-shadow: none; }
+.wd-install-x { flex: none; display: grid; place-items: center; width: var(--touch); height: var(--touch); margin-right: -6px; border: 0; border-radius: 50%; background: none; color: var(--ink-3); cursor: pointer; }
+/* A phone: the button takes a row of its own, or the words get squeezed into a column. */
+@media (max-width: 479px) {
+  .wd-install { flex-wrap: wrap; }
+  .wd-install .wd-pill { order: 1; flex: 1 0 100%; }
+}

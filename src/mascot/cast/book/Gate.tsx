@@ -138,7 +138,7 @@ export default function Gate({ u, characters, onSummon, onStudy, onBack }: {
         {at < 0 && (
           <div className="cast-gate-say">
             <h3 className="cast-words-name">Cửa vực {REALMS[realm - 1]}</h3>
-            <p>{QUESTIONS} câu về chữ của những người bạn đã gặp ở đây. Đúng {PASS} là cửa mở. Trượt thì thử lại ngay, không mất gì.</p>
+            <p>{QUESTIONS} câu về chữ của những người đã có dấu của bạn ở đây. Đúng {PASS} là cửa mở. Trượt thì thử lại ngay, không mất gì.</p>
           </div>
         )}
 
@@ -171,19 +171,19 @@ export default function Gate({ u, characters, onSummon, onStudy, onBack }: {
             <h3 className="cast-words-name">{passed ? 'Cửa mở rồi' : `Đúng ${score}, cần ${PASS}`}</h3>
             <p>
               {!passed ? 'Câu sai nào cũng vừa được xem đáp án, lần sau dễ hơn.'
-                : ready ? 'Giờ chỉ còn viết tên để gọi người giữ cửa ra ánh sáng.'
-                  : <>Học nốt <span lang="zh">{u.state === 'locked' ? u.missing.join('、') : u.hanzi}</span> là gọi được người giữ cửa.</>}
+                : ready ? 'Giờ chỉ còn viết tên người giữ cửa là có dấu.'
+                  : <>Học nốt <span lang="zh">{u.state === 'locked' ? u.missing.join('、') : u.hanzi}</span> là viết được tên người giữ cửa.</>}
             </p>
           </div>
         )}
       </div>
 
       <div className="pm-foot">
-        <button type="button" className="pm-btn pm-foot-start" onClick={onBack}>{over && !passed ? 'Để sau' : 'Về sổ'}</button>
+        <button type="button" className="pm-btn pm-foot-start" onClick={onBack}>{over && !passed ? 'Để sau' : 'Quay lại'}</button>
         {at < 0 && <button type="button" ref={main} className="pm-btn pm-btn-primary" onClick={next} disabled={!asked.length} data-autofocus>Bắt đầu</button>}
         {wrong && <button type="button" ref={main} className="pm-btn pm-btn-primary" onClick={next}>Tiếp</button>}
         {over && !passed && <button type="button" ref={main} className="pm-btn pm-btn-primary" onClick={again}>Thử lại</button>}
-        {passed && ready && <button type="button" ref={main} className="pm-btn pm-btn-primary" onClick={onSummon}>Viết để gọi</button>}
+        {passed && ready && <button type="button" ref={main} className="pm-btn pm-btn-primary" onClick={onSummon}>Viết tên</button>}
         {passed && lesson && onStudy && <button type="button" ref={main} className="pm-btn pm-btn-primary" onClick={() => onStudy(lesson)}>Mở chữ <span lang="zh">{lesson}</span></button>}
       </div>
     </>

@@ -1,0 +1,50 @@
+/* The paper: the lower half on a phone, a card at the side elsewhere. */
+.wr { position: absolute; z-index: 3; right: var(--space-3); top: calc(var(--space-3) * 2 + var(--touch) + env(safe-area-inset-top, 0px)); display: flex; flex-direction: column; gap: var(--space-3); width: 352px; height: min(500px, calc(100% - 2 * var(--touch) - var(--space-7))); padding: var(--space-4); border-radius: var(--radius-lg); background: var(--surface-2); color: var(--ink); box-shadow: var(--e3); animation: wr-in var(--dur-3) var(--ease-out); }
+@keyframes wr-in { from { opacity: 0; translate: 24px 0; } }
+.wr p { margin: 0; }
+.wr-head { display: flex; align-items: center; gap: var(--space-3); }
+.wr-word { font: 36px / 1.1 var(--font-han); white-space: nowrap; }
+.wr-word [data-now] { color: var(--seal); }
+.wr-read { flex: 1; min-width: 0; line-height: 1.35; }
+.wr-read b { font-family: var(--font-display); text-transform: uppercase; letter-spacing: var(--tracking-label); font-size: var(--text-sm); color: var(--seal); }
+.wr-means { overflow: hidden; color: var(--ink-2); font-size: var(--text-sm); white-space: nowrap; text-overflow: ellipsis; }
+.wr-x { display: grid; place-items: center; flex: none; align-self: flex-start; width: var(--touch); height: var(--touch); margin: calc(-1 * var(--space-2)) calc(-1 * var(--space-2)) 0 0; border: 0; border-radius: var(--radius-round); background: none; color: var(--ink-3); cursor: pointer; }
+.wr-x:hover { background: var(--hover); color: var(--ink); }
+.wr-room { display: grid; place-items: center; flex: 1; min-height: 0; overflow: hidden; }
+.wr-paper { position: relative; flex: none; border-radius: var(--radius-sm); background: var(--sheet); box-shadow: inset 0 0 0 1px var(--rule-strong); -webkit-user-select: none; user-select: none; }
+.wr-paper:focus-visible { outline: 2px solid var(--seal); outline-offset: -4px; }
+.wr-grid { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.wr-grid path { fill: none; stroke: var(--grid); stroke-width: 1; stroke-dasharray: 2 5; opacity: 0.8; }
+/* A finger on the paper writes; it neither scrolls nor selects. */
+.wr-ink { position: absolute; inset: 0; touch-action: none; cursor: crosshair; }
+.wr-ink svg { display: block; touch-action: none; }
+.wr-none { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-2); padding: var(--space-4); text-align: center; }
+.wr-none span { font: 96px / 1 var(--font-han); color: var(--ink-3); }
+.wr-none p { color: var(--ink-2); font-size: var(--text-md); line-height: 1.45; }
+.wr-paper > .wr-landed { position: absolute; right: 6%; bottom: 6%; width: 56px; height: 56px; border-radius: var(--radius-xs); font-size: 36px; pointer-events: none; animation: wr-stamp 320ms var(--ease-out) backwards; }
+@keyframes wr-stamp { from { opacity: 0; scale: 1.9; } 60% { opacity: 1; scale: 0.94; } }
+.wr-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-2); min-height: var(--touch); }
+.wr-count { margin-right: auto !important; color: var(--ink-2); font-size: var(--text-md); }
+.wr-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--touch); padding: 0 var(--space-4); border: 0; border-radius: var(--radius-pill); background: var(--surface-sunken); color: var(--ink); white-space: nowrap; font: 600 var(--text-md) / 1 var(--font-ui); cursor: pointer; }
+.wr-btn:disabled { opacity: 0.5; cursor: default; }
+.wr-go { background: var(--seal); color: var(--seal-ink); }
+
+/* The squid leans over to look, and the land slides rather than jumps. */
+.wd-walk > .w-stage { transition: translate var(--dur-4) var(--ease-out); }
+.wd-walk:has(> .wr) .w-one[data-chosen] .w-muc { rotate: 9deg; transform-origin: 50% 100%; transition: rotate var(--dur-4) var(--ease-out); }
+/* The arrows to other realms would lie under the paper or beside a stray stroke. */
+.wd-walk:has(> .wr) > .wd-next { visibility: hidden; }
+
+@media (max-width: 719px) and (min-height: 501px) {
+  .wr { inset: auto 0 0; width: auto; height: clamp(340px, 60%, 480px); padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px)); border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+  @keyframes wr-in { from { translate: 0 100%; } }
+}
+/* a phone on its side */
+@media (max-height: 500px) {
+  .wr { top: var(--space-2); bottom: var(--space-2); height: auto; width: 300px; padding: var(--space-3); gap: var(--space-2); }
+  .wr-word { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wr, .wr-paper > .wr-landed { animation: none; }
+  .wd-walk > .w-stage, .wd-walk:has(> .wr) .w-one[data-chosen] .w-muc { transition: none; }
+}

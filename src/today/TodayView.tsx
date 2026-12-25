@@ -30,6 +30,7 @@ import { useOverlayLayer } from '../hooks/useOverlayHistory'
 import { LearnStep } from './LearnStep'
 import { ReadableStat } from './ReadableStat'
 import { WeekSeals } from './WeekSeals'
+import { KinSlot } from '../world/kin/Slot'
 import '../styles/today.css'
 
 // The rest of him comes later: without it (not loaded yet, offline) he sits there with the plain moods.
@@ -436,6 +437,7 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
                 </ul>
               </section>
             )}
+            <KinSlot at="banner" />
           </div>
 
           <div className="td-secondary">

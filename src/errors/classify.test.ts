@@ -25,7 +25,7 @@ test('unreachable server vs. no network vs. a bug in the app', () => {
 })
 
 test('paths', () => {
-  for (const p of ['/', '', '/index.html', '/c/好', '/hanzi/%E5%A5%BD/']) assert.equal(resolvePath(p), 'app', p)
+  for (const p of ['/', '', '/index.html', '/c/好', '/hanzi/%E5%A5%BD/', '/muc']) assert.equal(resolvePath(p), 'app', p)
   assert.equal(resolvePath('/admin/'), 'admin')
   assert.equal(resolvePath('/500'), 'server')
   for (const p of ['/abc', '/c/abc', '/c/', '/admin/x', '/%E0%A4%A', '/c/好好']) assert.equal(resolvePath(p), null, p)

@@ -1,0 +1,6 @@
+/* Công ty Trách nhiệm Vô hạn Mực: teal, cream, coral and a lot of glass. c1 far towers, c2 near towers and deep rooms,
+   c3 cream walls, c4 mint glass, c5 floor, c6 teal frames, c7 wood, c8 leaves, c9 coral. */
+.w-r3 { --sky-a: #8cc7d8; --sky-b: #e7f4ee; --c1: #c3dfe0; --c2: #9ecbcb; --c3: #f7ecd8; --c4: #cfe9e4; --c5: #d8cdb6; --c6: #3f8f8c; --c7: #c08a5c; --c8: #5f9f6c; --c9: #e8806a; --lamp: #eef7f3; }
+.w-r3[data-sky='dawn'] { --sky-a: #93a9d2; --sky-b: #ffd8c4; --c1: #d5c6d5; --c2: #b3b4cb; --c3: #f8e5d6; --c4: #e0dde0; --c5: #d3c2b6; --c6: #4f828b; --c7: #b47f60; --c8: #688e6e; --c9: #e27866; --lamp: #ffe3ae; }
+.w-r3[data-sky='dusk'] { --sky-a: #6c73ab; --sky-b: #ffbe8f; --c1: #c597a8; --c2: #a3849f; --c3: #f1cbaa; --c4: #d2bbb2; --c5: #c6a48c; --c6: #3f717b; --c7: #a56a4a; --c8: #637f58; --c9: #dc6450; --lamp: #ffd26c; }
+.w-r3[data-sky='night'] { --sky-a: #22335c; --sky-b: #5a77a6; --c1: #3f5785; --c2: #5f7da8; --c3: #92a4bc; --c4: #7f9fb2; --c5: #8796ab; --c6: #4c8296; --c7: #9d8190; --c8: #659c8e; --c9: #cc7f84; --lamp: #ffd878; }

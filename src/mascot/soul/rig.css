@@ -1,6 +1,6 @@
 /* Mực's full range (soul/rig.tsx). Colours of the body come from mascot.css; props use three flat colours at most.
    Loops are transform / opacity only and stop under .muc-still and reduced motion (rules in mascot.css). */
-:root {
+:root, .lit {
   --rig-lid: #5d5145;
   --rig-cream: #fff6e6;
   --rig-cream-2: #e4d3b8;
@@ -65,7 +65,7 @@ html.dark .rig-on-pale { --muc-line: #cdbfa6; --rig-lid: #cdbfa6; }
 .rig-mask-peek { transform: translate(4px, -9px) rotate(19deg); }
 
 /* --- the cast (cast/look/*): one thing each, in ink, paper, seal and at most one accent --- */
-:root { --cast-edge: #8a7a62; --cast-silver: #d9d3c6; --cast-hair: #a89f8f; }
+:root, .lit { --cast-edge: #8a7a62; --cast-silver: #d9d3c6; --cast-hair: #a89f8f; }
 html.dark { --cast-edge: #8f7f63; --cast-silver: #e4dfd4; }
 .cast-ink { fill: var(--muc-ink); }
 .cast-chin { animation: cast-chin 2.4s ease-in-out infinite; }

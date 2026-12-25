@@ -5,27 +5,19 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 // Tokens FIRST, before anything that can pull in CSS: the build emits them as an earlier chunk (shared with
 // widget.html), so any other position makes dev and production cascade differently.
 import './styles/tokens.css'
-// Dialog system next: every dialog's own stylesheet (imported via App) refines it at equal specificity.
+// What the lessons and the land share (the land has dialogs too). Everything the lessons alone need is in ./lessons,
+// so /muc does without it.
+// Dialog system next: every dialog's own stylesheet refines it at equal specificity.
 import './styles/dialog.css'
-import { App } from './App'
 import './fonts.css'
 import './style.css'
-import './styles/shell.css'
-import './styles/study.css'
-import './styles/anatomy.css'
-import './styles/library.css'
-import './styles/reference.css'
-import './styles/learn-known.css'
-import './styles/learn-review.css'
-import './styles/learn-backup.css'
-import './styles/learn.css'
-import './styles/homophones.css'
-import './styles/motion.css'
 import { installPressFeedback } from './hooks/usePressFeedback'
 import { registerServiceWorker } from './pwa'
 import { CrashBoundary, ErrorSurface, FailurePage, loadPages, NotFoundPage } from './errors/CrashBoundary'
 import { resolvePath } from './errors/classify'
 import { UpdateToast } from './errors/UpdateToast'
+import { leaveWorld, useInWorld } from './world/nav'
+import { isWorld } from './world/place'
 
 installPressFeedback()
 registerServiceWorker()
@@ -37,7 +29,11 @@ const queryClient = new QueryClient({
 
 // The review page is its own chunk, fetched only on /admin, so learners never download it.
 const AdminApp = lazy(() => import('./admin/AdminApp'))
+// Xứ Mực, the land of the squids: a page beside the lessons, with an address of its own.
+const World = lazy(() => import('./world/World'))
 const route = resolvePath(window.location.pathname, window.location.protocol)
+const lessons = () => import('./lessons')
+const App = lazy(() => lessons().then((m) => ({ default: m.App })))
 
 // Before the first paint, for every route (App keeps it in sync afterwards): no light flash for dark-mode readers.
 try {
@@ -48,10 +44,11 @@ try {
 }
 
 function Root() {
+  const inWorld = useInWorld()
   if (route === 'app') {
     return (
       <>
-        <App />
+        {inWorld ? <Suspense fallback={null}><World onLeave={() => leaveWorld()} onStudy={leaveWorld} /></Suspense> : <Suspense fallback={null}><App /></Suspense>}
         <UpdateToast />
       </>
     )
@@ -66,15 +63,20 @@ function Root() {
   return <ErrorSurface>{route === null ? <NotFoundPage /> : <FailurePage kind={route} />}</ErrorSurface>
 }
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <CrashBoundary>
-      <QueryClientProvider client={queryClient}>
-        <Root />
-      </QueryClientProvider>
-    </CrashBoundary>
-  </StrictMode>,
-)
+// On a lesson's address the first paint of index.html stays until the lessons are here, as before. A failed load
+// renders all the same: the lazy App throws and CrashBoundary says so.
+const first = route === 'app' && !isWorld(window.location.pathname) ? lessons() : Promise.resolve()
+const render = () =>
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <CrashBoundary>
+        <QueryClientProvider client={queryClient}>
+          <Root />
+        </QueryClientProvider>
+      </CrashBoundary>
+    </StrictMode>,
+  )
+void first.then(render, render)
 
 // Have the error pages in memory before anything goes wrong (offline, a removed chunk).
 const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 3000))

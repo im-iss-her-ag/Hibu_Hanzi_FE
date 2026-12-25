@@ -1,0 +1,31 @@
+/* Realm 9, Trời: colours of the neighbours' things that no token has. */
+:is(.f9-white, .f9-blue, .f9-sky, .f9-navy, .f9-leaf, .f9-orange, .f9-yellow, .f9-pink, .f9-brown, .f9-fur, .f9-violet, .f9-teal, .f9-cloud, .f9-night, .f9-flame, .f9-red, .f9-gold) { stroke: var(--cast-edge); stroke-width: 2.4; stroke-linejoin: round; }
+.f9-white { fill: #fdfaf2; }
+.f9-blue { fill: #4f86c6; }
+.f9-sky { fill: #a9d4ee; }
+.f9-navy { fill: #3f4f8f; }
+.f9-night { fill: #465a9e; }
+.f9-leaf { fill: #6fa35a; }
+.f9-orange { fill: #e88d4a; }
+.f9-yellow { fill: #f2c64d; }
+.f9-pink { fill: #f2a0b0; }
+.f9-brown { fill: #a8703f; }
+.f9-fur { fill: #ecd8b4; }
+.f9-violet { fill: #8e72b8; }
+.f9-teal { fill: #55a89c; }
+.f9-cloud { fill: #bfc8d8; }
+.f9-flame { fill: #f08b3c; }
+.f9-red { fill: var(--son-1); }
+.f9-gold { fill: var(--rig-gold); }
+.f9-ice { fill: #c4e8f7; fill-opacity: 0.66; stroke: #5f9cc0; stroke-width: 2.8; stroke-linejoin: round; }
+.f9-drop { fill: #6fa8c9; }
+.f9-dark { fill: #3a2f28; }
+:is(.f9-line, .f9-wood, .f9-red-line, .f9-gold-line, .f9-white-line, .f9-blue-line, .f9-leaf-line) { stroke-linecap: round; stroke-linejoin: round; }
+.f9-line { stroke: var(--cast-edge); stroke-width: 3; }
+.f9-wood { stroke: #a9743b; stroke-width: 6; }
+.f9-red-line { stroke: var(--son-1); stroke-width: 3.6; }
+.f9-gold-line { stroke: var(--rig-gold); stroke-width: 4; }
+.f9-white-line { stroke: #fdfaf2; stroke-width: 3; }
+.f9-blue-line { stroke: #6fa8c9; stroke-width: 3.6; }
+.f9-leaf-line { stroke: #5b8a48; stroke-width: 4.5; }
+.f9-sign { fill: #3b2f3a; font: 800 17px/1 var(--font-ui, system-ui), sans-serif; text-anchor: middle; dominant-baseline: central; }

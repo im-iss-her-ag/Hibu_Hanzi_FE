@@ -2,6 +2,7 @@
 // writes it to /sw.js. Kill switch: see scripts/sw-kill.js.
 const VERSION = __VERSION__
 const PRECACHE = __PRECACHE__
+const REALMS = __REALMS__ // realm of Xứ Mực → its files, cached only once somebody has been there
 const API = __API__ // origin + path prefix of the dictionary API
 
 const SHELL = `hibu-shell-${VERSION}`
@@ -12,6 +13,9 @@ const NAVIGATION_TIMEOUT_MS = 3000
 const STROKES = /^https:\/\/cdn\.jsdelivr\.net\/npm\/hanzi-writer-data@/
 const CDN_AUDIO = /^https:\/\/cdn\.jsdelivr\.net\/gh\/davinfifield\/mp3-chinese-pinyin-sound@/
 const MATCH = { ignoreVary: true }
+// The two documents, and the addresses of the land.
+const PAGES = ['/', '/muc']
+const isLand = (pathname) => /^\/muc(\/|\.html)?$/.test(pathname)
 
 const isHtml = (response) => (response.headers.get('content-type') || '').includes('text/html')
 // Never store errors, partial or opaque answers, or the index.html a static host sends for a missing file.
@@ -25,7 +29,7 @@ async function precache() {
       let response = url.startsWith('/assets/') ? await caches.match(url, MATCH) : undefined
       if (!response) {
         response = await fetch(url, url.startsWith('/assets/') ? undefined : { cache: 'no-cache' })
-        if (response.status !== 200 || (url !== '/' && isHtml(response))) throw new Error(`precache ${url}: ${response.status}`)
+        if (response.status !== 200 || (!PAGES.includes(url) && isHtml(response))) throw new Error(`precache ${url}: ${response.status}`)
       }
       // A redirected response may not answer a navigation: store a plain copy.
       if (response.redirected) response = new Response(await response.blob(), { headers: response.headers })
@@ -34,8 +38,26 @@ async function precache() {
   )
 }
 
+// The realms somebody visited under the last version are fetched again, or every deploy would close them to
+// whoever is offline. Best effort: a failure must not stop the update.
+async function keepRealms() {
+  const meta = await caches.open(META)
+  const before = await meta.match('/realms').then((r) => r && r.json())
+  if (!before) return
+  const cache = await caches.open(SHELL)
+  await Promise.all(
+    Object.entries(REALMS).map(async ([realm, urls]) => {
+      if (!before[realm] || !(await caches.match(before[realm][0], MATCH))) return
+      for (const url of urls) {
+        const response = (await caches.match(url, MATCH)) || (await fetch(url))
+        if (storable(response)) await cache.put(url, response)
+      }
+    }),
+  )
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(precache())
+  event.waitUntil(precache().then(() => keepRealms().catch(() => {})))
 })
 
 async function cleanUp() {
@@ -46,6 +68,7 @@ async function cleanUp() {
     if (name.startsWith('hibu-shell-') && name !== SHELL && name !== previous) await caches.delete(name)
   }
   await meta.put('/active', new Response(SHELL))
+  await meta.put('/realms', new Response(JSON.stringify(REALMS)))
 }
 
 self.addEventListener('activate', (event) => {
@@ -124,8 +147,8 @@ async function range(event) {
 
 // Network first so a new deploy is picked up at once; the cached app shell covers slow networks,
 // being offline and server errors.
-async function navigate(request) {
-  const shell = () => caches.open(SHELL).then((c) => c.match('/', MATCH))
+async function navigate(request, page) {
+  const shell = () => caches.open(SHELL).then((c) => c.match(page, MATCH))
   const network = fetch(request)
   let timer
   const slow = new Promise((resolve) => (timer = setTimeout(resolve, NAVIGATION_TIMEOUT_MS)))
@@ -153,7 +176,7 @@ function route(event) {
   if (request.mode === 'navigate') {
     // The review page and the desktop widget are online tools: leave them to the network.
     if (!ours || /^\/(admin|widget)(\.html)?(\/|$)/.test(url.pathname)) return null
-    return navigate(request)
+    return navigate(request, isLand(url.pathname) && PRECACHE.includes('/muc') ? '/muc' : '/')
   }
   if (request.url.startsWith(API + '/')) {
     const path = request.url.slice(API.length)

@@ -1,0 +1,90 @@
+/* Realm 1, Nhà: colours of the neighbours' things that no token has. */
+.f1-china { fill: #fffaf0; stroke: #8a7a62; stroke-width: 2.4; stroke-linejoin: round; }
+.f1-blue { fill: #3f72ad; }
+.f1-navy { fill: #31476b; }
+.f1-sky { fill: #a9d4e8; stroke: #5f93b3; stroke-width: 2.4; }
+.f1-teal { fill: #2f8c86; }
+.f1-green { fill: #47774a; }
+.f1-leaf { fill: #78a94a; }
+.f1-yellow { fill: #f4c23f; }
+.f1-orange { fill: #ec8a32; }
+.f1-brick { fill: #c2543a; }
+.f1-brick-2 { fill: #93402f; }
+.f1-wood { fill: #a86d3c; }
+.f1-pink { fill: #ee93a4; }
+.f1-bloom { fill: #e4536b; }
+.f1-lime { fill: #efe4c8; stroke: #b39c74; stroke-width: 2.4; }
+.f1-tot { fill: #5a4c40; }
+.f1-milk { fill: #fffdf6; stroke: #b7aa90; stroke-width: 2; }
+.f1-glass { fill: #d5ecf2; stroke: #4f8ba6; stroke-width: 2.6; stroke-linejoin: round; }
+.f1-roast { fill: #b9622b; }
+.f1-roast-2 { fill: #e0964a; }
+.f1-rice { fill: #fffdf4; stroke: #b9aa8a; stroke-width: 2.4; stroke-linejoin: round; }
+.f1-dough { fill: #f7e3b4; stroke: #c79a55; stroke-width: 3; stroke-linejoin: round; }
+.f1-egg { fill: #fdf1d6; stroke: #bd9b66; stroke-width: 2.6; stroke-linejoin: round; }
+.f1-noodle { fill: #f2cd66; stroke: #c2922f; stroke-width: 2.4; }
+.f1-skin { fill: #9a4560; }
+.f1-nest { fill: #c29355; }
+.f1-bump { fill: #ee8377; stroke: #b8453c; stroke-width: 3; }
+.f1-plaster { fill: #f3d3a4; stroke: #b4854d; stroke-width: 2; }
+.f1-quilt { fill: #4d8f86; }
+.f1-veil { fill: #fbf6ec; fill-opacity: 0.92; stroke: #b7aa90; stroke-width: 2.4; }
+.f1-denim { fill: #4d79b0; stroke: #30557f; stroke-width: 2.4; stroke-linejoin: round; }
+.f1-banana-2 { fill: #7c6a2a; }
+.f1-candy { fill: #cf2f2c; }
+.f1-gem { fill: #7fd3ea; stroke: #2e7f9c; stroke-width: 2.6; stroke-linejoin: round; }
+.f1-enamel { fill: #7fc0a8; stroke: #3d7a66; stroke-width: 2.6; stroke-linejoin: round; }
+.f1-cage { fill: #fff3d2; fill-opacity: 0.35; }
+.f1-glow { fill: #ffe27a; stroke: #c99a2c; stroke-width: 2.4; }
+.f1-ray { fill: #ffe27a; opacity: 0.4; }
+.f1-shade { fill: #2b1c12; opacity: 0.55; }
+.f1-bubble { fill: #e8f6fb; fill-opacity: 0.6; stroke: #4f8ba6; stroke-width: 2.4; }
+.f1-foam circle { fill: #fffdf8; stroke: #9fc4d6; stroke-width: 2; }
+.f1-snow circle { fill: #fffdf8; }
+.f1-drop { fill: #7cc4e8; stroke: #3d84ab; stroke-width: 2.4; }
+.f1-lens { stroke: #a86d3c; stroke-width: 7; }
+.f1-frame { stroke: #b0522f; stroke-width: 11; }
+.f1-ring { stroke: #c99a2c; stroke-width: 4; }
+.f1-sign { fill: #6b2b1f; font: 700 21px/1 var(--font-sans, sans-serif); text-anchor: middle; dominant-baseline: central; }
+
+/* Lines: the width is on the element. */
+[class*='f1-l-'] { stroke-linecap: round; stroke-linejoin: round; }
+.f1-l-ink { stroke: var(--muc-ink); }
+.f1-l-edge { stroke: #8a7a62; }
+.f1-l-white { stroke: #fffdf6; }
+.f1-l-cream { stroke: #fdf0d4; }
+.f1-l-grain { stroke: #c9b583; }
+.f1-l-shine { stroke: #fff; opacity: 0.6; }
+.f1-l-fold { stroke: #000; opacity: 0.2; }
+.f1-l-wood { stroke: #96602f; }
+.f1-l-dough { stroke: #c79a55; }
+.f1-l-gold { stroke: #e3ab35; }
+.f1-l-orange { stroke: #ec8a32; }
+.f1-l-red { stroke: #c93a2e; }
+.f1-l-brick { stroke: #93402f; }
+.f1-l-pink { stroke: #ee93a4; }
+.f1-l-hoop { stroke: #e4536b; }
+.f1-l-steel, .f1-l-steel-dash { stroke: #8f9ca0; }
+.f1-l-steel-dash { stroke-dasharray: 3 7; }
+.f1-l-red-dash { stroke: #c93a2e; stroke-dasharray: 7 9; }
+[class*='f1-l-red-dash'] { stroke-linecap: butt; }
+.f1-l-blue { stroke: #3f72ad; }
+.f1-l-teal { stroke: #2f8c86; }
+.f1-l-navy { stroke: #31476b; }
+.f1-l-green { stroke: #47774a; }
+.f1-l-shell { stroke: #9c5f33; }
+.f1-l-denim { stroke: #4d79b0; }
+.f1-l-ribbed { stroke: #c96a1c; }
+.f1-l-tear { stroke: #7cc4e8; }
+.f1-l-banana { stroke: #c48f16; }
+.f1-l-noodle { stroke: #f2cd66; }
+.f1-l-noodle-edge { stroke: #c2922f; }
+.f1-l-match { stroke: #e2bf86; }
+.f1-l-frame { stroke: #3a2a1c; }
+.f1-perm circle { fill: #7a4a3a; }
+.f1-lips { fill: #e4536b; stroke: #9c2f45; stroke-width: 2.6; stroke-linejoin: round; }
+.f1-brain { fill: #f2a0ae; stroke: #b4536a; stroke-width: 3; stroke-linejoin: round; }
+.f1-l-brain { stroke: #b4536a; }
+.f1-l-skin { stroke: #f0bd8e; }
+.f1-mask { fill: #fffdf6; stroke: #8a7a62; stroke-width: 2.4; }
+.f1-cuke { fill: #c9e59a; stroke: #47774a; stroke-width: 3.5; }

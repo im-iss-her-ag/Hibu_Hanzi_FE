@@ -1,6 +1,6 @@
-// Sổ Họ Mực: the family register. Everybody the learner has met stands on the page; whoever is waiting is still a
-// character with a drop trembling from it; the others are faint ink, and a tap tells the way to them. Its own chunk,
-// loaded when the app is idle or first opened; the story in it is another.
+// Sổ Họ Mực: the family register. All hundred stand on the page from the first day. Whose name the learner has written
+// bears a red seal; a drop trembles under those whose name can be written now, and each page tells the way to its seal.
+// Its own chunk, loaded when the app is idle or first opened; the story in it is another.
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from 'react'
 import { Check, X } from 'lucide-react'
 import type { BundleCharacter, Word } from '../../../core'
@@ -77,13 +77,11 @@ export function Book({ characters, words, onOpenCharacter, writer }: BookProps) 
     return () => window.clearTimeout(t)
   }, [])
 
-  /** Where a request for somebody leads. */
-  const viewOf = (id: number | null): View => {
-    if (id === 0) return { kind: 'page', id }
-    const u = all.find((x) => x.id === id)
-    return u && u.state !== 'locked' ? { kind: u.state === 'met' ? 'page' : 'summon', id: u.id } : { kind: 'list' }
-  }
-  const [view, setView] = useState<View>(() => (now?.story ? { kind: 'story' } : viewOf(now?.id ?? null)))
+  const [view, setView] = useState<View>(() => {
+    if (now?.story) return { kind: 'story' }
+    const id = now?.id ?? null
+    return id === null || id > all.length ? { kind: 'list' } : { kind: now?.write && all[id - 1]?.state === 'ready' ? 'summon' : 'page', id }
+  })
   /** A page opened from the list goes back to it; one opened from outside closes the book. */
   const [fromList, setFromList] = useState(() => view.kind === 'list')
   const last = useRef<number | null>(null)
@@ -95,17 +93,17 @@ export function Book({ characters, words, onOpenCharacter, writer }: BookProps) 
     listTop.current = body.current?.scrollTop ?? 0
     last.current = id
     setFromList(true)
-    setView(viewOf(id))
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [all])
-  // A sticker is made from somebody's page and goes back to it.
-  const back = useCallback(() => setView((v) => (v.kind === 'sticker' ? { kind: 'page', id: v.id } : { kind: 'list' })), [])
-  const nested = view.kind !== 'list' && (fromList || view.kind === 'sticker')
+    setView({ kind: 'page', id })
+  }, [])
+  /** Things done on somebody's page, that go back to it. */
+  const deeper = view.kind === 'sticker' || view.kind === 'summon' || view.kind === 'gate' || view.kind === 'riddle'
+  const back = useCallback(() => setView((v) => ('id' in v && v.kind !== 'page' ? { kind: 'page', id: v.id } : { kind: 'list' })), [])
+  const nested = view.kind !== 'list' && (fromList || deeper)
   // One history entry for the book, one for a page in it. Both go in the same step, also while the closing
   // animation still shows the page.
   useOverlayLayer('book', showing, closeBook)
   useOverlayLayer('book-page', nested && showing, back)
-  useOverlayLayer('book-sticker', view.kind === 'sticker' && fromList && showing, back)
+  useOverlayLayer('book-deeper', deeper && fromList && showing, back)
   // The book gives its entries back first; otherwise closing it would take the character away again.
   const study = onOpenCharacter && ((hanzi: string) => {
     const go = () => {
@@ -134,18 +132,17 @@ export function Book({ characters, words, onOpenCharacter, writer }: BookProps) 
     one?.focus({ preventScroll: true })
   }, [view.kind, ref])
 
-  // Those who have been met can be leafed through.
-  const met = useMemo(() => [0, ...all.filter((u) => u.state === 'met').map((u) => u.id)], [all])
+  // Mực and the hundred, one page after the other.
+  const count = all.length + 1
   const turn = useCallback((by: 1 | -1) => {
     setView((v) => {
       if (v.kind !== 'page') return v
-      const i = met.indexOf(v.id)
-      last.current = met[(i + by + met.length) % met.length]
+      last.current = (v.id + by + count) % count
       return { kind: 'page', id: last.current }
     })
-  }, [met])
+  }, [count])
   const onKeyDown = (e: KeyboardEvent) => {
-    if (view.kind !== 'page' || met.length < 2 || e.ctrlKey || e.metaKey || e.altKey) return
+    if (view.kind !== 'page' || e.ctrlKey || e.metaKey || e.altKey) return
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
     e.preventDefault()
     turn(e.key === 'ArrowRight' ? 1 : -1)
@@ -174,9 +171,8 @@ export function Book({ characters, words, onOpenCharacter, writer }: BookProps) 
   useEffect(() => () => cancelAnimationFrame(frame.current), [])
   const current = whose(view)
   useEffect(() => {
-    const i = view.kind === 'page' ? met.indexOf(current!) : -1
-    if (i >= 0) draw([met[i], met[(i + 1) % met.length], met[(i + met.length - 1) % met.length]])
-  }, [view.kind, current, met, draw])
+    if (current !== null) draw([current, (current + 1) % count, (current + count - 1) % count])
+  }, [current, count, draw])
 
   const [playing, setPlaying] = useState<string | null>(null)
   const title = { list: 'Sổ Họ Mực', story: playing ?? 'Mực Mất Chữ', summon: 'Gọi bằng chữ', gate: 'Cửa vực', riddle: 'Câu đố', sticker: 'Nhãn dán', page: current ? REALMS[realmOf(current) - 1] : 'Người dẫn đường' }[view.kind]
@@ -188,7 +184,7 @@ export function Book({ characters, words, onOpenCharacter, writer }: BookProps) 
       <div ref={ref} {...dialogProps} className="pm-dialog pm-lg cast-book" data-view={view.kind} onKeyDown={onKeyDown}>
         <div className="pm-header">
           {view.kind !== 'list' && (
-            <button type="button" className="pm-icon-btn cast-back" onClick={toList} aria-label="Về sổ" title={nested ? 'Về sổ (Esc)' : 'Về sổ'}>
+            <button type="button" className="pm-icon-btn cast-back" onClick={toList} aria-label={deeper ? 'Quay lại' : 'Về sổ'} title={nested ? 'Quay lại (Esc)' : 'Về sổ'}>
               <Chevron back />
             </button>
           )}
@@ -208,14 +204,6 @@ export function Book({ characters, words, onOpenCharacter, writer }: BookProps) 
             onDraw={draw}
             onDuty={cast.on}
             onOpen={open}
-            onStudy={study}
-            asking={last.current}
-            onTry={(kind, id) => {
-              listTop.current = body.current?.scrollTop ?? 0
-              last.current = id
-              setFromList(true)
-              setView({ kind, id })
-            }}
             onStory={() => {
               listTop.current = body.current?.scrollTop ?? 0
               last.current = -1
@@ -243,12 +231,13 @@ export function Book({ characters, words, onOpenCharacter, writer }: BookProps) 
             who={drawn[view.id]}
             reading={readingOf(view.id ? ROSTER[view.id - 1].hanzi : '墨', characters, words)}
             named={named}
-            inks={!!cast.met[90]}
+            u={at}
+            onTry={(kind) => setView({ kind, id: view.id })}
             onSticker={() => setView({ kind: 'sticker', id: view.id })}
             days={cast.days[view.id] ?? 0}
             onDuty={cast.on === view.id}
             onStudy={study}
-            onTurn={met.length > 1 ? turn : undefined}
+            onTurn={turn}
             rank={current && realmOf(current) === 4 ? rankOf(life.learn, characters) : null}
           />
         )}
@@ -282,22 +271,18 @@ export function Book({ characters, words, onOpenCharacter, writer }: BookProps) 
 
 const RING = { la: 0, quen: 1, than: 2, triky: 3 } as const
 
-function List({ bodyRef, all, drawn, onDraw, onDuty, onOpen, onStudy, asking, onTry, onStory }: {
+function List({ bodyRef, all, drawn, onDraw, onDuty, onOpen, onStory }: {
   bodyRef: RefObject<HTMLDivElement | null>
   all: Unlock[]
   drawn: Record<number, Person>
   onDraw: (ids: readonly number[]) => void
   onDuty: number
   onOpen: (id: number) => void
-  onStudy?: (hanzi: string) => void
-  /** Whose way was open when the learner left for a gate or a riddle: open again on coming back. */
-  asking: number | null
-  onTry: (kind: 'gate' | 'riddle', id: number) => void
   onStory: () => void
 }) {
   const cast = useCast()
   const read = useDeeds().story
-  const act = nextAct(cast.met, read)
+  const act = nextAct(read)
   // One moves at a time: the one in focus, else the one on the seat.
   const [focused, setFocused] = useState<number | null>(null)
   const moving = focused ?? onDuty
@@ -308,9 +293,6 @@ function List({ bodyRef, all, drawn, onDraw, onDuty, onOpen, onStudy, asking, on
     onFocus: () => setFocused(id),
     onBlur: () => setFocused(null),
   })
-  /** Whose way is being shown. */
-  const [asked, setAsked] = useState<number | null>(asking)
-  const begun = Object.keys(cast.met).length > 0
 
   // Each realm asks for its drawings as it comes near.
   useEffect(() => {
@@ -320,12 +302,13 @@ function List({ bodyRef, all, drawn, onDraw, onDuty, onOpen, onStudy, asking, on
       for (const e of seen) {
         if (!e.isIntersecting) continue
         io.unobserve(e.target)
-        onDraw((e.target as HTMLElement).dataset.met!.split(',').map(Number))
+        const from = Number((e.target as HTMLElement).dataset.realm) * 10
+        onDraw(Array.from({ length: 10 }, (_, i) => from + i + 1))
       }
     }, { root, rootMargin: '400px' })
-    root.querySelectorAll('[data-met]').forEach((el) => io.observe(el))
+    root.querySelectorAll('[data-realm]').forEach((el) => io.observe(el))
     return () => io.disconnect()
-  }, [bodyRef, onDraw, cast.met])
+  }, [bodyRef, onDraw])
 
   return (
     <div className="pm-body cast-list" ref={bodyRef}>
@@ -338,88 +321,55 @@ function List({ bodyRef, all, drawn, onDraw, onDuty, onOpen, onStudy, asking, on
         </span>
       </button>
 
-      {begun && (
-        <button type="button" className="cast-tale" data-id={-1} data-new={act !== null || undefined} onClick={onStory}>
-          <span className="cast-tale-page" aria-hidden="true" />
-          <span className="cast-me-text">
-            <b>Mực Mất Chữ</b>
-            <span className="cast-sub">
-              {act ? `Hồi ${act} chưa đọc: ${ACTS[act - 1]}` : read < ACTS.length ? `Gặp một người ở vực ${REALMS[read]} để đọc hồi ${read + 1}` : 'Đã có lời giải. Còn mười ngoại truyện nữa.'}
-            </span>
+      <button type="button" className="cast-tale" data-id={-1} data-new={act !== null || undefined} onClick={onStory}>
+        <span className="cast-tale-page" aria-hidden="true" />
+        <span className="cast-me-text">
+          <b>Mực Mất Chữ</b>
+          <span className="cast-sub">
+            {act ? `Hồi ${act} chưa đọc: ${ACTS[act - 1]}` : 'Đã có lời giải. Còn mười ngoại truyện nữa.'}
           </span>
-          <Chevron size={18} />
-        </button>
-      )}
+        </span>
+        <Chevron size={18} />
+      </button>
 
       {REALMS.map((realm, i) => {
         const here = all.filter((u) => realmOf(u.id) === i + 1)
-        const met = here.filter((u) => u.state === 'met')
-        const stand = here.filter((u) => u.state !== 'locked')
-        const far = here.filter((u) => u.state === 'locked')
-        const way = far.find((u) => u.id === asked)
+        const sealed = here.filter((u) => u.state === 'met').length
         return (
-          <section key={realm} className="cast-realm" data-met={met.map((u) => u.id).join() || undefined} aria-label={`Vực ${realm}, đã gặp ${met.length} trên ${here.length}`}>
+          <section key={realm} className="cast-realm" data-realm={i} aria-label={`Vực ${realm}, có ${sealed} dấu trên ${here.length}`}>
             <h3 className="cast-realm-name">
               {realm}
-              <span>{met.length}/{here.length}</span>
+              {sealed > 0 && <span>{sealed}/{here.length} dấu</span>}
             </h3>
-            {stand.length > 0 && (
-              <ul className="cast-people">
-                {stand.map((u) => (
-                  <li key={u.id}>
-                    {u.state === 'met' ? (
-                      <button
-                        type="button"
-                        className="cast-one is-met"
-                        {...watch(u.id)}
-                        onClick={() => onOpen(u.id)}
-                        aria-label={`${ROSTER[u.id - 1].name}, chữ ${u.hanzi}${onDuty === u.id ? ', đang ngồi ghế' : ''}`}
-                      >
-                        <span className="cast-stand">
-                          {drawn[u.id]
-                            ? <LivingMuc cast={drawn[u.id].look} size={96} still={moving !== u.id} />
-                            : <span className="cast-han" lang="zh" data-long={u.hanzi.length > 2 || undefined}>{u.hanzi}</span>}
-                        </span>
-                        <b className="cast-name-sm">{ROSTER[u.id - 1].name}</b>
-                        <span className={onDuty === u.id ? 'cast-tag' : 'cast-sub'}>
-                          {onDuty === u.id ? 'Đang ngồi ghế' : <span lang="zh">{u.hanzi}</span>}
-                          <Bonds n={RING[bondOf(cast.days[u.id])]} />
-                        </span>
-                      </button>
-                    ) : (
-                      <button type="button" className="cast-one is-ready" data-id={u.id} onClick={() => onOpen(u.id)} aria-label={`Viết ${u.hanzi} để gọi ra`}>
-                        <span className="cast-stand">
-                          <span className="cast-han" lang="zh" data-long={u.hanzi.length > 2 || undefined}>{u.hanzi}</span>
-                          <span className="cast-drip" aria-hidden="true" />
-                        </span>
-                        <span className="cast-call">Viết để gọi</span>
-                      </button>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
-            {far.length > 0 && (
-              <ul className="cast-far">
-                {far.map((u) => (
+            <ul className="cast-people">
+              {here.map((u) => {
+                const { name } = ROSTER[u.id - 1]
+                return (
                   <li key={u.id}>
                     <button
                       type="button"
-                      className="cast-chip"
-                      data-id={u.id}
-                      data-near={(!u.missing.length && !u.hint) || undefined}
-                      aria-expanded={asked === u.id}
-                      aria-label={u.state === 'locked' && u.hint ? `Người chưa lộ mặt của vực ${realm}` : `Cách gặp ${u.hanzi}`}
-                      onClick={() => setAsked((a) => (a === u.id ? null : u.id))}
-                      lang={u.state === 'locked' && u.hint ? undefined : 'zh'}
+                      className="cast-one"
+                      {...watch(u.id)}
+                      onClick={() => onOpen(u.id)}
+                      aria-label={`${name}, chữ ${u.hanzi}${onDuty === u.id ? ', đang ngồi ghế' : ''}${u.state === 'met' ? ', có dấu của bạn' : u.state === 'ready' ? ', viết được tên rồi' : ''}`}
                     >
-                      {u.state === 'locked' && u.hint ? '?' : u.hanzi}
+                      <span className="cast-stand">
+                        {drawn[u.id]
+                          ? <LivingMuc cast={drawn[u.id].look} size={96} still={moving !== u.id} />
+                          : <span className="cast-han" lang="zh" data-long={u.hanzi.length > 2 || undefined}>{u.hanzi}</span>}
+                        {u.state === 'met' && <Stamp />}
+                        {u.state === 'ready' && <span className="cast-drip" aria-hidden="true" />}
+                      </span>
+                      <b className="cast-name-sm">{name}</b>
+                      <span className={onDuty === u.id ? 'cast-tag' : 'cast-sub'}>
+                        {onDuty === u.id ? 'Đang ngồi ghế' : <span lang="zh">{u.hanzi}</span>}
+                        <Bonds n={RING[bondOf(cast.days[u.id])]} />
+                      </span>
                     </button>
                   </li>
-                ))}
-              </ul>
-            )}
-            {way && <Way key={way.id} u={way} onStudy={onStudy} onTry={onTry} />}
+                )
+              })}
+            </ul>
           </section>
         )
       })}
@@ -433,25 +383,22 @@ function Bonds({ n }: { n: number }) {
   return n ? <span className="cast-drops" aria-hidden="true">{Array.from({ length: n }, (_, i) => <i key={i} />)}</span> : null
 }
 
-/** How to get to somebody: the character first, then whatever else they ask. Of the hidden ones, only what is whispered
- * about them, and the next thing to try. */
-function Way({ u, onStudy, onTry }: { u: Extract<Unlock, { state: 'locked' }>; onStudy?: (hanzi: string) => void; onTry: (kind: 'gate' | 'riddle', id: number) => void }) {
+/** The learner's own seal, on whoever's name they have written. */
+const Stamp = () => <span className="cast-stamp" lang="zh" aria-hidden="true">印</span>
+
+/** The way to somebody's seal: the character first, then whatever else they ask. */
+function Way({ u, onStudy, onTry }: { u: Extract<Unlock, { state: 'locked' }>; onStudy?: (hanzi: string) => void; onTry: (kind: 'gate' | 'riddle') => void }) {
   const chars = lessonsOf(u.hanzi)
   const next = u.missing[0] ?? chars[0]
   const go = u.need?.go
-  const box = useRef<HTMLDivElement>(null)
-  // Asked for by a tap at the edge of the page: it must not open below it.
-  useEffect(() => box.current?.scrollIntoView({ block: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' }), [])
   return (
-    <div className="cast-way" ref={box}>
-      {u.hint && <p className="cast-whisper">{u.hint}</p>}
+    <div className="cast-way">
+      <p className="cast-way-name">Cách lấy dấu</p>
       <ol>
-        {!u.hint && (
-          <li data-done={!u.missing.length || undefined}>
-            {!u.missing.length && <Check size={16} aria-hidden="true" />}
-            <span>{u.missing.length ? 'Học' : 'Đã học'} <span lang="zh">{(u.missing.length ? u.missing : chars).join('、')}</span></span>
-          </li>
-        )}
+        <li data-done={!u.missing.length || undefined}>
+          {!u.missing.length && <Check size={16} aria-hidden="true" />}
+          <span>{u.missing.length ? 'Học' : 'Đã học'} <span lang="zh">{(u.missing.length ? u.missing : chars).join('、')}</span></span>
+        </li>
         {u.need && (
           <li>
             <span>{u.need.text}</span>
@@ -462,12 +409,12 @@ function Way({ u, onStudy, onTry }: { u: Extract<Unlock, { state: 'locked' }>; o
             )}
           </li>
         )}
-        <li>{u.hint ? 'Biết tên rồi thì viết để gọi ra' : 'Viết tên để gọi ra'}</li>
+        <li>Tự tay viết tên nó</li>
         {u.or && <li className="cast-or">{u.or}</li>}
       </ol>
       {go
-        ? <button type="button" className="pm-btn pm-btn-accent" onClick={() => onTry(go, u.id)}>{go === 'gate' ? 'Tới cửa vực' : 'Giải thử'}</button>
-        : !u.hint && onStudy && (
+        ? <button type="button" className="pm-btn pm-btn-accent" onClick={() => onTry(go)}>{go === 'gate' ? 'Tới cửa vực' : 'Giải thử'}</button>
+        : u.missing.length > 0 && onStudy && (
           <button type="button" className="pm-btn pm-btn-accent" onClick={() => onStudy(next)}>
             Mở chữ <span lang="zh">{next}</span>
           </button>
@@ -476,19 +423,20 @@ function Way({ u, onStudy, onTry }: { u: Extract<Unlock, { state: 'locked' }>; o
   )
 }
 
-function Page({ id, who, reading, named, inks, days, onDuty, onStudy, onSticker, onTurn, rank }: {
+function Page({ id, u, who, reading, named, days, onDuty, onStudy, onSticker, onTry, onTurn, rank }: {
   id: number
+  /** How far the learner is from this one's seal. Mực has none. */
+  u: Unlock | undefined
   who: Person | undefined
   reading: { pinyin: string; hanViet: string }
   /** Mực knows his character by now; before that his page keeps quiet about it. */
   named: boolean
-  /** The rainbow has shown him his five shades. */
-  inks: boolean
   days: number
   onDuty: boolean
   onStudy?: (hanzi: string) => void
   onSticker: () => void
-  onTurn?: (by: 1 | -1) => void
+  onTry: (kind: 'gate' | 'riddle' | 'summon') => void
+  onTurn: (by: 1 | -1) => void
   /** How far the learner has cultivated: only the immortals' realm speaks of it. */
   rank: Rank | null
 }) {
@@ -534,17 +482,15 @@ function Page({ id, who, reading, named, inks, days, onDuty, onStudy, onSticker,
     setSaid(`${name} đã ngồi vào ghế.`)
   }
 
-  const swipe = useSwipe({ axis: 'x', enabled: !!onTurn, onSwipe: (d) => onTurn?.(d === 'left' ? 1 : -1) })
+  const swipe = useSwipe({ axis: 'x', enabled: true, onSwipe: (d) => onTurn(d === 'left' ? 1 : -1) })
 
   return (
     <>
       <div className="pm-body cast-page" {...swipe.bind}>
         <div className="cast-hero">
-          {onTurn && (
-            <button type="button" className="pm-icon-btn cast-turn is-prev" onClick={() => onTurn(-1)} aria-label="Người trước" title="Người trước (←)">
-              <Chevron back />
-            </button>
-          )}
+          <button type="button" className="pm-icon-btn cast-turn is-prev" onClick={() => onTurn(-1)} aria-label="Người trước" title="Người trước (←)">
+            <Chevron back />
+          </button>
           <p className="cast-bubble" data-on={pose ? '' : undefined} aria-live="polite">{pose?.line}</p>
           <div
             ref={figure}
@@ -564,11 +510,9 @@ function Page({ id, who, reading, named, inks, days, onDuty, onStudy, onSticker,
               : <span className="cast-han" lang="zh">{hanzi}</span>}
           </div>
           {onDuty && <span className="cast-seal" lang="zh" aria-hidden="true">坐</span>}
-          {onTurn && (
-            <button type="button" className="pm-icon-btn cast-turn is-next" onClick={() => onTurn(1)} aria-label="Người sau" title="Người sau (→)">
-              <Chevron />
-            </button>
-          )}
+          <button type="button" className="pm-icon-btn cast-turn is-next" onClick={() => onTurn(1)} aria-label="Người sau" title="Người sau (→)">
+            <Chevron />
+          </button>
         </div>
 
         <div className="cast-text">
@@ -587,7 +531,7 @@ function Page({ id, who, reading, named, inks, days, onDuty, onStudy, onSticker,
           )}
           {persona && <p className="cast-catch">“{persona.catchphrase}”</p>}
           <p className="cast-about">{persona ? who?.voice.about : named ? NAMED_ABOUT : MUC_ABOUT}</p>
-          {!persona && inks && <Inks />}
+          {!persona && <Inks />}
           {persona && (
             <>
               <p className="cast-bond">
@@ -606,6 +550,14 @@ function Page({ id, who, reading, named, inks, days, onDuty, onStudy, onSticker,
                   {rank.next && `, còn ${rank.left} chữ HSK ${rank.level} nữa thì lên ${rank.next}`}
                 </p>
               )}
+              {u?.state === 'met' && <p className="cast-sealed"><Stamp /> Bạn đã tự tay viết tên nó.</p>}
+              {u?.state === 'ready' && (
+                <div className="cast-way">
+                  <p className="cast-way-name">Đủ điều kiện lấy dấu rồi.</p>
+                  <button type="button" className="pm-btn pm-btn-accent" onClick={() => onTry('summon')}>Viết tên nó</button>
+                </div>
+              )}
+              {u?.state === 'locked' && <Way u={u} onStudy={onStudy} onTry={onTry} />}
             </>
           )}
         </div>

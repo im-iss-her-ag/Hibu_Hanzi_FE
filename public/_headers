@@ -23,10 +23,16 @@
 /manifest.webmanifest
   Cache-Control: no-cache
 
+/muc.webmanifest
+  Cache-Control: no-cache
+
 # Font slices are under /assets (hashed, immutable above).
 
 /icons/*
   Cache-Control: public, max-age=86400
 
 /og.png
+  Cache-Control: public, max-age=86400
+
+/og-muc.png
   Cache-Control: public, max-age=86400

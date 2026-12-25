@@ -1,9 +1,10 @@
-// Who can be met. Always by learning, never by paying, by luck or by coming every day (docs/vu-tru-muc.md, section 11):
+// Whose name can be written, for the learner's red seal on its page. Everybody is there from the first day; the seal
+// comes by learning, never by paying, by luck or by coming every day (docs/vu-tru-muc.md, section 11):
 //   Thanh: learn every character of the word it was born from.
 //   Đạm:   and still know them after a week.
 //   Trọng: and one more real thing, each its own.
-//   Nồng:  and through the gate of the realm, which opens to whoever has met seven there.
-//   Tiêu:  a riddle, or something found: until then the book shows no character, only a hint.
+//   Nồng:  and through the gate of the realm, which opens to whoever has seven seals there.
+//   Tiêu:  a riddle, or something found.
 // Pure; loaded with the book, never with the first screen.
 import type { LearnData, SrsCard } from '../../learn/srs'
 import type { Deeds } from './deeds'
@@ -39,9 +40,9 @@ export interface Need { text: string; have: number; of: number; go?: 'gate' | 'r
 export type Unlock = Candidate & (
   | { state: 'met' }
   | { state: 'ready' }
-  /** `missing`: the characters still to learn, in the order they are written; `need`: what is asked besides; `hint`: nobody
-   * is named yet, this is all the book says; `or`: another way to them. */
-  | { state: 'locked'; missing: string[]; need?: Need; hint?: string; or?: string }
+  /** `missing`: the characters still to learn, in the order they are written; `need`: what is asked besides; `or`:
+   * another way to them. */
+  | { state: 'locked'; missing: string[]; need?: Need; or?: string }
 )
 
 /** Each character once, in the order written: 奶奶 is learnt and written as 奶. */
@@ -94,7 +95,7 @@ function recovered(d: Learnt): number {
 const sum = (o: Record<string, number>) => Object.values(o).reduce((a, b) => a + b, 0)
 const once = (yes: boolean) => (yes ? 1 : 0)
 
-/** id → [what to do, how far along, out of how much]. The text follows "để gặp". */
+/** id → [what to do, how far along, out of how much]. The text follows "để lấy dấu". */
 const EXTRA: Record<number, [text: string, have: (l: Life) => number, of: number]> = {
   7: ['Nhớ lại một chữ từng quên 3 lần', (l) => once(comeback(l.learn, 3)), 1],
   8: ['Tự tay viết xong 10 chữ', (l) => l.deeds.write.length, 10],
@@ -115,7 +116,7 @@ const EXTRA: Record<number, [text: string, have: (l: Life) => number, of: number
   87: ['Học 5 chữ có bộ Vũ 雨 hoặc bộ Băng 冫', (l) => learnt(l.learn).filter((h) => COLD.includes(h)).length, 5],
   88: ['Sai 3 câu liền mà vẫn làm hết phiên', (l) => once(l.deeds.rain), 1],
   97: ['Học được 100 chữ', (l) => learnt(l.learn).length, 100],
-  98: ['Gặp người ở cả mười vực', (l) => new Set(Object.keys(l.cast.met).map((id) => realmOf(+id))).size, 10],
+  98: ['Có dấu ở cả mười vực', (l) => new Set(Object.keys(l.cast.met).map((id) => realmOf(+id))).size, 10],
 }
 /** People met in this realm besides this one; how many open its gate. */
 const near = (id: number, l: Life) => Object.keys(l.cast.met).filter((k) => +k !== id && realmOf(+k) === realmOf(id)).length
@@ -123,20 +124,18 @@ export const GATE_AT = 7
 /** The five shades, each worn by somebody met (the rainbow herself does not count). */
 const shades = (l: Life) => new Set(Object.keys(l.cast.met).filter((k) => +k !== 90).map((k) => ROSTER[+k - 1].tier)).size
 
-/** Tiêu: what the book lets slip about whoever is not found yet, then one thing after another. */
-const FOUND: Record<number, [hint: string, ...steps: [text: string, have: (l: Life) => number, of: number, go?: 'riddle'][]]> = {
-  10: ['Có người giữ chùm chìa khoá của cả họ, biết một chuyện mà chưa dám nói.', ['Giải câu đố của người giữ sổ', (l) => once(l.deeds.riddle.includes(10)), 1, 'riddle']],
-  30: ['Có người bắt sửa bảy lần, rồi chọn lại đúng bản đầu tiên.', ['Viết xong cùng một chữ 7 lần trong một buổi', (l) => l.deeds.again, 7]],
-  40: ['Khói đen, tiếng cười nham hiểm, và mùi kẹo hồ lô.', ['Ném Mực trúng cả bốn mép màn hình trong một buổi', (l) => l.deeds.edges, 4]],
-  50: ['Giữa hai cánh cửa có người ngồi. Hỏi gì cũng chỉ đáp một tiếng.', ['Gặp đủ chín người kia của Hai Cửa', (l) => near(50, l), 9]],
-  60: ['Có một cái máy đang tập cười. Nó tập lâu lắm rồi.', ['Học đủ 100 ngày, cộng dồn, nghỉ giữa chừng không sao', (l) => l.studied, 100]],
-  70: ['Hôm qua chỗ này chưa có đảo.', ['Giải câu đố của hòn đảo', (l) => once(l.deeds.riddle.includes(70)), 1, 'riddle']],
-  80: ['Dưới cùng của mọi thứ có một người đỡ, mà chưa bao giờ kêu nặng.',
-    ['Học 10 chữ có bộ Thổ 土', (l) => learnt(l.learn).filter((h) => EARTH.includes(h)).length, 10],
+/** Tiêu: one thing after another. */
+const FOUND: Record<number, [text: string, have: (l: Life) => number, of: number, go?: 'riddle'][]> = {
+  10: [['Giải câu đố của người giữ sổ', (l) => once(l.deeds.riddle.includes(10)), 1, 'riddle']],
+  30: [['Viết xong cùng một chữ 7 lần trong một buổi', (l) => l.deeds.again, 7]],
+  40: [['Ném Mực trúng cả bốn mép màn hình trong một buổi', (l) => l.deeds.edges, 4]],
+  50: [['Có dấu của chín người kia ở Hai Cửa', (l) => near(50, l), 9]],
+  60: [['Học đủ 100 ngày, cộng dồn, nghỉ giữa chừng không sao', (l) => l.studied, 100]],
+  70: [['Giải câu đố của hòn đảo', (l) => once(l.deeds.riddle.includes(70)), 1, 'riddle']],
+  80: [['Học 10 chữ có bộ Thổ 土', (l) => learnt(l.learn).filter((h) => EARTH.includes(h)).length, 10],
     ['Đặt Mực xuống sát đáy màn hình, thật nhẹ tay', (l) => once(l.deeds.laid), 1]],
-  90: ['Mưa vừa tạnh. Trên kia có một vòng cung, toàn màu đen.', ['Gặp người của cả năm sắc mực', shades, 5]],
-  100: ['Có một chỗ trống mà ai đi ngang cũng mỉm cười.',
-    ['Đọc hết truyện Mực Mất Chữ', (l) => l.deeds.story, ACTS.length],
+  90: [['Có dấu của cả năm sắc mực', shades, 5]],
+  100: [['Đọc hết truyện Mực Mất Chữ', (l) => l.deeds.story, ACTS.length],
     ['Mở app rồi không làm gì trong một phút', (l) => once(l.deeds.calm), 1]],
 }
 /** He comes by himself once a year; whoever cannot wait learns his name. */
@@ -156,12 +155,11 @@ function need(p: Candidate, l: Life): Need | null {
   if (p.tier === 'nong') {
     const have = near(p.id, l)
     const realm = realmOf(p.id)
-    if (have < GATE_AT) return { text: `Gặp ${GATE_AT} người ở vực ${REALMS[realm - 1]}`, have, of: GATE_AT }
+    if (have < GATE_AT) return { text: `Có ${GATE_AT} dấu ở vực ${REALMS[realm - 1]}`, have, of: GATE_AT }
     return l.deeds.gate.includes(realm) ? null : { text: `Qua cửa vực ${REALMS[realm - 1]}: 10 câu, đúng 8`, have: 0, of: 1, go: 'gate' }
   }
   if (p.tier === 'tieu') {
-    const [, ...steps] = FOUND[p.id] ?? ['']
-    for (const [text, count, of, go] of steps) {
+    for (const [text, count, of, go] of FOUND[p.id] ?? []) {
       const have = count(l)
       if (have < of) return { text, have, of, ...(go && { go }) }
     }
@@ -183,7 +181,6 @@ export function unlocks(life: Life, people: readonly Candidate[]): Unlock[] {
     return {
       ...p, state: 'locked', missing,
       ...(more && { need: more }),
-      ...(more && p.tier === 'tieu' && { hint: FOUND[p.id][0] }),
       ...(p.id === VISITOR && { or: 'Hoặc học hay ôn một chữ trong mấy ngày Tết: bác sẽ tự tới chơi.' }),
     }
   })

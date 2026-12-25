@@ -1,0 +1,12 @@
+/* Realm 2, Xóm: turquoise shutters, mustard walls, brick-red awnings. c1 far skyline · c2 nearer skyline · c3 pale plaster ·
+   c4 mustard · c5 pavement · c6 brick · c7 wood · c8 leaf · c9 turquoise. At night every door and window is lit. */
+.w-r2 { --sky-a: #8fd0e0; --sky-b: #ffeac6; --c1: #bcd6d5; --c2: #97bcbd; --c3: #f0d7ab; --c4: #e8a93f; --c5: #dcc4a4; --c6: #c4503a; --c7: #82533a; --c8: #5a9552; --c9: #279894; --lamp: #fff3cd; }
+.w-r2[data-sky='dawn'] { --sky-a: #a9bce4; --sky-b: #ffd3bd; --c1: #cbc2d2; --c2: #ada8c1; --c3: #efcdaf; --c4: #e29c57; --c5: #d8b7a6; --c6: #b84d46; --c7: #7a4f43; --c8: #5c8a62; --c9: #348e93; --lamp: #ffe6a6; }
+.w-r2[data-sky='dusk'] { --sky-a: #5f70a8; --sky-b: #ffab78; --c1: #a98a9f; --c2: #86708c; --c3: #d5a27f; --c4: #d8863f; --c5: #bd947f; --c6: #a63d38; --c7: #6b4137; --c8: #52754e; --c9: #2b7a80; --lamp: #ffd35a; }
+.w-r2[data-sky='night'] { --sky-a: #16234a; --sky-b: #47628a; --c1: #38507a; --c2: #4c6590; --c3: #9a93a8; --c4: #b98c58; --c5: #918c9d; --c6: #b4605c; --c7: #8b6d68; --c8: #5d8e78; --c9: #44969c; --lamp: #ffd869; }
+/* Lantern halos and far windows: nothing by day, the whole point after dark. */
+.w-r2 .w2-halo { opacity: 0; }
+.w-r2[data-sky='dusk'] .w2-halo { opacity: 0.16; }
+.w-r2[data-sky='night'] .w2-halo { opacity: 0.22; }
+.w-r2 .w2-far { opacity: 0.45; }
+.w-r2[data-sky='night'] .w2-far { opacity: 0.9; }

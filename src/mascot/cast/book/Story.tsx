@@ -3,14 +3,13 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { BundleCharacter } from '../../../core'
 import { useDeeds } from '../deeds'
-import { useCast } from '../duty'
 import { REALMS, ROSTER } from '../roster'
 import { ACTS, nextAct } from './acts'
 import { Chevron } from './chevron'
 import { Play } from './Play'
 import { STORY, type Tale } from './story'
 import type { Writer } from './Summon'
-import { canRead, TALES } from './tales'
+import { TALES } from './tales'
 import './story.css'
 
 const files = import.meta.glob<{ TALE: Tale }>('./tale/t*.ts')
@@ -30,8 +29,7 @@ interface StoryProps {
 
 export default function Story({ characters, writer, onStudy, onRead, onTale, onTitle }: StoryProps) {
   const { story: read, tales } = useDeeds()
-  const { met } = useCast()
-  const next = nextAct(met, read)
+  const next = nextAct(read)
   const [on, setOn] = useState<{ act: number } | { tale: number } | null>(null)
   const close = useCallback(() => setOn(null), [])
   const title = on ? ('act' in on ? `Hồi ${on.act}: ${ACTS[on.act - 1]}` : TALES[on.tale - 1][1]) : null
@@ -44,7 +42,7 @@ export default function Story({ characters, writer, onStudy, onRead, onTale, onT
     const { act } = on
     const { han, clue, beats } = STORY[act - 1]
     const first = Array.from(han)[0]
-    const more = nextAct(met, Math.max(read, act)) === act + 1
+    const more = act < ACTS.length
     return (
       <Play
         key={act}
@@ -71,16 +69,13 @@ export default function Story({ characters, writer, onStudy, onRead, onTale, onT
           {ACTS.map((title, i) => {
             const n = i + 1
             const open = n <= read || n === next
-            const at = REALMS[i] ?? 'Hồi cuối'
             return (
               <li key={title} data-read={n <= read || undefined} data-next={n === next || undefined}>
                 <button type="button" disabled={!open} onClick={() => setOn({ act: n })}>
                   <span className="cast-act-n" aria-hidden="true">{n}</span>
                   <span className="cast-me-text">
-                    <b><span className="sr-only">Hồi {n}: </span>{open ? title : at}</b>
-                    {n <= read + 1 && (
-                      <span className="cast-sub">{n <= read ? STORY[i].clue : n === next ? 'Chưa đọc' : `Gặp một người ở vực ${at} để đọc tiếp`}</span>
-                    )}
+                    <b><span className="sr-only">Hồi {n}: </span>{open ? title : REALMS[i] ?? 'Hồi cuối'}</b>
+                    {open && <span className="cast-sub">{n <= read ? STORY[i].clue : 'Chưa đọc'}</span>}
                   </span>
                   {open && <Chevron size={18} />}
                 </button>
@@ -92,23 +87,18 @@ export default function Story({ characters, writer, onStudy, onRead, onTale, onT
         <h3 className="cast-shelf">Ngoại truyện</h3>
         <p className="cast-sub">Chuyện riêng của người trong họ, có vài câu tiếng Trung để đọc thử.</p>
         <ol>
-          {TALES.map(([who, title], i) => {
-            const open = canRead(i + 1, met)
-            // Whoever has not been found yet keeps their character to themselves.
-            const wait = who.filter((id) => !met[id]).map((id) => (ROSTER[id - 1].tier === 'tieu' ? 'một người chưa lộ mặt' : ROSTER[id - 1].hanzi))
-            return (
-              <li key={title} data-read={tales.includes(i + 1) || undefined}>
-                <button type="button" disabled={!open} onClick={() => setOn({ tale: i + 1 })}>
-                  <span className="cast-act-n" lang="zh" aria-hidden="true">{open ? ROSTER[who[0] - 1].hanzi[0] : '·'}</span>
-                  <span className="cast-me-text">
-                    <b>{open ? title : REALMS[i]}</b>
-                    <span className="cast-sub">{open ? who.map((id) => ROSTER[id - 1].name).join(' và ') : `Gặp ${wait.join(' và ')} để đọc`}</span>
-                  </span>
-                  {open && <Chevron size={18} />}
-                </button>
-              </li>
-            )
-          })}
+          {TALES.map(([who, title], i) => (
+            <li key={title} data-read={tales.includes(i + 1) || undefined}>
+              <button type="button" onClick={() => setOn({ tale: i + 1 })}>
+                <span className="cast-act-n" lang="zh" aria-hidden="true">{ROSTER[who[0] - 1].hanzi[0]}</span>
+                <span className="cast-me-text">
+                  <b>{title}</b>
+                  <span className="cast-sub">{who.map((id) => ROSTER[id - 1].name).join(' và ')}</span>
+                </span>
+                <Chevron size={18} />
+              </button>
+            </li>
+          ))}
         </ol>
       </div>
       {next && (

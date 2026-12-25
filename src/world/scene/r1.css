@@ -1,0 +1,6 @@
+/* Realm 1, Nhà: lime wash, warm brick, moss. c1 rice fields, c2 jade (bamboo and water), c3 young leaves, c4 lime,
+   c5 the brick yard, c6 roof tile, c7 old wood, c8 moss, c9 marigold and straw. */
+.w-r1 { --sky-a: #89cbd4; --sky-b: #fdf1d3; --c1: #cbdfa6; --c2: #84bda9; --c3: #98b95a; --c4: #f4e4bd; --c5: #dfa273; --c6: #bb513b; --c7: #9b6544; --c8: #4c7e47; --c9: #efb13e; --lamp: #fff6da; }
+.w-r1[data-sky='dawn'] { --sky-a: #a6b8df; --sky-b: #ffdac6; --c1: #d9d5ae; --c2: #98b9b4; --c3: #a5b267; --c4: #f7ddc3; --c5: #dc9d80; --c6: #b55547; --c7: #986651; --c8: #577b5a; --c9: #f0b35a; --lamp: #ffe7a6; }
+.w-r1[data-sky='dusk'] { --sky-a: #e47f68; --sky-b: #ffd68b; --c1: #e2bd77; --c2: #95a896; --c3: #b29a46; --c4: #f8cb8e; --c5: #d28658; --c6: #c34b3a; --c7: #a95e43; --c8: #6d7741; --c9: #f09a2d; --lamp: #fff0a0; }
+.w-r1[data-sky='night'] { --sky-a: #1e3058; --sky-b: #6f89b5; --c1: #7d9ea6; --c2: #628fa4; --c3: #71957a; --c4: #aeb4bd; --c5: #9b8d9c; --c6: #906581; --c7: #816b86; --c8: #4f7a76; --c9: #c4a86c; --lamp: #ffd36a; }

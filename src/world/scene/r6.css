@@ -1,0 +1,5 @@
+/* Realm 6, Xưởng Truyện: anime skies. c1 c2 hills · c3 pale walls · c4 sunny walls · c5 street · c6 red · c7 wood · c8 leaves · c9 cherry */
+.w-r6 { --sky-a: #47b9f1; --sky-b: #d6f4ff; --c1: #b3dff3; --c2: #8ec1e9; --c3: #c6d0f6; --c4: #ffdf8e; --c5: #dcd5ea; --c6: #ee7577; --c7: #b87c5c; --c8: #58bd87; --c9: #ffa5c4; --lamp: #fff5cc; }
+.w-r6[data-sky='dawn'] { --sky-a: #8cc7f6; --sky-b: #ffe2e6; --c1: #cbd7f0; --c2: #a9bfe8; --c3: #dcd2f0; --c4: #ffe5b0; --c5: #e4d7e9; --c6: #ec858d; --c7: #bb8770; --c8: #6cc298; --c9: #ffb5cc; --lamp: #ffefba; }
+.w-r6[data-sky='dusk'] { --sky-a: #5f5ac4; --sky-b: #ffbd95; --c1: #c79ac6; --c2: #a57ebd; --c3: #d3a6c6; --c4: #ffc585; --c5: #d5a9b9; --c6: #d85a74; --c7: #a66862; --c8: #569d82; --c9: #ff8fb2; --lamp: #ffe275; }
+.w-r6[data-sky='night'] { --sky-a: #1c2259; --sky-b: #5562a6; --c1: #465398; --c2: #5a67a9; --c3: #7783bf; --c4: #9e95c8; --c5: #8e8ebc; --c6: #b5628c; --c7: #98727e; --c8: #519092; --c9: #d08abb; --lamp: #ffd86a; }

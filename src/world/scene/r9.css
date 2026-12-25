@@ -1,0 +1,7 @@
+/* Realm 9, Trời: cream and apricot clouds on a clear blue; dawn and dusk are the most colourful of all ten.
+   c1 farthest, c2 far, c3 mid clouds, c4 shade of the walked clouds, c5 walked clouds, c6 roofs, c7 wood,
+   c8 green, c9 blue cloth. Everything a squid can stand against is at least 3 : 1 with its ink, night included. */
+.w-r9 { --sky-a: #4f9fe6; --sky-b: #d3ecfd; --c1: #eaf5ff; --c2: #f7e3e6; --c3: #f8cba6; --c4: #f3d6bd; --c5: #fff2da; --c6: #ec6f57; --c7: #b27b4f; --c8: #48a897; --c9: #5f87d2; --lamp: #ffe9a8; }
+.w-r9[data-sky='dawn'] { --sky-a: #7b72cc; --sky-b: #ffc39a; --c1: #b9a3df; --c2: #f4a3b8; --c3: #ffb58c; --c4: #f8bfb6; --c5: #ffe3d0; --c6: #e05575; --c7: #ad6e66; --c8: #3f9a94; --c9: #7175c9; --lamp: #ffe08a; }
+.w-r9[data-sky='dusk'] { --sky-a: #6a4f9e; --sky-b: #ff975c; --c1: #a27fc4; --c2: #e87a9a; --c3: #f8925f; --c4: #eb9e8c; --c5: #ffcba6; --c6: #d2506a; --c7: #ac735c; --c8: #4f929c; --c9: #827bc6; --lamp: #ffd267; }
+.w-r9[data-sky='night'] { --sky-a: #1b2458; --sky-b: #54589c; --c1: #3f4a86; --c2: #5a62a0; --c3: #727cb6; --c4: #848fc4; --c5: #a8b4de; --c6: #ab6f9c; --c7: #95789a; --c8: #5b99a4; --c9: #7689cb; --lamp: #ffd873; }

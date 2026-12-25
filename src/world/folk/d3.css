@@ -1,0 +1,23 @@
+/* Realm 3, Công ty: colours of the neighbours' things that no token has. */
+:is(.f3-teal, .f3-coral, .f3-blue, .f3-yellow, .f3-green, .f3-wood, .f3-dark, .f3-pink, .f3-sky, .f3-white, .f3-red) { stroke: var(--cast-edge); stroke-width: 2.4; stroke-linejoin: round; }
+.f3-teal { fill: #3ba39b; }
+.f3-coral { fill: #ee7a63; }
+.f3-blue { fill: #5b8fd0; }
+.f3-yellow { fill: #f4c542; }
+.f3-green { fill: #6bb260; }
+.f3-wood { fill: #b98450; }
+.f3-red { fill: #d9483b; }
+.f3-white-num { fill: #fff6e6; font: 800 13px var(--font-ui); text-anchor: middle; }
+.f3-dark { fill: #57514b; stroke: #a59a86; }
+.f3-pink { fill: #f5aea5; }
+.f3-sky { fill: #c6e8f0; }
+.f3-white { fill: #fffdf8; }
+.f3-line { fill: none; stroke: var(--cast-edge); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.f3-thin { fill: none; stroke: #6b4a22; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.f3-air { fill: none; stroke: #5b9fd6; stroke-width: 3.6; stroke-linecap: round; }
+.f3-ray { fill: none; stroke: #e8a62c; stroke-width: 4.5; stroke-linecap: round; }
+.f3-pipe { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.f3-num { fill: #2e2823; font: 800 21px var(--font-ui); text-anchor: middle; }
+.f3-red-num { fill: #ff8a73; font: 800 22px var(--font-ui); text-anchor: middle; }
+.f3-tag { fill: #2e2823; font: 800 12px var(--font-ui); text-anchor: middle; }
+.f3-twin { stroke: #fffdf8; stroke-width: 6; paint-order: stroke; }

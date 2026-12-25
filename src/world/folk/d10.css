@@ -1,0 +1,23 @@
+/* Realm 10, Vũ Trụ: colours of the neighbours' things. Teal, mint, mustard, coral, aubergine, as on the moon they live on.
+   Fills carry their own darker edge; the f10-l* classes are lines only. */
+.f10-teal, .f10-mint, .f10-coral, .f10-mustard, .f10-plum, .f10-pink, .f10-sky, .f10-wood { stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.f10-teal { fill: #2f9490; stroke: #1f6764; }
+.f10-mint { fill: #a6e0c6; stroke: #4f9c84; }
+.f10-coral { fill: #f07a62; stroke: #b4473a; }
+.f10-mustard { fill: #eab446; stroke: #a9741f; }
+.f10-plum { fill: #8c5688; stroke: #5b3459; }
+.f10-pink { fill: #f6b4bc; stroke: #c4707f; }
+.f10-sky { fill: #9ed3ea; stroke: #4f8fae; }
+.f10-wood { fill: #c48a52; stroke: #86562a; }
+.f10-l, .f10-lc, .f10-lt, .f10-lm, .f10-lp, .f10-lw, .f10-lk { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.f10-l { stroke: var(--cast-edge); stroke-width: 3; }
+.f10-lc { stroke: #e0604a; stroke-width: 4.5; }
+.f10-lt { stroke: #2f9490; stroke-width: 4.5; }
+.f10-lm { stroke: #eab446; stroke-width: 4.5; }
+.f10-lp { stroke: #8c5688; stroke-width: 4.5; }
+.f10-lw { stroke: var(--rig-cream); stroke-width: 3; }
+.f10-lk { stroke: #3b2f3a; stroke-width: 2.6; }
+.f10-dot { fill: #3b2f3a; }
+.f10-white { fill: #fffdf8; }
+.f10-glow { fill: #ffe9a3; }
+.f10-sign { fill: #3b2f3a; font: 800 17px/1 var(--font-ui, system-ui), sans-serif; text-anchor: middle; dominant-baseline: central; }
