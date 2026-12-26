@@ -1,0 +1,21 @@
+/* Màu của hai sân và chữ trong cảnh. Hai sân luôn là giấy sáng, kể cả khi trang ở giao diện tối. */
+@font-face { font-family: 'Be Vietnam Pro'; font-weight: 400; src: url(../../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-400-normal.woff2) format('woff2'); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+1EA0-1EF9; }
+@font-face { font-family: 'Be Vietnam Pro'; font-weight: 400; src: url(../../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+2000-206F; }
+@font-face { font-family: 'Be Vietnam Pro'; font-weight: 700; src: url(../../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-vietnamese-700-normal.woff2) format('woff2'); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+1EA0-1EF9; }
+@font-face { font-family: 'Be Vietnam Pro'; font-weight: 700; src: url(../../node_modules/@fontsource/be-vietnam-pro/files/be-vietnam-pro-latin-700-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+2000-206F; }
+@font-face { font-family: 'Noto Serif'; font-weight: 500; src: url(../../node_modules/@fontsource/noto-serif/files/noto-serif-vietnamese-500-normal.woff2) format('woff2'); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+1EA0-1EF9; }
+@font-face { font-family: 'Noto Serif'; font-weight: 500; src: url(../../node_modules/@fontsource/noto-serif/files/noto-serif-latin-500-normal.woff2) format('woff2'); unicode-range: U+0000-00FF,U+0100-024F,U+2000-206F; }
+
+.do { --giay: #fffcf5; --muc: #1d1a16; --mat: #fffcf5; --son: #c93a2e; --ke: #ecd2c6; --bong: #efe6d6; --chu-bong: #fffcf5; --nen-bong: #1d1a16; }
+.mau { --giay: #e4d8c2; --muc: #1d1a16; --mat: #fffdf6; --son: #c93a2e; --ke: #cfbf9f; --bong: #d2c4a8; --chu-bong: #1d1a16; --nen-bong: #fffdf6; }
+.san text { font-family: 'Be Vietnam Pro', system-ui, sans-serif; font-weight: 700; letter-spacing: -0.02em; user-select: none; }
+svg.san { display: block; width: 100%; height: 100%; border-radius: 14px; overflow: hidden; }
+svg.san .nen { fill: var(--giay); }
+svg.san .ke { fill: none; stroke: var(--ke); stroke-width: 3; stroke-dasharray: 14 14; }
+svg.san .chu, svg.san .bien { fill: var(--muc); }
+svg.san .bien path { stroke: var(--muc); stroke-linejoin: round; }
+.san .dat { fill: var(--bong); }
+svg.san .bong path { fill: var(--nen-bong); }
+svg.san .bong text { fill: var(--chu-bong); }
+svg.san .nam path { fill: var(--muc); }
+svg.san .nam .v { stroke: var(--giay); stroke-linejoin: round; }

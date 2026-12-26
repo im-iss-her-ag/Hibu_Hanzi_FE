@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mực diễn chữ</title>
+<link rel="stylesheet" href="../../src/assets/fonts/han.css">
+<link rel="stylesheet" href="kieu.css">
+<style>
+:root { --nen: #f5f0e6; --chu: #1d1a16; --phu: #675f53; --o: #fffcf5; --vien: #cfc3ad; --nhan: #c93a2e; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root:not(.sang) { --nen: #191816; --chu: #f1ebdf; --phu: #a59b8b; --o: #2a2825; --vien: #3f3b35; --nhan: #dd5a43; color-scheme: dark; } }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--nen); color: var(--chu); font: 400 16px/1.6 'Be Vietnam Pro', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--nhan); color: #fffaf2; }
+main { max-width: 1120px; margin: auto; padding: 32px 20px 72px; }
+h1, h2 { font: 500 clamp(24px, 3vw, 32px)/1.2 'Noto Serif', Georgia, serif; letter-spacing: -0.02em; text-wrap: balance; }
+:focus-visible { outline: 2px solid var(--nhan); outline-offset: 4px; border-radius: 6px; }
+
+.tren { display: grid; grid-template-columns: minmax(0, 580px) minmax(0, 1fr); gap: 56px; align-items: center; margin-top: 22px; }
+#hai > div { aspect-ratio: 1; border-radius: 14px; overflow: hidden; }
+.dieu { display: grid; gap: 28px; }
+.ten { display: flex; align-items: baseline; gap: 14px; }
+.ten strong { font: 500 40px/1.1 'Noto Serif', serif; }
+.ten span { color: var(--phu); font-size: 18px; }
+#nghia { font-size: 18px; margin-top: 2px; }
+.keo div { display: flex; justify-content: space-between; color: var(--phu); font-size: 14px; margin-top: -6px; }
+input[type=range] { width: 100%; height: 44px; accent-color: var(--nhan); cursor: grab; display: block; }
+.nut { display: flex; gap: 8px; }
+button { font: 400 15px/1 'Be Vietnam Pro', sans-serif; color: var(--chu); background: none; border: 1px solid var(--vien); border-radius: 12px; min-height: 44px; padding: 0 16px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:hover:not(:disabled) { background: var(--o); }
+button:active:not(:disabled) { transform: translateY(1px); }
+#chay { min-width: 104px; }
+
+.nhom { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 40px; }
+.nhom h3 { font: 500 18px/1.3 'Noto Serif', serif; margin-bottom: 10px; }
+.nhom div div { display: flex; flex-wrap: wrap; gap: 8px; }
+.nhom button { font: 700 24px/1 'Noto Serif SC', serif; width: 48px; height: 48px; padding: 0; }
+.nhom button[aria-pressed=true] { background: var(--nhan); border-color: var(--nhan); color: #fffaf2; }
+.nhom button:disabled { opacity: 0.32; cursor: default; }
+#con { color: var(--phu); font-size: 14px; }
+
+h2 { margin-top: 64px; }
+.loi { color: var(--phu); margin-top: 8px; }
+.bo { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px 16px; margin-top: 24px; }
+.bo button { display: block; width: 100%; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: none; }
+.bo button:hover { background: none; }
+.bo svg { display: block; width: 100%; height: auto; }
+.bo p { margin-top: 8px; font-size: 14px; line-height: 1.35; text-align: center; }
+
+@media (max-width: 860px) {
+  main { padding-top: 20px; }
+  .tren { grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
+  #hai { width: min(100%, 52svh); min-width: 280px; margin: auto; }
+  .dieu { gap: 6px; width: 100%; }
+  .ten strong { font-size: 34px; }
+  .bo { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 12px; }
+  h2 { margin-top: 48px; }
+}
+@media (max-width: 560px) {
+  .nut button { flex: 1; }
+  .bo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Mực diễn chữ</h1>
+  <div class="tren">
+    <div id="hai"><div data-k="mau"></div></div>
+    <div class="dieu">
+      <div><div class="ten"><strong id="py"></strong><span id="hv"></span></div><div id="nghia"></div></div>
+      <div class="keo"><input type="range" id="tua" min="0" max="1000" value="0" aria-label="Kéo từ chữ sang cảnh"><div><span>Chữ</span><span>Mực diễn</span></div></div>
+      <div class="nut"><button id="truoc">Chữ trước</button><button id="chay">Dừng</button><button id="sau">Chữ sau</button></div>
+    </div>
+  </div>
+  <div class="nhom" id="nhom"></div>
+  <h2>Bộ nhân vật</h2>
+  <p class="loi">Bấm vào ai thì người ấy vẫy tay.</p>
+  <div class="bo" id="nguoi"></div>
+  <h2>Con vật, đồ vật</h2>
+  <p class="loi">Bấm vào vật nào thì vật ấy nhảy lên.</p>
+  <div class="bo" id="vat"></div>
+</main>
+<script src="nap.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id), tinhLang = matchMedia('(prefers-reduced-motion: reduce)').matches
+const co = (c) => (CHUNG[c] ?? c) in CANH, MOI = NHOM.flatMap((n) => [...n.chu]), TAT = MOI.filter(co)
+const san = [...document.querySelectorAll('#hai [data-k]')].map((d) => new San(d, d.dataset.k))
+// T là giờ trong một vòng. Mọi thứ trên hai sân tính từ T, nên hai bản luôn cùng nhịp và kéo tới đâu đúng tới đó.
+let T = 0, chay = !tinhLang, giu = false, c = '', K
+const doi1 = GIO.yen, doi2 = GIO.yen + GIO.chay, doi3 = doi2 + GIO.mac
+const veSan = () => { const g = gio(K, T); for (const s of san) s.ve(g) }
+const sangTua = () => { const D = dai(K); $('tua').value = Math.round(1000 * (T <= doi1 ? 0 : T < doi2 ? ((T - doi1) / GIO.chay) * 0.6 : T < doi3 ? 0.6 + ((T - doi2) / GIO.mac) * 0.4 : T < doi2 + K.D ? 1 : Math.max(0, 1 - (T - doi2 - K.D) / GIO.ve))) }
+const tuTua = (v) => (v <= 0 ? doi1 : v < 0.6 ? doi1 + (v / 0.6) * GIO.chay : doi2 + ((v - 0.6) / 0.4) * GIO.mac)
+const nhanChay = () => { $('chay').textContent = tinhLang ? (T > doi1 ? 'Xem chữ' : 'Xem cảnh') : chay ? 'Dừng' : 'Chạy tiếp' }
+function chon(x) {
+  c = x; const w = CHU[c]; $('py').textContent = w.py; $('hv').textContent = w.hv; $('nghia').textContent = w.n
+  for (const s of san) s.vao(c); K = san[0].K; T = tinhLang ? doi2 + (K.yenAnh ?? 4.1) : 0; giu = false; if (!tinhLang) chay = true
+  document.querySelectorAll('#nhom button').forEach((b) => b.setAttribute('aria-pressed', b.textContent === c)); nhanChay(); sangTua(); veSan()
+}
+$('nhom').innerHTML = NHOM.map(({ ten: h, chu: l }) => `<div><h3>${h}</h3><div>${[...l].map((x) => `<button lang="zh" aria-pressed="false" aria-label="${x}, ${CHU[x].n}"${co(x) ? '' : ' disabled'}>${x}</button>`).join('')}</div></div>`).join('') + (TAT.length < MOI.length ? `<p id="con">Đang có ${TAT.length} trên ${MOI.length} chữ.</p>` : '')
+$('nhom').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; chon(b.textContent); if (innerWidth < 860) $('hai').scrollIntoView({ block: 'start', behavior: tinhLang ? 'auto' : 'smooth' }) })
+const buoc = (d) => chon(TAT[(TAT.indexOf(c) + d + TAT.length) % TAT.length])
+$('truoc').addEventListener('click', () => buoc(-1)); $('sau').addEventListener('click', () => buoc(1))
+addEventListener('keydown', (e) => { if (e.target.id === 'tua' || e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === 'ArrowLeft') buoc(-1); else if (e.key === 'ArrowRight') buoc(1) })
+$('tua').addEventListener('input', (e) => { chay = false; const v = e.target.value / 1000; T = tuTua(v); giu = v >= 1 && !tinhLang; nhanChay(); veSan() })
+$('chay').addEventListener('click', () => { if (tinhLang) T = T > doi1 ? 0 : doi2 + (K.yenAnh ?? 4.1); else { chay = !chay; giu = false } nhanChay(); sangTua(); veSan() })
+
+/* Bộ nhân vật: mỗi người một khung, bản Khối màu */
+let chuot = null; addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') chuot = [e.clientX, e.clientY] }, { passive: true })
+// Những vật chỉ đúng hình khi đang diễn (mở, cuộn, hoá chữ theo giờ của cảnh), hoặc là bản phụ của vật khác, thì không bày ở đây.
+const KHONG_BAY = new Set('mucnet kimto chiecnhan aoco quanngan quyensach tudien trangsach baivan quyenvan bangkhen chunei chuhao chuma chuping chuguo nuixu thoibacto conduong ngonnui vachgo maigo tamghep manhhuyen mucngam bautroi cuunho maynho bongtoi bienca nuoctrieu songlon honuoc dongnguon cotnuoc khenuoc boco conmuong caykhat matdat datlo datlien bongbay chantroi mattroidan caydua2 olich15 olich16 donghokhac baicat taogan taoxa matban mucbung muccao muccong mucbaymau daidat datlom duongchus vungmuc muctinh batthua mucnem batman batnhat mucmat binhgomsach aorach taothoi taoheo nuocduc nuoctrong tuongchac dentran taochin taochua tamvan noitre vachda ghetinh mucxuc muctomat muckham mucbao mucuot nhietke cocdac'.split(' '))
+const RONG = 148, bo = Object.keys(NHAN_VAT).filter((ten) => !KHONG_BAY.has(ten)).map((ten) => {
+  const d = document.createElement('div'), n = document.createElement('button'); d.append(n); d.insertAdjacentHTML('beforeend', `<p>${NHAN_VAT[ten].ten}</p>`); $(NHAN_VAT[ten].tay === false ? 'vat' : 'nguoi').append(d); n.setAttribute('aria-label', `${NHAN_VAT[ten].ten}, bấm để ${NHAN_VAT[ten].tay === false ? 'nhảy' : 'vẫy tay'}`)
+  const s = el(n, 'svg', { viewBox: `0 0 ${RONG} 178` }), hai = ['mau'].map((k, i) => { const g = el(s, 'g', { class: `san ${k}` }); el(g, 'rect', { x: i * RONG, width: RONG, height: 178, fill: 'var(--giay)' }); const m = new Muc(g, ten, k, { x: (i + 0.5) * RONG, y: 162, lon: Math.min(1, 1.08 / NHAN_VAT[ten].cao, 128 / (74 * (NHAN_VAT[ten].than.w ?? 1))) }); return new Vai(m, [], {}) })
+  const v = { d, hai, thay: false, ngo: [0, 0] }; n.addEventListener('click', () => { const t = gioBo; for (const x of hai) x.nhip = x.nhip.some((e) => t - e.t < 1.9) ? x.nhip : [NHAN_VAT[ten].tay === false ? { t, viec: 'nhay', a: [2, 16] } : { t, viec: 'vay', a: ['T', 3] }, { t: t + 0.35, viec: 'mat', a: ['vui', 1.1] }] }); return v
+})
+let gioBo = 5
+const nhinThay = new IntersectionObserver((l) => l.forEach((e) => { bo.find((v) => v.d === e.target).thay = e.isIntersecting }), { rootMargin: '60px' }); bo.forEach((v) => nhinThay.observe(v.d))
+const veBo = (dt) => { for (const v of bo) if (v.thay) {
+  if (chuot) { const r = v.d.getBoundingClientRect(), x = chuot[0] - r.left - r.width / 2, y = chuot[1] - r.top - r.height * 0.55, l = Math.hypot(x, y) || 1, z = Math.min(1, l / 160) * 0.8; v.ngo[0] += ((x / l) * z - v.ngo[0]) * Math.min(1, dt * 7); v.ngo[1] += ((y / l) * z - v.ngo[1]) * Math.min(1, dt * 7) }
+  for (const x of v.hai) { x.ngo = v.ngo; const p = x.tinh(gioBo); x.m.ve(p, { t: gioBo, lac: x.m.lacTheo(p, dt || 0.016) }) } } }
+
+let truocMs = 0, sanThay = true; new IntersectionObserver((l) => { sanThay = l.at(-1).isIntersecting }).observe($('hai'))
+const xong = () => { const q = new URLSearchParams(location.search).get('c'); chon(TAT.includes(q) ? q : TAT[0]); const thay = bo.map((v) => v.thay); bo.forEach((v) => { v.thay = true }); veBo(0.016); bo.forEach((v, i) => { v.thay = thay[i] }) // vẽ mỗi ô một lần, sau đó chỉ ô trên màn hình mới chạy
+  if (!tinhLang) requestAnimationFrame(function chayMai(ms) {
+    const dt = Math.min(0.05, (ms - truocMs) / 1000); truocMs = ms; gioBo += dt
+    if (chay) { T = (T + dt) % dai(K); sangTua() } else if (giu) { T += dt; if (T > doi2 + K.D - GIO.coi) T = doi3 }
+    if (sanThay && (chay || giu)) veSan(); veBo(dt); requestAnimationFrame(chayMai)
+  }) }
+// Bóng thoại đo bề ngang chữ, nên đợi phông tải xong rồi mới dựng cảnh.
+Promise.race([document.fonts.load('700 20px "Be Vietnam Pro"', 'Anh ấy là mực!'), new Promise((r) => setTimeout(r, 1500))]).then(xong, xong)
+}
+</script>
+</body>
+</html>

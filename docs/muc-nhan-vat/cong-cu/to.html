@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>Tờ khung hình</title>
+<!-- Tờ khung hình của cảnh: ?c=爸奶&ta=1,3,5 (giây diễn) hoặc &T= (giây trong cả vòng) hoặc &u=0,.2,.5 (đang chảy, thêm ve=1 là chảy về). cot= số cột, nho=1 thì các chữ nối tiếp nhau trên cùng lưới. Mặc định là bản Khối màu, k=do là bản Một món đỏ.
+     Tờ nhân vật: ?nv=bo,me,cho&ta=5 -->
+<link rel="stylesheet" href="../kieu.css">
+<style>body{margin:0;background:#8a857c;font:500 12px 'Be Vietnam Pro'}.h{display:grid;gap:5px;padding:5px}.h div{position:relative;aspect-ratio:1}.h b{position:absolute;left:8px;top:5px;color:#b33;font-size:13px}</style><body>
+<script>window.GOC = '../'</script><script src="../nap.js"></script>
+<script>addEventListener('load', async () => {
+const q = new URLSearchParams(location.search), ks = (q.get('k') || 'mau').split(','), so = (n) => q.get(n)?.split(',').map(Number), luoi = (n) => { const h = document.createElement('div'); h.className = 'h'; h.style.gridTemplateColumns = `repeat(${q.get('cot') || n},1fr)`; document.body.append(h); return h }
+await document.fonts.load('700 20px "Be Vietnam Pro"', 'Anh ấy là mực'); await document.fonts.ready
+if (q.get('nv')) for (const k of ks) { const l = q.get('nv').split(','), h = luoi(l.length); for (const ten of l) { const d = document.createElement('div'); h.append(d); const s = el(d, 'svg', { viewBox: '-80 -146 160 160', class: 'san ' + k }); el(s, 'path', { d: 'M-80-146H80V14H-80Z', class: 'nen' }); const m = new Muc(s, ten, k, { x: 0, y: 0, lon: NHAN_VAT[ten].cao > 1.1 ? 1.1 / NHAN_VAT[ten].cao : 1 }); m.ve(m.the(), { t: so('ta')?.[0] ?? 5 }); d.insertAdjacentHTML('beforeend', `<b>${NHAN_VAT[ten].ten}</b>`) } }
+else { let chung; for (const k of ks) { if (q.get('nho')) chung = null; for (const c of q.get('c')) {
+  const L = so('T')?.map((T) => [T, null]) ?? so('ta')?.map((t) => [t, { u: 1, ta: t }]) ?? so('u').map((u) => [u, { u, ta: q.get('ve') ? layCanh(c).D : 0, ve: +q.get('ve') || 0 }]), h = q.get('nho') ? (chung ??= luoi(8)) : luoi(L.length)
+  for (const [n, g] of L) { const d = document.createElement('div'); h.append(d); const s = new San(d, k); s.vao(c); s.ve(g ?? gio(s.K, n)); d.insertAdjacentHTML('beforeend', `<b>${c} ${n}</b>`) } } } }
+window.xong = 1 })</script>
