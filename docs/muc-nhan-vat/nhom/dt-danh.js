@@ -131,7 +131,7 @@
           SACH.forEach(([a, w, h, lech, mau, dam], i) => {
             const u = kep((ta - a + 0.42) / 0.42); if (u <= 0) return; const roi = (1 - u * u) * 760, nghieng = (i % 2 ? -1 : 1) * (7 * (1 - u) + 2.6 * rung(ta, a, 18, 5)) + 0.7 * S(ta * 9 + i) * khoang(ta, 1.3, 3.7, 0.2)
             const mat = i === 4 ? mat2(ta < a ? 'cham' : ta < 5.9 ? 'vui' : ta < 6.7 ? 'cham' : 'ngu', 28, -h / 2, 42, 4.6, { nham: xung(ta, 7.6, 7.76) }) : ''; d += G(512 + lech * 1.6 + 1.4 * S(ta * 31 + i) * khoang(ta, 2, 3.7, 0.2), y - roi, nghieng, tay, quyenNam(w, h, mau, dam, i === 4 ? hop(-70, -h + 27, 126, -27, 12, M.kem) + mat : '')); y -= h * u + 1
-            d += DO_CANH.bui(512 - w, 884, (ta - a) / (i === 4 ? 0.7 : 0), i === 4 ? 1.7 : 0, -1) + DO_CANH.bui(512 + w, 884, (ta - a) / (i === 4 ? 0.7 : 0), i === 4 ? 1.7 : 0, 1)
+            if (i === 4) d += DO_CANH.bui(512 - w, 884, (ta - a) / 0.7, 1.7, -1) + DO_CANH.bui(512 + w, 884, (ta - a) / 0.7, 1.7, 1)
             if (i === 4) d += toe(512, dinh, (ta - a) / 0.36, { r: 250, d: 70, n: 4, g0: 172, g1: 200, w: 15 }) + toe(512, dinh, (ta - a) / 0.36, { r: 250, d: 70, n: 4, g0: -20, g1: 8, w: 15 })
           })
           // Một sợi lông vũ lững lờ đậu lên: vẫn lún thêm chút nữa.
@@ -173,7 +173,7 @@
   const MOC_BAO = [712, -70], DAMS = [[1.2, 'P'], [1.46, 'T'], [1.72, 'P'], [1.98, 'T'], [2.92, 'P'], [4.92, 'P']], NE = [3.62, 4.5]
   /** Góc bao cát (độ, dương là văng sang phải). */
   const gocBao = (t) => { let g = 0; for (const [a] of DAMS.slice(0, 4)) if (t > a && t < 2.92) g += 7 * Math.exp(-(t - a) * 5) * S((t - a) * 11); if (t < 2.92) return g
-    if (t < 4.92) return khoa(t, [[2.92, 0], [3.3, 47, 'r'], [3.7, 0, 'v'], [4.08, -36, 'r'], [4.5, 0, 'v'], [4.78, 10, 'r'], [4.92, 4]])[0]; return khoa(t, [[4.92, 4], [5.34, 52, 'r'], [5.95, 6, 'v'], [6.1, 3]])[0] + 1.6 * rung(t, 6, 10, 2.4) }
+    if (t < 4.92) return khoa(t, [[2.92, 0], [3.3, 25, 'r'], [3.7, 0, 'v'], [4.08, -36, 'r'], [4.5, 0, 'v'], [4.78, 10, 'r'], [4.92, 4]])[0]; return khoa(t, [[4.92, 4], [5.34, 27, 'r'], [5.95, 6, 'v'], [6.1, 3]])[0] + 1.6 * rung(t, 6, 10, 2.4) }
   const lomBao = (t) => { let v = 0; for (const [i, [a]] of DAMS.entries()) { const to = i > 3 ? 92 : 46; if (t > a && t < a + 0.5) v = Math.max(v, to * Math.exp(-Math.max(0, t - a - (i > 3 ? 0.1 : 0.03)) * 13)) } return v }
   Object.assign(CANH, {
     击: {
@@ -208,9 +208,9 @@
   const bayCa = (t) => {
     const A = [TOM[0], 640, 400], B = [TOM[1], 648, 380], C1 = [TOM[2], 668, 420]
     if (t < 1) return [CHAU, 900, 60]; if (t < A[0]) return khoa(t, [[1, CHAU, 860, 62], [...A, 8, 'r']]); if (t < A[0] + 0.28) return [A[1] + 5 * S(t * 60), A[2] + 14 * (t - A[0]), 8 + 9 * S(t * 42)]
-    if (t < 2.5) return khoa(t, [[A[0] + 0.28, A[1], A[2], 8], [2.06, 716, 168, -40, 'r'], [2.5, CHAU, 880, -96, 'v']])
+    if (t < 2.5) return khoa(t, [[A[0] + 0.28, A[1], A[2], 8], [2.06, 716, 196, -40, 'r'], [2.5, CHAU, 880, -96, 'v']])
     if (t < 2.62) return [CHAU, 900, 60]; if (t < B[0]) return khoa(t, [[2.62, CHAU, 860, 62], [...B, 4, 'r']]); if (t < B[0] + 0.4) return [B[1] + 6 * S(t * 64), B[2] - 20 * (t - B[0]), 4 + 13 * S(t * 40)]
-    if (t < 4.2) return khoa(t, [[B[0] + 0.4, B[1], B[2] - 8, 6], [3.74, 700, 150, 180, 'r'], [4.2, CHAU, 880, 268, 'v']])
+    if (t < 4.2) return khoa(t, [[B[0] + 0.4, B[1], B[2] - 8, 6], [3.74, 700, 186, 180, 'r'], [4.2, CHAU, 880, 268, 'v']])
     if (t < 4.45) return [CHAU, 900, 60]; if (t < C1[0]) return khoa(t, [[4.45, CHAU, 860, 62], [...C1, 0, 'r']]); const m = 1 - 0.55 * len(t, 6.3, 0.6); return [C1[1] + 7 * S(t * 31) * m, C1[2] + 6 * S(t * 23) * m, 13 * S(t * 27) * m * (0.6 + 0.4 * S(t * 3))]
   }
   /** Cá vẫy đuôi: đuôi lệch a đơn vị. */
@@ -250,7 +250,7 @@
   const lungMeo = (X, xh, h) => (X < 520 ? 640 : X < 600 ? tron(640, 664, muot((X - 520) / 80)) : X < 800 ? 664 : tron(664, 690, muot((X - 800) / 90))) - 62 * h * Math.exp(-(((X - xh) / 92) ** 2))
   Object.assign(CANH, {
     摸: {
-      lon: 5.2, dat: 896, D: 8.2, vai: { muc: { ai: 'muctinh', x: 196, them: ['mieng -35:1.15 1.3 cuoi 7.8 0', 'maHong 2 7.8 #ef7f93'] } },
+      lon: 5.2, dat: 896, D: 8.2, vai: { muc: { ai: 'muctinh', x: 212, the: { T: 'ep' }, them: ['mieng -35:1.15 1.3 cuoi 7.8 0', 'maHong 2 7.8 #ef7f93'] } },
       dien: ['3.5 muc mat vui 0.8', '6.5 muc mat vui 1.2'],
       sua(the, ta, vai) { const p = the.muc, [u] = tayVuot(ta), k = khoang(ta, 0.6, 7.2, 0.35); giau(p, 'P'); p.nhinRot = 0; p.rot += (2 + 5 * u) * khoang(ta, 0.8, 6.6, 0.35); ngam(vai, the, 'muc', 440 + 430 * u, 600, k * 0.9) },
       dung(x) {
@@ -274,21 +274,22 @@
   })
 
   /* ================= 摩: xoa tay cho ấm ================= */
-  const HOI = Array.from({ length: 6 }, (_, i) => ({ x: (i - 2.5) * 40, o: (i * 0.618) % 1, v: 1.25 + 0.12 * (i % 3) })), TUYET = Array.from({ length: 16 }, (_, i) => ({ x: ((i * 0.618034) % 1) * 1000 + 12, o: (i * 0.38197) % 1, r: 7 + (i % 3) * 3 }))
+  const HOI = Array.from({ length: 6 }, (_, i) => ({ x: (i - 2.5) * 40, o: (i * 0.618) % 1, v: 1.25 + 0.12 * (i % 3) })), TUYET = Array.from({ length: 16 }, (_, i) => ({ x: ((i * 0.618034) % 1) * 1000 + 12, o: (i * i * 0.137 + i * 0.31) % 1, r: 7 + (i % 3) * 3 }))
   /** Hơi ấm: mấy sợi cong bay lên từ (x, y). */
   const hoiAm = (x, y, t, k, rong = 1, cao = 210) => (k < 0.02 ? '' : HOI.map((h, i) => { const u = (t / h.v + h.o) % 1, X = x + h.x * rong, Y = y - cao * u, a = S(kep(u * 1.15) * PI) * k; return a < 0.05 ? '' : `<path d="M${f(X)} ${f(Y)}q${i % 2 ? 20 : -20}-22 0-44t0-44" fill="none" stroke="${i % 2 ? '#f0b46a' : M.trang}" stroke-width="${f(13 * a)}" stroke-linecap="round"/>` }).join(''))
   Object.assign(CANH, {
     摩: {
-      lon: 6.1, dat: 948, D: 8.4, vai: { muc: { ai: 'muctinh', x: 512, them: ['mieng -36:1.1 0.5 luon 1.9 hau 4.6 cuoi 8 0', 'maHong 4.75 8 #ef7f93'] } },
-      dien: ['0.4 muc mat lo 0.9', '1.3 muc mat chat 1.2', '2.5 muc nhin xuong', '4.45 muc nhin ta', '4.75 muc mat vui 3'],
+      lon: 6.1, dat: 948, D: 8.4, vai: { muc: { ai: 'muctinh', x: 372, them: ['mieng -36:1.1 0.5 luon 1.9 hau 4.6 cuoi 8 0', 'maHong 4.75 8 #ef7f93'] } },
+      dien: ['0.4 muc mat lo 0.9', '1.3 muc mat chat 1.2', '2.5 muc nhin phai', '4.45 muc nhin ta', '4.75 muc mat vui 3'],
       sua(the, ta) { const p = the.muc; giau(p); p.nhinRot = 0; const lanh = khoang(ta, 0.3, 2.6, 0.2), xoa = khoang(ta, 1.15, 4.3, 0.2); p.dx += 1.1 * S(ta * 62) * lanh; p.q += 0.05 * lanh + 0.012 * S(ta * 23) * xoa; p.rot += 2.4 * S(ta * 2.4) * khoang(ta, 4.8, 7.9, 0.4) },
       dung(x) {
-        const s = x.el(x.sau, 'g'), A = tayMem(x, 'muc', 1), B = tayMem(x, 'muc', 1), g = x.el(x.truoc, 'g'); return (ta, the, { hien }) => {
+        const s = x.el(x.sau, 'g'), A = tayMem(x, 'muc'), B = tayMem(x, 'muc'), g = x.el(x.truoc, 'g'), MX = 372; return (ta, the, { hien }) => {
           const k = kep(hien), n = S(ta * 24) * khoang(ta, 1.15, 4.35, 0.12), ma = khoang(ta, 4.45, 7.85, 0.35), chap = khoang(ta, 0.75, 7.9, 0.35), lay = xung(ta, 4.4, 4.85)
-          for (const [T, v] of [[A, -1], [B, 1]]) { const X = tron(tron(512 + v * 232, 512 + v * 25, chap), 512 + v * 158, ma) + v * 30 * lay, Y = tron(tron(886, 812 + v * 30 * n, chap), 694 + 3 * S(ta * 5), ma), g1 = tron(tron(80, -84, chap), -112, ma), g0 = tron(tron(20, 62, chap), 24, ma); T(the, [v * 25, -34], [X, Y], { g0: v > 0 ? g0 : 180 - g0, g1: v > 0 ? g1 : 180 - g1, w: [29, 27], la: 5, k, cong: tron(tron(0.4, 0.86, chap), 0.62, ma) }) }
+          // Xoa tay ở bên cạnh thân, trên nền trống, để thấy rõ hai lòng bàn tay trượt lên nhau.
+          for (const [T, v, V, y, a] of [[A, -1, [17, -60], 654, -34], [B, 1, [21, -36], 710, 22]]) { const ra = 1 - chap, o = Math.max(ra, ma), X = tron(tron(MX + v * 232, 768 - v * 36 * n, chap), MX + v * 172, ma), Y = tron(tron(886, y, chap), 690 + 3 * S(ta * 5), ma) - 26 * lay, xa = v > 0 ? [24, 248] : [156, 292], nghi = v > 0 ? [20, 80] : [160, 100], g0 = tron(tron(nghi[0], a, chap), xa[0], ma), g1 = tron(tron(nghi[1], v > 0 ? -8 : 8, chap), xa[1], ma); T(the, [tron(V[0], v * 25, o), tron(V[1], -34, o)], [X, Y], { g0, g1, w: [29, 27], la: 4, k, cong: tron(tron(0.4, 0.42, chap), 0.62, ma) }) }
           const am = khoang(ta, 1.9, 7.8, 0.5), t1 = 1 - 0.75 * len(ta, 3, 1.5); let d = ''; for (const q of TUYET) { const u = (ta / 4.4 + q.o) % 1; d += cham(f(q.x + 26 * S(ta * 1.3 + q.o * 9)), f(-20 + 960 * u), f(q.r * k * kep((1 - u) * 8)), M.trang, `opacity="${r2(0.9 * t1)}"`) } sua1(s, d)
-          let h = ''; for (const a of [0.45, 1.25]) { const u = (ta - a) / 0.75; if (u > 0 && u < 1) h += cham(f(512 + 90 + 90 * u), f(748 - 20 * u), f(12 + 26 * u), M.trang, `opacity="${r2(0.8 * (1 - u))}"`) }
-          const xoa = am * (1 - ma), ap = am * ma; sua1(g, h + hoiAm(512 - 215, 800, ta, xoa, 0.5, 200) + hoiAm(512 + 215, 800, ta + 0.3, xoa, 0.5, 200) + hoiAm(512 - 236, 690, ta, ap, 0.42, 200) + hoiAm(512 + 236, 690, ta + 0.4, ap, 0.42, 200))
+          let h = ''; for (const a of [0.45, 1.25]) { const u = (ta - a) / 0.75; if (u > 0 && u < 1) h += cham(f(MX + 190 + 70 * u), f(590 - 30 * u), f(14 + 26 * u), M.trang, `opacity="${r2(0.8 * (1 - u))}"`) }
+          const xoa = am * (1 - ma), ap = am * ma; sua1(g, h + hoiAm(760, 612, ta, xoa, 0.95, 260) + hoiAm(MX - 236, 650, ta, ap, 0.42, 200) + hoiAm(MX + 236, 650, ta + 0.4, ap, 0.42, 200))
         }
       },
     },
@@ -299,9 +300,9 @@
   const veGai = (x, y, s, k, m) => G(x, y, 0, k, `<g transform="scale(${s} 1)">${mien('M-6-32C18-26 44-20 72-16C44-4 20 14-6 26Z', m, `stroke="${m}" stroke-width="5" stroke-linejoin="round"`)}</g>`)
   Object.assign(CANH, {
     刺: {
-      lon: 5.2, dat: 900, D: 9, vai: { muc: { ai: 'muctinh', x: 236, them: ['mieng -35:1.2 0.7 cuoi 1.6 hato 2.7 khoc 3.3 hau 4.5 ngang 5.15 hato 6.2 khoc 8.6 0', 'nuocmat 2.6 4.4 long 13 -50', 'nuocmat 6.2 8.5 long 13 -50'] } },
+      lon: 5.2, dat: 900, D: 9, vai: { muc: { ai: 'muctinh', x: 256, them: ['mieng -35:1.2 0.7 cuoi 1.6 hato 2.7 khoc 3.3 hau 4.5 ngang 5.15 hato 6.2 khoc 8.6 0', 'nuocmat 2.6 4.4 long 13 -50', 'nuocmat 6.2 8.5 long 13 -50'] } },
       dien: ['0.6 muc mat tim 0.8', '1.6 muc mat hoang 0.22', '1.82 muc mat chat 0.9', '2.75 muc mat buon 1.6', '5.15 muc mat hoang 0.2', '5.35 muc mat chat 0.9', '6.25 muc mat buon 2.4'],
-      sua(the, ta) { const p = the.muc; giau(p, 'P'); p.nhinRot = 0; for (const a of DAM_GAI) { p.rot += 6 * khoang(ta, a - 0.6, a + 0.12, 0.35) - 11 * khoang(ta, a + 0.12, a + 1.1, 0.1); p.dy -= 30 * xung(ta, a + 0.12, a + 0.52); p.dx -= 4 * khoang(ta, a + 0.12, a + 1.5, 0.12); p.tay.T = phaTay(p.tay.T, { c: [-46, -78], k: 1, dai: 56 }, khoang(ta, a + 0.12, a + 1, 0.1)) } const xem = khoang(ta, 3.9, 5.25, 0.25); p.gx = tron(p.gx, tron(0.7, 0.9, xem), khoang(ta, 0.5, 8.5, 0.25)); p.gy = tron(p.gy, tron(-0.3, 0.4, xem), khoang(ta, 0.5, 8.5, 0.25)) },
+      sua(the, ta) { const p = the.muc; giau(p, 'P'); p.nhinRot = 0; for (const a of DAM_GAI) { p.rot += 6 * khoang(ta, a - 0.6, a + 0.12, 0.35) - 5 * khoang(ta, a + 0.12, a + 1.1, 0.1); p.dy -= 26 * xung(ta, a + 0.12, a + 0.52); p.tay.T = phaTay(p.tay.T, { c: [-38, -84], k: 1, dai: 56 }, khoang(ta, a + 0.12, a + 1, 0.1)) } const xem = khoang(ta, 3.9, 5.25, 0.25); p.gx = tron(p.gx, tron(0.7, 0.9, xem), khoang(ta, 0.5, 8.5, 0.25)); p.gy = tron(p.gy, tron(-0.3, 0.4, xem), khoang(ta, 0.5, 8.5, 0.25)) },
       dung(x) {
         const s = x.el(x.sau, 'g'), T = tayMem(x, 'muc'), g = x.el(x.truoc, 'g'), nh = [nhapDo(DAM_GAI[0], 4.35), nhapDo(DAM_GAI[1], 7.95)]; return (ta, the, { hien }) => {
           const k = kep(hien), lac = 2.6 * rung(ta, DAM_GAI[0] + 0.1, 11, 3) + 2.6 * rung(ta, DAM_GAI[1] + 0.1, 11, 3) + 0.5 * S(ta * 1.7), la = (X, Y, g1, L) => G(X, Y, g1, L / 100, mien('M0 0C18-40 70-42 104-6C74 30 26 30 0 0Z', M.luc) + vach('M10-3Q46-10 80-6', LA_DAM, 5))
@@ -314,6 +315,140 @@
           // Cục u phập phồng ở đầu tua.
           let d = ''; const phap = 1 + 0.14 * Math.max(0, S(ta * 8)), U = (i, lx, ly, co) => { const z = dau[i] * (1 - len(ta, 8.35, 0.25)); return z < 0.02 ? '' : G(X1 + C(r) * lx - S(r) * ly, Y + S(r) * lx + C(r) * ly, g1 + 90, z * co * phap, cham(0, 0, 21, HONG_MA, vienGiay(6)) + vach('M-9-7Q-5-13 3-13', M.trang, 5)) }
           d += U(0, 17, 0, 1) + U(1, -10, 18, 0.8) + toe(...a, (ta - DAM_GAI[0]) / 0.3, { r: 34, d: 50, n: 7, w: 11 }) + toe(...b, (ta - DAM_GAI[1]) / 0.3, { r: 34, d: 50, n: 7, w: 11 }); sua1(g, d)
+        }
+      },
+    },
+  })
+
+  /* ================= 杀: vợt muỗi ================= */
+  DO_THEM.votdien = (k, tay = 'P') => camTay(tay, VOT.replaceAll(M.cam, M.ngoc).replace('#f3ecd9', '#e3eee8'))
+  /** Con muỗi quay trái, tâm (x, y), dài khoảng 100. chet: 1 thì ngửa bụng, chân co, mắt chữ x. */
+  const muoi = (x, y, t, k = 1, g = 0, chet = 0) => G(x, y, g, k, '<g transform="scale(-1 1)">' + vach(chet ? 'M-12 8L-20 24L-10 30M0 10L-4 28L6 32M10 8L16 26L6 32' : 'M-12 8L-26 32L-34 30M0 10L-4 36L-12 38M10 8L16 34L24 36', '#6e6459', 4) + [-1, 1].map((q) => `<g transform="translate(-4 -8) rotate(${f(q * 22 - 26 + (chet ? q * 26 : S(t * 74 + q) * 24))})">${E(0, -26, 10, 25, '#eef3f2', 'stroke="#a9b8bb" stroke-width="2.500"')}</g>`).join('') + E(-22, 4, 28, 10, '#82766a', 'transform="rotate(-12 -22 4)"') + vach('M-34-1L-31 14M-22-4L-19 11', '#4a423a', 4.5) + E(6, 0, 14, 13, '#6e6459') + vach('M30-2L56 12', '#6e6459', 4.2) + cham(25, -7, 16, '#6e6459') + (chet ? vach('M19-16L32-2M32-16L19-2', M.trang, 4.4) : cham(28, -10, 9, M.trang) + cham(31, -9.500, 4, M.muc)) + '</g>')
+  const HUT = 1.85, TRUNG = 3.75, CHO_CHET = [676, 430], SAN_MUOI = 872
+  const bayMuoi = (t) => { if (t >= TRUNG) { const u = kep((t - TRUNG - 0.5) / 0.5), n = kep((t - TRUNG - 1) / 0.3); return [CHO_CHET[0] + 120 * u, tron(CHO_CHET[1], SAN_MUOI, u * u) - 44 * S(n * PI)] }
+    let X = 700 + 170 * S(t * 2.7) + 34 * S(t * 7), Y = 330 + 90 * C(t * 3.4) + 32 * S(t * 8.3); const a = khoang(t, HUT - 0.4, HUT, 0.25), b = muot((t - 3.2) / 0.5), v = xung(t, HUT - 0.06, HUT + 0.6); X = tron(X, 690, a); Y = tron(Y, 440, a) - 230 * v; return [tron(X, CHO_CHET[0], b), tron(Y, CHO_CHET[1], b)] }
+  Object.assign(CANH, {
+    杀: {
+      lon: 5.2, dat: 892, D: 8.2, vai: { muc: { ai: 'muctinh', x: 310, them: ['votdien P', 'mieng -35:1.15 0.8 bi 1.85 ha 2.3 rang 3.75 hato 4.6 cuoito 7.8 0'] } },
+      dien: ['0.6 muc mat lo 0.8', '2.3 muc mat gian 1.4', '4.8 muc mat vui 2.6'],
+      sua(the, ta, vai) {
+        const p = the.muc; noiVat(vai, the, 'muc'); p.nhinRot = 0
+        const [X, Y, g, r] = khoa(ta, [[0, 500, 742, 18, 0], [1.2, 500, 742, 18, 0], [1.62, 486, 556, -44, -9], [HUT, 608, 640, 24, 7, 'v'], [2.1, 604, 800, 98, 12, 'r'], [2.8, 500, 740, 16, 0], [3.1, 500, 740, 16, 0], [3.55, 476, 530, -58, -13], [TRUNG, 600, 636, 20, 8, 'v'], [TRUNG + 0.5, 602, 640, 22, 8], [4.8, 520, 650, 10, 0], [7.4, 520, 650, 10, 0], [7.9, 500, 742, 18, 0]])
+        const vui = khoang(ta, 5, 6.8, 0.2), n = Math.abs(S((ta - 5) * 6)), giat = khoang(ta, TRUNG, TRUNG + 0.5, 0.04); p.rot += r; p.dy -= 9 * n * vui; tayToi(vai, the, 'muc', 'P', [X + 4 * S(ta * 90) * giat, Y - 40 * n * vui], 1, { k: 0.8, dai: 48 }); p.tay.P.vat = g - p.rot
+        p.tay.T = phaTay(p.tay.T, { c: [-44, -60], k: 1, dai: 54 }, Math.max(khoang(ta, 1.3, 2.3, 0.25), khoang(ta, 3.2, 4.4, 0.25), vui)); ngam(vai, the, 'muc', ...bayMuoi(ta), khoang(ta, 0.5, 7.2, 0.3))
+      },
+      dung(x) {
+        const g = x.el(x.truoc, 'g'); return (ta, the, { hien }) => {
+          const k = Math.min(kep(hien), muot((8.05 - ta) / 0.25)), [X, Y] = bayMuoi(ta), chet = ta >= TRUNG ? 1 : 0, dien = ta > TRUNG && ta < TRUNG + 0.5; let d = ''
+          if (!chet) { let v = ''; for (let i = 1; i < 9; i++) { const [a, b] = bayMuoi(Math.max(0, ta - i * 0.075)); v += cham(f(a), f(b), 5.5 - 0.4 * i, '#8f8a80', `opacity="${r2(k * (1 - i / 10))}"`) } d += v }
+          if (chet) d += E(X, 900, 66, 8, '#c9b893', `opacity="${r2(k * len(ta, TRUNG + 0.8, 0.2))}"`)
+          d += muoi(X + (dien ? 5 * S(ta * 100) : 0), Y, ta, 1.5 * k, chet ? tron(0, 180, muot((ta - TRUNG - 0.5) / 0.4)) : 7 * S(ta * 5), chet)
+          // Tia điện chớp quanh con muỗi, rồi một sợi khói.
+          if (dien) for (let i = 0; i < 6; i++) { const a = (i / 6) * 2 * PI + Math.floor(ta * 16) * 0.5, q = (R, b) => `${f(CHO_CHET[0] + C(a + b) * R)} ${f(CHO_CHET[1] + S(a + b) * R)}`; d += vach(`M${q(66, 0)}L${q(100, 0.18)}L${q(110, -0.1)}L${q(158, 0.06)}`, VANG, 12) }
+          d += toe(...CHO_CHET, (ta - TRUNG) / 0.35, { r: 120, d: 90, n: 10, w: 16 }); const w = khoang(ta, 4.9, 7, 0.4); if (w > 0.02) d += [0, 1, 2].map((i) => { const u = (ta / 1.6 + i / 3) % 1; return cham(f(X + 14 * S(u * 7 + i)), f(Y - 60 - 130 * u), f((8 + 12 * u) * w), '#b7b0a2', `opacity="${r2(0.7 * (1 - u))}"`) }).join(''); sua1(g, d)
+        }
+      },
+    },
+  })
+
+  /* ================= 射: bắn cung ================= */
+  const BUONG = 2.75, TRUNG_TAO = 3.02, CUNG = [548, 610]
+  Object.assign(CANH, {
+    射: {
+      lon: 5.2, dat: 900, D: 7.8, vai: { muc: { ai: 'muctinh', x: 236, them: ['mieng -35:1.15 0.9 ngang 2 rang 2.75 hau 3.3 cuoito 7.4 0'] }, qua: { ai: 'tao', x: 866, y: 664, lon: 0.4, rieng: 1 } },
+      dien: ['1.2 muc mat gian 1.55', '3.3 muc mat vui 2.8', '0.6 qua nhin muc', '1.3 qua mat hoang 1.7', '3.02 qua mat chat 0.8', '3.82 qua mat xoay 2.6'],
+      sua(the, ta, vai) {
+        const p = the.muc, q = the.qua, keo = len(ta, 1.05, 1) * (ta < BUONG ? 1 : 0), run = khoang(ta, 1.9, BUONG, 0.15) * (ta < 2.45 ? 1 : 0.15); p.nhinRot = 0; p.gx = 0.9 * khoang(ta, 0.5, 6.6, 0.3); p.gy = 0
+        p.rot += -5 * keo + 5 * khoang(ta, BUONG, BUONG + 0.4, 0.06); const vui = khoang(ta, 3.5, 5.6, 0.2), n = Math.abs(S((ta - 3.5) * 6)); p.dy -= 13 * n * vui
+        const co = khoang(ta, 0.45, 7.75, 0.3); tayToi(vai, the, 'muc', 'P', [CUNG[0], CUNG[1] - 60 * n * vui], co, { k: 0.35 }); tayToi(vai, the, 'muc', 'T', [CUNG[0] - 44 - 128 * keo + 2.5 * S(ta * 70) * run, CUNG[1]], khoang(ta, 0.6, BUONG + 0.04, 0.2), { k: 0.4 }); p.tay.T = phaTay(p.tay.T, { c: [-38, -92 - 6 * n], k: 1, dai: 58 }, vui)
+        q.hien = khoang(ta, 0.3, 7.65, 0.3); q.dat = 0; q.rot += 13 * rung(ta, TRUNG_TAO, 13, 2.6) + (ta < BUONG ? 1.4 * S(ta * 50) * khoang(ta, 1.4, BUONG, 0.2) : 0); q.dx += 6 * xung(ta, TRUNG_TAO, TRUNG_TAO + 0.3)
+      },
+      dung(x) {
+        const s = x.el(x.sau, 'g'), g = x.el(x.truoc, 'g'), ten = (X, Y, a) => G(X, Y, a, 1, vach('M-206 0H0', GO, 10) + mien('M34 0L-10-19L-2 0L-10 19Z', '#6c7370', `stroke="#6c7370" stroke-width="5" stroke-linejoin="round"`) + mien('M-206 0L-230-20H-194L-172 0L-194 20H-230Z', M.trang, `stroke="${M.lam}" stroke-width="5" stroke-linejoin="round"`))
+        return (ta, the, { hien }) => {
+          const k = kep(hien), p = the.muc, keo = len(ta, 1.05, 1) * (ta < BUONG ? 1 : 0), run = khoang(ta, 1.9, BUONG, 0.15) * (ta < 2.45 ? 1 : 0.15) * 2.5 * S(ta * 70), n = Math.abs(S((ta - 3.5) * 6)) * khoang(ta, 3.5, 5.6, 0.2), Y = CUNG[1] - 60 * n, day = -44 - 128 * keo + run + 26 * rung(ta, BUONG, 60, 5), lui = 26 * keo, cao = 214 - 20 * keo
+          const cung = vach(`M${-44 - lui} ${-cao}L${f(day)} 0L${-44 - lui} ${cao}`, M.trang, 7) + vach(`M${-44 - lui} ${-cao}C${-24 - lui * 0.4} -168 14-104 6 0C14 104 ${-24 - lui * 0.4} 168 ${-44 - lui} ${cao}`, GO_DAM, 20) + vach('M9-36V36', M.son, 24)
+          let d = E(866, 902, 84, 8, '#c9b893', `opacity="${r2(k)}"`) + G(866, 900, 0, 1, hop(-27, -232, 27, 0, 8, GO) + hop(-60, -244, 60, -214, 9, GO_DAM) + vach('M-8-190V-70M10-150V-30', GO_DAM, 5), k); d += G(CUNG[0], Y, 0, k, cung)
+          if (ta < BUONG) d += k > 0.5 ? ten(CUNG[0] + day + 212, Y, 0) : ''; sua1(s, d); let t = ''
+          if (ta >= BUONG && ta < TRUNG_TAO) { const u = (ta - BUONG) / (TRUNG_TAO - BUONG), X = tron(CUNG[0] + 70, 780, u); t += vach(`M${f(X - 262 - 110 * u)} ${CUNG[1] - 18}H${f(X - 262)}M${f(X - 262 - 90 * u)} ${CUNG[1] + 18}H${f(X - 262)}`, M.trang, 9) + ten(X, CUNG[1], 0) }
+          // Ghim vào táo: đầu tên ló ra bên kia, đuôi tên còn rung.
+          if (ta >= TRUNG_TAO) { const z = muot((7.6 - ta) / 0.25), [X, Y1] = x.vai.qua.m.raSan(the.qua, [-36, -47]), gq = the.qua.rot * 0.6 + 6 * rung(ta, TRUNG_TAO, 48, 4); t += mo(z, G(X, Y1, gq, 1, vach('M-140 0H6', GO, 10) + mien('M-140 0L-166-21H-128L-106 0L-128 21H-166Z', M.trang, `stroke="${M.lam}" stroke-width="5" stroke-linejoin="round"`) + E(4, 0, 6, 12, '#8c2a22')) + G(X + 166, Y1 + gq * 2.4, gq, 1, mien('M26 0L-14-19V19Z', '#6c7370', `stroke="#6c7370" stroke-width="5" stroke-linejoin="round"`))) }
+          sua1(g, t + toe(788, CUNG[1], (ta - TRUNG_TAO) / 0.36, { r: 70, d: 84, n: 9, w: 15, g0: 90, g1: 270 }))
+        }
+      },
+    },
+  })
+
+  /* ================= 投: ném bóng rổ ================= */
+  const NEM = 2, LOT = 3.05, RO = [770, 372], DUONG_NEM = [[312, 128], [550, -60], RO], bacHai = (u, i) => (1 - u) ** 2 * DUONG_NEM[0][i] + 2 * u * (1 - u) * DUONG_NEM[1][i] + u * u * DUONG_NEM[2][i]
+  const bongRo = (mat) => cham(0, 0, 60, '#e0812f', vienGiay(9)) + vach('M-58 0Q0 14 58 0M0-59Q-12 0 0 59M-42-42C-14-22-14 22-42 42M42-42C14-22 14 22 42 42', '#8f4a1c', 5) + mat2(mat, 0, -8, 20, 3.4, { mau: M.trang })
+  Object.assign(CANH, {
+    投: {
+      lon: 5, dat: 900, D: 7.8, vai: { muc: { ai: 'muctinh', x: 262, them: ['mieng -35:1.15 0.9 ngang 2 hau 3.05 hato 3.7 cuoito 7.4 0'] } },
+      dien: ['3.3 muc mat vui 2.6'],
+      BONG(t) { if (t < NEM) return null; if (t < LOT) { const u = (t - NEM) / (LOT - NEM); return [bacHai(u, 0), bacHai(u, 1)] } if (t < 3.45) return [RO[0], tron(RO[1], 560, (t - LOT) / 0.4)]; const D = 838, K = [[3.45, 560], [3.8, D], [4.25, 640], [4.7, D], [4.95, 770], [5.2, D]]; for (let i = 0; i < 5; i++) if (t < K[i + 1][0]) { const u = (t - K[i][0]) / (K[i + 1][0] - K[i][0]), xuong = K[i + 1][1] > K[i][1]; return [RO[0] - 90 * muot((t - 3.8) / 2), tron(K[i][1], K[i + 1][1], xuong ? u * u : 1 - (1 - u) ** 2)] } return [RO[0] - 90 * muot((t - 3.8) / 2), D] },
+      sua(the, ta, vai) {
+        const p = the.muc; p.nhinRot = 0; const nhun = khoang(ta, 1.25, 1.86, 0.28), vuon = khoang(ta, 1.84, 2.5, 0.12), vui = khoang(ta, 3.3, 5.5, 0.2), n = Math.abs(S((ta - 3.3) * 6)); p.q += 0.22 * nhun - 0.08 * vuon; p.dy -= 15 * xung(ta, 1.82, 2.4) + 13 * n * vui; p.rot += 4 * vuon
+        const cam = khoang(ta, 0.4, 2.7, 0.35); for (const [t, s] of [['T', -1], ['P', 1]]) { p.tay[t] = phaTay(p.tay[t], { c: [s * tron(23, 20, vuon) + 6 + 14 * vuon, tron(-133, -146, vuon)], k: 1.3, dai: 98, nghi: false }, cam); p.tay[t] = phaTay(p.tay[t], { c: [s * 48, -90 - 7 * n], k: 1, dai: 58, nghi: false }, vui) }
+        const b = this.BONG(ta); ngam(vai, the, 'muc', ...(b ?? RO), khoang(ta, 0.55, 6.6, 0.3))
+      },
+      dung(x) {
+        const s = x.el(x.sau, 'g'), bg = x.el(x.sau, 'g'), tr = x.el(x.sau, 'g'), c = this; return (ta, the, { hien }) => {
+          const k = kep(hien), rg = 9 * rung(ta, LOT + 0.02, 26, 3.4), phong = xung(ta, LOT + 0.05, LOT + 0.6), [rx, ry] = RO, net = (sau) => { let l = ''; for (let i = 0; i <= 5; i++) { const a = i / 5 * 2 - 1; l += `M${f(rx + a * 92)} ${ry + rg * 0.6}L${f(rx + (i < 5 ? a + 0.2 : 0.8) * (66 + 26 * phong))} ${f(ry + 74)}L${f(rx + a * (48 + 12 * phong))} ${f(ry + 136 + 14 * phong)}` } return vach(l, sau ? '#e9dfca' : M.trang, 6) }
+          sua1(s, G(900, 900, 0, 1, `<g transform="translate(-900 -900)">${E(930, 902, 66, 8, '#c9b893')}${vach('M930 896V300', '#7b838a', 22)}${G(886, 280, 0.3 * rg, 1, hop(-14, -150, 22, 130, 8, M.trang, vienGiay(9)) + hop(-14, -20, 0, 84, 4, M.son))}<path d="M${rx - 92} ${f(ry + rg)}A92 20 0 0 1 ${rx + 92} ${f(ry)}" fill="none" stroke="#a32c22" stroke-width="13"/>${net(1)}</g>`, k) + mo(1 - len(ta, 5.2, 0.6), ta > NEM ? duongDut(`M${DUONG_NEM[0].join(' ')}Q${DUONG_NEM[1].join(' ')} ${RO.join(' ')}`, kep((ta - NEM) / (LOT - NEM)) * 0.98, { mau: M.trang, w: 11, net: 26, ho: 26 }) : ''))
+          let b = c.BONG(ta), g = 0; if (!b) { const m = x.vai.muc.m, [a, y] = m.raSan(the.muc, [6 + 14 * khoang(ta, 1.84, 2.5, 0.12), 0]), t = the.muc.tay.P.c, Y = m.raSan(the.muc, [0, t[1]])[1]; b = [a, Math.min(Y - 30, m.raSan(the.muc, [0, -124])[1] - 50)] } else g = (ta - NEM) * 300 * (1 - len(ta, 4.6, 1)) 
+          if (ta < NEM && ta > 1.95) b = [tron(b[0], DUONG_NEM[0][0], (ta - 1.95) / 0.05), tron(b[1], DUONG_NEM[0][1], (ta - 1.95) / 0.05)]
+          const z = khoang(ta, 0.55, 7.6, 0.25); sua1(bg, (ta > 3.3 ? E(b[0], 902, 58, 7, '#c9b893', `opacity="${r2(kep(1 - (838 - b[1]) / 300) * z)}"`) : '') + G(b[0], b[1], ta < 5.2 ? g % 360 : 0, z, bongRo(ta < NEM ? 'cham' : ta < LOT ? 'tron' : 'vui')))
+          sua1(tr, G(900, 900, 0, 1, `<g transform="translate(-900 -900)">${net(0)}<path d="M${rx - 92} ${f(ry + rg)}A92 20 0 0 0 ${rx + 92} ${f(ry)}" fill="none" stroke="${M.son}" stroke-width="13" stroke-linecap="round"/></g>`, k) + toe(rx, ry, (ta - LOT) / 0.4, { r: 120, d: 62, n: 7, w: 14, g0: 195, g1: 345 }))
+        }
+      },
+    },
+  })
+
+  /* ================= 挡: thủ môn ================= */
+  const CHAN = [1.6, 3.75], TAY_CHAN = [812, 372]
+  const bongSut = (t) => { const b = [512, 800], c = [TAY_CHAN[0] + 10, TAY_CHAN[1]]
+    if (t < CHAN[0]) { const u = kep((t - 1) / 0.6); return [tron(860, b[0], u), tron(1160, b[1], u) - 120 * S(u * PI), tron(2.1, 1, u)] } if (t < CHAN[0] + 0.1) return [...b, 1]; if (t < 3.1) { const u = (t - CHAN[0] - 0.1) / 0.75; return [tron(b[0], 130, u), tron(b[1], 1240, u) - 230 * S(kep(u) * PI), tron(1, 2.3, u)] }
+    if (t < CHAN[1]) { const u = kep((t - 3.15) / 0.6); return [tron(240, c[0], u), tron(1180, c[1], u) - 60 * S(u * PI), tron(2.1, 1, u)] } if (t < CHAN[1] + 0.08) return [...c, 1]; if (t < 4.7) { const u = (t - CHAN[1] - 0.08) / 0.7; return [tron(c[0], 1180, u), tron(c[1], 700, u) - 190 * S(kep(u) * PI), tron(1, 1.5, u)] }
+    const u = 1 - (1 - kep((t - 5) / 1)) ** 2; return [tron(1120, 856, u), 910, 1.05] }
+  Object.assign(CANH, {
+    挡: {
+      lon: 5.2, dat: 906, D: 8, vai: { muc: { ai: 'muctinh', x: 512, them: ['mieng -37:1.1 0.9 rang 1.6 hau 2.1 cuoi 3.15 rang 3.75 hato 4.4 cuoito 7.6 0'] }, bong: { ai: 'quabong', x: 860, y: 1100, lon: 0.36, rieng: 1 } },
+      dien: ['0.8 muc mat gian 0.8', '1.6 muc mat chat 0.45', '3 muc mat gian 0.95', '4.4 muc mat vui 2.6', '1 bong mat gian 0.6', '1.6 bong mat xx 1.4', '3.1 bong mat gian 0.65', '3.75 bong mat xx 0.95', '5 bong mat buon 2.6'],
+      sua(the, ta, vai) {
+        const p = the.muc, b = the.bong, m = vai.bong.m, [X, Y, k] = bongSut(ta); giau(p); p.nhinRot = 0; const vui = khoang(ta, 4.5, 6.6, 0.2), n = Math.abs(S((ta - 4.5) * 6)), nhap = khoang(ta, 0.7, 3.8, 0.2) * (ta < 1.5 || (ta > 2.4 && ta < 3.5) ? 1 : 0)
+        p.dx += 3 * S(ta * 9) * nhap + 7 * khoang(ta, CHAN[1] - 0.2, CHAN[1] + 0.5, 0.15); p.dy -= 11 * n * vui + 26 * xung(ta, CHAN[1] - 0.25, CHAN[1] + 0.35); p.q += 0.2 * khoang(ta, CHAN[0], CHAN[0] + 0.22, 0.08) + 0.09 * rung(ta, CHAN[0] + 0.2, 20, 5); p.rot += 7 * khoang(ta, CHAN[1] - 0.2, CHAN[1] + 0.5, 0.15); ngam(vai, the, 'muc', X, Y, khoang(ta, 0.7, 6.4, 0.2) * (ta < 1.6 || ta > 2.6 ? 0.9 : 0.3))
+        b.hien = ta < 1 || (ta > 2.5 && ta < 3.1) ? 0.001 : k * muot((7.75 - ta) / 0.25); b.nhinRot = 0; b.dat = ta > 5 ? 1 : 0; b.xoay = ta < 5 ? 420 * S(ta * 1.4) : 0; b.rot = 0; b.q += 0.3 * CHAN.reduce((v, a) => Math.max(v, khoang(ta, a, a + 0.14, 0.05)), 0); m.x = X; m.y = Y - m.tam * m.s * b.hien
+      },
+      dung(x) {
+        const s = x.el(x.sau, 'g'), T = [0, 1, 2, 3].map(() => tayMem(x, 'muc')), g = x.el(x.truoc, 'g'); let luoi = ''; for (let i = 1; i < 14; i++) luoi += `M${112 + i * 57.2} 196V900`; for (let i = 1; i < 12; i++) luoi += `M112 ${196 + i * 58.6}H912`
+        const khung = hop(-20, 890, 1044, 1044, 0, '#a5bd8f') + vach(luoi, '#f3ead6', 5) + vach('M112 902V196H912V902', M.trang, 28); return (ta, the, { hien }) => {
+          const k = kep(hien); sua1(s, G(512, 900, 0, 1, `<g transform="translate(-512 -900)">${khung}</g>`, k)); const dang = khoang(ta, 0.45, 7.5, 0.35), v = khoang(ta, CHAN[1] - 0.22, CHAN[1] + 0.5, 0.14), w = 10 * S(ta * 7), vui = khoang(ta, 4.5, 6.6, 0.2) * 34 * S(ta * 12)
+          for (const [i, [sx, V, X, Y, g0, g1]] of [[-1, [-18, -48], 226, 372, 200, 236], [1, [18, -48], 798, 372, -20, -56], [-1, [-22, -28], 226, 726, 172, 160], [1, [22, -28], 798, 726, 8, 20]].entries()) { const tren = i < 2, X1 = X + (tren ? vui : 0) * sx * 0.6 + (i === 1 ? (TAY_CHAN[0] - 6 - X) * v : 0), Y1 = Y + w * (i % 2 ? 1 : -1) + (tren ? vui : 0); T[i](the, V, [tron(512 + sx * 190, X1, dang), tron(840, Y1, dang)], { g0: tron(sx > 0 ? 20 : 160, g0, dang), g1: tron(sx > 0 ? 85 : 95, g1, dang), w: [28, 22], la: 0, xoe: dang, k: tren ? k : k * dang, cong: 0.42 }) }
+          sua1(g, toe(512, 800, (ta - CHAN[0]) / 0.42, { r: 96, d: 120, n: 11, w: 20 }) + toe(...TAY_CHAN, (ta - CHAN[1]) / 0.38, { r: 84, d: 88, n: 10, w: 17 }))
+        }
+      },
+    },
+  })
+
+  /* ================= 弹: chơi piano ================= */
+  // Mỗi nốt: giờ nhấn, phím (0…9), tay (0…3 từ trái sang).
+  const NOT = [[1.2, 1, 0], [1.45, 4, 1], [1.7, 6, 2], [1.95, 8, 3], [2.2, 0, 0], [2.4, 3, 1], [2.6, 5, 2], [2.8, 7, 3], [3.05, 2, 0], [3.25, 4, 1], [3.45, 6, 2], [3.65, 9, 3], [3.95, 1, 0], [4.1, 3, 1], [4.25, 5, 2], [4.4, 7, 3], [4.65, 8, 3], [4.8, 6, 2], [4.95, 4, 1], [5.1, 2, 0], [5.75, 1, 0], [5.75, 3, 1], [5.75, 6, 2], [5.75, 8, 3]], MAU_NOT = [M.hong, M.nghe, M.ngoc, M.cham, M.tia]
+  const phimX = (i) => 92 + 84 * (i + 0.5), notNhac1 = (m, doi2) => (doi2 ? `<g transform="rotate(-20 -28 34)">${E(-28, 34, 17, 12.5, m)}</g><g transform="rotate(-20 32 24)">${E(32, 24, 17, 12.5, m)}</g>` + vach('M-13 30V-36L47-46V20', m, 7) + mien('M-16-38L50-49V-31L-16-20Z', m) : `<g transform="rotate(-20 -8 36)">${E(-8, 36, 19, 14, m)}</g>` + vach('M9 31V-46', m, 7) + mien('M6-48C10-28 36-24 32 6C28-10 18-14 6-18Z', m))
+  const tayDan = (a, t) => { const L = NOT.filter((q) => q[2] === a); let i = L.findIndex((q) => q[0] > t); if (i < 0) i = L.length; const cu = L[i - 1], moi = L[i], cx = cu ? phimX(cu[1]) : phimX(L[0][1]), giu = a >= 0 && cu?.[0] === 5.75 ? 1.2 : 0.16; if (!moi) return [cx, 1 - muot((t - cu[0] - giu) / 0.25)]; const bd = cu ? cu[0] + giu : moi[0] - 0.4, u = muot((t - bd) / (moi[0] - bd)); return [tron(cx, phimX(moi[1]), u), t < bd ? (cu ? 1 : 0) : Math.max(1 - (t - bd) / 0.08, 1 - (moi[0] - t) / 0.08, 0)] }
+  Object.assign(CANH, {
+    弹: {
+      lon: 5.8, dat: 764, D: 8, vai: { muc: { ai: 'muctinh', x: 512, them: ['mieng -37:1.1 1 cuoi 5.75 cuoito 7.6 0', 'maHong 2 7.6 #ef7f93'] } },
+      dien: ['0.9 muc nhin xuong', '2.2 muc mat ngu 3.4', '5.75 muc mat vui 1.8'],
+      sua(the, ta) { const p = the.muc, c = khoang(ta, 1.1, 5.5, 0.3); giau(p); p.nhinRot = 0; p.rot += 5 * S(ta * 3.1) * c; p.q += 0.02 * Math.abs(S(ta * 6.2)) * c + 0.07 * rung(ta, 5.75, 18, 5) },
+      dung(x) {
+        const m = x.vai.muc.m, dan = x.el(x.truoc, 'g'), lop = x.el(x.truoc, 'g'), T = [0, 1, 2, 3].map(() => { const t = tayMem(x, 'muc', 1); lop.append(m.gCam.nextSibling); return t }), vai1 = x.el(lop, 'g'), g = x.el(x.truoc, 'g'); return (ta, the, { hien }) => {
+          const k = kep(hien), len1 = khoang(ta, 0.5, 7.6, 0.35), vao = (1 - muot(k)) * 460, p = the.muc, dangNhan = NOT.filter(([t]) => ta >= t && ta < t + (t === 5.75 ? 1.3 : 0.2)), lun = Array(10).fill(0); for (const [t, i] of dangNhan) lun[i] = 1
+          let d = hop(52, 640, 972, 1100, 24, M.nau) + hop(76, 664, 948, 716, 10, '#5e3119') + hop(84, 700, 940, 906, 8, '#3a2014'); for (let i = 0; i < 10; i++) { const X = 92 + 84 * i, q = lun[i]; d += hop(X + 3, 700 + 6 * q, X + 81, 886 + 14 * q, 9, q ? MAU_NOT[i % 5] : M.trang) + (q ? '' : hop(X + 3, 872, X + 81, 890, 7, '#d9ccb0')) } for (const i of [1, 2, 4, 5, 6, 8, 9]) d += hop(92 + 84 * i - 24, 698, 92 + 84 * i + 24, 800, 7, M.muc)
+          d += hop(52, 908, 972, 1100, 14, M.nau) + vach('M92 958H932', '#5e3119', 7); sua1(dan, `<g transform="translate(0 ${f(vao)})">${d}</g>`)
+          lop.setAttribute('transform', `matrix(${m.maTran(p).map((v) => v.toFixed(3)).join(' ')})`); lop.style.display = len1 > 0.02 && k > 0.5 ? '' : 'none'; let goc1 = ''
+          for (const [i, V] of [[-23, -36], [-15, -29], [15, -29], [23, -36]].entries()) { const [X, n] = tayDan(i, ta), s1 = i < 2 ? -1 : 1, ngoai = i % 3 === 0; T[i](the, V, [X, tron(700, 806 - 74 * (1 - n), len1)], { g0: s1 > 0 ? (ngoai ? -24 : 6) : (ngoai ? 204 : 174), g1: 90, w: [22, 17], la: 7, k: len1, cong: ngoai ? 0.5 : 0.42 }); goc1 += cham(V[0], V[1], 6.4, 'var(--muc)') } sua1(vai1, goc1)
+          let h = ''; for (const [j, [t, i]] of NOT.entries()) { const u = (ta - t) / 1.9; if (u <= 0 || u >= 1) continue; const X = phimX(i), ra = X < 512 ? -1 : 1, dich = 512 + ra * (250 + (j * 67) % 170); h += G(tron(X, dich, muot(u * 2.6)) + 16 * S(u * 9 + j), 660 - 540 * (1 - (1 - u) ** 1.6), 14 * S(u * 7 + j), nay(kep(u / 0.16)) * (1 - muot((u - 0.78) / 0.22)) * (t === 5.75 ? 1.15 : 0.92), notNhac1(MAU_NOT[i % 5], j % 3 === 1)) } sua1(g, h)
         }
       },
     },
