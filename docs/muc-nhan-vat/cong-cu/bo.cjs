@@ -1,0 +1,5 @@
+// Chụp các ô nhân vật mới (từ muctinh trở đi) dồn thành một tờ
+const { mo } = require('../../muc-dien/cong-cu/chrome.cjs')
+;(async () => { const b = await mo(), p = await b.newPage({ viewport: { width: 1500, height: 1000 } }); p.on('pageerror', (e) => console.log('LỖI', e.message)); await p.goto('file:///mnt/sda1/hieubm/Hibu_Hanzi/FE/docs/muc-nhan-vat/xem.html'); await p.waitForTimeout(500)
+  await p.evaluate(() => { const k = Object.keys(NHAN_VAT), moi = new Set(k.slice(k.indexOf('muctinh')).map((x) => NHAN_VAT[x].ten)); for (const id of ['nguoi', 'vat']) for (const d of [...document.getElementById(id).children]) { const t = d.querySelector('p')?.textContent; if (!moi.has(t)) d.style.display = 'none' } document.getElementById('nguoi').scrollIntoView() })
+  await p.waitForTimeout(1300); await p.screenshot({ path: process.argv[2] + '/moi.png', fullPage: false }); const y = await p.evaluate(() => { document.getElementById('vat').scrollIntoView(); return scrollY }); await p.waitForTimeout(900); await p.screenshot({ path: process.argv[2] + '/moi2.png' }); await b.close() })()
