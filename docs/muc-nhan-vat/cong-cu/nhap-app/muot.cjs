@@ -1,0 +1,5 @@
+const R='/mnt/sda1/hieubm/Hibu_Hanzi/FE/docs/muc-nhan-vat/',{mo}=require(R+'../muc-dien/cong-cu/chrome.cjs'),RATE=+process.argv[2]
+;(async()=>{const b=await mo(),p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:2.6});await p.goto('file://'+R+'xem.html');await p.waitForTimeout(1000)
+ await p.evaluate(()=>{document.body.innerHTML='<div id=d style="width:260px;height:260px"></div>';window.s=new San(document.getElementById('d'),'mau')});const c=await p.context().newCDPSession(p);await c.send('Emulation.setCPUThrottlingRate',{rate:RATE})
+ for(const ch of process.argv[3]){console.log(RATE,ch,await p.evaluate(async(c)=>{s.vao(c);const K=s.K,chay=async(fn,giay)=>{const d=[];let t0=0,t=0;await new Promise(r=>{const g=(n)=>{if(!t0)t0=n;else d.push(n-t);t=n;const x=(n-t0)/1000;if(x>giay)return r();fn(x);requestAnimationFrame(g)};requestAnimationFrame(g)});return Math.round(d.length/(d.reduce((a,b)=>a+b)/1000))+' khung/giây'};
+  return 'chảy '+await chay(x=>s.ve({u:Math.min(.999,x/1.55),ta:0}),1.5)+', diễn '+await chay(x=>s.ve({u:1,ta:.5+x}),2.5)},ch))} await b.close()})()

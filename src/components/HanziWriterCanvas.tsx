@@ -9,9 +9,11 @@ import { haptic } from '../utils/haptic'
 import { inkBurst } from '../motion/fx'
 import { sfx } from '../motion/sfx'
 import { tellMuc } from '../mascot/bus'
+import { hasScene } from '../scenes'
+import { SceneControls, SceneStage, useScene } from './SceneStage'
 import './writing.css'
 
-type Mode = 'display' | 'animate' | 'quiz'
+type Mode = 'display' | 'animate' | 'quiz' | 'scene'
 
 interface HanziWriterCanvasProps {
   hanzi: string
@@ -66,6 +68,15 @@ export function HanziWriterCanvas({
   const containerRef = useRef<HTMLDivElement>(null)
   const writerRef = useRef<HanziWriter | null>(null)
   const [mode, setMode] = useState<Mode>(defaultMode)
+  // A scene is only ever started by hand: another character goes back to the plain glyph.
+  const [shownHanzi, setShownHanzi] = useState(hanzi)
+  if (shownHanzi !== hanzi) {
+    setShownHanzi(hanzi)
+    if (mode === 'scene') setMode('display')
+  }
+  const canScene = !ritual && hasScene(hanzi)
+  // While a scene is on, everything under it stays as in Chữ.
+  const writerMode = mode === 'scene' ? 'display' : mode
   const [isPaused, setIsPaused] = useState(false)
   const [speed, setSpeed] = useState<number>(1)
   const [liveMistakes, setLiveMistakes] = useState(0)
@@ -105,7 +116,7 @@ export function HanziWriterCanvas({
     [onCompleteQuiz],
   )
 
-  const busy = mode !== 'display'
+  const busy = writerMode !== 'display'
   useEffect(() => {
     onBusyChange?.(busy)
     return () => onBusyChange?.(false)
@@ -113,15 +124,17 @@ export function HanziWriterCanvas({
 
   // Stroke data arrives from a CDN. Until it is here the plain glyph holds the square; "missing" (some rare
   // radicals) and "failed" (slow or no network, with a retry) are different things and say so.
-  const { status, data: charData, retry } = useStrokeData(hanzi)
+  const stroke = useStrokeData(hanzi)
+  const { status, data: charData, retry } = stroke
+  const scene = useScene(mode === 'scene', hanzi, stroke)
   const noData = status === 'missing'
   useEffect(() => {
     if (noData) setMode('display')
   }, [noData])
-  const needsWriter = mode !== 'display' || displayMode === 'components'
+  const needsWriter = writerMode !== 'display' || displayMode === 'components'
   const useWriter = needsWriter && !!charData
   const showStatic = !useWriter
-  const waiting = mode !== 'display' && !charData && !noData
+  const waiting = writerMode !== 'display' && !charData && !noData
 
   // Measure the box so the writer canvas fills it exactly
   useEffect(() => {
@@ -209,14 +222,14 @@ export function HanziWriterCanvas({
       outlineColor: dark ? cssVar(host, '--rule-strong', '#3d372f') : cssVar(host, '--ink-3', '#6e665a'),
       drawingColor: ink,
       highlightColor: cssVar(host, '--seal', '#b8322a'),
-      showCharacter: mode === 'animate' || displayMode === 'components',
+      showCharacter: writerMode === 'animate' || displayMode === 'components',
       charDataLoader: (_, onLoad) => onLoad(charData),
     })
     writerRef.current = writer
 
-    if (mode === 'animate') {
+    if (writerMode === 'animate') {
       Promise.resolve(writer.animateCharacter({ onComplete: () => setIsPaused(false) })).catch(() => {})
-    } else if (mode === 'quiz') {
+    } else if (writerMode === 'quiz') {
       writer.quiz(quizOptions())
     }
 
@@ -224,7 +237,7 @@ export function HanziWriterCanvas({
       writerRef.current = null
       release()
     }
-  }, [hanzi, mode, speed, boxPx, dark, quizOptions, displayMode, useWriter, charData])
+  }, [hanzi, writerMode, speed, boxPx, dark, quizOptions, displayMode, useWriter, charData])
 
   const handleStartAnimate = useCallback(() => {
     if (mode === 'animate' && writerRef.current) {
@@ -284,13 +297,17 @@ export function HanziWriterCanvas({
   const toggleSpeed = () => setSpeed(speed === 1 ? 1.5 : speed === 1.5 ? 0.6 : 1)
 
   const totalStrokes = charData?.strokes.length ?? 0
-  // Sliding thumb under the Chữ/Nét/Viết switch, and a 150ms opacity crossfade of the stage on mode change
+  // Sliding thumb under the Chữ/(Diễn)/Nét/Viết switch, and a 150ms opacity crossfade of the stage on mode change
   // (two identical keyframes alternate so every change restarts the animation; none on first paint).
   const segRef = useRef<HTMLDivElement>(null)
-  useSlidingIndicator(segRef, mode)
-  const modeSeen = useRef({ mode, n: 0 })
-  if (modeSeen.current.mode !== mode) modeSeen.current = { mode, n: modeSeen.current.n + 1 }
+  useSlidingIndicator(segRef, canScene ? `${mode}+` : mode)
+  // Keyed on what is under a scene, so the glyph does not blink when Diễn is pressed.
+  const modeSeen = useRef({ mode: writerMode, n: 0 })
+  if (modeSeen.current.mode !== writerMode) modeSeen.current = { mode: writerMode, n: modeSeen.current.n + 1 }
   const fadeClass = modeSeen.current.n === 0 ? '' : ` st-mode-fade-${modeSeen.current.n % 2}`
+  // Chữ, and a scene with nothing to say (still loading, or a single still frame), leave the controls row empty.
+  const idle = !noData && (mode === 'display' || (mode === 'scene' && !scene.speaks))
+  const failed = (waiting && status === 'failed') || (mode === 'scene' && scene.phase === 'failed')
   const boxStyle = size ? ({ ['--box' as string]: `${size}px` } as React.CSSProperties) : undefined
 
   return (
@@ -312,22 +329,31 @@ export function HanziWriterCanvas({
           lang="zh"
           onClick={handleStartAnimate}
           title="Xem thứ tự nét"
-          hidden={!showStatic}
+          hidden={!showStatic || scene.ready}
         >
           {hanzi}
         </div>
         {/* Only quiz (Viết) takes input. In display/animate the svg is inert (study.css: .st-writer:not([data-mode='quiz']) { pointer-events: none }) so taps fall through to the glyph/tabs (animate svg is also shifted past the stage by st-writer-align) and vertical swipes scroll the page. */}
-        <div ref={containerRef} className={`st-writer${mode === 'animate' ? ' st-writer-align' : ''}`} data-mode={mode} hidden={showStatic} />
+        <div ref={containerRef} className={`st-writer${mode === 'animate' ? ' st-writer-align' : ''}`} data-mode={writerMode} hidden={showStatic || scene.ready} />
+        {mode === 'scene' && <SceneStage scene={scene} hanzi={hanzi} />}
         </div>
         {mode === 'quiz' && quizResult?.mistakes === 0 && !ritual && (
           <span ref={splash} className="st-praise" lang="zh" aria-hidden="true">对</span>
         )}
       </div>
 
-      {!ritual && <div className="st-segmented slide-ind" ref={segRef} role="group" aria-label="Chế độ chữ Hán">
-        <button type="button" className={mode === 'display' ? 'active' : ''} aria-pressed={mode === 'display'} onClick={() => setMode('display')} title="Xem chữ">
-          Chữ
-        </button>
+      {!ritual && <div className="st-segmented slide-ind" ref={segRef} data-scene={canScene || undefined} role="group" aria-label="Chế độ chữ Hán">
+        {/* The wrapper takes no box. It keeps Nét and Viết the 2nd and 3rd child (the tour finds Viết that way). */}
+        <div className="st-seg-lead">
+          <button type="button" className={mode === 'display' ? 'active' : ''} aria-pressed={mode === 'display'} onClick={() => setMode('display')} title="Xem chữ">
+            Chữ
+          </button>
+          {canScene && (
+            <button type="button" className={mode === 'scene' ? 'active' : ''} aria-pressed={mode === 'scene'} aria-disabled={noData || undefined} disabled={noData} onClick={() => setMode('scene')} title="Xem mực diễn nghĩa">
+              Diễn
+            </button>
+          )}
+        </div>
         <button type="button" className={mode === 'animate' ? 'active' : ''} aria-pressed={mode === 'animate'} aria-disabled={noData || undefined} disabled={noData} onClick={() => (mode === 'animate' ? setMode('animate') : handleStartAnimate())} title={noData ? 'Chưa có dữ liệu nét viết cho chữ này' : 'Xem thứ tự nét'}>
           Nét
         </button>
@@ -336,7 +362,8 @@ export function HanziWriterCanvas({
         </button>
       </div>}
 
-      <div className={`st-controls${mode === 'display' && !noData ? '' : ' on'}${waiting && status === 'failed' ? ' is-msg' : ''}`} aria-live="polite" aria-hidden={mode === 'display' && !noData ? true : undefined} {...(mode === 'display' && !noData ? { inert: true } : {})}>
+      <div className={`st-controls${idle ? '' : ' on'}${mode === 'scene' ? ' is-scene' : ''}${failed ? ' is-msg' : ''}`} aria-live="polite" aria-hidden={idle ? true : undefined} {...(idle ? { inert: true } : {})}>
+        {mode === 'scene' && !noData && <SceneControls scene={scene} />}
         {waiting && status === 'loading' && <span className="st-stroke-status">Đang tải nét…</span>}
         {waiting && status === 'failed' && (
           <>

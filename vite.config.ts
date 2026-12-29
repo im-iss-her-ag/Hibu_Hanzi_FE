@@ -2,6 +2,7 @@ import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { serviceWorker } from './scripts/vite-plugin-sw.ts'
 import { preloadLessons } from './scripts/vite-plugin-lessons.ts'
+import { scenes } from './scripts/vite-plugin-scenes.ts'
 
 // The two faces almost every word of the first screen uses: ask for them with the HTML instead of
 // after the app has rendered.
@@ -49,6 +50,7 @@ export default defineConfig(({ command, mode }) => ({
   plugins: [
     react(),
     woff2Only(),
+    scenes(),
     siteUrl(loadEnv(mode, process.cwd()).VITE_SITE_URL ?? ''),
     ...(command === 'build' ? [preloadLessons(), preloadFonts(), serviceWorker()] : []),
   ],

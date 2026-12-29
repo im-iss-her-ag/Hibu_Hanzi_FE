@@ -8,11 +8,13 @@ const API = __API__ // origin + path prefix of the dictionary API
 const SHELL = `hibu-shell-${VERSION}`
 const META = 'hibu-meta'
 // Runtime caches and the most entries each may keep.
-const LIMITS = { 'hibu-assets': 200, 'hibu-audio': 600, 'hibu-strokes': 600, 'hibu-files': 200, 'hibu-api': 400 }
+const LIMITS = { 'hibu-assets': 200, 'hibu-audio': 600, 'hibu-strokes': 600, 'hibu-files': 200, 'hibu-api': 400, 'hibu-scenes': 400 }
 const NAVIGATION_TIMEOUT_MS = 3000
 const STROKES = /^https:\/\/cdn\.jsdelivr\.net\/npm\/hanzi-writer-data@/
 const CDN_AUDIO = /^https:\/\/cdn\.jsdelivr\.net\/gh\/davinfifield\/mp3-chinese-pinyin-sound@/
 const MATCH = { ignoreVary: true }
+// Squid scenes: their chunks and the face only they use. Kept apart so they cannot push fonts out.
+const SCENES = /^\/assets\/(scene-|be-vietnam-pro-[a-z-]+-700-)/
 // The two documents, and the addresses of the land.
 const PAGES = ['/', '/muc']
 const isLand = (pathname) => /^\/muc(\/|\.html)?$/.test(pathname)
@@ -187,6 +189,7 @@ function route(event) {
   if (STROKES.test(url.href)) return cacheFirst(event, 'hibu-strokes')
   if (CDN_AUDIO.test(url.href)) return cacheFirst(event, 'hibu-audio')
   if (!ours) return null
+  if (SCENES.test(url.pathname)) return cacheFirst(event, 'hibu-scenes')
   if (url.pathname.startsWith('/assets/')) return cacheFirst(event, 'hibu-assets')
   // Recordings are requested with ?v=<content hash>.
   if (url.pathname.startsWith('/audio/pinyin/')) return cacheFirst(event, 'hibu-audio')

@@ -1,6 +1,8 @@
 # Đưa cảnh mực diễn chữ vào app
 
-Viết 29/12/2026, sau khi đọc code app và đo thử trên bản nháp. **Chưa sửa dòng code nào của app.** Bạn chốt ba câu ở cuối thì mới làm.
+Viết 29/12/2026, sau khi đọc code app và đo thử trên bản nháp. 
+
+**Đã chốt và đã làm bước 1 (29/12):** chỉ thêm một nút **Diễn** vào ô chữ lớn, bấm mới chạy, bố cục cũ giữ nguyên, mở 210 chữ của phần 1 đến 10. Tự diễn trong thẻ học, diễn lại khi ôn và đố bằng cảnh để sau. Phần dưới đây là bản nghiên cứu ban đầu.
 
 ## Tóm tắt
 

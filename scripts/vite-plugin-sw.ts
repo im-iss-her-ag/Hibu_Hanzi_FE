@@ -5,7 +5,8 @@ import { resolve } from 'node:path'
 import type { Plugin, ResolvedConfig, Rollup } from 'vite'
 
 // Fonts of the first screens: UI text and the most frequent characters. Other slices are cached on use.
-const PRECACHE_FONTS = /^assets\/((sc400|sc700)-(core|h1a|h1b|h1p)|pinyin-|be-vietnam-pro-(latin|vietnamese)-\d|noto-serif-(latin|vietnamese)-\d).*\.woff2$/
+// Be Vietnam Pro 700 only draws the words of the squid scenes: it is cached when one is watched.
+const PRECACHE_FONTS = /^assets\/((sc400|sc700)-(core|h1a|h1b|h1p)|pinyin-|be-vietnam-pro-(latin|vietnamese)-(?!700)\d|noto-serif-(latin|vietnamese)-\d).*\.woff2$/
 // Files from public/ that the app needs offline.
 const PUBLIC_FILES = [
   'favicon.svg', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png', 'data/stroke-types.json',
@@ -14,6 +15,8 @@ const PUBLIC_FILES = [
 ]
 // Online-only chunks, matched by name.
 const SKIP_CHUNKS = /^(AdminApp|widget)$/
+// Squid scenes (vite-plugin-scenes.ts): a few MB that only whoever watches one needs.
+const SCENE_FILES = /^assets\/scene-/
 // The ten realms of Xứ Mực (neighbours and landscape): too much to fetch for everybody, so each is cached when
 // somebody walks in. Matched by source path: the cast has chunks with the same names.
 const REALM = /[\\/]src[\\/]world[\\/]((?:folk[\\/][tdh]|scene[\\/]r)\d+)\.tsx?$/
@@ -54,7 +57,7 @@ export function serviceWorker(): Plugin {
         const realms: Record<string, string[]> = {}
         const walk = (fileName: string) => {
           const chunk = bundle[fileName]
-          if (!chunk || chunk.type !== 'chunk' || files.has(fileName) || SKIP_CHUNKS.test(chunk.name)) return
+          if (!chunk || chunk.type !== 'chunk' || files.has(fileName) || SKIP_CHUNKS.test(chunk.name) || SCENE_FILES.test(fileName)) return
           const realm = chunk.facadeModuleId && REALM.exec(chunk.facadeModuleId)?.[1]
           if (realm) {
             realms[realm.replace('\\', '/')] = [fileName, ...(chunk.viteMetadata?.importedCss ?? [])].map((f) => `/${f}`)
