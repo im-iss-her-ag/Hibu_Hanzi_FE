@@ -500,7 +500,7 @@
           for (const s of [-1, 1]) {
             const vai1 = m.raSan(p, [s * 27, -34]), ben = [XM + s * 212, XA - 4], nghi = m.raSan(p, [s * 46, -16]), cao = m.raSan(p, [s * 55, -88])
             let E = lat(nghi, ben, A); E = lat(E, cao, gong)
-            B = lat([E[0] + s * 66, E[1] + 40], [vai1[0] + s * 130, vai1[1] + 22], gong), C2 = lat([E[0] + s * 66, E[1] + 40], [E[0] + s * 46, E[1] + 150], gong)
+            const B = lat([E[0] + s * 66, E[1] + 40], [vai1[0] + s * 130, vai1[1] + 22], gong), C2 = lat([E[0] + s * 66, E[1] + 40], [E[0] + s * 46, E[1] + 150], gong)
             const w = (u) => (tron(27, 16, u) + phong * S(kep(u / 0.82) * PI) ** 2 * (0.55 + 0.45 * A)) * kep(k * 1.4)
             if (k > 0.05) { o += tayVien(ong(vai1, lat(vai1, B, k), lat(vai1, C2, k), lat(vai1, E, k), w)) }
             const om = A * (1 - buong); if (om > 0.9 && k > 0.95) o += vat1(E[0], E[1] - 6, s > 0 ? -118 : -62, 1.1)

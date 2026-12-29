@@ -799,7 +799,7 @@
           e.rot += [[0.6, 4], [1.5, 7], [2.4, 11]].reduce((a, [t0, k]) => a + k * khoang(ta, t0, t0 + 0.55, 0.1) * S((ta - t0) * 24), 0); e.q += 0.05 * xung(ta, 3.35, 3.6); e.hien = ta < 3.6 ? e.hien : 0.001; e.dat = ta < 3.6 ? 1 : 0
           p.rot += 4 * len(ta, 0.6, 0.3) * (1 - len(ta, 3.7, 0.3)) - 5 * khoang(ta, 3.6, 4.4, 0.2)
           const coo = len(ta, 6.55, 0.5); p.rot += coo * (13 + 3 * S((ta - 7.1) * 9) * len(ta, 7.1, 0.2)); p.dx += 9 * coo; p.q += 0.02 * coo
-          const u = kep((ta - 3.6) / 0.35); c.hien = ta >= 3.6 ? tron(0.5, 1, muot(u * 1.4)) : 0, nhay = kep((ta - 4.45) / 0.5)
+          const u = kep((ta - 3.6) / 0.35), nhay = kep((ta - 4.45) / 0.5); c.hien = ta >= 3.6 ? tron(0.5, 1, muot(u * 1.4)) : 0
           m.x = tron(732, 678, muot(nhay)); m.y = tron(tron(872, 850, nay(u)), 910, muot(nhay)) - 150 * S(nhay * PI); c.dat = nhay >= 1 ? 1 : 0
           c.q += 0.14 * xung(ta, 4.93, 5.15) - 0.09 * S(nhay * PI); c.rot += 13 * S((ta - 5.05) * 27) * khoang(ta, 5.05, 5.45, 0.08)
           for (const t0 of [5.5, 6.05, 6.6]) { const k = xung(ta, t0, t0 + 0.34); c.q -= 0.08 * k; c.dy -= 5 * k }

@@ -6,7 +6,7 @@ Cập nhật 29/12/2026. Xem các chữ đã vẽ ở [xem.html](xem.html). Kị
 
 - **Cả 53 phần, 1498/1498 chữ đã vẽ và rà xong** (29/12), kiểm tra 0 lỗi, bấm thử hết các nút của phần 50 đến 53 không lỗi.
 - Bạn mới chốt phần 1 đến 10. Phần 11 đến 53 chờ bạn xem.
-- Bạn đã commit lúc 13:31 ngày 29/12 (đủ 53 phần). Phần sửa 34 cảnh yếu làm sau đó, **chưa commit**. 34 cảnh yếu ở mục 3 đã sửa xong.
+- Bạn đã commit lúc 13:31 ngày 29/12 (đủ 53 phần). Phần sửa 34 cảnh yếu commit lúc 14:17. 34 cảnh yếu ở mục 3 đã sửa xong.
 
 > Từ 28/12: thử giao cho **1 Sonnet 5.6** để tiết kiệm token, đề bài ở [giao-viec-12.md](giao-viec-12.md) (xong), [giao-viec-13.md](giao-viec-13.md) (nhóm Vườn, xong), [giao-viec-14.md](giao-viec-14.md) (nhóm Trường lớp, xong), [giao-viec-15.md](giao-viec-15.md) (nhóm Nâng, đưa, xách, xong).
 >
@@ -139,8 +139,7 @@ Mở thêm phần mới: chạy `python3 cong-cu/sinh-chu.py <số phần cuối
 - [ ] Có ghi 27 mẹo nhớ mới vào dữ liệu thật không. **Chưa đồng ý thì không ai được ghi**
 - [ ] 急 ("Có người"), 静 ("Suỵt…"), 兴 ("VÉ") đang có chữ tiếng Việt trong cảnh. Có thay bằng hình không
 - [x] 196 chữ cuối đã có kịch bản (29/12): phần 51, 52, 53
-- [ ] Khi nào commit phần sửa 34 cảnh yếu
-- [ ] Khi nào đưa các cảnh vào app. Chưa "chốt" thì chưa viết code app
+- [ ] Đưa các cảnh vào app: đã nghiên cứu và đo (29/12), xem [dua-vao-app.md](dua-vao-app.md), chờ chốt ba câu ở cuối. Chưa "chốt" thì chưa viết code app
 
 ---
 

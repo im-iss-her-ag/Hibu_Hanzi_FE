@@ -325,7 +325,7 @@
       sua(the, ta, vai) {
         nin(vai.nha.m, the.nha, ta, this.D); const p = the.muc, X1 = muiChoi(ta - 0.12) + 76, gio1 = QUET.reduce((s, a) => s + xung(ta, a - 0.38, a + 0.1), 0)
         const di = Math.max(...QUET.map((a) => giu(ta, a + 0.05, a + 0.6, 0.12))); dat(vai, the, 'muc', X1, 850, X1, di * 0.7, 26); p.rot += -5 * giu(ta, 1.4, 6.1) + 6 * gio1; this.gio = gio1
-        const c = this.choi(ta, X1), nam = muot(ta / 0.6) * muot((9.2 - ta) / 0.3); k = 0.42; tayToi(vai, the, 'muc', 'T', [tron(c[0][0], c[1][0], k), tron(c[0][1], c[1][1], k)], nam, { k: 0.6, tr: 1 })
+        const c = this.choi(ta, X1), nam = muot(ta / 0.6) * muot((9.2 - ta) / 0.3), k = 0.42; tayToi(vai, the, 'muc', 'T', [tron(c[0][0], c[1][0], k), tron(c[0][1], c[1][1], k)], nam, { k: 0.6, tr: 1 })
       },
       /** Cán chổi: [đầu cán, đầu chổi]. */
       choi(ta, X) { const nghi = giu(ta, 6.2, 9.6, 0.4), g = this.gio ?? 0; return [[tron(X - 84, X - 106, nghi) - 14 * g, tron(652, 618, nghi)], [tron(muiChoi(ta) - 80 + 70 * g, X - 112, nghi), tron(856 - 30 * g, 856, nghi)]] },
