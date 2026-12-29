@@ -895,6 +895,15 @@ html.dark .sh-search {
 .sn-btn.sn-next:active:not(:disabled) {
   filter: brightness(0.94);
 }
+/* Mực stands on the floor of the bar, in its free right end; what he says floats above him. */
+.sn-in > .mk-study { grid-area: hint; justify-self: end; align-self: end; }
+.mk-study .mk-bubble { position: absolute; right: 0; bottom: calc(100% + var(--space-1)); width: max-content; max-width: min(232px, 70vw); pointer-events: none; }
+.mk-study .mk-bubble:empty { opacity: 0; }
+/* Wide screens have room beside him, inside the bar, where the bubble covers nothing. */
+@media (min-width: 1280px) and (min-height: 501px) {
+  .mk-study .mk-bubble { right: calc(100% + var(--space-1)); bottom: 0; max-width: clamp(150px, 12vw, 176px); padding: var(--space-1) var(--space-2); font-size: var(--text-sm); line-height: 1.35; }
+}
+
 /* Key hints mean nothing on a touch screen. */
 @media (hover: none) {
   .sn-btn kbd, .sh-search kbd, .sm-esc { display: none; }

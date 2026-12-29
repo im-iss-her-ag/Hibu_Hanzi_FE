@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { AppMode } from './engine/types'
 import { sfx } from '../motion/sfx'
+import { Companion } from '../companion/Companion'
 import './ModeChooser.css'
 
 // First visit. One idea in five seconds: a Vietnamese speaker already knows these words. Every pair below is a
@@ -44,6 +45,7 @@ export function ModeChooser({ onChoose }: { onChoose: (m: AppMode) => void }) {
           <p className="mc-note">Miễn phí, không cần tài khoản.</p>
         </div>
         <div className="mc-try">
+          <Companion at="welcome" beat={known ? 1 : 0} />
           <div className="mc-word" key={at}>
             {w.han.map((h, i) => (
               <button key={h} type="button" className="mc-tile" data-open={open[i] || undefined} onClick={() => reveal(i as 0 | 1)} aria-label={open[i] ? `${h}, âm Hán Việt: ${w.hv[i]}` : `Lật chữ ${h}`}>

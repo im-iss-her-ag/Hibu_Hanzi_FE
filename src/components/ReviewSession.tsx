@@ -17,6 +17,7 @@ import { inkBurst } from '../motion/fx'
 import { sfx } from '../motion/sfx'
 import { useCountUp } from '../motion/useCountUp'
 import { Finale } from './seal/Finale'
+import { Companion } from '../companion/Companion'
 import { markFor } from './seal/marks'
 
 interface ReviewSessionProps {
@@ -404,6 +405,7 @@ swipedAt.current = Date.now()
             <span key={run} className="rv-run pl-pop" data-testid="review-run">{run} liền</span>
           )}
           <div className="pm-header-actions">
+            {!done && <Companion at="session" beat={undo?.id ?? 0} right={undo?.g === 2} run={run} />}
             <button type="button" className="pm-icon-btn pm-close" onClick={onClose} aria-label="Đóng" title="Đóng (Esc)">
               <X size={18} />
             </button>

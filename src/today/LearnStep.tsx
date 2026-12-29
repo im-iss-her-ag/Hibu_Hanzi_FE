@@ -17,6 +17,7 @@ import { HanziWriterCanvas } from '../components/HanziWriterCanvas'
 import { knownWords } from '../learn/knownWords'
 import { newlyReadable, nextUnlock, studiedChars } from '../learn/readable'
 import { ReadableTile } from './ReadableTile'
+import { Companion } from '../companion/Companion'
 import { useInsight, usePrefetchInsight } from '../learn-ui/insight'
 import { Mnemonic, PartsEquation } from '../learn-ui/Insight'
 import '../styles/learn-step.css'
@@ -294,6 +295,7 @@ export function LearnStep({ queue, characters, words, components, onClose, onFin
             </span>
           )}
           <div className="pm-header-actions">
+            {!done && <Companion at="session" beat={index} right run={0} />}
             <button type="button" className="pm-icon-btn pm-close" onClick={onClose} aria-label="Đóng" title="Đóng (Esc)">
               <X size={18} />
             </button>

@@ -1,0 +1,12 @@
+/* Where Mực stands: the room each place keeps for him, held before the drawing arrives. Each screen's own
+   stylesheet puts that room somewhere. --mk, his height, is set by Companion.tsx. */
+.mk { flex: none; width: var(--mk); height: var(--mk); }
+.mk[data-off] { visibility: hidden; }
+.mk-session, .mk-finale, .mk-welcome { pointer-events: none; }
+.mk-float { position: fixed; width: var(--mk); height: var(--mk); }
+.mk-btn { flex: none; display: block; width: var(--mk); height: var(--mk); padding: 0; border: 0; border-radius: var(--radius-md); background: none; cursor: pointer; }
+.mk-bubble { margin: 0; padding: var(--space-2) var(--space-3); border: 1px solid var(--rule); border-radius: var(--radius-lg); background: var(--sheet); box-shadow: var(--e2); color: var(--ink); font-size: var(--text-md); line-height: 1.4; text-align: left; }
+
+/* In a dialog: on the line under the title, just before the close button. */
+.pm-header-actions:has(> .mk-session) { align-self: stretch; }
+.pm-header-actions > .mk-session { display: flex; align-items: flex-end; align-self: stretch; height: auto; }

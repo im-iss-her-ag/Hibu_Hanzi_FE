@@ -46,6 +46,18 @@
 }
 @media (max-height: 700px) and (max-width: 899px) { .mc-word { width: min(100%, 36dvh); } .mc-han { font-size: 72px; } .mc-tile { grid-template-rows: auto 36px; } .mc-hv { font-size: 20px; } .mc-title { font-size: 26px; } }
 
+/* Mực sits on the top edge of the word card, on the right: his room shares the card's cell. */
+.mc-try:has(> .mk-welcome) > .mc-word, .mc-try > .mk-welcome { grid-area: 1 / 1; }
+.mc-try > .mk-welcome { position: relative; z-index: 1; align-self: start; width: 100%; height: 0; }
+.mk-welcome > .mk-float { position: absolute; right: var(--space-4); bottom: 0; }
+@media (max-width: 899px) {
+  .mc-try:has(> .mk-welcome) { margin-top: var(--space-3); }
+  .mc-try > .mk-welcome { width: min(100%, 44dvh); }
+}
+@media (max-height: 700px) and (max-width: 899px) { .mc-try > .mk-welcome { width: min(100%, 36dvh); } }
+/* A phone on its side: the card is too small to sit on without covering a character, so he stays beside it. */
+@media (max-height: 500px) and (max-width: 899px) { .mk-welcome > .mk-float { top: 0; bottom: auto; right: auto; left: calc(100% + var(--space-2)); } }
+
 .fc-boot { flex: 1; display: flex; align-items: center; justify-content: center; color: var(--ink-3); font-size: var(--text-md); }
 
 /* Flash mode has no bottom tab bar: drop the padding tabbar.css reserves for it on phones. */

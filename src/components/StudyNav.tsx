@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight, LayoutGrid, Shuffle } from 'lucide-react'
+import { Companion, type CompanionProps } from '../companion/Companion'
 
 interface StudyNavProps {
   onPrev: () => void
@@ -9,11 +10,13 @@ interface StudyNavProps {
   index: number
   total: number
   disabled?: boolean
+  /** The open character, for the squid beside the buttons; absent while there is none. */
+  about?: Omit<Extract<CompanionProps, { at: 'study' }>, 'at'>
 }
 
 // One navigation bar for every breakpoint. Desktop/tablet: quiet bar aligned to the sheet width.
 // Mobile: four equal icon-over-label cells (CSS switches the layout).
-export function StudyNav({ onPrev, onNext, onRandom, onOpenList, listOpen, index, total, disabled = false }: StudyNavProps) {
+export function StudyNav({ onPrev, onNext, onRandom, onOpenList, listOpen, index, total, disabled = false, about }: StudyNavProps) {
   return (
     <nav className="study-nav" aria-label="Điều hướng chữ">
       <div className="sn-in">
@@ -50,6 +53,7 @@ export function StudyNav({ onPrev, onNext, onRandom, onOpenList, listOpen, index
           <span>Tiếp</span>
           <ChevronRight size={18} aria-hidden="true" />
         </button>
+        {about && <Companion at="study" {...about} />}
       </div>
     </nav>
   )

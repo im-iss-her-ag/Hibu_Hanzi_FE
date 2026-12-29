@@ -18,6 +18,7 @@ import { useSeen } from '../hooks/useSeen'
 import { inkBurst } from '../motion/fx'
 import { sfx } from '../motion/sfx'
 import { useOverlayLayer } from '../hooks/useOverlayHistory'
+import { Companion } from '../companion/Companion'
 import { LearnStep } from './LearnStep'
 import { ReadableStat } from './ReadableStat'
 import { WeekSeals } from './WeekSeals'
@@ -257,6 +258,21 @@ export function TodayView({ characters, words, components, onStartReview, onOpen
                 </button>
               </section>
             )}
+
+            <Companion
+              at="today"
+              facts={{
+                now,
+                fresh,
+                days: daily.days,
+                streak: streak.current,
+                atRisk: streak.atRisk,
+                done: plan.next === 'done',
+                due: reviewFirst ? plan.dueLeft : 0,
+                learned: doneN,
+                left: plan.newQueue.length,
+              }}
+            />
 
             <section className="td-card td-hero" aria-label="Tiến độ hôm nay">
               <div className="td-hero-top">

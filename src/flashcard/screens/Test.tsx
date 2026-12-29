@@ -13,6 +13,7 @@ import { Order } from '../questions/Order'
 import { Match3 } from '../questions/Match3'
 import { Listen } from '../questions/Listen'
 import { MeaningPick } from '../questions/MeaningPick'
+import { Companion } from '../../companion/Companion'
 
 interface Props {
   words: Word[]
@@ -167,6 +168,7 @@ export function Test({ words, examples, pool, onFinish, onExit }: Props) {
         <button type="button" className="fc-btn fc-btn-ghost" onClick={exit}>
           <ArrowLeft size={18} aria-hidden="true" /> Thoát
         </button>
+        <Companion at="session" beat={points.length} right={allRight} run={streak} />
         <span className="fc-progress-label" aria-label={`Đã trả lời ${answered} trên ${plan.total} điểm`}>{answered}/{plan.total}</span>
       </div>
       <div className="fc-bar fc-bar-spring" aria-hidden="true"><span style={{ transform: `scaleX(${answered / plan.total})` }} /></div>

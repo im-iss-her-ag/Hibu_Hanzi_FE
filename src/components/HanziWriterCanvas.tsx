@@ -9,6 +9,7 @@ import { haptic } from '../utils/haptic'
 import { inkBurst } from '../motion/fx'
 import { sfx } from '../motion/sfx'
 import { hasScene } from '../scenes'
+import { useSceneRunning } from '../companion/Companion'
 import { SceneControls, SceneStage, useScene } from './SceneStage'
 import './writing.css'
 
@@ -114,6 +115,7 @@ export function HanziWriterCanvas({
   const stroke = useStrokeData(hanzi)
   const { status, data: charData, retry } = stroke
   const scene = useScene(mode === 'scene', hanzi, stroke)
+  useSceneRunning(scene.phase === 'playing')
   const noData = status === 'missing'
   useEffect(() => {
     if (noData) setMode('display')

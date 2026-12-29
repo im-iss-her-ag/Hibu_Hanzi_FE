@@ -33,7 +33,9 @@ import './learn-ui/insight.css'
 import './styles/learn-sync.css'
 import { BackupReminder } from './components/BackupReminder'
 import { useAutoSync } from './learn/useAutoSync'
-import { toggleKnown } from './learn/srs'
+import { isKnown, toggleKnown } from './learn/srs'
+import { hasScene } from './scenes'
+import { homophoneCount } from './utils/homophones'
 import { SETTINGS_RESTORED_EVENT } from './learn/backup'
 import { StudyNav } from './components/StudyNav'
 import { Presence } from './components/Presence'
@@ -1362,6 +1364,15 @@ export function App() {
             index={usingSidebarList && navIndex >= 0 ? navIndex : currentIndex}
             total={loaded && activeChar && !(activeChar.readings.length === 0 && !activeChar.hsk2Level && !activeChar.hsk3Level && !activeChar.radical && activeChar.parts.length === 0) ? (usingSidebarList && navIndex >= 0 ? navPool.length : filteredCharacters.length) : 0}
             disabled={!loaded || filteredCharacters.length === 0}
+            about={loaded && activeChar ? {
+              hanzi: activeChar.hanzi,
+              facts: () => ({
+                scene: hasScene(activeChar.hanzi),
+                near: homophoneCount(allCharacters, activeChar).count,
+                strokes: detailQuery.data?.character?.strokeCount ?? null,
+                known: isKnown(activeChar.hanzi),
+              }),
+            } : undefined}
           />}
         </div>
       </div>

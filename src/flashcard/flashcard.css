@@ -110,6 +110,8 @@ html.dark .fc-stroke-faint { fill: var(--rule-strong); }
 /* ---- top bar / progress ---- */
 .fc-topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
 .fc-progress-label { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--ink-2); }
+/* Mực stands on the progress bar, beside the count. */
+.fc-topbar > .mk-session { align-self: flex-end; margin: 0 0 calc(-1 * var(--space-2)) auto; }
 .fc-bar { height: 6px; margin: var(--space-2) 0 var(--space-4); border-radius: var(--radius-pill); background: var(--surface-sunken); overflow: hidden; }
 .fc-bar > span { display: block; height: 100%; width: 100%; transform-origin: left; background: var(--seal); transition: transform 250ms var(--ease-out); }
 .fc-bar-spring > span { transition: transform var(--dur-soft) var(--spring-soft); }

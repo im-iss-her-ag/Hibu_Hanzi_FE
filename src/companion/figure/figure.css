@@ -1,0 +1,74 @@
+/* Colours, breathing and blinking. Nothing here needs a frame callback. */
+.mf {
+  --mf-ink: #1d1a16;
+  --mf-eye: #f5f0e6;
+  display: block;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  animation: mf-breathe 3.5s ease-in-out infinite;
+}
+.dark .mf {
+  --mf-ink: #ece7dc;
+  --mf-eye: #0e0c0a;
+}
+.mf[data-eye='sleepy'] {
+  animation-duration: 5.2s;
+}
+.mf-ink {
+  fill: var(--mf-ink);
+}
+.mf-face {
+  fill: var(--mf-eye);
+  stroke: var(--mf-eye);
+  stroke-width: 2.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mf-face path {
+  fill: none;
+}
+.mf-face circle {
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  /* step-end: nothing to compute between two blinks. */
+  animation: mf-blink 4.3s step-end var(--mf-delay, 0s) infinite;
+}
+.mf-look {
+  transition: transform 160ms ease-out;
+}
+/* Off screen: hold still. */
+.mf[data-off],
+.mf[data-off] circle {
+  animation-play-state: paused;
+}
+
+@keyframes mf-breathe {
+  0%,
+  100% {
+    scale: 1 0.99;
+  }
+  50% {
+    scale: 1 1.012;
+  }
+}
+@keyframes mf-blink {
+  0%,
+  98.5%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mf,
+  .mf-face circle {
+    animation: none;
+  }
+  .mf-look {
+    transition: none;
+  }
+}

@@ -18,6 +18,7 @@ import { useLearnData } from '../learn/srs'
 import { inkBurst } from '../motion/fx'
 import { sfx } from '../motion/sfx'
 import { Finale } from './seal/Finale'
+import { Companion } from '../companion/Companion'
 import { markFor } from './seal/marks'
 import '../styles/quiz.css'
 
@@ -267,6 +268,7 @@ export function HanVietQuiz({
             </span>
           )}
           <div className="pm-header-actions">
+            {!done && <Companion at="session" beat={results.length} right={results[results.length - 1] === true} run={results.length - 1 - results.lastIndexOf(false)} />}
             <button type="button" className="pm-icon-btn pm-close" onClick={onClose} aria-label="Đóng" title="Đóng (Esc)">
               <X size={18} />
             </button>

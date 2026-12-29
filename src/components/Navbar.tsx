@@ -367,6 +367,17 @@ export function Navbar({
                 <span>Âm thanh hiệu ứng</span>
                 <span className="sh-switch" aria-hidden="true" />
               </button>
+              <button
+                type="button"
+                className="sh-menu-item"
+                role="switch"
+                aria-checked={play.mascot}
+                onClick={() => setPlayPrefs({ mascot: !play.mascot })}
+              >
+                <span className="sh-glyph" lang="zh" aria-hidden="true">墨</span>
+                <span>Mực đồng hành</span>
+                <span className="sh-switch" aria-hidden="true" />
+              </button>
             </div>
 
             {onOpenStats && (

@@ -105,3 +105,12 @@ export function charsByHanViet(chars: readonly BundleCharacter[], query: string)
   if (!q || /\s/.test(q)) return []
   return buildIndex(chars).maps.hvLoose.get(q) ?? []
 }
+
+/** What the study page offers: true homophones (same Hán Việt, else same pinyin and tone), else the near ones. */
+export function homophoneCount(chars: readonly BundleCharacter[], c: BundleCharacter): { count: number; exact: boolean } {
+  for (const m of ['hv', 'py'] as const) {
+    const n = findHomophones(chars, c, m).length
+    if (n > 0) return { count: n, exact: true }
+  }
+  return { count: findHomophones(chars, c, 'hvLoose').length, exact: false }
+}

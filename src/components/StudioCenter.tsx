@@ -10,7 +10,7 @@ import { useMediaQuery } from '../hooks/useMediaQuery'
 import { speakChinese, prefetchChinese } from '../utils/speech'
 import { pinyinGap, pinyinSyllables } from '../utils/tone'
 import { HomophonePanel } from './HomophonePanel'
-import { findHomophones } from '../utils/homophones'
+import { homophoneCount } from '../utils/homophones'
 import { useSwipe, prefersReducedMotion } from '../hooks/useSwipe'
 
 function TurtleIcon({ size = 20 }: { size?: number }) {
@@ -125,13 +125,9 @@ export function StudioCenter({
   // near-homophones (other tones) under an honest "Gần âm" label instead of inflating "Đồng âm".
   const homophones = useMemo(() => {
     if (!allCharacters || !onSelectHomophone) return { count: 0, exact: true }
-    for (const m of ['hv', 'py'] as const) {
-      const n = findHomophones(allCharacters, character, m).length
-      if (n > 0) return { count: n, exact: true }
-    }
-    return { count: findHomophones(allCharacters, character, 'hvLoose').length, exact: false }
+    return homophoneCount(allCharacters, character)
   }, [allCharacters, onSelectHomophone, character])
-  const homophoneCount = homophones.count
+  const sameSound = homophones.count
 
   // Other readings: skip the primary and anything that would repeat what is already shown
   const others = useMemo(() => {
@@ -320,7 +316,7 @@ export function StudioCenter({
                 {primary?.hanViet ? primary.hanViet.toUpperCase() : <span className="st-muted">—</span>}
               </span>
               <span className="st-hv-cap" aria-hidden="true">Hán Việt</span>
-              {homophoneCount > 0 && (
+              {sameSound > 0 && (
                 <button
                   type="button"
                   className="hp-trigger"
@@ -329,7 +325,7 @@ export function StudioCenter({
                   onClick={() => setShowHomophones((v) => !v)}
                   title={homophones.exact ? 'Chữ cùng âm Hán Việt / pinyin' : 'Chưa có chữ đồng âm — xem chữ gần âm (khác thanh)'}
                 >
-                  {homophones.exact ? 'Đồng âm' : 'Gần âm'} ({homophoneCount})
+                  {homophones.exact ? 'Đồng âm' : 'Gần âm'} ({sameSound})
                 </button>
               )}
             </div>

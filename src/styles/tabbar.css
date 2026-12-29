@@ -160,6 +160,11 @@
     gap: var(--space-2);
   }
   .app-shell .study-nav .sn-list { display: none; }
+  /* Mực takes the free left end of the row. */
+  .app-shell .study-nav .sn-in:has(> .mk-study) { position: relative; }
+  .app-shell .study-nav .sn-in > .mk-study { position: absolute; left: 0; bottom: 0; }
+  /* One wide, low line just over the row, so it stays off the audio buttons above. */
+  .app-shell .mk-study .mk-bubble { right: auto; left: 0; bottom: calc(100% + 2px); max-width: calc(100vw - 2 * var(--space-4)); padding: var(--space-1) var(--space-3); }
   .app-shell .study-nav .sn-pos {
     display: inline;
     order: 2;
