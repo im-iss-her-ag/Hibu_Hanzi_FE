@@ -97,14 +97,14 @@
 
   /* ================= 步: chỉ thấy năm cái tua to đùng, mỗi bước in một dấu ================= */
   const DAI_CHAN = 42, CX = (i) => (i - 2) * 16.4
-  Object.assign(NHAN_VAT, { chanmuc: { ten: 'Chân mực cận cảnh', cao: 1, tay: false, than: { w: 1.45, h: 1, seed: 7, n: 5, tam: -90, D: outline([[-29, -160, 0.3], [-30, -115], [-34, -76], [-35, -54], [-27, -39], [0, -34], [27, -38.5], [35, -53], [34, -77], [30, -115], [30, -160, 0.3]]) }, mat: { y: -150 }, mon: () => [] } })
+  Object.assign(NHAN_VAT, { chanmuc: { ten: 'Chân mực cận cảnh', cao: 1, tay: false, than: { w: 1.45, h: 1, seed: 7, n: 5, tam: -90, D: outline([[-29, -212, 0.3], [-30, -150], [-34, -86], [-35, -54], [-27, -39], [0, -34], [27, -38.5], [35, -53], [34, -87], [30, -150], [30, -212, 0.3]]) }, mat: { y: -157, x: 13, to: 2.1 }, mon: () => [] } })
   CANH.步 = {
-    lon: 6.8, dat: 806, D: 8, T: [0.95, 2.2, 3.45, 4.7], BUOC: 110, vai: { chan: { ai: 'chanmuc', x: 276 } }, dien: [],
-    than(t) { return 276 + this.BUOC * this.T.reduce((a, t0) => a + muot((t - t0 - 0.42) / 0.5), 0) },
+    lon: 4.3, dat: 806, D: 8, T: [0.95, 2.2, 3.45, 4.7], BUOC: 162, X0: 180, vai: { chan: { ai: 'chanmuc', x: 180 } }, dien: [],
+    than(t) { return this.X0 + this.BUOC * this.T.reduce((a, t0) => a + muot((t - t0 - 0.42) / 0.5), 0) },
     /** Tua i ở giây t: [chỗ đặt, độ nhấc]. Hai tua trước (3, 4) vươn ra trước, ba tua sau theo sau. */
-    tua(i, t) { let X = 276 + CX(i) * 6.8, n = 0; const tre = i > 2 ? (4 - i) * 0.07 : 0.52 + (2 - i) * 0.08, d = i > 2 ? 0.44 : 0.36; for (const t0 of this.T) { const u = kep((t - t0 - tre) / d); X += this.BUOC * muot(u); if (u > 0 && u < 1) n = S(PI * u ** 0.8) } return [X, n] },
+    tua(i, t) { let X = this.X0 + CX(i) * this.lon, n = 0; const tre = i > 2 ? (4 - i) * 0.07 : 0.52 + (2 - i) * 0.08, d = i > 2 ? 0.44 : 0.36; for (const t0 of this.T) { const u = kep((t - t0 - tre) / d); X += this.BUOC * muot(u); if (u > 0 && u < 1) n = S(PI * u ** 0.8) } return [X, n] },
     sua(the, ta, vai) {
-      const p = the.chan, m = vai.chan.m; m.x = this.than(ta); p.dat = 0; p.nhinRot = 0; p.q = 0
+      const p = the.chan, m = vai.chan.m; m.x = this.than(ta); p.dat = 0; p.nhinRot = 0; p.q = 0; p.gx = 0.35; p.gy = 1
       for (const t of this.T) p.dy += 3 * xung(ta, t + 0.42, t + 0.62) - 3 * xung(ta, t, t + 0.42)
       p.chan = (i) => { const [X, n] = this.tua(i, ta); return [(X - m.x) / m.s, (i === 4 ? 1.6 : i % 2 ? -5.4 : -3.6) - 3.4 - n * (i > 2 ? 17 : 9) - p.dy] }
     },
@@ -112,11 +112,12 @@
       const nen = datNen(x, mien('M-60 650Q500 638 1084 648V1100H-60Z', LOI) + vach('M90 700h80M420 686h56M760 704h90M880 980h64M250 968h90M560 1000h60', LOI_DAM, 8)), g = x.el(x.sau, 'g'), m = x.vai.chan.m, tuaCu = m.tua
       // Tua dài và to hơn tua thường, mọc từ đáy thân bo tròn.
       m.tua = function (e, a, b, c, w0, w1, la, z) { const A = [a[0] * 0.92, -DAI_CHAN - 8], dx = c[0] - A[0], n = Math.max(0, -c[1] - 9) / 14, r = Math.sign(a[0]) || 0; tuaCu.call(this, e, A, [A[0] + dx * 0.25 - r * 2.5 + 9 * n, tron(-DAI_CHAN, c[1], 0.62) - 8 * n], [c[0] + r * 1.5, c[1]], 7.6, 4.4, 0, z) }
-      const dauChan = (X, m, k) => `<g transform="translate(${f(X)} 822) scale(${f(k * 86) / 100})">${E(0, 0, 56, 25, m)}${[-1.5, -0.5, 0.5, 1.5].map((j) => E(j * 37, Math.abs(j) < 1 ? 45 : 35, 12, 8, m)).join('')}</g>`
+      const dauChan = (X, m, k) => `<g transform="translate(${f(X)} 848) scale(${f(k * 100) / 100})">${E(0, 0, 58, 27, m)}${[-1.5, -0.5, 0.5, 1.5].map((j) => E(j * 38, Math.abs(j) < 1 ? 49 : 38, 13, 9, m)).join('')}</g>`
       return (ta, the, { hien }) => {
         nen(hien); const h = kep(hien); let s = ''
-        this.T.forEach((t, k) => { const t0 = t + 0.42, u = kep((ta - t0) / 0.1), X = 276 + CX(4) * 6.8 + this.BUOC * (k + 1), sauT = this.T[k + 1] + 0.42, r = k === 3 ? nhapDo(t0 - 0.3, this.D)(ta) : ta < sauT ? kep(0.12 + nhapDo(t0 - 0.3, sauT + 0.3)(ta)) : 1 - muot((ta - sauT) / 0.15); if (u <= 0) return
-          const z = h * (1 + 0.16 * xung(ta, t0, t0 + 0.25)); s += dauChan(X, '#a98f62', z); if (r > 0.02) s += `<g opacity="${f(r * 100) / 100}">${dauChan(X, M.son, z)}</g>`; s += bui(X, 818, (ta - t0) / 0.5, 1.6, 0, '#efe3c4') + toe(X, 812, (ta - t0) / 0.3, { n: 5, r: 62, d: 46, w: 11, g0: 195, g1: 345 }) })
+        // Mỗi bước để lại một dấu ở đúng chỗ vừa đứng; dấu mới nhất nhấp nháy đỏ.
+        this.T.forEach((t, k) => { const t0 = t + 0.28, u = kep((ta - t0) / 0.1), X = this.X0 + this.BUOC * k, sauT = this.T[k + 1] + 0.28, r = k === 3 ? nhapDo(t0, this.D)(ta) : ta < sauT ? nhapDo(t0, sauT + 0.3)(ta) : 1 - muot((ta - sauT) / 0.15); if (ta >= t + 0.86 && ta < t + 1.4) s += bui(X + this.BUOC, 812, (ta - t - 0.86) / 0.5, 1.5, 0, '#efe3c4'); if (u <= 0) return
+          const z = h * (1 + 0.18 * xung(ta, t0, t0 + 0.3)); s += dauChan(X, '#94784f', z); if (r > 0.02) s += `<g opacity="${f(r * 100) / 100}">${dauChan(X, M.son, z)}</g>` })
         viet(g, s)
       }
     },
@@ -290,58 +291,78 @@
   /* ================= 离: tay tuột khỏi tay, một con đi xa dần ================= */
   const BUONG = 2.35
   CANH.离 = {
-    lon: 4.5, dat: 896, D: 8.2, vai: { ban: { ai: 'muctinh', x: 218, them: ['aomau cham', 'mieng -36:1.15 2.5 hau 3.4 meo 7.7 0', 'nuocmat 3.6 7.6 giot 13 -52'] }, muc: { ai: 'muctinh', x: 522 } },
-    dien: ['0.5 muc nhin ban', '0.55 ban nhin muc', '0.7 muc mat vui 0.6', '0.7 ban mat vui 0.6', '1.45 muc nhin phai', `${BUONG - 0.5} ban mat hoang 0.9`, '3.3 ban mat buon 4.4', '5.5 muc nhin trai', '5.7 muc mat buon 1.8'],
-    X(t) { return 522 + 30 * muot((t - 1.45) / (BUONG - 1.45)) + 286 * (0.7 * kep((t - BUONG) / 2.9) + 0.3 * muot((t - BUONG) / 2.9)) },
+    lon: 4.5, dat: 896, D: 8.2, vai: { ban: { ai: 'muctinh', x: 206, them: ['aomau cham', 'mieng -36:1.15 2.5 hau 3.4 meo 7.7 0', 'nuocmat 3.6 7.6 giot 13 -52'] }, muc: { ai: 'muctinh', x: 604 } },
+    dien: ['0.5 muc nhin ban', '0.55 ban nhin muc', '0.7 muc mat vui 0.6', '0.7 ban mat vui 0.6', '1.45 muc nhin phai', `${BUONG - 0.5} ban mat hoang 0.9`, '3.3 ban mat buon 4.4'],
+    X(t) { return 604 + 22 * muot((t - 1.45) / (BUONG - 1.45)) + 198 * (0.7 * kep((t - BUONG - 0.2) / 2.9) + 0.3 * muot((t - BUONG - 0.2) / 2.9)) },
     sua(the, ta, vai) {
-      const p = the.muc, b = the.ban, m = vai.muc.m, X = this.X(ta), u = kep((X - 552) / 286), di = khoang(ta, 1.42, 5.3, 0.15); m.s0 ??= m.s; m.s = m.s0 * tron(1, 0.86, u); m.x = X; m.y = tron(896, 852, u); const q = (X - 522) / m.s; DO_CANH.diBo(p, q, di, 32); p.dx -= q; p.nhinRot *= 0.5; b.nhinRot *= 0.5; if (ta > 1.5 && ta < 5.3) p.gx = 0.9 * muot((ta - 1.45) / 0.3)
+      const p = the.muc, b = the.ban, m = vai.muc.m, X = this.X(ta), u = kep((X - 626) / 198), di = khoang(ta, 1.42, 5.5, 0.15); m.s0 ??= m.s; m.s = m.s0 * tron(1, 0.86, u); m.x = X; m.y = tron(896, 852, u); const q = (X - 604) / m.s; DO_CANH.diBo(p, q, di, 32); p.dx -= q; p.nhinRot *= 0.5; b.nhinRot *= 0.5; if (ta > 1.5 && ta < 5.6) p.gx = 0.9 * muot((ta - 1.45) / 0.3)
       // Hai tay nắm nhau, bị kéo căng, rồi tuột.
-      const nam = ta < BUONG ? 1 : 0, keo = muot((ta - 1.45) / (BUONG - 1.45)), H = (this.H = [tron(364, 380, keo), 758 - 14 * keo])
-      if (nam) { tayToi(vai, the, 'ban', 'P', [H[0] + 8, H[1]], 1, { k: 1 - 0.8 * keo, dai: 40 }); tayToi(vai, the, 'muc', 'T', [H[0] - 8, H[1] + 6 * keo], 1, { k: 1 - 0.8 * keo, dai: 40 }) }
-      else { b.tay.P = phaTay(b.tay.P, { c: [58 + 2 * S(ta * 3), -42 - 12 * xung(ta, BUONG, BUONG + 0.4)], k: 0.35, nghi: false }, 1 - muot((ta - 7) / 0.6)); p.tay.T = phaTay({ c: [-46, -44], k: 0.5, nghi: false }, p.tay.T, muot((ta - BUONG) / 0.3)) }
+      const nam = ta < BUONG ? 1 : 0, keo = muot((ta - 1.45) / (BUONG - 1.45)), H = (this.H = [tron(404, 418, keo), 732 - 8 * keo])
+      if (nam) { tayToi(vai, the, 'ban', 'P', [H[0] + 22, H[1] - 10], 1, { k: 1.1 - 0.85 * keo, dai: 46 }); tayToi(vai, the, 'muc', 'T', [H[0] - 22, H[1] + 12], 1, { k: 1.1 - 0.85 * keo, dai: 46 }) }
+      else { b.tay.P = phaTay(b.tay.P, { c: [54 + 2 * S(ta * 3), -34 - 14 * xung(ta, BUONG, BUONG + 0.4)], k: 0.5, nghi: false }, 1 - muot((ta - 7) / 0.6)); p.tay.T = phaTay({ c: [-46, -44], k: 0.5, nghi: false }, p.tay.T, muot((ta - BUONG) / 0.3)) }
       b.rot += 5 * keo * (1 - muot((ta - BUONG) / 0.5)) + 4 * khoang(ta, 2.6, 7.2, 0.5); p.rot += 4 * keo * nam; b.q += 0.035 * khoang(ta, 3.3, 7.6, 0.6); const lac = 2 * S(ta * 5) * (1 - muot((ta - 1.2) / 0.25)) * muot(ta / 0.5); b.rot += lac; p.rot -= lac; nhat(the)
     },
     dung(x) {
       bongToi(x.vai); const nen = datNen(x, mien('M-60 800Q500 788 1084 798V1100H-60Z', LOI) + vach('M90 984h70M400 970h60M700 980h82M880 930h56', LOI_DAM, 8)), g = x.el(x.truoc, 'g'), nh = nhapDo(BUONG + 0.35, 7.7)
+      const sau = x.el(x.sau, 'g')
       return (ta, the, { hien }) => {
-        nen(hien); let s = toe(this.H[0], this.H[1], (ta - BUONG) / 0.3, { n: 7, r: 26, d: 40, w: 11 }); const A = x.vai.ban.m.raSan(the.ban, the.ban.tay.P.c), B = x.vai.muc.m.raSan(the.muc, the.muc.tay.T.c), k = nh(ta)
-        if (ta > BUONG + 0.35 && ta < 7.7) { const a = Math.max(376, A[0] + 34), b = B[0] - 26, y = 742; if (b - a > 20) s += `<g opacity="${f((0.28 + 0.72 * k) * 100) / 100}">${duongDut(`M${f(a)} ${y}L${f(b)} ${y}`, 1, { mau: M.son, w: 15, net: 26, ho: 26 })}${vach(`M${f(a)} ${y - 34}V${y + 34}M${f(b)} ${y - 34}V${y + 34}`, M.son, 13)}</g>` }
-        viet(g, s)
+        nen(hien); let s = toe(this.H[0], this.H[1], (ta - BUONG) / 0.3, { n: 7, r: 30, d: 44, w: 12 }), t = ''; const k = nh(ta)
+        // Chỗ hai chót tua quấn lấy nhau: vạch sáng cho thấy rõ.
+        const nam = muot((ta - 0.45) / 0.3) * (1 - muot((ta - BUONG + 0.25) / 0.2)); if (nam > 0.02) s += vach([[-34, -58, -16, -30], [0, -68, 0, -34], [34, -58, 16, -30]].map(([a, b, c, d]) => `M${f(this.H[0] + a)} ${f(this.H[1] + b - 6)}L${f(this.H[0] + c)} ${f(this.H[1] + d - 6)}`).join(''), M.son, f(13 * nam))
+        // Quay lưng đi hẳn, không ngoái lại.
+        quayNguoi(x.vai.muc.m, 180 * muot((ta - BUONG - 0.15) / 0.4) * (1 - muot((ta - 7.75) / 0.35)))
+        // Khoảng trống giữa hai con: thước đo đỏ dài dần theo từng bước.
+        const m = x.vai.muc.m, mB = x.vai.ban.m, a = mB.x + 34 * mB.s + 8, b = m.x - 34 * m.s - 8, hien1 = muot((ta - BUONG - 0.2) / 0.3) * (1 - muot((ta - 7.6) / 0.3)), y = 628
+        if (hien1 > 0.02 && b - a > 24) {
+          let v = ''; for (let X = a + 30; X < b - 14; X += 30) v += `M${f(X)} ${y - 25}v${Math.round((X - a) / 30) % 2 ? 20 : 32}`
+          s += `<g opacity="${f(hien1 * 100) / 100}">${hop(a, y - 27, b, y + 27, 8, M.son, `stroke="${GIAY}" stroke-width="9" paint-order="stroke"`)}${vach(v, M.trang, 7)}${vach(`M${f(a)} ${y - 62}V${y + 62}M${f(b)} ${y - 62}V${y + 62}`, M.son, 20)}</g>`
+        }
+        viet(sau, t); viet(g, s)
       }
     },
   }
 
-  /* ================= 追: gà chạy trước, mực đuổi sau, ba lần suýt bắt được ================= */
-  const LG = 2.35, V = 690, HUT = [1.62, 4.02, 6.32], VO = 6.2
+  /* ================= 追: gà chạy trước, mực đuổi sau, hai lần suýt bắt được ================= */
+  const LG = 2.35, V = 550, HUT = [2.7, 4.9], CHAY = [1.05, 6.95], VONG = 1500
+  /** Cảnh vật đã trôi về bên phải bao xa: hai con chạy tại chỗ, đất và cây lùi lại. Hết cuộc đuổi vừa đúng hai vòng nên cây về chỗ cũ. */
+  const troiD = (t) => { const A = 0.45, T = CHAY[1] - CHAY[0], u = kep(t - CHAY[0], 0, T), v = (2 * VONG) / (T - A); return u < A ? (v * u * u) / (2 * A) : u > T - A ? 2 * VONG - (v * (T - u) ** 2) / (2 * A) : v * (u - A / 2) }
+  const khoa1 = (t, K) => { if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) return tron(K[i - 1][1], K[i][1], muot((t - K[i - 1][0]) / (K[i][0] - K[i - 1][0]))); return K.at(-1)[1] }
+  const X_MUC = [[0, 812], [1.05, 812], [1.75, 728], [2.3, 742], [2.72, 690], [3.5, 738], [4.45, 744], [4.92, 690], [5.7, 738], [6.3, 728], [7.05, 768]]
+  const X_GA = [[0, 352], [1.0, 352], [1.55, 292], [2.3, 306], [2.68, 297], [3.02, 196], [3.85, 298], [4.5, 308], [4.88, 297], [5.22, 196], [6.1, 290], [6.95, 236]]
   CANH.追 = {
-    lon: 4.4, dat: 902, D: 9.4, vai: { cay: { ai: 'caymua', x: 512, y: 790, lon: 2.5 / 4.4 }, muc: { ai: 'muctinh', x: 812, them: ['mieng -36:1.2 1.1 cuoito 6.2 hato 6.75 khoc 9 0', 'mohoi 2.8 6.2 ban'] }, ga: { ai: 'conga', x: 352, lon: LG / 4.4 } },
-    dien: ['0.5 muc nhin ga', '0.95 ga mat hoang 5.6', '6.6 muc mat chat 0.7', '7.3 muc mat buon 1.8', '7.35 ga mat vui 1.6'],
-    huong: (t) => (t > 2.75 && t < 5.2 ? 1 : -1),
-    /** Chỗ của mực; gà chạy trước một khoảng, sắp chạm thì vọt lên. */
-    XM(t) { return t < 1.1 ? 812 : t < 2.75 ? 812 - (V + 60) * (t - 1.1) : t < 5.2 ? -640 + V * (t - 2.75) : t < VO ? 1610 - V * (t - 5.2) : 920 - 60 * (1 - (1 - kep((t - VO) / 0.7)) ** 2) },
-    cach(t) { let c = 465; for (const h of HUT.slice(0, 2)) c += -62 * khoang(t, h - 0.42, h + 0.02, 0.2) + 80 * xung(t, h, h + 0.9); return c },
-    XG(t) { if (t < 1.1) return 352 - 5 * muot((t - 1) / 0.1); if (t < VO) return this.XM(t) + this.huong(t) * this.cach(t); return 455 - 262 * (1 - (1 - kep((t - VO) / 0.75)) ** 1.8) },
+    lon: 4.4, dat: 902, D: 9.4, vai: { cay: { ai: 'caymua', x: 512, y: 790, lon: 2.5 / 4.4 }, muc: { ai: 'muctinh', x: 812, them: ['mieng -36:1.2 1.1 cuoito 6.4 hato 9 0', 'mohoi 2.6 8.9 ban'] }, ga: { ai: 'conga', x: 352, lon: LG / 4.4 } },
+    dien: ['0.5 muc nhin ga', '0.95 ga mat hoang 5.6', '6.85 muc mat chat 0.9', '7.8 muc mat buon 1.4', '7.35 ga mat vui 1.8'],
+    XM(t) { return khoa1(t, X_MUC) },
+    XG(t) { return khoa1(t, X_GA) },
     sua(the, ta, vai) {
-      const p = the.muc, m = vai.muc.m, g = the.ga, mg = vai.ga.m, X = this.XM(ta), h = this.huong(ta), chay = khoang(ta, 1.05, VO, 0.12), da = khoang(ta, 0.6, 1.12, 0.2), nga = kep((ta - VO) / 0.42), ng = muot(nga); m.x = X; p.nhinRot = 0
-      p.q += 0.1 * da; p.rot += 8 * da; chanChay(p, (h * X) / m.s, h, chay)
-      const voi = khoang(ta, 0.95, VO + 0.2, 0.2), sat = HUT.reduce((a, t) => a + xung(ta, t - 0.4, t + 0.25), 0), t0 = h < 0 ? 'T' : 'P'; p.tay[t0] = phaTay(p.tay[t0], { c: [h * (60 + 9 * sat), -56 + 3 * S(ta * 14)], k: 0.35, dai: 62, nghi: false }, voi)
-      if (nga > 0) { // Vồ hụt, ngã sấp, trượt một đoạn.
-        p.rot -= 80 * ng; p.dy -= 25 * ng + 22 * S(nga * PI); p.q += 0.08 * rung(ta, VO + 0.42, 18, 6); const xep = muot((ta - 7) / 0.4); for (const [t, s] of [['T', -1], ['P', 1]]) p.tay[t] = phaTay(p.tay[t], { c: [s * (22 + 8 * xep), -131 + 10 * xep], k: 0.5, dai: 92, nghi: false }, ng); p.chan = (i, c) => [c[0] * 0.9 + 3 * S(ta * 5 + i) * khoang(ta, 7.2, 9, 0.3), c[1] + 6]; p.dat = 1 - ng; p.gx = 0; p.gy = -0.9 * ng }
-      mg.x = this.XG(ta); g.nhinRot = 0; g.dy -= 13 * Math.abs(S(ta * 17)) * khoang(ta, 1.02, 6.85, 0.1) + 18 * HUT.reduce((a, t) => a + xung(ta, t - 0.04, t + 0.3), 0) + 7 * (xung(ta, 7.5, 7.75) + xung(ta, 7.85, 8.1)); g.rot -= 9 * khoang(ta, 1.05, 6.8, 0.15); g.gx = 0.75 * khoang(ta, 0.7, 6.9, 0.2); g.q += 0.08 * rung(ta, 6.9, 18, 6)
-      nin(vai.cay.m, the.cay, ta, this.D); the.cay.nhinRot = 0; the.cay.gx = kep((this.XG(ta) * 0.5 + X * 0.5 - 512) / 260, -1, 1); nhat(the)
+      const p = the.muc, m = vai.muc.m, g = the.ga, mg = vai.ga.m, d = troiD(ta), chay = khoang(ta, CHAY[0], CHAY[1], 0.14), da = khoang(ta, 0.6, 1.12, 0.2); m.x = this.XM(ta); p.nhinRot = 0
+      p.q += 0.1 * da; p.rot -= 8 * da; chanChay(p, d / m.s, -1, chay); p.gx = tron(p.gx, -0.9, khoang(ta, 0.3, 8.8, 0.3))
+      // Tua trái vươn ra chộp đuôi gà, hai lần vươn hết cỡ.
+      const voi = khoang(ta, 1.0, CHAY[1], 0.2), sat = HUT.reduce((a, t) => a + khoang(ta, t - 0.32, t + 0.1, 0.16), 0); p.tay.T = phaTay(p.tay.T, { c: [-58 - 13 * sat, -55 + 2.5 * S(ta * 14) * (1 - sat)], k: 0.4 - 0.2 * sat, dai: 58, nghi: false }, voi); p.rot -= 6 * sat
+      // Đuổi mãi không được: đứng lại, gập người thở dốc.
+      const met = khoang(ta, CHAY[1] - 0.05, this.D - 0.25, 0.3); if (met > 0) { const tho = S(ta * 7.5); p.rot -= 12 * met; p.q += (0.07 + 0.05 * tho) * met; for (const [t, s] of [['T', -1], ['P', 1]]) p.tay[t] = phaTay(p.tay[t], { c: [s * 42, -9 + 2 * tho], k: 1.4, dai: 52, nghi: false }, met); p.gy = tron(p.gy, 0.2, met) }
+      mg.x = this.XG(ta); g.nhinRot = 0; g.dy -= 13 * Math.abs(S(ta * 17)) * chay + 34 * HUT.reduce((a, t) => a + xung(ta, t - 0.02, t + 0.5), 0) + 7 * (xung(ta, 7.7, 7.95) + xung(ta, 8.05, 8.3)); g.rot -= 9 * chay; g.gx = 0.75 * khoang(ta, 0.7, 8.8, 0.2); g.q += 0.08 * rung(ta, 7.05, 18, 6)
+      // Cây trôi theo đất, ra mép phải thì vòng lại từ mép trái.
+      nin(vai.cay.m, the.cay, ta, this.D); the.cay.nhinRot = 0; vai.cay.m.x = ((((512 + d + 300) % VONG) + VONG) % VONG) - 300; the.cay.gx = kep((this.XG(ta) * 0.5 + this.XM(ta) * 0.5 - vai.cay.m.x) / 260, -1, 1); nhat(the)
     },
     dung(x) {
-      bongToi(x.vai); const nen = datNen(x, mien('M-60 752Q400 736 1084 748V1100H-60Z', CO) + mien('M-60 826Q400 814 1084 822V1100H-60Z', LOI) + vach('M70 988h70M330 880h50M640 984h82M860 884h56', LOI_DAM, 8)), quay = lat(x.vai.ga), chanGa = x.vai.ga.m.mon[0].g, sau = x.el(x.sau, 'g'), g = x.el(x.truoc, 'g'); matCao(x.vai.cay)
+      bongToi(x.vai); const nen = datNen(x, mien('M-60 752Q400 736 1084 748V1100H-60Z', CO) + mien('M-60 826Q400 814 1084 822V1100H-60Z', LOI)), quay = lat(x.vai.ga), chanGa = x.vai.ga.m.mon[0].g, troiS = x.el(x.sau, 'g'), sau = x.el(x.sau, 'g'), g = x.el(x.truoc, 'g'); matCao(x.vai.cay)
       const long = (X, Y, r, k) => `<g transform="translate(${f(X)} ${f(Y)}) rotate(${f(r)}) scale(${f(k * 100) / 100})">${mien('M-26 0C-14-13 12-13 27-2C12 11-12 11-26 0Z', '#b9582d')}${vach('M-32 1L18-1', '#8f3d1f', 3)}</g>`
       return (ta, the, { hien }) => {
-        nen(hien); const h = this.huong(ta), u = khoang(ta, 1.05, 6.85, 0.1), a = ta * 21; quay(ta > 7.05 ? -1 : -h)
+        nen(hien); const h = kep(hien), u = khoang(ta, CHAY[0], CHAY[1], 0.14), a = ta * 21, d = troiD(ta), vong = (X0, chu = 1200) => ((((X0 + d) % chu) + chu) % chu) - 90; quay(ta > 7.05 ? -1 : 1)
+        // Đá cuội, bụi cỏ, mây: tất cả lùi về sau.
+        let t = ''; for (let i = 0; i < 6; i++) t += vach(`M${f(vong(i * 200 + 40))} ${930 + (i % 3) * 30}h${56 + (i % 2) * 26}`, LOI_DAM, 10)
+        for (let i = 0; i < 4; i++) { const X = vong(i * 300 + 130), Y = 800 - (i % 2) * 24; t += vach(`M${f(X - 22)} ${Y}l-8-30M${f(X)} ${Y}v-42M${f(X + 22)} ${Y}l8-30`, CO_DAM, 9) }
+        for (let i = 0; i < 2; i++) { const X = ((((i * 700 + 160 + d * 0.16) % 1400) + 1400) % 1400) - 170; t += `<g transform="translate(${f(X)} ${230 + i * 90}) scale(${i ? 0.62 : 0.86})">${mien('M-104 0C-142-4-138-56-98-54C-96-96-42-108-22-78C2-116 72-104 74-60C112-70 142-6 100 0Z', M.trang)}</g>` }
+        troiS.setAttribute('opacity', f(h * 100) / 100); viet(troiS, t)
         viet(chanGa, [[-9, a], [13, a + PI]].map(([X, w]) => { const dx = 13 * C(w) * u, dy = Math.max(0, -S(w)) * 11 * u; return vach(`M${X}-16L${f(X + dx * 0.4 + 3 * u)} ${f(-9 - dy * 0.6)}L${f(X + dx)} ${f(-3 - dy)}m-9 2l9-3l8 3`, M.nghe, 4.4) }).join(''))
         let s = '', v = ''
-        for (let k = 0; k < 40; k++) { const t0 = 1.1 + k * 0.13, q = (ta - t0) / 0.45; if (t0 > VO || q <= 0 || q >= 1) continue; const X = this.XM(t0) - this.huong(t0) * 50; if (X > -80 && X < 1104) v += bui(X, 906, q, 1.3, -this.huong(t0), '#c9b78a') }
-        v += bui(560, 910, (ta - VO - 0.36) / 0.75, 2.8, 0, '#c9b78a')
+        for (let k = 0; k < 46; k++) { const t0 = 1.15 + k * 0.13, q = (ta - t0) / 0.45; if (t0 > CHAY[1] - 0.2 || q <= 0 || q >= 1) continue; const troi = d - troiD(t0); v += bui(this.XM(t0) + 92 + troi, 906, q, 1.3, 1, '#c9b78a') + bui(this.XG(t0) + 96 + troi, 906, q, 0.8, 1, '#c9b78a') }
         // Mỗi lần suýt chạm, rơi lại mấy sợi lông.
-        HUT.forEach((t0) => { const X = this.XG(t0) - this.huong(t0) * 130; for (let j = 0; j < 3; j++) { const q = (ta - t0) / (1.3 + j * 0.2); if (q > 0 && q < 1) s += long(X + (j - 1) * 46 + 26 * S(q * 9 + j), 660 - 60 * S(q * PI * 0.8) + 230 * q * q, 40 * S(q * 8 + j * 2), kep(q * 8) * kep((1 - q) / 0.2) * 0.95) } s += toe(X, 690, (ta - t0) / 0.28, { n: 5, r: 18, d: 34, w: 10 }) })
-        viet(sau, v + vetGio(h > 0 ? this.XM(ta) - 520 : this.XM(ta) + 150, 520, 380, 320, ta, khoang(ta, 1.25, VO, 0.12), { huong: h, n: 5, day: 10 })); viet(g, s)
+        HUT.forEach((t0) => { const X = this.XG(t0 - 0.05) + 120; for (let j = 0; j < 4; j++) { const q = (ta - t0) / (0.85 + j * 0.15); if (q > 0 && q < 1) s += long(X + (j - 2) * 30 + 40 * q + 20 * S(q * 9 + j), 660 - 150 * S(q * PI * 0.7) + 260 * q * q, 40 * S(q * 8 + j * 2), kep(q * 8) * kep((1 - q) / 0.2) * 1.25) } s += toe(X + 6, 700, (ta - t0) / 0.32, { n: 6, r: 20, d: 46, w: 12 }) })
+        // Thở dốc: hơi phả ra từng đợt trước mặt.
+        const met = khoang(ta, CHAY[1] + 0.1, this.D - 0.35, 0.25); if (met > 0.05) for (let i = 0; i < 2; i++) { const q = (ta * 1.2 + i / 2) % 1; s += cham(f(this.XM(ta) - 172 - 80 * q), f(722 + 24 * q + i * 16), f((10 + 22 * q) * met), M.trang, `opacity="${f((1 - q) * 100) / 100}"`) }
+        viet(sau, v + vetGio(this.XM(ta) + 130, 520, 320, 320, ta, khoang(ta, 1.25, CHAY[1] - 0.2, 0.12), { huong: -1, n: 5, day: 10 })); viet(g, s)
       }
     },
   }

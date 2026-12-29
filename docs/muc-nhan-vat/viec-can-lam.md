@@ -6,7 +6,7 @@ Cập nhật 29/12/2026. Xem các chữ đã vẽ ở [xem.html](xem.html). Kị
 
 - **Cả 53 phần, 1498/1498 chữ đã vẽ và rà xong** (29/12), kiểm tra 0 lỗi, bấm thử hết các nút của phần 50 đến 53 không lỗi.
 - Bạn mới chốt phần 1 đến 10. Phần 11 đến 53 chờ bạn xem.
-- Mọi thứ đã lưu trong thư mục này nhưng **chưa commit**. Không còn Sonnet nào đang chạy.
+- Bạn đã commit lúc 13:31 ngày 29/12 (đủ 53 phần). Phần sửa 34 cảnh yếu làm sau đó, **chưa commit**. 34 cảnh yếu ở mục 3 đã sửa xong.
 
 > Từ 28/12: thử giao cho **1 Sonnet 5.6** để tiết kiệm token, đề bài ở [giao-viec-12.md](giao-viec-12.md) (xong), [giao-viec-13.md](giao-viec-13.md) (nhóm Vườn, xong), [giao-viec-14.md](giao-viec-14.md) (nhóm Trường lớp, xong), [giao-viec-15.md](giao-viec-15.md) (nhóm Nâng, đưa, xách, xong).
 >
@@ -102,30 +102,32 @@ Mở thêm phần mới: chạy `python3 cong-cu/sinh-chu.py <số phần cuối
 
 ## 3. Sửa các chỗ còn yếu
 
+> Xong 29/12: hai Sonnet sửa đủ 34 chữ theo [giao-viec-24.md](giao-viec-24.md), đã duyệt từng cảnh và chỉnh thêm 挤 冒 摩 离 迷 诉 告 饮. Chờ bạn xem.
+
 **Nên sửa trước, vì khó hiểu nghĩa hoặc khó nhìn:**
 
-- [ ] 摩: trông như hai cái tua chạm nhau, chưa ra động tác xoa tay
-- [ ] 抱: bé đen trong lòng mẹ đen, khó nhận ra em bé. Quấn cho bé cái chăn màu
-- [ ] 追: có hai đoạn khoảng nửa giây chỉ còn cái cây (giây 2,3 và 5,2)
-- [ ] 冲: bốn con phía sau đứng quá sát, áo vàng bị che
-- [ ] 陪: mặt bạn bị kẹp giữa cái chăn và băng đầu
-- [ ] 讲: con rùa che con thỏ đang ngủ
+- [x] 摩: trông như hai cái tua chạm nhau, chưa ra động tác xoa tay
+- [x] 抱: bé đen trong lòng mẹ đen, khó nhận ra em bé. Quấn cho bé cái chăn màu
+- [x] 追: có hai đoạn khoảng nửa giây chỉ còn cái cây (giây 2,3 và 5,2)
+- [x] 冲: bốn con phía sau đứng quá sát, áo vàng bị che
+- [x] 陪: mặt bạn bị kẹp giữa cái chăn và băng đầu
+- [x] 讲: con rùa che con thỏ đang ngủ
 
 **Chỗ nhỏ:**
 
-- [ ] Bị che: 诉 (tai che mắt), 告 (sóng âm qua mặt), 哈 (chữ HA qua mặt), 冒 (bánh che miệng), 烤 (tay dưới mắt), 织 (khung cửi che miệng), 庆 (cúp bị che), 排 và 挤 (có con bị che mặt), 拾 (hai con sát nhau, tay rối)
-- [ ] Chật hoặc nhỏ: 访, 赠, 饮 (lon nhỏ), 赔 (mắt nhỏ), 迷 (mực nhỏ), 步 (dấu chân dính nhau)
-- [ ] Trống hoặc đứng im: 骗 (bên trái trống, giây 4,3 đến 6,6), 购 (đoạn cuối đứng im), 扔
-- [ ] Chạm mép khung: 观, 见, 试, 拾, 击
-- [ ] 裹: có khung chữ nhật rất mờ quanh người lúc mực còn xanh
-- [ ] 移: đoạn cuối mực che một phần nét đứt chỗ cũ của chậu. 抬: tua lau mồ hôi trông như cái vòng
-- [ ] 邀: đoạn cuối hai con đứng trước màn hình, chưa rõ là cùng đi
-- [ ] 离: nét đứt chỉ khoảng cách hơi nhạt
+- [x] Bị che: 诉 (tai che mắt), 告 (sóng âm qua mặt), 哈 (chữ HA qua mặt), ~~冒 烤 织 庆 排 挤 拾~~ (xong 29/12, kèm 试)
+- [x] Chật hoặc nhỏ: ~~访, 赠, 赔, 迷~~ (xong), 饮 (lon nhỏ), ~~步~~ (xong)
+- [x] Trống hoặc đứng im: 骗 (bên trái trống, giây 4,3 đến 6,6), 购 (đoạn cuối đứng im), 扔
+- [x] Chạm mép khung: 观, 见, 试, 拾, 击
+- [x] 裹: có khung chữ nhật rất mờ quanh người lúc mực còn xanh
+- [x] 移: đoạn cuối mực che một phần nét đứt chỗ cũ của chậu. 抬: tua lau mồ hôi trông như cái vòng
+- [x] 邀: đoạn cuối hai con đứng trước màn hình, chưa rõ là cùng đi
+- [x] 离: nét đứt chỉ khoảng cách hơi nhạt
 
 ## 4. Kiểm tra lần cuối khi đủ 968 chữ
 
 - [x] Chạy kiểm tra: 968/968, 0 lỗi (28/12, chạy lại sau khi sửa mục 3)
-- [x] Bấm thử hết các nút của phần 28 đến 39: 340 nút, 0 lỗi (28/12)
+- [x] Bấm thử hết các nút của phần 28 đến 39: 340 nút, 0 lỗi (28/12, bấm lại 29/12 sau khi sửa mục 3)
 - [x] Đo độ mượt của cảnh nặng: 讲 骗 冲 赛 输 乘 堵 跑, đều mượt (28/12)
 - [ ] Xem lúc chữ chảy thành cảnh của 骂 吵 辩 丢 拾 等 罚
 - [ ] Dọn bộ nhân vật trong xem.html: ẩn những vật chỉ đúng hình khi đang diễn
@@ -137,14 +139,14 @@ Mở thêm phần mới: chạy `python3 cong-cu/sinh-chu.py <số phần cuối
 - [ ] Có ghi 27 mẹo nhớ mới vào dữ liệu thật không. **Chưa đồng ý thì không ai được ghi**
 - [ ] 急 ("Có người"), 静 ("Suỵt…"), 兴 ("VÉ") đang có chữ tiếng Việt trong cảnh. Có thay bằng hình không
 - [x] 196 chữ cuối đã có kịch bản (29/12): phần 51, 52, 53
-- [ ] Khi nào commit
+- [ ] Khi nào commit phần sửa 34 cảnh yếu
 - [ ] Khi nào đưa các cảnh vào app. Chưa "chốt" thì chưa viết code app
 
 ---
 
 ## Ghi chú cho Claude
 
-**Luật đang có hiệu lực:** chỉ kiểu Khối màu; đang chạy 4 Sonnet 5.6 high cho phần 50 đến 53 (chủ dự án cho phép 29/12); không artifact; không commit khi chưa được bảo; không sửa `nhom-chu.md`; không chạy `apply-mnemonics.mts`, kể cả chạy thử, vì nó nối vào dữ liệu thật.
+**Luật đang có hiệu lực:** chỉ kiểu Khối màu; hiện không có Sonnet nào đang chạy (29/12); không artifact; không commit khi chưa được bảo; không sửa `nhom-chu.md`; không chạy `apply-mnemonics.mts`, kể cả chạy thử, vì nó nối vào dữ liệu thật.
 
 **Gọi lại người làm:** nếu phiên cũ còn thì nhắn tiếp đúng người cũ, đừng tạo trùng. Mất phiên thì xuất đề bài mới rồi giao cho người mới. Đề bài liệt kê cả nhóm, nên phải dặn rõ chỉ vẽ chữ còn thiếu và không xoá cảnh đã có.
 

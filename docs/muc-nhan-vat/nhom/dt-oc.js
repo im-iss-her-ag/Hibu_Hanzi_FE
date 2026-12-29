@@ -433,29 +433,34 @@
 
   /* ================= 迷: mê cung nhìn từ trên, ba ngõ cụt ================= */
   NHAN_VAT.muclac = { ...NHAN_VAT.muctinh, ten: 'Mực lạc đường', mat: { y: -62, x: 13.5, to: 2 } }
-  const OC = 178, TAM_O = (c, r) => [512 + (c - 2) * OC, 512 + (r - 2) * OC], NGO = [[[2, 2], [1, 2], [1, 1], [2, 1], [2, 0]], [[2, 2], [3, 2], [3, 1], [4, 1]], [[2, 2], [2, 3], [1, 3], [1, 4]]]
-  const HANG_CAY = (() => { const ho = new Set(), k = (a, b) => [a, b].map(String).sort().join('|'), them = (P) => { for (let i = 1; i < P.length; i++) ho.add(k(P[i - 1], P[i])) }; NGO.forEach(them); [[[1, 0], [0, 0], [0, 1], [0, 2], [0, 3], [0, 4]], [[3, 0], [4, 0]], [[4, 2], [4, 3], [3, 3], [3, 4], [4, 4]], [[2, 4], [3, 4]]].forEach(them); let d = ''; const g = (v) => 512 + (v - 2.5) * OC
-    for (let c = 0; c < 5; c++) for (let r = 0; r < 5; r++) { if (c === 4 || !ho.has(k([c, r], [c + 1, r]))) d += `M${g(c + 1)} ${g(r)}V${g(r + 1)}`; if (r === 4 || !ho.has(k([c, r], [c, r + 1]))) d += `M${g(c)} ${g(r + 1)}H${g(c + 1)}` } return d + `M${g(0)} ${g(0)}H${g(5)}M${g(0)} ${g(0)}V${g(5)}` })()
-  /** Mốc giờ đi: vào ngõ, đứng sững, quay ra. Ngõ cuối thì đứng lại luôn. */
-  const DI = (() => { const K = [], CUT = []; let t = 2.0; NGO.forEach((P, i) => { const Q = i < 2 ? [...P, ...P.slice(0, -1).reverse()] : P; Q.forEach(([c, r], j) => { const [X, Y] = TAM_O(c, r); K.push([t, X, Y + 70]); if (j === P.length - 1) { CUT.push(t); t += 0.42; K.push([t, X, Y + 70]) } if (j < Q.length - 1) t += 0.24 }); t += 0.02 }); K.push([20, K.at(-1)[1], K.at(-1)[2]]); return { K, CUT } })()
+  /** Mê cung phóng gần: 3 × 3 ô to, tường dày. TAM_O trả về chỗ đặt chân trong ô (cột c, hàng r). */
+  const OC = 324, TUONG = 84, TAM_O = (c, r) => [188 + c * OC, 296 + r * OC]
+  const NGO = [[[1, 2], [0, 2], [0, 1]], [[1, 2], [2, 2], [2, 1], [1, 1]]]
+  /** Lối đúng, mực không hề thấy: vòng lên hàng trên cùng, tới lá cờ. */
+  const LOI_RA = [[2, 1], [2, 0], [1, 0], [0, 0]]
+  const HANG_CAY = (() => { const ho = new Set(), k = (a, b) => [a, b].map(String).sort().join('|'), them = (P) => { for (let i = 1; i < P.length; i++) ho.add(k(P[i - 1], P[i])) }; NGO.forEach(them); them(LOI_RA); let d = ''; const g = (v) => 26 + v * OC
+    for (let c = 0; c < 3; c++) for (let r = 0; r < 3; r++) { if (c < 2 && !ho.has(k([c, r], [c + 1, r]))) d += `M${g(c + 1)} ${g(r)}V${g(r + 1)}`; if (r < 2 && !ho.has(k([c, r], [c, r + 1]))) d += `M${g(c)} ${g(r + 1)}H${g(c + 1)}` } return d + `M${g(0)} ${g(0)}H${g(3)}V${g(3)}H${g(0)}Z` })()
+  /** Mốc giờ đi: ngõ thứ nhất đi vào, đứng sững, quay ra; ngõ thứ hai đi vào rồi kẹt luôn. */
+  const DI = (() => { const K = [], CUT = [], RA = [], VAO = [], DUNG = [1.0, 0]; let t = 2.0; NGO.forEach((P, i) => { const Q = i ? P : [...P, ...P.slice(0, -1).reverse()]; VAO.push(t); Q.forEach(([c, r], j) => { const [X, Y] = TAM_O(c, r); K.push([t, X, Y]); if (j === P.length - 1) { CUT.push(t); t += DUNG[i]; K.push([t, X, Y]) } if (j < Q.length - 1) t += 0.46 }); t += 0.15 }); K.push([20, K.at(-1)[1], K.at(-1)[2]]); return { K, CUT, VAO } })()
   Object.assign(CANH, {
     迷: {
-      lon: 1.8, dat: 582, D: 9.6, vai: { muc: { ai: 'muclac', x: 512, them: [`mieng -40:1.7 0.7 ngang ${DI.CUT.map((t) => `${t} hau ${t + 0.42} ngang`).join(' ')} ${DI.CUT[2] + 0.6} luon 9.1 0`, `mohoi 2.4 9 ban`] } },
-      dien: [...DI.CUT.slice(0, 2).map((t) => `${t} muc mat tron 0.42`), `${DI.CUT[2]} muc mat hoang 0.7`, `${DI.CUT[2] + 1.5} muc mat xoay 1.3`],
+      lon: 2.55, dat: 968, D: 9.6, vai: { muc: { ai: 'muclac', x: 512, them: [`mieng -40:1.7 0.7 ngang ${DI.CUT[0]} hau ${DI.CUT[0] + 1} ngang ${DI.CUT[1]} hau ${DI.CUT[1] + 1.2} luon 9.1 0`, `mohoi ${DI.CUT[0]} 9 ban`] } },
+      dien: [`${DI.CUT[0]} muc mat tron 1`, `${DI.CUT[1]} muc mat hoang 1`, `${DI.CUT[1] + 1.9} muc mat xoay 1.2`],
       sua(the, ta, vai) {
-        const p = the.muc; buoc(vai, the, 'muc', ta, DI.K, { dai: 30 }); p.nhinRot = 0; const xem = khoang(ta, 0.8, 1.95, 0.2) + khoang(ta, DI.CUT[2] + 0.6, 9.1, 0.3); p.gy = tron(p.gy, 0.7, xem); p.rot += 9 * S(ta * 4.2) * xem
+        const p = the.muc; buoc(vai, the, 'muc', ta, DI.K, { dai: 30 }); p.nhinRot = 0; const xem = khoang(ta, 0.8, 1.95, 0.2) + khoang(ta, DI.CUT[1] + 1, 9.1, 0.3); p.gy = tron(p.gy, 0.7, xem); p.rot += 9 * S(ta * 4.2) * xem
         for (const t of DI.CUT) { p.q += 0.12 * rung(ta, t, 20, 6); p.dy -= 7 * xung(ta, t, t + 0.25) } for (const [t, s] of [['T', -1], ['P', 1]]) p.tay[t] = phaTay(p.tay[t], { c: [s * 33, -17], k: 1, dai: 46, tr: 1 }, khoang(ta, 0.4, 9.2, 0.25))
       },
       dung(x) {
-        const D = this.D, g = x.el(x.sau, 'g'), vet = x.el(x.sau, 'g'), bd = truocTay(x, 'muc'), tr = x.el(x.truoc, 'g'); g.innerHTML = hop(67, 67, 957, 957, 16, '#ecd9ac') + vach(HANG_CAY, '#5d7a4c', 38) + `<g transform="translate(0 -9)">${vach(HANG_CAY, '#86a866', 32)}</g>`
+        const D = this.D, g = x.el(x.sau, 'g'), vet = x.el(x.sau, 'g'), bd = truocTay(x, 'muc'), tr = x.el(x.truoc, 'g'); g.innerHTML = hop(0, 0, 1024, 1024, 24, '#ecd9ac') + vach(HANG_CAY, '#5d7a4c', TUONG) + `<g transform="translate(0 -12)">${vach(HANG_CAY, '#86a866', TUONG - 10)}</g>`
         const BD = hop(-34, -24, 34, 24, 2, M.trang, 'stroke="#c9b48c" stroke-width="2.4"') + vach('M-12-24V24M12-24V24', '#ddcfae', 2) + vach('M-26 14C-20-10-4 18 2-2S18-14 24-12', M.nau, 3.4, 'stroke-dasharray="5 6"') + vach('M20-19L29-9M29-19L20-9', M.son, 4)
         return (ta, the, { hien }) => {
           g.style.opacity = f(kep(hien) * 100) / 100
           // Bản đồ xoay ngược, xoay xuôi.
-          const c = DI.CUT[2] + 0.6, q = 180 * (muot((ta - 0.95) / 0.35) - muot((ta - 1.45) / 0.35) + muot((ta - c) / 0.35) - muot((ta - c - 0.6) / 0.35) + muot((ta - c - 1.2) / 0.35)); viet(bd, G(0, -13, q, 0.95 * bung(ta, D, 0.3), BD))
-          // Dấu đã đi: lần nào cũng dẫn vào ngõ cụt.
-          let s = ''; const het = muot((D - 0.3 - ta) / 0.3); NGO.forEach((P, i) => { const t0 = [2.0, DI.CUT[0] + 0.42 + 0.98, DI.CUT[1] + 0.42 + 0.74][i], k = kep((ta - t0) / (DI.CUT[i] - t0)); if (k > 0.01) s += duongDut('M' + P.map(([a, b]) => TAM_O(a, b).map((v, j) => v + j * 34).join(' ')).join('L'), k, { mau: '#a8703c', w: 10 * het + 0.1, net: 14, ho: 24 }) }); viet(vet, s)
-          const T = x.vai.muc.m.raSan(the.muc, [0, -124]); viet(tr, DI.CUT.map((t, i) => { const cuoi = i === 2, k = cuoi ? bung(ta, D, t + 0.1) : khoang(ta, t, t + 0.5, 0.12); return dauHoi(T[0] + (i ? 0 : 104), T[1] + [66, -56, -92][i], k, cuoi ? 210 : 120, 9 * S(ta * 3)) }).join(''))
+          const c = DI.CUT[1] + 1, q = 180 * (muot((ta - 0.95) / 0.35) - muot((ta - 1.45) / 0.35) + muot((ta - c) / 0.35) - muot((ta - c - 0.6) / 0.35) + muot((ta - c - 1.2) / 0.35)); viet(bd, G(0, -13, q, 0.95 * bung(ta, D, 0.3), BD))
+          // Dấu chân đã đi: lần nào cũng dẫn vào ngõ cụt.
+          let s = ''; const het = muot((D - 0.3 - ta) / 0.3); NGO.forEach((P, i) => { const t0 = DI.VAO[i], kk = kep((ta - t0) / (DI.CUT[i] - t0)); if (kk > 0.01) s += duongDut('M' + P.map(([a, b]) => TAM_O(a, b).map((v, j) => v - (j ? 66 : 0) + i * 24).join(' ')).join('L'), kk, { mau: '#a8703c', w: 20 * het + 0.1, net: 24, ho: 34 }) }); const co = [[4, 5], [40, 26 + 6 * S(ta * 4)], [92, 6 + 9 * S(ta * 4 - 1)], [96, 52 + 9 * S(ta * 4 - 1)], [40, 72 + 6 * S(ta * 4)], [4, 58]].map(([a, b]) => `${f(158 + a)} ${f(92 + b)}`); viet(vet, s + E(158, 270, 34, 10, '#cdb886') + vach('M158 268V92', '#8a5a34', 13) + mien(`M${co[0]}Q${co[1]} ${co[2]}L${co[3]}Q${co[4]} ${co[5]}Z`, M.son))
+          // Dấu "?" to bật ở mỗi ngõ cụt.
+          const T = x.vai.muc.m.raSan(the.muc, [0, -124]); viet(tr, DI.CUT.map((t, i) => { const k2 = i ? bung(ta, D, t + 0.1) : khoang(ta, t, t + 1.05, 0.14); return dauHoi(T[0] + 196, T[1] + 112, k2, 230, 9 * S(ta * 5)) }).join(''))
         }
       },
     },

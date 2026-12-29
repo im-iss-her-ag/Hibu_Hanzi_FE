@@ -253,37 +253,46 @@
   })
 
   /* ================= 庆: bọt phun, cả đội nhảy quanh cúp ================= */
+  const CHO24 = [[210, 930], [386, 968], [638, 968], [814, 930]]
   const NO_CHAI = 1.85, VQ = { x: 512, y: 796, rx: 306, ry: 122, co: 0.13 }, DOI = ['a', 'b', 'c', 'd'], BOT = '#fff8e6'
   /** Chai có ga, miệng chai ở (0, -96), tay cầm ở (0, 0). */
   const CHAI = mien(goc([[-19, -36, 10], [-9, -58, 6], [-8, -90, 2], [8, -90, 2], [9, -58, 6], [19, -36, 10], [19, 40, 6], [-19, 40, 6]]), M.luc, vienGiay(8)) + hop(-19, -18, 19, 18, 2, M.kem) + hop(-10, -92, 10, -70, 3, VANG)
   Object.assign(CANH, {
     庆: {
-      lon: 3.75, dat: 860, D: 9.8, vai: { ...Object.fromEntries(DOI.map((k, i) => [k, { ai: 'mucdua', x: 512, y: 772, them: ['aomau cham', `mieng -47:1.1 ${[1.9, 2.0, 1.95, 2.05][i]} hato 3 cuoito 9.3 0`] }])), cup: { ai: 'cupvang', x: 512, y: 822, lon: 0.84 } },
-      dien: ['0.6 a nhin phai', '0.8 a mat chat 1.05', '0.7 b nhin a', '0.7 c nhin a', '0.7 d nhin a', '0.9 cup nhin trai', '1.85 b mat tron 0.5', '1.85 c mat tron 0.5', '1.85 d mat tron 0.5', '1.9 cup mat tron 0.5', '2.35 b nhin cup', '2.35 c nhin cup', '2.35 d nhin cup', '2 a mat vui 7.2', '2.4 b mat vui 6.8', '2.4 c mat vui 6.8', '2.45 d mat vui 6.8', '2.5 cup nhin ta', '2.6 cup mat vui 6.4'],
-      goc: (t) => 0.98 * (t <= 2.5 ? 0 : t < 3.1 ? (t - 2.5) ** 2 / 1.2 : t - 2.8),
-      sua(the, ta, vai) {
-        const A = datVong(vai, the, DOI, VQ, 2.65, this.goc(Math.min(ta, 9))), nhay1 = khoang(ta, 2.2, 9.1, 0.3), lac = khoang(ta, 0.8, NO_CHAI, 0.12); this.A = A
-        DOI.forEach((k, i) => { const p = the[k], n = Math.abs(S((ta - 2.2) * 5.2)); p.dy -= 26 * n * nhay1; p.q += (0.09 * (1 - n) - 0.04 * n) * nhay1; p.bong = n * nhay1 * 0.7; p.rot += 4 * S((ta - 2.2) * 5.2 + i) * nhay1; p.nhinRot *= 0.3; if (k !== 'a') { p.gx *= 1 - nhay1; for (const t of ['T', 'P']) p.tay[t] = phaTay(p.tay[t], { c: [phia(t) * 14, -38], k: 0.1, dai: 1, nghi: false }, this.noi(ta)) } })
-        const a = the.a, w = S(ta * 44); a.rot += 5 * w * lac; a.q += 0.05 * Math.abs(w) * lac
-        a.tay.P = phaTay(phaTay(a.tay.P, { c: [46, -52 + 15 * w * lac], k: 0.9, dai: 54, nghi: false }, khoang(ta, 0.4, 9.4, 0.3)), { c: [44, -100], k: 0.8, dai: 70, nghi: false }, khoang(ta, NO_CHAI, 9.2, 0.25)); a.tay.T = phaTay(a.tay.T, { c: [-14, -38], k: 0.1, dai: 1, nghi: false }, this.noi(ta))
-        the.cup.dy -= 8 * Math.abs(S((ta - 2.2) * 5.2 + 0.8)) * nhay1; the.cup.nhinRot *= 0.4
-      },
+      lon: 2.5, dat: 930, D: 9.8, vai: { ...Object.fromEntries(DOI.map((k, i) => [k, { ai: 'mucdua', x: CHO24[i][0], y: CHO24[i][1], them: ['aomau cham', `mieng -47:1.1 ${[1.9, 2.0, 1.95, 2.05][i]} hato 3 cuoito 9.3 0`] }])), cup: { ai: 'cupvang', x: 512, y: 568, lon: 1.36 } },
+      dien: ['0.6 a nhin phai', '0.8 a mat chat 1.05', '0.7 b nhin a', '0.7 c nhin a', '0.7 d nhin a', '0.9 cup nhin trai', '1.85 b mat tron 0.5', '1.85 c mat tron 0.5', '1.85 d mat tron 0.5', '1.9 cup mat tron 0.5', '2.35 b nhin cup', '2.35 c nhin cup', '2.35 d nhin cup', '2 a mat vui 7.2', '2.9 b mat vui 6.3', '2.9 c mat vui 6.3', '2.95 d mat vui 6.3', '2.5 cup nhin ta', '2.6 cup mat vui 6.4'],
       noi: (t) => khoang(t, 2.5, 9.2, 0.3),
+      sua(the, ta, vai) {
+        const nhay1 = khoang(ta, 2.2, 9.1, 0.3), lac = khoang(ta, 0.8, NO_CHAI, 0.12), vong = khoang(ta, 2.6, 9.0, 0.5), an = (p, t) => { p.tay[t] = phaTay(p.tay[t], { c: [phia(t) * 14, -38], k: 0.1, dai: 1, nghi: false }, this.noi(ta)) }
+        DOI.forEach((k, i) => {
+          const p = the[k], m = vai[k].m, pha = (ta - 2.6) * 2.5, n = Math.abs(S((ta - 2.2) * 5.2 + (i % 2) * 1.5))
+          // Cả đội đi vòng: cùng lượn ngang một nhịp, con trước con sau nhấp nhô lệch nhau.
+          m.x = CHO24[i][0] + 34 * S(pha) * vong; m.y = CHO24[i][1] + 16 * C(pha + i * 1.6) * vong
+          p.dy -= 22 * n * nhay1; p.q += (0.09 * (1 - n) - 0.04 * n) * nhay1; p.bong = n * nhay1 * 0.7; p.rot += 4 * S((ta - 2.2) * 5.2 + i) * nhay1; p.nhinRot *= 0.3; p.gx *= 1 - nhay1
+        })
+        const a = the.a, w = S(ta * 44); a.rot += 5 * w * lac; a.q += 0.05 * Math.abs(w) * lac
+        a.tay.T = phaTay(a.tay.T, { c: [-46 + 4 * w * lac, -74 + 14 * w * lac], k: 0.9, dai: 54, nghi: false }, khoang(ta, 0.4, 9.4, 0.3)); an(a, 'P')
+        for (const k of ['b', 'c']) { an(the[k], 'T'); an(the[k], 'P') }
+        an(the.d, 'T'); the.d.tay.P = phaTay(the.d.tay.P, { c: [44 + 4 * S(ta * 9), -86], k: 0.8, dai: 62, nghi: false }, khoang(ta, 2.4, 9.3, 0.3))
+        the.cup.dy -= 4 * Math.abs(S((ta - 2.2) * 5.2 + 0.8)) * nhay1; the.cup.nhinRot *= 0.4
+      },
       dung(x) {
-        const s = el(x.sau, 'g'), t = el(x.truoc, 'g'), noi = [0, 1, 2].map(() => el(null, 'g')), chai = el(null, 'g')
+        const s = el(x.sau, 'g'), giay = el(x.sau, 'g'), t = el(x.truoc, 'g'), noi = [0, 1, 2].map(() => el(null, 'g')), chai = el(null, 'g')
+        // Bục cúp đứng giữa, cao hơn đầu cả đội.
+        const buc = E(512, 938, 210, 22, '#bfa983') + hop(350, 878, 674, 936, 10, '#a8703c') + hop(402, 604, 622, 884, 6, '#c98d56') + hop(360, 564, 664, 610, 10, '#a8703c') + so(512, 746, 1, 150, '#fff3c4')
         return (ta, the, { hien }) => {
-          const h = kep(hien), v = x.vai, m = v.a.m, A = this.A, H = m.raSan(the.a, the.a.tay.P.c), g = tron(4, -8, muot((ta - NO_CHAI) / 0.25)) + 6 * S(ta * 9) * khoang(ta, 2, 9, 0.3), a = (g * PI) / 180, z = (m.s / m.s0) * 1.25, R = [H[0] + S(a) * 96 * z, H[1] - C(a) * 96 * z]
-          sua1(s, mo(h, E(512, 822, 450, 172, '#d6c7a4')))
-          // Ôm vai nhau: ba chỗ nối, chừa cánh tay đang giơ chai.
-          const CAP = [[1, 2], [2, 3], [3, 0]]; CAP.forEach(([i, j], n) => sua1(noi[n], noiTay(v, the, DOI[i], DOI[j], A[i], A[j], this.noi(ta), -44, 5)))
+          const h = kep(hien), v = x.vai, m = v.a.m, H = m.raSan(the.a, the.a.tay.T.c), g = -10 + 12 * S(ta * 30) * khoang(ta, 0.8, NO_CHAI, 0.1) + 5 * S(ta * 9) * khoang(ta, 2, 9, 0.3), a = (g * PI) / 180, z = 0.95, R = [H[0] + S(a) * 96 * z, H[1] - C(a) * 96 * z]
+          sua1(s, mo(h, E(512, 944, 470, 66, '#d6c7a4') + buc))
+          sua1(giay, ta > 2.4 ? mo(h, hoaGiay(ta, { kieu: 'roi', t0: 2.4, t1: 8.6, n: 18, dat: 940 })) : '')
+          const CAP = [[0, 1], [1, 2], [2, 3]]; CAP.forEach(([i, j], n) => sua1(noi[n], noiTay(v, the, DOI[i], DOI[j], PI, 0, this.noi(ta), -40, 6)))
           sua1(chai, G(H[0], H[1], g, z * nay(hien), CHAI))
-          xepSau(x, [...DOI.map((k) => [v[k].m.g, v[k].m.y]), [v.cup.m.g, 815], ...CAP.map(([i, j], n) => [noi[n], Math.max(v[DOI[i]].m.y, v[DOI[j]].m.y) - 0.5]), [chai, m.y + 0.5]])
-          // Bọt: phụt thành vòi, toé ra rồi rơi khắp đội
-          let d = ''; const dam = khoang(ta, NO_CHAI, 9.2, 0.12), manh = tron(1, 0.62, muot((ta - 3.4) / 1.4))
-          if (dam > 0.02) for (let i = 0; i < 38; i++) { const T = 1.15, u = ((ta - NO_CHAI) / T + i / 38) % 1, t0 = ta - u * T; if (t0 < NO_CHAI || t0 > 9) continue; const q = u * T, k = ((i * 7) % 19) / 9.5 - 1, vx = (k * 330 + 40) * manh, X = R[0] + vx * q, Y = R[1] - (780 - 240 * Math.abs(k)) * manh * q + 940 * q * q; if (X > 34 && X < 990 && Y > 30) d += cham(f(X), f(Y), f((9 + ((i * 5) % 4) * 6) * kep(u / 0.12 + 0.35) * kep((1 - u) / 0.25)), i % 4 ? BOT : '#f7e3a6') }
-          const u = (ta - NO_CHAI) / 1; if (u > 0 && u < 1) d += G(R[0] + 210 * u, R[1] - 420 * u + 520 * u * u, u * 620, 1, hop(-11, -15, 11, 15, 5, '#c99a5e', vienGiay(6))); d += toe(R[0], R[1] - 8, (ta - NO_CHAI) / 0.32, { r: 40, d: 90, n: 9, w: 12 })
-          // Mỗi bạn đội một chỏm bọt
-          DOI.forEach((k, i) => { if (!i) return; const z1 = nay((ta - 2.7 - i * 0.25) / 0.3) * nay((9.3 - ta) / 0.3), [X, Y] = v[k].m.raSan(the[k], [0, -119]), c = v[k].m.s / 2.9; if (z1 > 0.02) d += G(X, Y, the[k].rot, z1 * c, cham(-20, 6, 17, BOT) + cham(20, 6, 16, BOT) + cham(0, -6, 23, BOT) + cham(8, -26, 10, BOT)) })
+          xepSau(x, [...DOI.map((k) => [v[k].m.g, v[k].m.y]), [v.cup.m.g, 0], ...CAP.map(([i, j], n) => [noi[n], Math.max(v[DOI[i]].m.y, v[DOI[j]].m.y) + 0.4]), [chai, m.y + 0.5]])
+          // Bọt: phụt thành vòi, toé sang bên trái, không che cúp.
+          let d = ''; const dam = khoang(ta, NO_CHAI, 9.2, 0.12)
+          if (dam > 0.02) for (let i = 0; i < 34; i++) { const T = 1.1, u = ((ta - NO_CHAI) / T + i / 34) % 1, t0 = ta - u * T; if (t0 < NO_CHAI || t0 > 9) continue; const q = u * T, k = ((i * 7) % 19) / 9.5 - 1, X = R[0] + (k * 170 + 20) * q, Y = R[1] - (1120 - 280 * Math.abs(k)) * q + 960 * q * q; if (X > 40 && X < 322 && Y > 40) d += cham(f(X), f(Y), f((15 + ((i * 5) % 4) * 6) * kep(u / 0.12 + 0.35) * kep((1 - u) / 0.25)), i % 4 ? BOT : '#f7e3a6', 'stroke="#d9b96a" stroke-width="3"') }
+          if (dam > 0.02) { const l = 150 * dam, w = 14 * S(ta * 21), tia = `M${f(R[0])} ${f(R[1])}Q${f(R[0] - 6 + w)} ${f(R[1] - l * 0.6)} ${f(R[0] + 14)} ${f(R[1] - l)}M${f(R[0])} ${f(R[1])}Q${f(R[0] - 30 - w)} ${f(R[1] - l * 0.5)} ${f(R[0] - 46)} ${f(R[1] - l * 0.82)}M${f(R[0])} ${f(R[1])}Q${f(R[0] + 36 + w)} ${f(R[1] - l * 0.5)} ${f(R[0] + 68)} ${f(R[1] - l * 0.7)}`; d = vach(tia, '#d9b96a', 26) + vach(tia, BOT, 18) + d }
+          d += toe(R[0], R[1] - 8, (ta - NO_CHAI) / 0.32, { r: 30, d: 60, n: 9, w: 12 })
+          for (const [a_, X, Y, r] of [[3.0, 300, 320, 40], [3.8, 744, 270, 46], [5.2, 724, 460, 34], [6.4, 300, 470, 38], [7.6, 740, 340, 42]]) { const z1 = xung(ta, a_, a_ + 0.8); if (z1) d += sao(X, Y, r * z1, VANG) }
           sua1(t, mo(h, d))
         }
       },

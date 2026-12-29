@@ -417,26 +417,37 @@
       dien: ['0.6 ban nhin muc', '0.7 muc nhin xuong', '1.5 muc nhin ban', '2 muc nhin xuong', '1.6 ban mat vui 0.8', '2.7 ban mat lo 0.4', '3.1 ban mat ngu 1.9', '5 ban nhin muc', '5.1 muc nhin ban', '5.2 muc mat vui 0.7', '5.8 muc nhin xuong', '5.4 ban mat vui 0.9', '6.8 ban mat lo 0.5', '7.3 ban mat ngu 4', '8.1 muc nhin ban', '8.6 muc mat vui 1.2'],
       sua(the, ta, vai) {
         const p = the.muc, m = vai.muc.m, b = the.ban, n = vai.ban.m, ngu = Math.max(khoang(ta, 3.1, 5, 0.3), len(ta, 7.3, 0.4)); p.nhinRot *= 0.5; dungNgoi(m, p, 1, { X: 250, dat: 866, ghe: 780, t: ta, du: 0.8 * kep(ta / 0.6) * kep((this.D - ta) / 0.6) })
-        b.q += 0.025 * S(ta * 2.3) * ngu; const gx = b.gx, gy = b.gy; b.rot = 0; datGiua(n, b, 752, 606, 66); b.gx = gy * 0.8 + gx * 0.4; b.gy = -gx * 0.9
-        b.tay.T = { c: [-30, -16], k: 0.6 }; b.tay.P = { c: [28, -18], k: 0.6 }
+        b.q += 0.025 * S(ta * 2.3) * ngu; const gx = b.gx, gy = b.gy; b.rot = 0; datGiua(n, b, 764, 546, 20); b.gx = gx * 0.94 + gy * 0.34; b.gy = -gx * 0.34 + gy * 0.94
+        b.tay.T = { c: [-18, -28], k: 0.1, dai: 1, nghi: false }; b.tay.P = { c: [18, -28], k: 0.1, dai: 1, nghi: false }
         const s = this.sach(ta), dat1 = len(ta, 8.2, 0.5) * (1 - len(ta, 10.1, 0.3)); tayToi(vai, the, 'muc', 'T', [s.X - 96, s.Y + 6], kep((ta - 0.4) / 0.3), { k: 0.9, tr: 1 }); tayToi(vai, the, 'muc', 'P', [tron(s.X + 96, 508, dat1), tron(s.Y + 6, 664, dat1) - 40 * S(dat1 * PI)], kep((ta - 0.4) / 0.3), { k: tron(0.9, 0.4, dat1), tr: 1 })
       },
       sach: (t) => ({ X: 262, Y: 790 + 3 * S(t * 1.9) }),
       dung(x) {
         bongTrong(x); const nen = el(x.sau, 'g'), sau = el(x.sau, 'g'), chan = el(x.truoc, 'g'), g = el(x.truoc, 'g'), id = maId('cs'), W = [470, 92, 872, 356]
         const gh = E(250, 936, 120, 13, 'rgba(58,42,16,.17)') + vach('M206 790L188 930M294 790L312 930M196 876H304', GO_DAM, 15) + hop(150, 772, 350, 800, 10, GO_NHAT)
-        const gi = E(712, 938, 296, 14, 'rgba(58,42,16,.17)') + [448, 962].map((X) => vach(`M${X} ${X > 700 ? 520 : 616}V912`, '#8d999c', 17) + cham(X, 920, 17, '#4a4c53')).join('') + hop(440, 736, 970, 772, 8, '#aebabd') + hop(456, 696, 958, 744, 16, BONG) + mien(outline([[820, 700], [846, 590], [910, 500], [954, 520], [954, 640], [946, 700]]), '#e8f0f2')
+        const gi = E(712, 938, 296, 14, 'rgba(58,42,16,.17)') + [448, 962].map((X) => vach(`M${X} ${X > 700 ? 520 : 616}V912`, '#8d999c', 17) + cham(X, 920, 17, '#4a4c53')).join('') + hop(440, 736, 970, 772, 8, '#aebabd') + hop(456, 696, 958, 744, 16, BONG) + mien(outline([[690, 706], [712, 560], [780, 446], [890, 392], [962, 430], [968, 580], [956, 706]]), '#cfe0e6') + vach('M722 690C742 566 800 466 896 424', '#eef5f7', 14)
         return (ta, the, { hien }) => {
-          const h = kep(hien), hg = kep(hien, 0, 1.1), k = kep(this.dem(ta)), D = this.D, z = Math.min(nay((ta - 0.35) / 0.4), nay((D - 0.15 - ta) / 0.3)); nen.innerHTML = `<g opacity="${h}">${hop(-20, -20, 1044, 900, 0, pha('#e4d8c2', '#7f95ab', k))}${hop(-20, 838, 1044, 1044, 0, pha(NEN, '#667d95', k))}</g>`
+          const h = kep(hien), hg = kep(hien, 0, 1.1), k = kep(this.dem(ta)), D = this.D, z = Math.min(nay((ta - 0.35) / 0.4), nay((D - 0.15 - ta) / 0.3)); nen.innerHTML = `<g opacity="${h}">${hop(-20, -20, 1044, 900, 0, pha('#e4d8c2', '#c2c9cb', k))}${hop(-20, 838, 1044, 1044, 0, pha(NEN, '#b0ab9c', k))}</g>`
           // Mặt trời và mặt trăng lần lượt đi qua khung cửa sổ.
           const mt = (u, ve) => (u > 0 && u < 1 ? `<g transform="translate(${f(tron(W[0] - 40, W[2] + 40, u))} ${f(330 - 190 * S(u * PI))})">${ve}</g>` : '')
           sau.innerHTML = `<g opacity="${h}">${hop(W[0] - 18, W[1] - 18, W[2] + 18, W[3] + 18, 12, BONG)}<clipPath id="${id}"><path d="M${W[0]} ${W[1]}H${W[2]}V${W[3]}H${W[0]}Z"/></clipPath><g clip-path="url(#${id})">${hop(W[0], W[1], W[2], W[3], 0, pha('#a9d0e4', '#54708f', k))}${k > 0.3 ? [[520, 140, 9], [598, 206, 7], [742, 128, 8], [826, 190, 9], [668, 260, 6]].map(([X, Y, r], i) => sao(X, Y, r * 1.7 * kep((k - 0.3) * 2) * (0.8 + 0.2 * S(ta * 3 + i)), M.kem)).join('') : ''}${mt(ta < 6.7 ? (ta < 3.4 ? tron(0.2, 1, ta / 2.45) : (ta - 4.5) / 2.2) : 0, cham(0, 0, 46, '#f2b632'))}${mt(ta < 5 ? (ta - 2.45) / 2.1 : (ta - 6.7) / 6.4, cham(0, 0, 42, '#f7e2a4') + cham(-13, -11, 8, '#e6cf88') + cham(15, 12, 6, '#e6cf88'))}${mien(`M${W[0]} 330Q560 292 680 326T${W[2]} 312V${W[3]}H${W[0]}Z`, pha('#9dbb84', '#4f6b62', k))}</g>${vach(`M${(W[0] + W[2]) / 2} ${W[1]}V${W[3]}M${W[0]} 224H${W[2]}`, BONG, 13)}</g><g transform="translate(0 930) scale(1 ${f(hg * 100) / 100}) translate(0 -930)" opacity="${kep(hien * 3)}">${gh}${gi}</g>`
-          // Chăn phủ người bạn, cái chân bó bột thò ra gác trên gối.
-          const tho = 1 + 0.02 * S(ta * 2.3); chan.innerHTML = z > 0.02 ? `<g transform="translate(560 740) scale(${f(z * 100) / 100} ${f(z * tho * 100) / 100}) translate(-560 -740)">${hop(462, 672, 574, 720, 20, '#e8f0f2')}<g transform="rotate(-9 540 660)">${mien(goc([[452, 634, 16], [474, 566, 20], [508, 566, 14], [512, 612, 10], [640, 606, 10], [640, 676, 10], [466, 684, 18]]), BONG, `stroke="${GIAY}" stroke-width="7" paint-order="stroke"`)}${vach('M536 612V680M576 610V678M476 628L510 622', BONG_DAM, 6)}${mien('M588 640C578 628 564 640 588 660C612 640 598 628 588 640Z', M.hong)}</g>${mien(outline([[560, 754, 0.4], [552, 676], [572, 590, 0.8], [616, 548], [650, 536, 0.6], [676, 580], [694, 650], [700, 754, 0.4], [630, 762]]), '#7fb3a6')}${mien(outline([[650, 536, 0.6], [676, 580], [694, 650], [700, 754, 0.4], [668, 757, 0.4], [662, 660], [646, 592], [624, 544, 0.6]]), BONG)}</g>` : ''
+          // Chăn đắp từ dưới miệng; cái chân (tua) gãy bó bột trắng thò ra khỏi chăn, treo lên khung cuối giường.
+          const tho = 1 + 0.02 * S(ta * 2.3), net = `stroke="${GIAY}" stroke-width="8" paint-order="stroke"`
+          let c = ''
+          if (z > 0.02) {
+            const khungTreo = vach('M440 770V394Q440 378 456 378H562', '#8d999c', 17) + cham(562, 378, 15, '#4a4c53')
+            const bot = 'M652 706C604 674 556 618 500 532'
+            const chanBot = vach('M486 512C470 488 450 484 448 500', M.muc, 34) + vach(bot, GIAY, 98) + vach(bot, '#8ea1a6', 90) + vach(bot, BONG, 76) + vach('M610 662l-38 32M576 624l-40 30M544 582l-38 26', '#c9d2d0', 9) + mien('M566 634C554 622 538 638 566 662C594 638 578 622 566 634Z', M.hong)
+            const day = vach('M562 384L540 586M562 384L482 566', '#7a5233', 8) + vach('M468 562Q512 618 562 576', '#d9824a', 28)
+            c = khungTreo + chanBot + day
+              + mien(outline([[586, 754, 0.4], [590, 700], [628, 668, 0.7], [690, 660], [748, 664], [806, 676], [868, 700], [898, 736, 0.6], [894, 784, 0.6], [740, 792], [596, 782, 0.6]]), '#7fb3a6', net)
+              + vach('M600 704C632 668 690 656 750 660C808 668 858 690 886 718', BONG, 30) + vach('M640 736Q700 752 760 744M720 776Q780 768 840 772', '#66998d', 8)
+          }
+          chan.innerHTML = z > 0.02 ? `<g transform="translate(560 770) scale(${f(z * 100) / 100} ${f(z * tho * 100) / 100}) translate(-560 -770)">${c}</g>` : ''
           // Quyển truyện mở, thỉnh thoảng lật một trang.
           const s = this.sach(ta), lat = [1.3, 2.9, 4.1, 5.9, 7.2].map((t0) => kep((ta - t0) / 0.42)).find((u) => u > 0 && u < 1) ?? 0; let d = ''
-          if (z > 0.02) { d += `<g transform="translate(${s.X} ${f(s.Y)}) scale(${f(z * 94) / 100})">${mien(goc([[-124, -40, 5], [0, -26, 2], [124, -40, 5], [124, 52, 5], [0, 64, 3], [-124, 52, 5]]), M.nghe, `stroke="${GIAY}" stroke-width="7" paint-order="stroke"`)}${vach('M0-24V62', '#b57f1f', 7)}${mien('M-62-6C-74-20-52-32-44-18C-36-32-14-20-26-6L-44 14Z', M.trang)}${sao(62, 6, 24, M.trang)}`; if (lat > 0) { const c = C(lat * PI), n = S(lat * PI); d += mien(`M0-30L${f(112 * c)} ${f(-42 - 64 * n)}L${f(112 * c)} ${f(8 - 64 * n)}L0-4Z`, M.trang, 'stroke="#d9cdb4" stroke-width="4" stroke-linejoin="round"') } d += '</g>' }
-          const zz = zzz(900, 440, ta, 3.2, 4.8, { dx: 60, dy: 130, co: 0.7, T: 2 }) + zzz(900, 440, ta, 7.6, D - 0.3, { dx: 60, dy: 150, co: 0.7 }); g.innerHTML = d + zz
+          if (z > 0.02) { d += `<g transform="translate(${s.X} ${f(s.Y)}) scale(${f(z * 94) / 100})">${mien(goc([[-124, -40, 5], [0, -26, 2], [124, -40, 5], [124, 52, 5], [0, 64, 3], [-124, 52, 5]]), M.nghe, `stroke="${GIAY}" stroke-width="7" paint-order="stroke"`)}${vach('M0-24V62', '#b57f1f', 7)}${mien('M-62-6C-74-20-52-32-44-18C-36-32-14-20-26-6L-44 14Z', M.trang)}${sao(62, 6, 24, M.trang)}`; if (lat > 0) { const c = C(lat * PI), n = S(lat * PI); d += mien(`M0-30L${f(112 * c)} ${f(-38 - 24 * n)}L${f(112 * c)} ${f(12 - 24 * n)}L0-4Z`, M.trang, 'stroke="#d9cdb4" stroke-width="4" stroke-linejoin="round"') } d += '</g>' }
+          const zz = zzz(918, 420, ta, 3.2, 4.8, { dx: 50, dy: 130, co: 0.7, T: 2, mau: '#4f6f8c' }) + zzz(918, 420, ta, 7.6, D - 0.3, { dx: 50, dy: 150, co: 0.7, mau: '#4f6f8c' }); g.innerHTML = d + zz
         }
       },
     },

@@ -385,35 +385,39 @@
   /* ================= 扔: vo tròn tờ giấy viết hỏng, ném qua vai không thèm nhìn ================= */
   const VO_P = Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * 2 * PI, r = 50 + [4, -5, 3, -2, 6, -6, 2, 5, -4, 3, -5, 1][i]; return [C(a) * r, S(a) * r] }), GIAY_P = [[118, 0], [118, 88], [60, 88], [0, 88], [-60, 88], [-118, 88], [-118, 0], [-118, -88], [-60, -88], [0, -88], [60, -88], [118, -88]], VIEN_T = `stroke="${GIAY}" stroke-width="6" paint-order="stroke"`
   const vien2 = (x, y, g, k = 1) => nhom(x, y, g, k, mien(goc(VO_P.map(([a, b]) => [a, b, 5])), TRANG, VIEN_T) + mien('M6 48L22 20L50 8L38 36Z', '#dcd3c0') + vach('M-34-14L-10-24L6-6L-14 14L-32 10M6-6L30-22L16-42M-14 14L-4 36M6-6L22 20', '#cbbfa6', 5))
-  const NE = [{ hien: 0.35, vo: 1.15, tha: 2.12, roi: 2.8, d: [236, 748] }, { hien: 3.0, vo: 3.65, tha: 4.52, roi: 5.2, d: [128, 756] }], DONG = [[82, 872, 10], [174, 878, 80], [268, 872, 150], [124, 796, 200], [218, 800, 40]]
+  // Bốn lượt liền nhau: hiện tờ giấy, vo (vo), quăng qua đầu (tha), rơi vào đống (roi) theo đường cong; đống cao dần.
+  const NE = [[156, 802], [252, 804], [204, 730], [196, 658]].map((d, i) => { const hien = 0.3 + i * 1.65, vo = hien + 0.45; return { hien, vo, tha: vo + 0.95, roi: vo + 1.57, d } }), DONG = [[108, 874, 10], [204, 880, 80], [300, 874, 150]]
+  /** Sọt rác trống trơn đứng cạnh, đáy ở (0, 0). */
+  const SOT = mien('M-92-206H92L68 0H-68Z', '#8aa3ab', VIEN_T) + E(0, -206, 92, 22, '#5d747c') + E(0, -201, 78, 14, '#44585f') + vach('M-52-168L-42-14M-17-164L-14-10M17-164L14-10M52-168L42-14', '#6d868e', 9) + vach('M-92-206Q0-176 92-206', '#a9c0c7', 12)
   Object.assign(CANH, {
     扔: {
-      lon: 5.1, dat: 912, D: 8.6, vai: { muc: { ai: 'muctinh', x: 660, them: ['mieng -34:1.25 0.8 meo 2.3 ngang 3.4 meo 4.7 ngang 5.9 cuoi 8.3 0'] } },
-      dien: ['0.9 muc mat lo 0.5', '1.42 muc mat chat 0.4', '2 muc mat ngu 1', '3.2 muc mat lo 0.6', '3.92 muc mat chat 0.35', '4.4 muc mat ngu 1.3'],
+      lon: 4.6, dat: 912, D: 8.6, vai: { muc: { ai: 'muctinh', x: 580, them: [`mieng -34:1.25 ${NE.map((q) => `${f(q.vo - 0.35)} meo ${f(q.tha)} ngang`).join(' ')} 7.35 cuoi 8.4 0`] } },
+      dien: NE.flatMap((q) => [`${f(q.vo - 0.25)} muc mat lo 0.45`, `${f(q.vo + 0.22)} muc mat chat 0.35`, `${f(q.tha - 0.2)} muc mat ngu 0.6`]),
       /** Chỗ của tờ giấy hoặc viên giấy đang trong tay. */
-      cho(t, q) { const v1 = [858, 520]; const u = muot((t - q.vo - 0.5) / 0.3); return t < q.vo + 0.8 ? lat([660, 832], [v1[0] + 110 * S(u * PI), v1[1]], u) : lat(v1, [744, 292], muot((t - q.vo - 0.8) / (q.tha - q.vo - 0.8))) },
+      cho(t, q) { const v1 = [768, 548]; const u = muot((t - q.vo - 0.5) / 0.3); return t < q.vo + 0.8 ? lat([580, 852], [v1[0] + 80 * S(u * PI), v1[1]], u) : lat(v1, [668, 336], muot((t - q.vo - 0.8) / (q.tha - q.vo - 0.8))) },
       sua(the, ta, vai) {
         const p = the.muc
         for (const q of NE) {
           const h = q.tha; if (ta > q.hien && ta < h + 0.45) {
             const P = this.cho(Math.min(ta, h), q), v = khoang(ta, q.vo - 0.05, q.vo + 0.5, 0.12), hep = tron(112, 44, len(ta, q.vo, 0.4)) + 9 * S(ta * 34) * v, z = len(ta, q.hien, 0.25), le = 1 - len(ta, q.vo + 0.48, 0.12), ho = 6 * S(ta * 34) * v
-            tayToi(vai, the, 'muc', 'T', [P[0] - hep, P[1] + ho], z * le, { tr: 1, k: 0.8 }); tayToi(vai, the, 'muc', 'P', ta > h ? lat([P[0] + 22, P[1] + 22], [560, 330], muot((ta - h) / 0.12)) : [P[0] + hep * le + 22 * (1 - le), P[1] + 22 * (1 - le) - ho], z * (1 - len(ta, h + 0.12, 0.3)), { tr: le > 0.5 ? 1 : 0, k: 0.8 })
+            tayToi(vai, the, 'muc', 'T', [P[0] - hep, P[1] + ho], z * le, { tr: 1, k: 0.8 }); tayToi(vai, the, 'muc', 'P', ta > h ? lat([P[0] + 22, P[1] + 22], [480, 344], muot((ta - h) / 0.12)) : [P[0] + hep * le + 22 * (1 - le), P[1] + 22 * (1 - le) - ho], z * (1 - len(ta, h + 0.12, 0.3)), { tr: le > 0.5 ? 1 : 0, k: 0.8 })
             p.rot += 5 * khoang(ta, q.vo + 0.55, h - 0.05, 0.15) - 8 * xung(ta, h - 0.1, h + 0.5); p.q += 0.04 * v + 0.02 * S(ta * 30) * v
           }
           p.gy = tron(p.gy, 0.9, khoang(ta, q.hien, q.vo + 0.5, 0.2)); p.gx = tron(p.gx, 0.6, khoang(ta, q.vo + 0.6, q.roi + 0.1, 0.2))
         }
-        const ph = khoang(ta, 5.7, 8.3, 0.3); p.tay.T = phaTay(p.tay.T, THE_TAY.hong(-1), ph); p.tay.P = phaTay(p.tay.P, THE_TAY.hong(1), ph); const ng = khoang(ta, 6.35, 7.3, 0.15); p.gx = tron(p.gx, -1, ng); p.gy += 0.5 * ng
+        const ph = khoang(ta, 7.15, 8.4, 0.25); for (const [t, u] of [['T', -1], ['P', 1]]) p.tay[t] = phaTay(p.tay[t], { c: [u * 27, -13], k: 1.5, dai: 54, tr: 1 }, ph); const ng = khoang(ta, 7.4, 8.25, 0.15); p.gx = tron(p.gx, -1, ng); p.gy += 0.5 * ng
       },
       dung(x) {
         const s = x.el(x.sau, 'g'), g = x.el(null, 'g'), m = x.vai.muc.m; m.tayTr.before(g)
         return (ta, the, { hien }) => {
-          const z = Math.min(1, hien), rg = NE.reduce((r, q) => r + rung(ta, q.roi, 22, 7), 0); let o = '', d = san(800, hien) + dam(z, E(170, 926, 160, 13, 'var(--bong)')) + DONG.map(([a, b, c], i) => vien2(a + (i % 2 ? 1 : -1) * 6 * rg, b - (i > 2 ? 7 * Math.abs(rg) : 0), c, nay((hien - i * 0.05) / 0.75))).join('')
-          NE.forEach((q, i) => { // mỗi lần viên mới rơi xuống, một viên trong đống lăn ra
+          const z = Math.min(1, hien), rg = NE.reduce((r, q) => r + rung(ta, q.roi, 22, 7), 0); let o = '', d = san(800, hien) + dam(z, E(204, 928, 190, 14, 'var(--bong)') + E(890, 920, 92, 11, 'var(--bong)') + `<g transform="translate(890 918)">${SOT}</g>`) + DONG.map(([a, b, c], i) => vien2(a + (i % 2 ? 1 : -1) * 5 * rg, b, c, 1.12 * nay((hien - i * 0.05) / 0.75))).join('')
+          NE.forEach((q, i) => {
             if (ta < q.hien) return
-            if (ta >= q.roi) { const u = 1 - (1 - kep((ta - q.roi) / 1.1)) ** 2, X = tron(270, i ? 384 : 478, u); d += vien2(X, tron(820, 890, muot(u * 2.2)) - 14 * Math.abs(S(u * 7)) * (1 - u), 100 + (X - 270) * 1.15, z) }
-            if (ta >= q.tha) { const u = kep((ta - q.tha) / (q.roi - q.tha)), A = this.cho(q.tha, q); d += vien2(tron(A[0], q.d[0], u), tron(A[1], q.d[1], u) - 680 * u * (1 - u) - 9 * Math.abs(rung(ta, q.roi, 16, 6)), -520 * u - 40 * i, z); return }
+            // Viên đã rơi: nảy hai cái rồi nằm yên trên đống.
+            if (ta >= q.roi) { const u = kep((ta - q.roi) / 0.55); d += vien2(q.d[0] - 26 * S(u * PI) * (i % 2 ? -1 : 1) * (1 - u), q.d[1] - 70 * Math.abs(S(u * 2 * PI)) * (1 - u) ** 1.5, 100 + 47 * i - 90 * (1 - u), 1.12 * z); return }
+            if (ta >= q.tha) { const u = kep((ta - q.tha) / (q.roi - q.tha)), A = this.cho(q.tha, q); o += vien2(tron(A[0], q.d[0], u), tron(A[1], q.d[1], u) - 800 * u * (1 - u), 100 + 47 * i - 90 - 520 * (1 - u), 1.12 * z); return }
             const P = this.cho(ta, q), v = len(ta, q.vo, 0.42), run = v * (1 - len(ta, q.vo + 0.42, 0.1)), k = nay((ta - q.hien) / 0.3) * z
-            o += v < 0.98 ? nhom(P[0], P[1] + (i ? 90 * (1 - len(ta, q.hien, 0.25)) : 0), 63 * v - 3, k, mien(goc(GIAY_P.map((c, j) => { const e = lat(c, VO_P[j], v); return [e[0] + 9 * S(ta * 40 + j * 2) * run, e[1] + 9 * C(ta * 37 + j * 3) * run, 5] })), TRANG, VIEN_T) + dam(1 - v * 1.6, vach('M-84-52q16-22 30 0t30 0t30 0t30 0M-84-14q16-22 30 0t30 0t26 0', '#6b6255', 7) + vach('M-62 48L64-46M-58-40L58 52', M.cam, 13)) + dam(v * 1.3 - 0.3, vach('M-34-14L-10-24L6-6L-14 14L-32 10M6-6L30-22L16-42M-14 14L-4 36', '#cbbfa6', 5))) : vien2(P[0], P[1], 60 + 80 * len(ta, q.vo + 0.5, 0.6), k)
+            o += v < 0.98 ? nhom(P[0], P[1], 63 * v - 3, k, mien(goc(GIAY_P.map((c, j) => { const e = lat(c, VO_P[j], v); return [e[0] + 9 * S(ta * 40 + j * 2) * run, e[1] + 9 * C(ta * 37 + j * 3) * run, 5] })), TRANG, VIEN_T) + dam(1 - v * 1.6, vach('M-84-52q16-22 30 0t30 0t30 0t30 0M-84-14q16-22 30 0t30 0t26 0', '#6b6255', 7) + vach('M-62 48L64-46M-58-40L58 52', M.cam, 13)) + dam(v * 1.3 - 0.3, vach('M-34-14L-10-24L6-6L-14 14L-32 10M6-6L30-22L16-42M-14 14L-4 36', '#cbbfa6', 5))) : vien2(P[0], P[1], 60 + 80 * len(ta, q.vo + 0.5, 0.6), k)
           })
           viet(s, d); const [a, b, c, e, X, Y] = m.maTran(the.muc), D = a * e - b * c; g.setAttribute('transform', `matrix(${[e / D, -b / D, -c / D, a / D, (c * Y - e * X) / D, (b * X - a * Y) / D].map((v) => v.toFixed(5)).join(' ')})`); viet(g, o)
         }

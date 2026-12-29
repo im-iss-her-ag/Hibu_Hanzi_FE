@@ -433,22 +433,22 @@
   Object.assign(CANH, {
     抬: {
       lon: 5, dat: 940, D: 8.8,
-      vai: { muc: { ai: 'muctinh', x: 150, lon: 0.74, them: ['aomau luc', 'mieng -39:1.15 0.3 cuoi 0.9 ha 1.35 bi 2.3 cuoi 5.6 ha 6.2 cuoito 8.75 0', 'mohoi 2.4 6.9'] }, ban: { ai: 'muctinh', x: 760, lon: 0.74, them: ['aomau nghe', 'mieng -39:1.15 0.3 cuoi 0.9 ha 1.35 bi 2.3 cuoi 5.6 ha 6.2 cuoito 8.75 0', 'mohoi 2.6 6.9'] } },
+      vai: { muc: { ai: 'muctinh', x: 130, lon: 0.74, them: ['aomau luc', 'mieng -39:1.15 0.3 cuoi 0.9 ha 1.35 bi 2.3 cuoi 5.6 ha 6.2 cuoito 6.5 hau 7.25 cuoito 8.75 0', 'mohoi 2.4 6.9'] }, ban: { ai: 'muctinh', x: 710, lon: 0.74, them: ['aomau nghe', 'mieng -39:1.15 0.3 cuoi 0.9 ha 1.35 bi 2.3 cuoi 5.6 ha 6.2 cuoito 6.5 hau 7.25 cuoito 8.75 0', 'mohoi 2.6 6.9'] } },
       dien: ['0.5 muc nhin ban', '0.5 ban nhin muc', '0.7 muc nhun', '0.75 ban nhun', '1.4 muc mat chat 0.5', '1.4 ban mat chat 0.5', '2.4 muc nhin phai', '6.3 muc mat vui 0.6', '6.3 ban mat vui 0.6', '7.6 muc nhin ban', '7.6 ban nhin muc', '7.8 muc mat vui 1', '7.8 ban mat vui 1'],
       cao(ta) { return muot((ta - 1.5) / 0.6) * (1 - muot((ta - 5.8) / 0.35)) },
       sua(the, ta, vai) {
         giauTay(the.muc); giauTay(the.ban)
         const cui = khoang(ta, 0.9, 1.5, 0.3) + 0.8 * khoang(ta, 5.8, 6.15, 0.2), di = khoang(ta, 2.3, 5.55, 0.25)
-        for (const [ten, X0, s] of [['muc', 150, 1], ['ban', 760, -1]]) {
+        for (const [ten, X0, s] of [['muc', 130, 1], ['ban', 710, -1]]) {
           const p = the[ten]; p.q += 0.13 * cui + 0.05 * this.cao(ta) - 0.015 * S(ta * 30) * khoang(ta, 1.5, 2.2, 0.1); p.rot += -4 * s * this.cao(ta)
-          buoc(vai, the, ten, ta, [[2.35, X0], [5.55, X0 + 88]], { dai: 18, nhin: 0.4 }); p.dy -= 5 * Math.abs(S((ta - 2.35) * PI * 2.4)) * di
+          buoc(vai, the, ten, ta, [[2.35, X0], [5.55, X0 + 172]], { dai: 22, nhin: 0.4 }); p.dy -= 5 * Math.abs(S((ta - 2.35) * PI * 2.4)) * di
         }
       },
       dung(x) {
-        const { sau, truoc } = hai(x), T = { muc: tuaVai(x, 'muc'), ban: tuaVai(x, 'ban') }, L = { muc: tuaVai(x, 'muc'), ban: tuaVai(x, 'ban') }, san = this.dat
+        const { sau, truoc } = hai(x), T = { muc: tuaVai(x, 'muc'), ban: tuaVai(x, 'ban') }, san = this.dat
         const nen = tuong('#efe6d2', san - 40, '#c3a67c', '#a08358') + hop(380, 210, 560, 360, 10, '#8d5a2e') + hop(396, 226, 544, 344, 4, '#cfe6f0') + mien('M396 344q50-90 90-20q30-40 58 20z', '#8fb26b')
         return (ta, the, { hien }) => {
-          const h = kep(hien), cao = 82 * this.cao(ta), di = khoang(ta, 2.3, 5.55, 0.25), ph = (ta - 2.35) * PI * 2 * 1.2; lop(sau, '', 1)
+          const h = kep(hien), cao = 142 * this.cao(ta), di = khoang(ta, 2.3, 5.55, 0.25), ph = (ta - 2.35) * PI * 2 * 1.2; lop(sau, '', 1)
           const X = (x.vai.muc.m.x + x.vai.ban.m.x) / 2, Y = san - cao, g = 3.2 * S(ph) * di, P = (a, b) => [X + a * C(g * PI / 180) - b * S(g * PI / 180), Y + a * S(g * PI / 180) + b * C(g * PI / 180)]
           const truot = 14 * S(ph - 0.8) * di, mat = ta > 6.45 && ta < 7.75 ? ['nham', 'mo'] : 'nham', ngap = khoang(ta, 6.7, 7.25, 0.25)
           let s = nen + bong(X, san + 4, 230 - 0.9 * cao, 0.26) + dat(sofa() + dat(meo(mat, ngap, 8 * S(ta * 2)), truot - 6, -96, 0, 1.2, 1.2 + 0.035 * S(ta * 2.6)), X, Y, g)
@@ -457,11 +457,11 @@
           let tr = ''
           for (const [ten, c] of [['muc', 1], ['ban', -1]]) {
             const m = x.vai[ten].m, k = khoa(ta, [[0.85, 0], [1.35, 1], [6.25, 1], [6.55, 0]])
-            // Tua phía trong: võng dưới gầm sofa. Tua phía ngoài: lau mồ hôi trên trán.
+            // Tua phía trong võng dưới gầm sofa. Đặt xuống rồi thì thở phào: hơi bay ra, giọt mồ hôi rơi xuống đất.
             T[ten](the, TUA.vong(goc2(x.vai, the, ten, c, -58), 90 - c * 40, P(-c * 132, -12), { rong: 96, chieu: c, sau: 14, c: 0.55 }), { w: [23, 11], k: k * h })
-            const lau = khoang(ta, 6.55, 7.6, 0.25), F = m.raSan(the[ten], [-c * (13 + 9 * S((ta - 6.6) * 9)), -73])
-            const o = L[ten](the, lau > 0 ? cong(goc2(x.vai, the, ten, -c, -48), 90 + c * 125, F, 90 - c * 90, 0.62) : null, { w: [21, 10], k: lau * h }); if (lau > 0.5) tr += deLen(o, 0.55)
-            if (ta > 6.7 && ta < 7.6) { const u = (ta - 6.7) / 0.9; tr += giot(...m.raSan(the[ten], [-c * (34 + 14 * u), -74 + 26 * u * u]), 0.8 * (1 - u * u)) }
+            const [MX, MY] = m.raSan(the[ten], [0, -39])
+            for (let i = 0; i < 3; i++) { const u = (ta - 6.5 - i * 0.13) / 0.75; if (u > 0 && u < 1) { const e = 1 - (1 - u) ** 2; tr += cham(f(MX - c * (62 + 80 * e - 14 * i)), f(MY + 6 - 40 * e * e + 7 * i), f((17 + 22 * e - 3 * i) * kep(u / 0.12) * kep((1 - u) / 0.35)), M.trang) } }
+            for (const [t0, a, d] of [[6.4, 36, 0], [6.7, 27, 1], [7.0, 39, 0]]) { const u = (ta - t0) / 0.7; if (u > 0 && u < 1) { const [GX, GY] = m.raSan(the[ten], [-c * (a + 8 * u), -84 + 14 * d]); tr += giot(GX, tron(GY, san - 14, u * u), 0.9 * kep(u / 0.15) * kep((1 - u) / 0.15)) } }
           }
           for (const [t0, c] of [[2.05, 0], [6.12, 1]]) { const u = (ta - t0) / 0.45; if (u > 0 && u < 1) for (const d of [-1, 1]) tr += toe(X + d * 190, san - 4, u, { n: 4, r: 20, d: 30, w: 9, g0: d < 0 ? 180 : -60, g1: d < 0 ? 240 : 0, mau: M.muc }) }
           lop(truoc, tr, h)
@@ -582,32 +582,32 @@
   Object.assign(CANH, {
     移: {
       lon: 4.6, dat: 940, D: 8.6,
-      vai: { muc: { ai: 'muctinh', x: 160, them: ['aomau luc', 'mieng -39:1.1 0.3 meo 1.05 cuoito 1.7 bi 4.1 cuoi 6.2 cuoito 8.55 0'] } },
-      dien: ['0.45 muc nhin phai', '0.85 muc nhin trenphai', '1.05 muc mat sao 0.55', '1.7 muc nhin phai', '4.2 muc mat vui 0.8', '5.3 muc nhin phai', '6.4 muc mat vui 2.1'],
-      xm(ta) { return khoaV(ta, [[1.8, 160], [4.0, 608]]) },
+      vai: { muc: { ai: 'muctinh', x: 480, them: ['aomau luc', 'mieng -39:1.1 0.3 meo 1.05 cuoito 1.7 bi 4.1 cuoi 6.2 cuoito 8.55 0'] } },
+      dien: ['0.45 muc nhin trai', '0.85 muc nhin trenphai', '1.05 muc mat sao 0.55', '1.7 muc nhin trai', '4.2 muc mat vui 0.8', '5.3 muc nhin trai', '6.4 muc mat vui 2.1'],
+      xm(ta) { return khoaV(ta, [[1.8, 480], [4.0, 826]]) },
       sua(the, ta, vai) {
         const p = the.muc; giauTay(p); const day = khoang(ta, 1.5, 4.1, 0.3)
-        buoc(vai, the, 'muc', ta, [[1.8, 160], [4.0, 608]], { dai: 20, nhin: 0.3 }); p.rot += 8 * day; p.q += 0.09 * day + 0.012 * S(ta * 30) * day + 0.1 * xung(ta, 0.55, 0.9)
+        buoc(vai, the, 'muc', ta, [[1.8, 480], [4.0, 826]], { dai: 20, nhin: 0.3 }); p.rot += 8 * day; p.q += 0.09 * day + 0.012 * S(ta * 30) * day + 0.1 * xung(ta, 0.55, 0.9)
       },
       dung(x) {
         const { sau, truoc } = hai(x), tAp = tuaVai(x, 'muc'), tOm = tuaVai(x, 'muc'), m = x.vai.muc.m, san = this.dat
-        const nen = hop(-20, -20, 540, san - 50, 0, '#b4c2c6') + hop(540, -20, 1044, san - 50, 0, '#fbeab4') + hop(-20, san - 50, 540, 1060, 0, '#8e9a96') + hop(540, san - 50, 1044, 1060, 0, '#e6c27a') + hop(730, 110, 960, 390, 12, '#8d5a2e') + hop(748, 128, 942, 372, 5, '#bfe6f6') + cham(892, 186, 40, '#f7c531') + vach('M845 128V372M748 250H942', '#8d5a2e', 11)
-          + mien(`M748 372L942 372L1010 ${san - 50}H580Z`, '#fff6cf', 'opacity=".7"') + mien(`M580 ${san - 50}H1010L1044 ${san + 40}H540Z`, '#f8d98c')
+        const nen = hop(-20, -20, 450, san - 50, 0, '#b4c2c6') + hop(450, -20, 1044, san - 50, 0, '#fbeab4') + hop(-20, san - 50, 450, 1060, 0, '#8e9a96') + hop(450, san - 50, 1044, 1060, 0, '#e6c27a') + hop(730, 110, 960, 390, 12, '#8d5a2e') + hop(748, 128, 942, 372, 5, '#bfe6f6') + cham(892, 186, 40, '#f7c531') + vach('M845 128V372M748 250H942', '#8d5a2e', 11)
+          + mien(`M480 ${san - 50}H1010L1044 ${san + 40}H450Z`, '#f8d98c')
         return (ta, the, { hien }) => {
-          const h = kep(hien), p = the.muc; const X = m.x + 260, di = khoang(ta, 1.8, 4.0, 0.15), Y = san - 4
-          const tuoi = muot((ta - 4.3) / 1.6), hoa = nay((ta - 6.2) / 0.55) * (ta > 6.2 ? 1 : 0), dx = X - 420
+          const h = kep(hien), p = the.muc; const X = m.x - 260, di = khoang(ta, 1.8, 4.0, 0.15), Y = san - 4
+          const tuoi = muot((ta - 4.3) / 1.6), hoa = nay((ta - 6.2) / 0.55) * (ta > 6.2 ? 1 : 0), dx = X - 220
           let s = nen + bong(X, Y + 4, 100, 0.24)
           // Chỗ cũ: hình chậu cây bằng nét đứt trắng, còn mãi tới hết cảnh; mũi tên đứt nối sang chỗ mới.
-          if (dx > 20) s += `<g transform="translate(420 ${Y}) scale(1.34)" opacity="${f(kep((dx - 20) / 120) * 100) / 100}"><path d="${VIEN_CHAU}" fill="none" stroke="#fffdf6" stroke-width="9" stroke-dasharray="20 18" stroke-linecap="round" stroke-linejoin="round"/></g>`
-          const noi = kep((ta - 4.15) / 0.6); if (noi > 0) s += duongDut('M420 560C480 280 780 280 862 540', noi, { mau: '#5d6b78', w: 11 }) + (noi > 0.96 ? vach('M834 518L863 543L874 506', '#5d6b78', 11) : '')
+          if (dx > 20) s += `<g transform="translate(220 ${Y}) scale(1.34)" opacity="${f(kep((dx - 20) / 120) * 100) / 100}"><path d="${VIEN_CHAU}" fill="none" stroke="#fffdf6" stroke-width="9" stroke-dasharray="20 18" stroke-linecap="round" stroke-linejoin="round"/></g>`
+          const noi = kep((ta - 4.15) / 0.6); if (noi > 0) s += duongDut('M220 540C250 250 536 250 566 520', noi, { mau: '#5d6b78', w: 11 }) + (noi > 0.96 ? vach('M538 494L567 523L582 486', '#5d6b78', 11) : '')
           lop(sau, s, h)
-          // Một tua đầu bầu áp vào sườn chậu mà đẩy, tua kia vòng sau chậu ôm sang bên kia.
+          // Mực đi trước kéo chậu: một tua đầu bầu áp vào sườn chậu, tua kia vòng sau chậu ôm sang bên kia. Chỗ cũ trống hẳn.
           const k = khoa(ta, [[1.3, 0], [1.75, 1], [4.1, 1], [4.55, 0]])
-          const o1 = tAp(the, TUA.ap(goc2(x.vai, the, 'muc', 1, -62), 8, [X - 96, Y - 66], 40, { c: 0.62 }), { w: [26, 14], la: 7, k: k * h })
-          const A2 = goc2(x.vai, the, 'muc', 1, -34, 22), o2 = tOm(the, qua([A2, [X - 108, Y - 24], [X - 8, Y - 8], [X + 80, Y - 22], [X + 102, Y - 70], [X + 72, Y - 92]]), { w: [24, 11], k: k * h })
-          let tr = dat(chau(tuoi, hoa, ta > 6.3 ? 'vui' : ta > 5 ? 'mo' : ta > 4.5 ? 'tron' : di > 0.5 ? 'nham' : 'buon', ta < 1.6 ? -0.5 : 0, di * S(ta * 14) + 0.3 * S(ta * 2)), X, Y, 4 * di, 1.34)
+          const o1 = tAp(the, TUA.ap(goc2(x.vai, the, 'muc', -1, -62), 172, [X + 96, Y - 66], 140, { c: 0.62 }), { w: [26, 14], la: 7, k: k * h })
+          const A2 = goc2(x.vai, the, 'muc', -1, -34, 22), o2 = tOm(the, qua([A2, [X + 108, Y - 24], [X + 8, Y - 8], [X - 80, Y - 22], [X - 102, Y - 70], [X - 72, Y - 92]]), { w: [24, 11], k: k * h })
+          let tr = dat(chau(tuoi, hoa, ta > 6.3 ? 'vui' : ta > 5 ? 'mo' : ta > 4.5 ? 'tron' : di > 0.5 ? 'nham' : 'buon', ta < 1.6 ? 0.5 : 0, di * S(ta * 14) + 0.3 * S(ta * 2)), X, Y, 4 * di, 1.34)
           if (k > 0.9) tr += deLen(o1, 0.94) + deLen(o2, 0.72)
-          if (di > 0.3) for (let i = 0; i < 3; i++) tr += vach(`M${f(X + 130)} ${f(Y - 20 - i * 46)}h${f(34 + 16 * S(ta * 20 + i))}`, M.muc, 7, `opacity="${f(di * 50) / 100}"`) 
+          if (di > 0.3) for (let i = 0; i < 3; i++) tr += vach(`M${f(X - 130)} ${f(Y - 20 - i * 46)}h${f(-34 - 16 * S(ta * 20 + i))}`, M.muc, 7, `opacity="${f(di * 50) / 100}"`) 
           // Nảy ra ý.
           const y = (ta - 1.1) / 0.55; if (y > 0 && y < 1) { const [a, b] = m.raSan(p, [34, -132]); tr += lap(a, b, 1.7 * S(y * PI)) }
           if (tuoi > 0.1) for (const [t0, a, b] of [[4.7, -150, -310], [5.2, 120, -260], [5.7, -120, -400], [6.6, 100, -390], [7.3, -160, -300]]) { const u = (ta - t0) / 0.75; if (u > 0 && u < 1) tr += lap(X + a, Y + b, S(u * PI)) }

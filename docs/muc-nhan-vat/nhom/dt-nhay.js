@@ -305,15 +305,15 @@
 
   /* ================= 冲: theo lá cờ, cả nhóm lao lên dốc ================= */
   const DOC_C = 15.5, TAN_C = Math.tan(DOC_C / deg), YC0 = (X) => 836 - (X - 330) * TAN_C, LAO = 1.45, TOI_C = 5.3
-  const QUAN = [['c1', 372, 34, 0.7, 'cham', 0.1], ['c3', 206, 40, 0.7, 'ngoc', 0.25], ['c2', 290, -66, 0.64, 'nghe', 0.42], ['c4', 134, -62, 0.64, 'tia', 0.6]]
+  const QUAN = [['c1', 378, 76, 0.66, 'cham', 0.1], ['c3', 188, 74, 0.66, 'ngoc', 0.25], ['c2', 282, -130, 0.62, 'nghe', 0.42], ['c4', 122, -124, 0.62, 'tia', 0.6]]
   /** Quãng cả nhóm đã chạy: phần chạy trong khung và phần cảnh vật trôi ngược lại. */
   const chayC = (t) => { const u = kep((t - LAO) / (TOI_C - LAO)), v = u < 0.12 ? (u * u) / 0.24 : u > 0.9 ? 0.94 - 0.06 - ((1 - u) ** 2) / 0.2 + 0.01 : u - 0.06; return 1150 * kep(v / 0.89) }
   Object.assign(CANH, {
     冲: {
-      lon: 3.6, dat: 836, D: 8.4, vai: { ...Object.fromEntries([...QUAN].reverse().map(([k, X, dy, c, m]) => [k, { ai: 'muctinh', x: X, y: YC0(X) + dy, lon: c, them: ['aomau ' + m, `mieng ${LAO} hato ${TOI_C} cuoito 7.9 0`] }])), muc: { ai: 'muctinh', x: 520, y: YC0(520), them: [`mieng 0.85 hato ${TOI_C} cuoito 7.9 0`] } },
+      lon: 3.6, dat: 836, D: 8.4, vai: { ...Object.fromEntries([...QUAN].reverse().map(([k, X, dy, c, m]) => [k, { ai: 'muctinh', x: X, y: YC0(X) + dy, lon: c, them: ['aomau ' + m, `mieng ${LAO} hato ${TOI_C} cuoito 7.9 0`] }])), muc: { ai: 'muctinh', x: 562, y: YC0(562), them: [`mieng 0.85 hato ${TOI_C} cuoito 7.9 0`] } },
       dien: ['0.4 muc nhin phai', '0.9 muc mat gian 4.3', '5.5 muc mat vui 2.3', '5.5 muc nhin ta', ...QUAN.flatMap(([k, , , , , a]) => [`${0.3 + a / 2} ${k} nhin phai`, `${1.2 + a / 3} ${k} mat gian ${3.9}`, `${5.5 + a / 3} ${k} mat vui 2.2`])],
       sua(the, ta, vai) {
-        const q = chayC(ta), chay = khoang(ta, LAO, TOI_C, 0.16), xong = khoang(ta, TOI_C + 0.15, 8.1, 0.2), doi1 = 60 * len(ta, LAO, 2.6), moi = [['muc', 520, 0, 1, '', 0], ...QUAN]
+        const q = chayC(ta), chay = khoang(ta, LAO, TOI_C, 0.16), xong = khoang(ta, TOI_C + 0.15, 8.1, 0.2), doi1 = 60 * len(ta, LAO, 2.6), moi = [['muc', 562, 0, 1, '', 0], ...QUAN]
         for (const [k, X0, dy, , , a] of moi) {
           const p = the[k], m = vai[k].m, X = X0 + doi1 + 11 * S(ta * 2.3 + a * 9) * chay; p.nhinRot *= 0.3; datChan(vai, the, k, X, YC0(X) + dy + 5, q + a * 90, chay, 44); const nh = Math.abs(S(((q + a * 90) / m.s / 44) * PI * 2)); p.dy -= 7 * nh * chay; p.rot += 13 * chay - 6 * xung(ta, 1.05, 1.5) * (k === 'muc' ? 1 : 0.8); p.q += 0.09 * xung(ta, 1.1, LAO + 0.12); p.dat = 0
           const cu = p.chan; p.chan = (i, c) => { const [e, g] = cu ? cu(i, c) : c; return [e, g - e * TAN_C] }
@@ -321,18 +321,20 @@
         }
         // Con cầm cờ: giơ cờ lên, phất chỉ về phía trước, rồi dẫn đầu.
         const p = the.muc, m = vai.muc.m, gio = len(ta, 0.45, 0.35), chi = len(ta, 0.95, 0.22) * (1 - len(ta, TOI_C + 0.1, 0.3)); p.tay.P = phaTay(phaTay(p.tay.P, { c: [44, -72], k: 0.8, dai: 56 }, gio), { c: [55, -62 + 3 * S(ta * 13) * chay], k: 0.6, dai: 56 }, chi); p.tay.T = phaTay(p.tay.T, { c: [-48, -50 - 20 * S(ta * 15)], k: 0.9 }, chay); p.tay.T = phaTay(p.tay.T, GIO2(ta)(-1), xong)
-        this.co = m.raSan(p, p.tay.P.c); this.ngaCo = -7 * gio + 31 * chi - 6 * xung(ta, 0.75, 1.05) + 2.5 * S(ta * 14) * chay + 6 * S(ta * 5) * xong; this.q = q; this.chay = chay
+        this.co = m.raSan(p, p.tay.P.c); this.ngaCo = -7 * gio + 22 * chi - 6 * xung(ta, 0.75, 1.05) + 2.5 * S(ta * 14) * chay + 6 * S(ta * 5) * xong; this.q = q; this.chay = chay
       },
       dung(x) {
-        khongVien(...Object.values(x.vai)); const nen = troi(x.sau, TROI), g = x.el(x.sau, 'g'), buiS = x.el(x.sau, 'g'), coG = x.el(x.truoc, 'g'), co = DO_CANH.co(coG, x.kieu, { x: 0, y: 0, lon: 1.45, can: 190 }), t = x.el(x.truoc, 'g'); coG.querySelector('.dat').style.display = 'none'
+        khongVien(...Object.values(x.vai)); const nen = troi(x.sau, TROI), g = x.el(x.sau, 'g'), buiS = x.el(x.sau, 'g'), coG = x.el(x.truoc, 'g'), t = x.el(x.truoc, 'g')
+        // Cờ đuôi nheo màu cam trơn, không giống cờ nước nào.
+        const co = (h, tt) => { const a = 9 * S(tt * 5.3), b = 11 * S(tt * 5.3 - 1.6); coG.style.opacity = f(kep(h) * 100) / 100; coG.innerHTML = hop(-9, -208, 9, 2, 8, GO_DAM) + mien(`M5-200C45 ${f(-204 + a)} 82 ${f(-176 + b)} 126 ${f(-158 + b)}C84 ${f(-146 + b)} 44 ${f(-122 - a)} 5-112Z`, M.cam, `stroke="${GIAY}" stroke-width="9" stroke-linejoin="round" paint-order="stroke"`) + vach(`M9-156Q50 ${f(-164 + a)} 92 ${f(-160 + b)}`, '#f6a860', 8) + cham(0, -214, 14, GO) }
         return (ta, the, { hien }) => {
           const h = kep(hien), q = this.q; nen(h); const cay = (X, k) => { const Y = YC0(X) - 78; return `<g transform="translate(${f(X)} ${f(Y)}) scale(${k})">${mien('M-15 6L-11-110H11L15 6Z', THAN)}${mien(outline([[-78, -92], [-92, -160], [-58, -222], [0, -262], [60, -224], [92, -158], [76, -92], [0, -78]]), M.luc)}</g>` }
           const cung = (X0, n) => X0 - q * C(DOC_C / deg) + n
           bong(g, h, may(230 - q * 0.05, 210, 0.9) + may(640 - q * 0.05, 130, 0.62) + [[60, 0.9], [830, 1], [1330, 0.85], [1890, 1.05]].map(([X, k]) => { const a = cung(X, 0); return a > -140 && a < 1160 ? cay(a, k) : '' }).join('') + mien(`M-20 ${f(YC0(-20) - 88)}L1044 ${f(YC0(1044) - 88)}V1040H-20Z`, CO) + Array.from({ length: 16 }, (_, i) => { const X = cung(i * 142 - 30, 0), Y = YC0(X) + 96 + (i * 67) % 170; return X > -50 && X < 1080 && Y < 1060 ? cumCo(f(X), f(Y), 1, ta) : '' }).join('') + mien(`M-20 ${f(YC0(-20) - 74)}L1044 ${f(YC0(1044) - 74)}V${f(YC0(1044) + 58)}L-20 ${f(YC0(-20) + 58)}Z`, '#d3bf98'))
           // Bụi cuộn lên sau từng đôi chân.
-          let b = '', c = ''; for (let i = 0; i < 72; i++) { const a = LAO + 0.02 + i * 0.054; if (a > TOI_C) break; const u = (ta - a) / 1.05, tr = i % 5 < 2; if (u <= 0 || u >= 1) continue; const X = [470, 350, 230, 130, 40, 290, 90][(i * 3) % 7] + 60 * len(a, LAO, 2.6) - 200 * u, Y = YC0(X) + (tr ? 64 : -40) - (tr ? 26 : 110 + ((i * 37) % 120)) * u, R = ((tr ? 30 : 44) + ((i * 13) % 34)) * S(Math.min(1, u * 1.1 + 0.12) * PI), q1 = cham(f(X), f(Y), f(R), ['#efe6d0', '#e3d5b6', '#f6eedb'][i % 3]); if (tr) c += q1; else b += q1 }
+          let b = '', c = ''; for (let i = 0; i < 72; i++) { const a = LAO + 0.02 + i * 0.054; if (a > TOI_C) break; const u = (ta - a) / 1.05, tr = i % 5 < 2; if (u <= 0 || u >= 1) continue; const X = [470, 350, 230, 130, 40, 290, 90][(i * 3) % 7] + 60 * len(a, LAO, 2.6) - 200 * u, Y = YC0(X) + (tr ? 64 : -40) - (tr ? 26 : 110 + ((i * 37) % 120)) * u, R = ((tr ? 30 : 44) + ((i * 13) % 34)) * S(Math.min(1, u * 1.1 + 0.12) * PI), q1 = cham(f(X), f(Y), f(R), ['#efe6d0', '#e3d5b6', '#f6eedb'][i % 3]); b += q1 }
           if (this.chay > 0.05) b += `<g transform="rotate(${-DOC_C} 400 500)">${vetGio(40, 250, 520, 260, ta, this.chay, { n: 5 })}</g>`; buiS.innerHTML = b
-          coG.setAttribute('transform', `translate(${f(this.co[0])} ${f(this.co[1])}) rotate(${f(this.ngaCo)}) translate(0 74)`); co(h, ta * (1 + 0.0) * 1.7); t.innerHTML = cham(f(this.co[0]), f(this.co[1]), 13, h > 0.5 ? M.muc : 'none') + c
+          coG.setAttribute('transform', `translate(${f(this.co[0])} ${f(this.co[1])}) rotate(${f(this.ngaCo)}) translate(0 74)`); co(h, ta * 1.7); t.innerHTML = cham(f(this.co[0]), f(this.co[1]), 13, h > 0.5 ? M.muc : 'none') + c
         }
       },
     },
