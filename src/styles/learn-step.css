@@ -112,7 +112,6 @@
 .ls-summary > :last-child { margin-bottom: auto; }
 .ls-summary > * { flex: none; }
 .ls-summary .finale-stage { padding-top: var(--space-3); }
-.ls-summary .finale-muc { --muc-h: 96px; }
 .ls-lead { margin: 0; font-family: var(--font-display); font-size: var(--text-2xl); font-weight: 700; line-height: 1.25; text-wrap: balance; }
 .ls-note { margin: 0; color: var(--ink-2); max-width: 40ch; }
 .ls-unlock { align-self: stretch; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
@@ -166,7 +165,6 @@
 /* Short screens: a smaller stage and shorter cards, so the new words are on the first screen. */
 @media (max-height: 700px) {
   .ls-summary .finale-stage { padding-top: var(--space-1); }
-  .ls-summary .finale-muc { --muc-h: 80px; }
   .ls-summary .ls-lead { font-size: var(--text-xl); }
   .ls-tiles .rd-face { min-height: 108px; }
   .ls-tiles .rd-py { display: none; }

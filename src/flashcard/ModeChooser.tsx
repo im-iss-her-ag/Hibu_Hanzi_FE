@@ -1,10 +1,6 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import type { AppMode } from './engine/types'
-import { Muc } from '../mascot/Muc'
-import { inkBurst } from '../motion/fx'
 import { sfx } from '../motion/sfx'
-import { enterWorld, worldThere } from '../world/nav'
-import { getPlayPrefs } from '../motion/prefs'
 import './ModeChooser.css'
 
 // First visit. One idea in five seconds: a Vietnamese speaker already knows these words. Every pair below is a
@@ -22,13 +18,9 @@ export function ModeChooser({ onChoose }: { onChoose: (m: AppMode) => void }) {
   const [open, setOpen] = useState<[boolean, boolean]>([false, false])
   const w = WORDS[at]
   const known = open[0] && open[1]
-  const muc = useRef<HTMLSpanElement>(null)
   const reveal = (i: 0 | 1) => {
-    // The second tile: Mực celebrates the word the visitor already knew.
-    if (!open[i] && open[1 - i]) {
-      sfx.right(2)
-      if (muc.current) inkBurst(muc.current, { count: 10, spread: 70 })
-    }
+    // The second tile: this is a word the visitor already knew.
+    if (!open[i] && open[1 - i]) sfx.right(2)
     setOpen((o) => (i === 0 ? [true, o[1]] : [o[0], true]))
   }
   const next = () => {
@@ -50,12 +42,8 @@ export function ModeChooser({ onChoose }: { onChoose: (m: AppMode) => void }) {
             <button type="button" className="mc-btn" onClick={() => onChoose('flash')}>Học bằng flashcard</button>
           </div>
           <p className="mc-note">Miễn phí, không cần tài khoản.</p>
-          {getPlayPrefs().mascot && worldThere() && <button type="button" className="mc-next" style={{ padding: 0 }} onClick={() => enterWorld()}>Chưa muốn học vội? Vào xem mực đã.</button>}
         </div>
         <div className="mc-try">
-          <span className="mc-muc" ref={muc}>
-            <Muc mood={known ? 'cheer' : 'wave'} />
-          </span>
           <div className="mc-word" key={at}>
             {w.han.map((h, i) => (
               <button key={h} type="button" className="mc-tile" data-open={open[i] || undefined} onClick={() => reveal(i as 0 | 1)} aria-label={open[i] ? `${h}, âm Hán Việt: ${w.hv[i]}` : `Lật chữ ${h}`}>

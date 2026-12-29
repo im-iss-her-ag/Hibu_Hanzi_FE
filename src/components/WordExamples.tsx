@@ -1,7 +1,6 @@
-import { Fragment, useEffect, useRef, type ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import { Volume2 } from 'lucide-react'
 import { useWordExamples } from '../lib/wordExamples'
-import { tellWhenRead } from '../mascot/bus'
 import { speakChinese } from '../utils/speech'
 
 const HAN_RUN = /([㐀-鿿豈-﫿]+)/
@@ -55,9 +54,6 @@ const stop = (e: { stopPropagation: () => void }) => e.stopPropagation()
 
 export function WordExamples({ word, enabled = true, siblings, id, className }: { word: string; enabled?: boolean; siblings?: readonly string[]; id?: string; className?: string }) {
   const { status, data, retry } = useWordExamples(word, enabled, siblings)
-  const list = useRef<HTMLUListElement>(null)
-  const n = data?.examples.length ?? 0
-  useEffect(() => tellWhenRead(list.current, { type: 'did', what: 'read', at: word, n }), [word, n, status])
   const empty = status === 'ready' && !data?.usage && !data?.examples.length
 
   return (
@@ -76,7 +72,7 @@ export function WordExamples({ word, enabled = true, siblings, id, className }: 
         <>
           {data.usage && <p className="wx-usage"><Prose text={data.usage} /></p>}
           {data.examples.length > 0 && (
-            <ul ref={list} className="wx-list">
+            <ul className="wx-list">
               {data.examples.map((ex, i) => (
                 <li key={i} className="wx-ex">
                   <span className="wx-text">

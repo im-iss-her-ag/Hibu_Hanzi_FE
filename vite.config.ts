@@ -59,8 +59,7 @@ export default defineConfig(({ command, mode }) => ({
     assetsInlineLimit: (file: string) => (file.endsWith('.woff2') ? false : undefined),
     rolldownOptions: {
       // widget.html is the desktop widget's page (see desktop/); it ships with the web build too.
-      // muc.html is Xứ Mực as an app of its own, at /muc: same script, its own head and first paint.
-      input: { main: 'index.html', muc: 'muc.html', widget: 'widget.html' },
+      input: { main: 'index.html', widget: 'widget.html' },
       output: {
         // Libraries and built-in data change rarely: their own files stay cached across deploys.
         codeSplitting: {

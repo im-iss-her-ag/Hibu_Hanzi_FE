@@ -139,7 +139,8 @@ Mở thêm phần mới: chạy `python3 cong-cu/sinh-chu.py <số phần cuối
 - [ ] Có ghi 27 mẹo nhớ mới vào dữ liệu thật không. **Chưa đồng ý thì không ai được ghi**
 - [ ] 急 ("Có người"), 静 ("Suỵt…"), 兴 ("VÉ") đang có chữ tiếng Việt trong cảnh. Có thay bằng hình không
 - [x] 196 chữ cuối đã có kịch bản (29/12): phần 51, 52, 53
-- [x] Đưa các cảnh vào app, bước 1 (29/12): nút **Diễn** trong ô chữ lớn, 210 chữ phần 1 đến 10, bấm mới chạy, bố cục cũ giữ nguyên. Đã kiểm, chưa commit. Sửa hình trong `nhom/` xong thì chạy `node cong-cu/ban-do.cjs` rồi `node cong-cu/so-app.cjs`
+- [x] Đưa các cảnh vào app, bước 1 (29/12): nút **Diễn** trong ô chữ lớn, 210 chữ phần 1 đến 10, bấm mới chạy, bố cục cũ giữ nguyên. Đã kiểm, đã commit (9548551). Sửa hình trong `nhom/` xong thì chạy `node cong-cu/ban-do.cjs` rồi `node cong-cu/so-app.cjs`
+- [x] Gỡ mực cũ khỏi app (29/12): Mực đồng hành, Sổ Họ Mực, dẫn đường, Xứ Mực. App chỉ còn mực ở nút Diễn. Code cũ xem lại ở commit 9548551
 - [ ] Mở thêm phần đã chốt: tăng `OPEN_SECTIONS` trong `src/scenes/open.ts`
 - [ ] Thử nút Diễn trên điện thoại thật, Safari và bản máy tính (Electron)
 

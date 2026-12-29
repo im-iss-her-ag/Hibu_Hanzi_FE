@@ -1,5 +1,7 @@
 # Kế hoạch "Mực sống": từ hình minh họa thành một nhân vật hoạt hình
 
+> **29/12/2026: đã gỡ khỏi app, sẽ làm lại sau.** Code cũ nằm ở commit 9548551 của repo FE (`src/mascot`, `src/world`). Tài liệu này giữ lại để tham khảo.
+
 Ngày lập: 23/12/2026. Nối tiếp [ke-hoach-muc-va-son.md](ke-hoach-muc-va-son.md). Phạm vi: chỉ FE, không đổi API, không thêm thư viện.
 
 ## 1. Ý tưởng lõi

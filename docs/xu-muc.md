@@ -1,5 +1,7 @@
 # Xứ Mực: nghìn con mực, mười vực, mưa gió tuỳ trời
 
+> **29/12/2026: đã gỡ khỏi app, sẽ làm lại sau.** Code cũ nằm ở commit 9548551 của repo FE (`src/mascot`, `src/world`). Tài liệu này giữ lại để tham khảo.
+
 Viết ngày 24/12/2026. Tiếp nối [vu-tru-muc.md](vu-tru-muc.md): sách kia tả 100 nhân vật và luật của thế giới, sách này tả **nơi họ sống** và **900 hàng xóm** của họ.
 
 ## 1. Đổi hướng

@@ -85,7 +85,6 @@
 .rv-counts { display: flex; gap: var(--space-6); }
 .rv-run { flex: none; display: inline-block; padding: 1px var(--space-2); border-radius: var(--radius-pill); background: var(--seal-soft); color: color-mix(in srgb, var(--seal), var(--ink) 18%); font-size: var(--text-sm); font-weight: 700; white-space: nowrap; }
 .rv-summary .finale-stage { padding-top: var(--space-3); }
-.rv-summary .finale-muc { --muc-h: 96px; }
 .rv-count { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); }
 .rv-count-n { font-size: var(--text-3xl); font-weight: 700; }
 .rv-forgot { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); width: 100%; }
@@ -115,7 +114,6 @@
   .rv-hv.rv-hv-word { font-size: 24px; }
   .rv-summary { gap: var(--space-2); padding-block: var(--space-2); }
   .rv-summary .finale-stage { padding-top: var(--space-1); }
-  .rv-summary .finale-muc { --muc-h: 72px; }
   .rv-summary .finale-cap { display: none; }
   .rv-summary .rv-lead { font-size: var(--text-xl); }
   .rv-summary .rv-count-n { font-size: var(--text-2xl); }

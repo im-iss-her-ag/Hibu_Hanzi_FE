@@ -7,12 +7,9 @@ import { sfx } from '../../motion/sfx'
 import { useInsight, usePrefetchInsight } from '../../learn-ui/insight'
 import { wordPairs } from '../../learn-ui/text'
 import { Mnemonic, PartsLine } from '../../learn-ui/Insight'
-import { tellMuc } from '../../mascot/bus'
-import { SessionMuc } from '../../mascot/session/SessionMuc'
 import type { Word, WordExample } from '../engine/types'
 import { Meanings, SpeakBtn } from '../shared'
 import { fling } from '../fling'
-import { KinSlot } from '../../world/kin/Slot'
 
 interface Props {
   words: Word[]
@@ -53,7 +50,6 @@ export function CardDeck({ words, examples, onFinish, onExit }: Props) {
     fling(top.current, deck.current, { remembered, speed, under: !remembered })
     haptic.tap()
     sfx.paper()
-    tellMuc({ type: 'answer', where: 'flash', right: remembered })
     // Updated here, not on render: a second answer in the same frame must see the next card.
     queueRef.current = remembered ? rest : [...rest, first]
     setQueue(queueRef.current)
@@ -118,10 +114,7 @@ export function CardDeck({ words, examples, onFinish, onExit }: Props) {
           <ArrowLeft size={18} aria-hidden="true" /> Thoát
         </button>
         <span className="fc-progress-label" aria-label={`Thẻ ${position} trên ${total}`}>{position}/{total}</span>
-        <span className="fc-topbar-end">
-          <button type="button" className="fc-btn fc-btn-ghost" onClick={onFinish}>Vào kiểm tra luôn</button>
-          <SessionMuc where="flash" noun="thẻ" card={turn} left={queue.length} />
-        </span>
+        <button type="button" className="fc-btn fc-btn-ghost" onClick={onFinish}>Vào kiểm tra luôn</button>
       </div>
       <div className="fc-bar fc-bar-spring" aria-hidden="true"><span style={{ transform: `scaleX(${known / total})` }} /></div>
 
@@ -198,7 +191,6 @@ const Faces = memo(function Faces({ card, flipped, ex, single, parts, mnemonic, 
       <div className="fc-face fc-back" inert={!flipped || undefined}>
         <div className="fc-back-head">
           <span className="fc-back-han" lang="zh">{card.word}</span>
-          <KinSlot at="card" hanzi={card.word} />
           <SpeakBtn text={card.word} pinyin={card.pinyin} />
         </div>
         <div className="fc-back-py"><TonePinyin pinyin={card.pinyin} /></div>

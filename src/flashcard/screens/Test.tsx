@@ -1,8 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useModalDialog } from '../../utils/useModalA11y'
-import { tellMuc } from '../../mascot/bus'
-import { SessionMuc } from '../../mascot/session/SessionMuc'
 import { inkBurst } from '../../motion/fx'
 import { sfx } from '../../motion/sfx'
 import { prefersReducedMotion } from '../../hooks/useSwipe'
@@ -88,7 +86,6 @@ export function Test({ words, examples, pool, onFinish, onExit }: Props) {
     setPoints(pointsRef.current)
     setResolved(pts)
     const ok = pts.every((p) => p.correct)
-    tellMuc({ type: 'answer', where: 'flash', right: ok })
     streakRef.current = ok ? streakRef.current + 1 : 0
     setStreak(streakRef.current)
     // The match question sounds each triple as it goes.
@@ -104,7 +101,6 @@ export function Test({ words, examples, pool, onFinish, onExit }: Props) {
     resolvedRef.current = null
     setResolved(null)
     if (idx + 1 >= plan.questions.length) {
-      tellMuc({ type: 'session', where: 'flash', right: pointsRef.current.filter((p) => p.correct).length, total: plan.total })
       onFinish(pointsRef.current, plan.total)
     } else {
       sendOff(headRef.current?.firstElementChild ?? null, exitRef.current)
@@ -172,7 +168,6 @@ export function Test({ words, examples, pool, onFinish, onExit }: Props) {
           <ArrowLeft size={18} aria-hidden="true" /> Thoát
         </button>
         <span className="fc-progress-label" aria-label={`Đã trả lời ${answered} trên ${plan.total} điểm`}>{answered}/{plan.total}</span>
-        <SessionMuc where="flash" noun="câu" card={idx} left={plan.questions.length - idx} />
       </div>
       <div className="fc-bar fc-bar-spring" aria-hidden="true"><span style={{ transform: `scaleX(${answered / plan.total})` }} /></div>
       {plan.offline && <p className="fc-notice">Không tải được câu ví dụ nên bài kiểm tra chỉ gồm câu hỏi về từ.</p>}

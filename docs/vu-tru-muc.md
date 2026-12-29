@@ -1,5 +1,7 @@
 # Vũ trụ Mực: hệ thống 100 nhân vật
 
+> **29/12/2026: đã gỡ khỏi app, sẽ làm lại sau.** Code cũ nằm ở commit 9548551 của repo FE (`src/mascot`, `src/world`). Tài liệu này giữ lại để tham khảo.
+
 Ngày lập: 23/12/2026. Nối tiếp [ke-hoach-muc-song.md](ke-hoach-muc-song.md) (một con Mực biết sống) và [DESIGN-SYSTEM.md](../DESIGN-SYSTEM.md) mục 5b.
 
 Tài liệu này là "kinh thánh nhân vật": thế giới, cốt truyện, sáu hệ thống (nhân vật, biểu cảm, cảm xúc, suy nghĩ, nói năng, trang phục), danh sách 100 nhân vật, cách mở khoá, cách ra tiền, và phần giao việc. Ai viết lời, vẽ hình hay viết mã cho Mực đều bắt đầu từ đây.

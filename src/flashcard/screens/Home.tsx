@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ChevronDown, Shuffle } from 'lucide-react'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
-import { usePlayPrefs } from '../../motion/prefs'
 import { FLASH_LEVELS, type FlashLevel, type FlashStore, type Phase, type Word } from '../engine/types'
 import { buildPhases } from '../engine/phases'
 import { phasePassed, PASS_PERCENT } from '../engine/store'
@@ -48,7 +47,6 @@ export function Home({ words, store, fresh, back, onFreshShown, onLevel, onStart
     [phases],
   )
   const wide = useMediaQuery('(min-width: 600px)')
-  const { mascot } = usePlayPrefs()
   const [freshNow, setFreshNow] = useState(() => new Set(fresh))
   const currentRef = useRef<HTMLButtonElement>(null)
 
@@ -75,8 +73,6 @@ export function Home({ words, store, fresh, back, onFreshShown, onLevel, onStart
       current={next?.index}
       fresh={freshNow}
       amp={wide ? 96 : 64}
-      wide={wide}
-      mascot={mascot}
       currentRef={currentRef}
       onStart={onStartPhase}
     />

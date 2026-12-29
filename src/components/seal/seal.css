@@ -1,0 +1,34 @@
+/* The vermilion print a teacher leaves: at the end of a session (Finale) and on the flashcard path. */
+:root { --seal-print: #c23a30; }
+html.dark { --seal-print: #dc5549; }
+
+/* Carved strokes are paper-coloured, the frame is a thin carved line. */
+.seal-mark {
+  --s: var(--seal-size, 72px);
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--s);
+  height: var(--s);
+  border-radius: calc(var(--s) * 0.16);
+  background: var(--seal-print);
+  color: #fffaf2;
+  rotate: -7deg;
+  flex: none;
+}
+.seal-mark::before { content: ''; position: absolute; inset: calc(var(--s) * 0.07); border: calc(var(--s) * 0.028) solid currentColor; border-radius: calc(var(--s) * 0.1); opacity: 0.9; }
+.seal-mark > span { font: 700 calc(var(--s) * 0.62) / 1 var(--font-han); }
+.seal-mark-2 > span { width: 1em; font-size: calc(var(--s) * 0.38); line-height: 1.08; }
+/* 900ms; the print touches the paper at 37% (LAND_MS in Finale.tsx and Path.tsx). */
+@keyframes seal-in { 0%, 36% { opacity: 0; scale: 1.25; } 37% { opacity: 1; scale: 1.08; } 60%, 100% { opacity: 1; scale: 1; } }
+.seal-mark.is-stamping { animation: seal-in 900ms var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) {
+  .seal-mark.is-stamping { animation: none; }
+}
+
+.finale { display: grid; justify-items: center; gap: var(--space-2); }
+.finale-stage { display: grid; place-items: center; padding-top: var(--space-5); }
+.finale-print { display: grid; place-items: center; width: 92px; height: 92px; }
+.finale-cap { font-size: var(--text-md); color: var(--ink-3); }
+.finale-cap [lang='zh'] { font-family: var(--font-han); font-size: var(--text-lg); color: var(--ink); }
+.finale-cap b { font-family: var(--font-display); color: var(--ink); }

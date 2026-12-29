@@ -40,7 +40,7 @@ export function resolvePath(pathname: string, protocol = 'https:'): RouteKind {
     return null
   }
   p = p.replace(/\/+$/, '') || '/'
-  // /muc is Xứ Mực; main.tsx tells it from the lessons.
+  // /muc was Xứ Mực: main.tsx sends its old address to the lessons.
   if (p === '/' || p === '/index.html' || p === '/muc') return 'app'
   if (p === '/admin') return 'admin'
   if (/^\/(?:c|hanzi)\/\p{Script=Han}$/u.test(p)) return 'app'

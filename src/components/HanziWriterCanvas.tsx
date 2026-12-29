@@ -8,7 +8,6 @@ import { useStrokeData } from '../hooks/useStrokeData'
 import { haptic } from '../utils/haptic'
 import { inkBurst } from '../motion/fx'
 import { sfx } from '../motion/sfx'
-import { tellMuc } from '../mascot/bus'
 import { hasScene } from '../scenes'
 import { SceneControls, SceneStage, useScene } from './SceneStage'
 import './writing.css'
@@ -26,10 +25,6 @@ interface HanziWriterCanvasProps {
   onBusyChange?: (busy: boolean) => void
   /** Transform/opacity applied to a wrapper around the glyph only (swipe drag feedback); grid and controls stay put. */
   dragStyle?: React.CSSProperties
-  /** Writing to summon somebody (cast/book): only the square and the writing controls, no marking of mistakes. */
-  ritual?: boolean
-  /** A stroke was written right (its index). */
-  onStroke?: (index: number) => void
 }
 
 /** Re-renders when the <html class="dark"> flag flips so canvas colours follow the theme. */
@@ -57,13 +52,7 @@ export function HanziWriterCanvas({
   onCompleteQuiz,
   onBusyChange,
   dragStyle,
-  ritual = false,
-  onStroke,
 }: HanziWriterCanvasProps) {
-  const stroked = useRef(onStroke)
-  stroked.current = onStroke
-  const written = useRef(hanzi)
-  written.current = hanzi
   const boxRef = useRef<HTMLDivElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const writerRef = useRef<HanziWriter | null>(null)
@@ -74,7 +63,7 @@ export function HanziWriterCanvas({
     setShownHanzi(hanzi)
     if (mode === 'scene') setMode('display')
   }
-  const canScene = !ritual && hasScene(hanzi)
+  const canScene = hasScene(hanzi)
   // While a scene is on, everything under it stays as in Chữ.
   const writerMode = mode === 'scene' ? 'display' : mode
   const [isPaused, setIsPaused] = useState(false)
@@ -100,7 +89,6 @@ export function HanziWriterCanvas({
       onCorrectStroke: (d: { strokeNum: number }) => {
         haptic.tap()
         setCurrentStrokeIndex(d.strokeNum + 1)
-        stroked.current?.(d.strokeNum)
       },
       onMistake: (d: { totalMistakes: number }) => {
         haptic.error()
@@ -109,7 +97,6 @@ export function HanziWriterCanvas({
       onComplete: (summary: { totalMistakes: number }) => {
         setQuizResult({ mistakes: summary.totalMistakes })
         sfx.right(1)
-        tellMuc({ type: 'did', what: 'write', at: written.current })
         onCompleteQuiz?.(summary.totalMistakes)
       },
     }),
@@ -337,13 +324,13 @@ export function HanziWriterCanvas({
         <div ref={containerRef} className={`st-writer${mode === 'animate' ? ' st-writer-align' : ''}`} data-mode={writerMode} hidden={showStatic || scene.ready} />
         {mode === 'scene' && <SceneStage scene={scene} hanzi={hanzi} />}
         </div>
-        {mode === 'quiz' && quizResult?.mistakes === 0 && !ritual && (
+        {mode === 'quiz' && quizResult?.mistakes === 0 && (
           <span ref={splash} className="st-praise" lang="zh" aria-hidden="true">对</span>
         )}
       </div>
 
-      {!ritual && <div className="st-segmented slide-ind" ref={segRef} data-scene={canScene || undefined} role="group" aria-label="Chế độ chữ Hán">
-        {/* The wrapper takes no box. It keeps Nét and Viết the 2nd and 3rd child (the tour finds Viết that way). */}
+      <div className="st-segmented slide-ind" ref={segRef} data-scene={canScene || undefined} role="group" aria-label="Chế độ chữ Hán">
+        {/* The wrapper takes no box. It keeps Nét and Viết the 2nd and 3rd child. */}
         <div className="st-seg-lead">
           <button type="button" className={mode === 'display' ? 'active' : ''} aria-pressed={mode === 'display'} onClick={() => setMode('display')} title="Xem chữ">
             Chữ
@@ -360,7 +347,7 @@ export function HanziWriterCanvas({
         <button type="button" className={mode === 'quiz' ? 'active' : ''} aria-pressed={mode === 'quiz'} aria-disabled={noData || undefined} disabled={noData} onClick={() => (mode === 'quiz' ? setMode('quiz') : handleStartQuiz())} title={noData ? 'Chưa có dữ liệu nét viết cho chữ này' : 'Tập viết lên ô kẻ'}>
           Viết
         </button>
-      </div>}
+      </div>
 
       <div className={`st-controls${idle ? '' : ' on'}${mode === 'scene' ? ' is-scene' : ''}${failed ? ' is-msg' : ''}`} aria-live="polite" aria-hidden={idle ? true : undefined} {...(idle ? { inert: true } : {})}>
         {mode === 'scene' && !noData && <SceneControls scene={scene} />}
@@ -395,7 +382,7 @@ export function HanziWriterCanvas({
             </span>
           </>
         )}
-        {!!charData && mode === 'quiz' && !(ritual && quizResult) && (
+        {!!charData && mode === 'quiz' && (
           <>
             {quizResult ? (
               <>
@@ -416,7 +403,7 @@ export function HanziWriterCanvas({
                   Gợi ý
                 </button>
                 <span className="st-stroke-status">
-                  {totalStrokes > 0 ? <><b>Nét {Math.min(currentStrokeIndex + 1, totalStrokes)}/{totalStrokes}</b>{liveMistakes > 0 && !ritual && ` · sai ${liveMistakes}`}</> : 'Vẽ từng nét'}
+                  {totalStrokes > 0 ? <><b>Nét {Math.min(currentStrokeIndex + 1, totalStrokes)}/{totalStrokes}</b>{liveMistakes > 0 && ` · sai ${liveMistakes}`}</> : 'Vẽ từng nét'}
                 </span>
               </>
             )}

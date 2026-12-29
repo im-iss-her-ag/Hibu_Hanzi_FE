@@ -5,8 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 // Tokens FIRST, before anything that can pull in CSS: the build emits them as an earlier chunk (shared with
 // widget.html), so any other position makes dev and production cascade differently.
 import './styles/tokens.css'
-// What the lessons and the land share (the land has dialogs too). Everything the lessons alone need is in ./lessons,
-// so /muc does without it.
+// What every route shares. Everything the lessons alone need is in ./lessons, so /admin does without it.
 // Dialog system next: every dialog's own stylesheet refines it at equal specificity.
 import './styles/dialog.css'
 import './fonts.css'
@@ -16,8 +15,6 @@ import { registerServiceWorker } from './pwa'
 import { CrashBoundary, ErrorSurface, FailurePage, loadPages, NotFoundPage } from './errors/CrashBoundary'
 import { resolvePath } from './errors/classify'
 import { UpdateToast } from './errors/UpdateToast'
-import { leaveWorld, useInWorld } from './world/nav'
-import { isWorld } from './world/place'
 
 installPressFeedback()
 registerServiceWorker()
@@ -29,9 +26,9 @@ const queryClient = new QueryClient({
 
 // The review page is its own chunk, fetched only on /admin, so learners never download it.
 const AdminApp = lazy(() => import('./admin/AdminApp'))
-// Xứ Mực, the land of the squids: a page beside the lessons, with an address of its own.
-const World = lazy(() => import('./world/World'))
 const route = resolvePath(window.location.pathname, window.location.protocol)
+// The address of a page that is gone (Xứ Mực): old links and installed icons land on the lessons.
+if (/^\/muc\/?$/.test(window.location.pathname)) window.history.replaceState(null, '', '/')
 const lessons = () => import('./lessons')
 const App = lazy(() => lessons().then((m) => ({ default: m.App })))
 
@@ -44,11 +41,10 @@ try {
 }
 
 function Root() {
-  const inWorld = useInWorld()
   if (route === 'app') {
     return (
       <>
-        {inWorld ? <Suspense fallback={null}><World onLeave={() => leaveWorld()} onStudy={leaveWorld} /></Suspense> : <Suspense fallback={null}><App /></Suspense>}
+        <Suspense fallback={null}><App /></Suspense>
         <UpdateToast />
       </>
     )
@@ -65,7 +61,7 @@ function Root() {
 
 // On a lesson's address the first paint of index.html stays until the lessons are here, as before. A failed load
 // renders all the same: the lazy App throws and CrashBoundary says so.
-const first = route === 'app' && !isWorld(window.location.pathname) ? lessons() : Promise.resolve()
+const first = route === 'app' ? lessons() : Promise.resolve()
 const render = () =>
   createRoot(document.getElementById('root')!).render(
     <StrictMode>

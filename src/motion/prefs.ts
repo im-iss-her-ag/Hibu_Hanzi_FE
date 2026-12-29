@@ -1,19 +1,17 @@
-// Two switches the learner owns: short sound effects, and the companion that talks. (Movement follows the
-// system's "reduce motion" setting; there is no third switch.) Device-only: not part of backup or sync.
+// The switch the learner owns: short sound effects. (Movement follows the system's "reduce motion" setting.) Device-only: not part of backup or sync.
 import { useSyncExternalStore } from 'react'
 
 export interface PlayPrefs {
   sound: boolean
-  mascot: boolean
 }
 
 export const PLAY_KEY = 'hibu_play_v1'
-const DEFAULTS: PlayPrefs = { sound: true, mascot: true }
+const DEFAULTS: PlayPrefs = { sound: true }
 
 export function parsePrefs(raw: string | null): PlayPrefs {
   try {
     const o = raw ? (JSON.parse(raw) as Partial<PlayPrefs> | null) : null
-    return { sound: o?.sound !== false, mascot: o?.mascot !== false }
+    return { sound: o?.sound !== false }
   } catch {
     return DEFAULTS
   }

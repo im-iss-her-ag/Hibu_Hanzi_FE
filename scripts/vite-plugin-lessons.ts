@@ -1,4 +1,4 @@
-// src/lessons.ts is a chunk of its own so that /muc does without it; index.html still asks for it, and for what it
+// src/lessons.ts is a chunk of its own so that /admin does without it; index.html still asks for it, and for what it
 // imports, with the page: the lessons must not wait a round trip for it.
 import type { Plugin, Rollup } from 'vite'
 

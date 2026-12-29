@@ -1,4 +1,4 @@
-/* "Play" motion: the only place in the app allowed to overshoot. Use it for the mascots, for right / wrong feedback
+/* "Play" motion: the only place in the app allowed to overshoot. Use it for right / wrong feedback
    and for finishing something. Everything else keeps the calm easings of tokens.css / transitions.css.
    transform, opacity and clip-path only. */
 :root {

@@ -11,7 +11,7 @@ export function labelSide(i: number): 'left' | 'right' {
 }
 
 export const ROW_H = 112
-/** The current stop is taller: a bigger node with Mực beside it. */
+/** The current stop is taller: it has a bigger node. */
 export const CURRENT_ROW_H = 132
 
 /** Row heights and node centres (px from the top) for `count` stops; `current` is -1 when none is current. */
