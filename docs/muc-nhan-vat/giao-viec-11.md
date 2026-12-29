@@ -56,7 +56,7 @@ App học chữ Hán cho người Việt. Bấm một chữ, **cả chữ chảy
 - **Mốc đứng yên**: có di chuyển thì phải có một vật không nhúc nhích (cây, nhà, cột) để thấy được là đang di chuyển. Còn lại gần như đứng yên.
 - **Nghĩa nằm ở hướng** thì có đúng một mũi tên đỏ: thẳng `DO_CANH.muiTen`, cong `dt.muiTenTheo`. Không có gì về hướng thì đừng thêm mũi tên.
 - **Nhấp nháy đỏ** theo kịch bản: cả con `dt.nhayNguoi`, một tay `dt.nhayTay`, một phần của vật `sang: nhapDo(từ, đến)`. Bắt đầu khoảng giây 1.15 hoặc đúng lúc việc xảy ra. Lúc ấy không thứ gì khác màu đỏ son, trừ mũi tên.
-- **Tay mực là tua**, không ngón. Cận cảnh dùng `dt.tayTo`: `thuon` để ấn, chỉ, chạm; `xoe` để vỗ, đẩy, đỡ; `quan` để cầm cán, cầm bút, cầm dây. Không dùng bàn tay người `bantay`.
+- **Tay mực là một cái xúc tu trơn.** Cấm mọi hình giống bàn tay người: không thuỳ, không ngón, không ngón cái, không nắm đấm có vạch khớp, kể cả khi bám mép tường hay cầm cán. Muốn nắm thì cuộn chót tua lại, muốn đỡ thì võng tua thành cái nôi (xem 有 没 拿), muốn bám thì vắt tua qua (xem 筑). Cận cảnh dùng `dt.tayTo`: `thuon` để ấn, chỉ, chạm; `xoe` (đầu tua bầu tròn, không phải xoè ngón) để vỗ, đẩy, đỡ; `quan` để cầm cán, cầm bút, cầm dây. Không dùng bàn tay người `bantay`.
 - **Chữ chảy thành ai?** Thành thứ mang nghĩa: người làm động từ, hoặc vật tự đổi (nhóm 39). `than.D` nhìn riêng cái bóng đã đoán ra mới sướng.
 - **Bong bóng thoại** (`dt.bongThoai`) và bong bóng nghĩ (`DO_CANH.bongNghi`) chỉ chứa **hình hoặc dấu**, không câu chữ, trừ 语.
 - Đồ vật là chính thì có mắt, nó phản ứng: cái hộp bị đẩy ngửa mắt ra sau, bao cát chờ đòn. Vật bị cắt, bị ăn thì **không mắt**.
@@ -264,7 +264,7 @@ Chữ nào không nhắc thì theo đúng kịch bản.
 - 写 教 签 描: cùng tờ giấy to, cùng cây bút cầm bằng `tayTo` `quan`. 写 chữ 人 hai nét, đúng thứ tự, mực ướt loang nhẹ. 教 tua to của cô cầm tua nhỏ của bé viết 人, rồi thả ra, bé tự viết lại hơi méo. 签 một đường ngoằn ngoèo kéo dài, gạch chân một cái. 描 bút đi đúng trên nét đứt.
 - 画: con mèo vẽ bằng vài nét, mở mắt, nhảy ra ngoài tranh, tranh trống. 抄: mắt liếc trái, bút chạy phải; vở phải y hệt, cả vết mực. 印: máy in rung, tờ nào cũng in một con mực, con cuối in lệch nhăn mặt.
 - 折: gấp thật từng bước theo nét đứt, phóng đi lượn một vòng. 糊: hồ, giấy áp lên khung, miết, diều mở mắt. 抽: tờ sau trồi lên thay tờ trước, tờ có mắt ngơ ngác. 扔: ném qua vai không nhìn, đống giấy sau lưng lăn thêm một viên.
-- 作: khuông nhạc trống, đặt từng nốt, đủ thì cả hàng mở mắt nhảy. 阅: kính trễ xuống, tờ bay từ chồng trái sang chồng phải. 赞: `DO_CANH.ngonCai` bay lên, bé vui nảy.
+- 作: khuông nhạc trống, đặt từng nốt, đủ thì cả hàng mở mắt nhảy. 阅: kính trễ xuống, tờ bay từ chồng trái sang chồng phải. 赞: tim đỏ bay lên (không vẽ ngón cái), bé vui nảy.
 
 ### V11. Đọc mã `厨 锅` (`nhom/9.js`), `慌` (`nhom/26.js`, `bepnoi`), `甜` (`nhom/24.js`), `满` (`nhom/23.js`)
 - **Vẽ đầu tiên** `DO_CANH.bep` (bếp và nồi, lửa, hơi theo mức 0 tới 1) và `NHAN_VAT.thot` (thớt). Quả, củ bị cắt không có mắt.

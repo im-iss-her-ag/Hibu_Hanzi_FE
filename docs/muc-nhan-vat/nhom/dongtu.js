@@ -40,7 +40,7 @@
     return `<g opacity="${f(k * 100) / 100}">${vach(s, mau, day)}</g>`
   }
   /** Tay cận cảnh: một cái tua to đi từ mép khung P0 tới chỗ chạm P1. Tay mực là tua, không có ngón như tay người.
-      hinh: 'thuon' (đầu tua thuôn: ấn, chạm, chỉ), 'xoe' (ba thuỳ tròn xoè: vỗ, đẩy, đỡ, chặn), 'quan' (đầu tua quấn quanh vật ở P1, bán kính r: cầm cán, cầm dây, cầm bút).
+      hinh: 'thuon' (đầu tua thuôn: ấn, chạm, chỉ), 'xoe' (đầu tua bầu tròn: vỗ, đẩy, đỡ, chặn), 'quan' (đầu tua quấn quanh vật ở P1, bán kính r: cầm cán, cầm dây, cầm bút).
       cong: độ cong, dương là phồng sang trái hướng đi. day: [bề dày ở gốc, ở đầu]. Trả về { sau, truoc }: vật nằm giữa hai lớp ấy (chỉ 'quan' có lớp truoc). */
   const tayTo = ([x0, y0], [x1, y1], { hinh = 'thuon', cong = 0.18, day = [104, 62], r = 44, mau = MAU_SAC.muc, xoe = 1 } = {}) => {
     const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1, cx = (x0 + x1) / 2 + dy * cong * 1.6, cy = (y0 + y1) / 2 - dx * cong * 1.6, n = 26, T = [], P = [], vienG = `stroke="${GIAY}" stroke-width="16" stroke-linejoin="round"`
@@ -48,7 +48,7 @@
     for (let i = 0; i <= n; i++) { const u = i / n, v = 1 - u, x = v * v * x0 + 2 * u * v * cx + u * u * x1, y = v * v * y0 + 2 * u * v * cy + u * u * y1, a = 2 * v * (cx - x0) + 2 * u * (x1 - cx), b = 2 * v * (cy - y0) + 2 * u * (y1 - cy), h = Math.hypot(a, b) || 1, w = tron(day[0], day[1], u) / 2 * (hinh === 'thuon' ? 1 - 0.22 * u ** 6 : 1); if (hinh === 'quan' && Math.hypot(x - x1, y - y1) < dinh * 0.9) break; T.push([x - (b / h) * w, y + (a / h) * w]); P.push([x + (b / h) * w, y - (a / h) * w]) }
     const A = T.at(-1), B = P.at(-1), tx = (A[0] + B[0]) / 2, ty = (A[1] + B[1]) / 2, w = Math.hypot(A[0] - B[0], A[1] - B[1]) / 2, g = Math.atan2(y1 - cy, x1 - cx), g1 = Math.atan2(B[1] - A[1], B[0] - A[0]), mu = Array.from({ length: 9 }, (_, i) => { const a = g1 + PI - ((i + 1) / 10) * PI; return [tx + C(a) * w, ty + S(a) * w] })
     const noi = (Q) => 'M' + Q.map(([x, y]) => `${f(x)} ${f(y)}`).join('L') + 'Z', ong = noi([...T, ...mu, ...P.reverse()]); let dau = '', truoc = ''
-    if (hinh === 'xoe') dau = [-52, 0, 52].map((q) => { const a = g + (q * xoe * PI) / 180, l = day[1] * (q ? 0.86 : 1.02); return [x1 + C(a) * l, y1 + S(a) * l, day[1] * 0.45] }).map(([x, y, q]) => (m, v) => `<path d="M${f(x1)} ${f(y1)}L${f(x)} ${f(y)}" stroke="${m}" stroke-width="${f(q * 2 + v)}" stroke-linecap="round" fill="none"/>`)
+    if (hinh === 'xoe') dau = [(m, v) => `<circle cx="${f(x1)}" cy="${f(y1)}" r="${f(day[1] * (0.5 + 0.16 * xoe) + v / 2)}" fill="${m}"/>`]
     if (hinh === 'quan') { // vòng quấn: nửa sau nằm dưới vật, nửa trước nằm trên vật, chót tua thon lại
       const cung = (a, b, w0, w1) => { const N = 16, O = [], I = []; for (let i = 0; i <= N; i++) { const u = i / N, q = tron(a, b, u), h = tron(w0, w1, u) / 2, R = r + day[1] * 0.3 - u * 5; O.push([x1 + C(q) * (R + h), y1 + S(q) * (R + h)]); I.push([x1 + C(q) * (R - h), y1 + S(q) * (R - h)]) } const e = I.at(-1), o = O.at(-1), c = [(e[0] + o[0]) / 2, (e[1] + o[1]) / 2]; return mien(noi([...O, ...I.reverse()]), mau) + cham(f(c[0]), f(c[1]), f(w1 / 2), mau) }
       const q0 = Math.atan2(ty - y1, tx - x1), v = day[1] * 0.9; return { sau: mien(ong, mau, vienG) + cung(q0 - 0.35, q0 + PI * 0.75, v, v * 0.82) + mien(ong, mau), truoc: cung(q0 + 0.3, q0 - PI * 1.12, v, v * 0.42) }

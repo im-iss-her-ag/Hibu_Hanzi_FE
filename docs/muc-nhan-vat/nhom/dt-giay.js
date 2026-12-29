@@ -451,4 +451,74 @@
       },
     },
   })
+
+  /* ================= MẺ 2 (giao-viec-16.md): 赞 ================= */
+  {
+    const tua = () => DO_CANH.tuaNuoc
+    const VM = `stroke="${GIAY}" stroke-width="7" stroke-linejoin="round" paint-order="stroke"`
+    const MEO0 = NHAN_VAT.conmeo.than.D, XAM0 = NHAN_VAT.conmeo.mau.mau ?? NHAN_VAT.conmeo.mau, HONG0 = '#e58f9c'
+    const tim0 = (X, Y, r, g = 0) => (r < 2 ? '' : `<g transform="translate(${f(X)} ${f(Y)}) rotate(${f(g)})"><path d="M0 ${f(r)}C${f(-r * 1.55)} 0 ${f(-r)} ${f(-r * 1.2)} 0 ${f(-r * 0.36)}C${f(r)} ${f(-r * 1.2)} ${f(r * 1.55)} 0 0 ${f(r)}Z" fill="${M.son}" stroke="${GIAY}" stroke-width="8" stroke-linejoin="round" paint-order="stroke"/>${vach(`M${f(-r * 0.62)} ${f(-r * 0.3)}Q${f(-r * 0.52)} ${f(-r * 0.62)} ${f(-r * 0.24)} ${f(-r * 0.62)}`, '#f7b9a8', r * 0.16)}</g>`)
+    /** Bức tranh con mèo, tâm (0, 0), rộng 320 cao 290. vui: mèo cười. */
+    const tranh = (vui) => {
+      const meo = `<g transform="translate(0 112) scale(1.95)">${vach('M24-7C44-3 58-12 56-32C54-46 62-52 58-64', XAM0, 11)}<path d="${MEO0}" fill="${XAM0}"/>${mien(outline([[0, -46], [13, -40], [16, -24], [0, -12], [-16, -24], [-13, -40]]), M.trang)}${mien('M17-95L26-107L30-92ZM-17-95L-27-107L-31-92Z', HONG0)}${vui ? vach('M-20-70Q-14.5-79-9-70M9-70Q14.5-79 20-70', M.muc, 4) + mien('M-9-61Q0-41 9-61Z', '#8a2c23') : cham(-14.5, -72, 5, M.muc) + cham(14.5, -72, 5, M.muc) + vach('M-7-57Q-3.5-53 0-57Q3.5-53 7-57', M.muc, 2.4)}${mien('M-5-65.5H5.5L0-59.5Z', HONG0)}${vach('M23-61L39-65M23-56L39-55M-23-61L-39-65M-23-56L-39-55', M.trang, 2.4)}${E(-13, -3, 10, 5.5, M.trang)}${E(13, -3, 10, 5.5, M.trang)}</g>`
+      return hop(-160, -145, 160, 145, 14, GO, VM) + hop(-138, -123, 138, 123, 6, TRANG) + `<circle cx="-100" cy="-84" r="20" fill="#f2b632"/>` + vach('M-118 108q6-18 14 0q6-20 14 0M84 108q6-18 14 0q6-20 14 0', '#7faa52', 8) + meo + (vui ? toe(0, -84, 0.45, { n: 5, r: 62, d: 30, w: 8, g0: -160, g1: -20, mau: '#f2b632' }) : '')
+    }
+    /** Chỗ và cỡ bức tranh lúc t: từ bên hông, vòng ra ngoài mặt rồi giơ cao trên đầu. */
+    const DUONG = [[858, 852], [952, 640], [884, 392], [712, 388]]
+    const choTranh = (t) => { const u = muot((t - 0.6) / 1.25), v = 1 - u, [X, Y] = [0, 1].map((j) => v * v * v * DUONG[0][j] + 3 * v * v * u * DUONG[1][j] + 3 * v * u * u * DUONG[2][j] + u * u * u * DUONG[3][j]); return [X, Y - 16 * S(kep((t - 5.95) / 0.5) * PI) - 12 * S(kep((t - 6.55) / 0.5) * PI), tron(0.42, 1, muot((t - 0.6) / 1.25)), 9 * (1 - u) + 1.6 * S(t * 3.4) * khoang(t, 1.8, 5.8, 0.3)] }
+    /** Sáu trái tim: chỗ đáp quanh khung và góc nghiêng. */
+    const TIM = [[534, 268, -18], [716, 214, 4], [890, 262, 20], [914, 468, 14], [526, 462, -14], [606, 572, -6]]
+    Object.assign(CANH, {
+      赞: {
+        lon: 4.2, dat: 930, D: 8.8,
+        vai: {
+          ban: { ai: 'muctinh', x: 220, y: 942, lon: 0.91, them: ['aomau lam', 'mieng -40:1.15 0.4 cuoi 1.9 ha 2.3 cuoito 5.9 hato 6.4 cuoito 8.7 0'] },
+          con: { ai: 'muctinh', x: 712, y: 946, lon: 0.79, them: ['aomau cam', 'mieng -40:1.15 0.4 meo 1.9 ngang 2.8 cuoi 5.6 cuoito 8.7 0', 'maHong 3.4 8.6'] },
+        },
+        dien: ['2.05 ban mat sao 2.5', '4.7 ban mat vui 3.9', '3.6 con mat vui 0.8', '5.85 con mat vui 2.8'],
+        sua(the, ta, vai) {
+          const D = this.D, a = the.ban, b = the.con, ma = vai.ban.m, mb = vai.con.m; nin(ma, a, ta, D, 0); nin(mb, b, ta, D, 0)
+          const [X, Y] = choTranh(ta)
+          // Bạn: ngó sang tranh, chồm tới, rồi mỗi lần một tua vung lên là một trái tim.
+          const ngoTr = khoang(ta, 0.7, 4.8, 0.3); a.gx = tron(a.gx, 0.9, ngoTr); a.gy = tron(a.gy, -0.55, ngoTr)
+          const chom = khoang(ta, 1.95, 2.7, 0.2); a.rot += 7 * chom + 3 * khoang(ta, 1.95, 5.8, 0.3); a.dx += 7 * chom; a.q += 0.03 * chom
+          const gui = khoang(ta, 2.45, 5.65, 0.2), vung = TIM.reduce((s, _, i) => s + xung(ta, 2.52 + i * 0.5, 2.8 + i * 0.5), 0)
+          giau(a); a.tay.T = { c: [-40, -14], k: 1, dai: 44 }
+          a.tay.P = phaTay({ c: [34, -16], k: 1, dai: 44 }, { c: [52 + 5 * vung, -78 - 12 * vung], k: 0.6, dai: 54 }, gui)
+          const vo = khoang(ta, 5.85, 8.9, 0.25); if (vo > 0.02) for (const [k, s] of [['T', -1], ['P', 1]]) a.tay[k] = phaTay(a.tay[k], { c: [s * 50, -74 + 7 * S(ta * 9 + s)], k: 0.8, dai: 52 }, vo)
+          a.q -= 0.02 * vung; a.dy -= 6 * Math.abs(S((ta - 5.9) * 6)) * khoang(ta, 5.9, 7.3, 0.2)
+          // Mực con: rụt rè (co người, nhìn xuống), thấy tim thì má hồng, cuối nảy lên.
+          giau(b)
+          const rut = khoang(ta, 0.5, 2.3, 0.25); b.q += 0.05 * rut; b.rot += 4 * rut; b.gy = tron(b.gy, 0.6, khoang(ta, 0.6, 1.9, 0.2)); b.gx = tron(b.gx, -0.3, rut)
+          const xem = khoang(ta, 2.0, 3.5, 0.2) + khoang(ta, 4.4, 5.6, 0.2); b.gx = tron(b.gx, -0.95, xem); b.gy = tron(b.gy, -0.3, xem)
+          const nay1 = khoang(ta, 5.9, 7.5, 0.15) * Math.abs(S((ta - 5.9) * 5.6)); b.dy -= 13 * nay1; b.q -= 0.05 * nay1; b.q += 0.05 * xung(ta, 5.7, 5.95)
+        },
+        dung(x) {
+          const nen = x.el(x.sau, 'g'), tr = x.el(x.truoc, 'g'), giuTay = x.el(x.truoc, 'g'), tim = x.el(x.truoc, 'g'), ma = x.vai.ban.m, mb = x.vai.con.m
+          const T1 = tua().tuaVai(x, 'con'), T2 = tua().tuaVai(x, 'con')
+          return (ta, the, { hien }) => {
+            const h = kep(hien), a = the.ban, b = the.con
+            viet(nen, h < 0.02 ? '' : `<g opacity="${r3(h)}">${mien('M-20 918C240 904 520 922 760 912S960 908 1044 916V1060H-20Z', SAN)}</g>`)
+            const [X, Y, k, g] = choTranh(ta), c = C(g * RAD), s = S(g * RAD), diem = ([u, v]) => [X + k * (u * c - v * s), Y + k * (u * s + v * c)]
+            // Hai tua của mực con quấn hai góc dưới khung.
+            const co = Math.max(0.6, k), vong = { r: Math.max(17, 20 * k), vong: 235, c: 0.5 }, day = [23 * co, 11 * co], cam = muot((ta - 0.2) / 0.35), G1 = diem([-132, 140]), G2 = diem([132, 140]), u = muot((ta - 0.6) / 1.25)
+            const o1 = T1(the, cam > 0.02 ? tua().TUA.quan(mb.raSan(b, [-27, -44]), tron(20, -160, u), G1, { ...vong, tu: tron(30, -90, u), chieu: 1 }) : null, { w: day, k: h * cam })
+            const o2 = T2(the, cam > 0.02 ? tua().TUA.quan(mb.raSan(b, [27, -44]), tron(10, -25, u), G2, { ...vong, tu: tron(60, -90, u), chieu: -1 }) : null, { w: day, k: h * cam })
+            viet(tr, h < 0.02 ? '' : nhom(X, Y, g, k * h, tranh(ta >= 5.85)))
+            viet(giuTay, h < 0.02 ? '' : tua().deLen(o1, 0.8) + tua().deLen(o2, 0.8))
+            // Tim từ tua bạn bay ra, dán quanh khung.
+            let o = ''
+            for (const [i, [tx, ty, tg]] of TIM.entries()) {
+              const t0 = 2.62 + i * 0.5, v = (ta - t0) / 0.62
+              if (v <= 0) continue
+              const A = ma.raSan(a, [66, -100]), w = kep(v), e = 1 - (1 - w) ** 2, px = tron(A[0], tx, e), py = tron(A[1], ty + (i === 5 ? 0 : 0), e) - 110 * S(w * PI) * (i === 5 ? 0.3 : 1)
+              const dap = v >= 1 ? 0.22 * rung(ta, t0 + 0.62, 17, 6) : 0, dap2 = 1 + 0.07 * S(ta * 7 + i) * len(ta, 5.9, 0.3)
+              o += tim0(px, py, 46 * tron(0.45, 1, e) * (1 + dap) * dap2, tg * e) + toe(tx, ty, (ta - t0 - 0.62) / 0.28, { n: 6, r: 48, d: 26, w: 7, mau: '#e5493c' })
+            }
+            viet(tim, h < 0.02 ? '' : `<g opacity="${r3(h)}">${o}</g>`)
+          }
+        },
+      },
+    })
+  }
 }

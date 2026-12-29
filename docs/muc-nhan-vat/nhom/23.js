@@ -1,6 +1,6 @@
 /* 23: 多少满空够缺剩有没单独, thêm 真对错 của nhóm 25. Xem giao-viec-10.md.
    Mỗi cặp một khung cảnh chung, viết một lần thành hàm: DIA (多 少), COC (满 空), BA_BAN (够 缺), TAY_TUI (有 没), BANG (对 错). Hai chữ chỉ khác một điểm.
-   Dùng chung được: DO_CANH.vien (viên kẹo gói giấy), donut, ngonCai (bàn tay giơ ngón cái), namXoe (bàn tay nắm rồi xoè). NHAN_VAT.coclon (cốc thuỷ tinh to), batthua (bát cơm ăn dở). DO_THEM.yemtui (quần yếm hai túi). */
+   Dùng chung được: DO_CANH.vien (viên kẹo gói giấy), donut. NHAN_VAT.coclon (cốc thuỷ tinh to), batthua (bát cơm ăn dở). DO_THEM.yemtui (quần yếm hai túi). */
 {
   const { goc, sao, giotNho, diBo, ruoi } = DO_CANH, { E, hop, len, khoang, xung, rung, tayToi, nin } = DO_CANH.tien, { khoa, doiDang } = DO_CANH.may
   const DAT = '#d6c6a0', VANG = '#e6b23a', NHAT = '#f6dc93'
@@ -84,12 +84,10 @@
     return `<g transform="translate(${s * 16.5} -30)">` + (ke > 0.02 ? `<g transform="translate(${s * -3.4} ${f(9 - 15 * ke)}) rotate(${s * -62}) scale(.17)">${vien(M.nghe)}</g><g transform="translate(${s * 3.6} ${f(10 - 15.5 * ke)}) rotate(${s * 74}) scale(.17)">${vien(M.ngoc)}</g>` : '')
       + mien(goc([[-9.5, 0, 1.5], [9.5, 0, 1.5], [9.5, 13, 5], [-9.5, 13, 5]]), '#3f6d9f') + vach('M-7.500 3V9Q-7.500 11-5 11H5Q7.500 11 7.500 9V3', '#9fbcd8', 1.1, 'stroke-dasharray="2 2.200"') + vach('M-9.500 0H9.500', M.chamDam, 2)
       + (day > 0.02 ? `<g transform="rotate(${f(s * -(16 + l))}) scale(${f(tron(0.75, 1, day) * 100) / 100} ${f(day * 100) / 100})">${mien(outline([[-8.5, -1, 0.3], [0, 0.6], [8.5, -1, 0.3], [9.8, 11], [8, 21], [0, 25.5], [-8, 21], [-9.8, 11]]), M.trang, 'stroke="#c9bda3" stroke-width="1"')}${vach('M0 6V18', '#d9cfba', 1.4)}</g>` : '') + '</g>' }
-  /** Đầu tua mực: nắm lại (mo = 0) là một cục tròn, xoè ra (mo = 1) là bàn tay mềm ba thuỳ tròn. Tâm lòng tay ở (0, 0), xoè hết rộng khoảng 220. trong: vẽ trong lòng tay, cung: hướng cổ tay (độ, 180 là sang trái), long: thấy lòng tay (1) hay mu tay (0). */
-  const namXoe = (mo, trong = '', cung = 247, long = 1) => {
-    const N = [-64, 0, 64], tam = (g, r) => [f(S((g * PI) / 180) * r), f(-C((g * PI) / 180) * r)], d = 12 + 44 * mo, r = tron(44, 47, mo), co = `M0 0L${f(100 * C((cung * PI) / 180))} ${f(-100 * S((cung * PI) / 180))}`
-    const hinh = (m, them) => cham(0, 6, f(52 + them), m) + N.map((g) => cham(...tam(g, d), f(r + them), m)).join('')
-    return hinh(GIAY, 7) + vach(co, M.muc, 32) + hinh(M.muc, 0) + (mo > 0.1 && long ? `<g opacity="${f(kep(mo) * 10) / 10}">${cham(0, 4, 36, '#4a4238')}${N.map((g) => cham(...tam(g, d + 2), 28, '#4a4238')).join('')}</g>` : '') + trong
-  }
+  /** Cánh tay của 有 没: một cái tua trơn, liền từ vai tới chót (DO_CANH.tayMem). Trả về [x, y, hướng rời vai, hướng tới nơi, bán kính, cung cuộn].
+      Cuộn chặt thành nắm, duỗi ra võng như cái nôi đỡ kẹo, hoặc lật úp cho chót tua rủ xuống. T: chỗ viên kẹo. */
+  const lat = (a, b, u) => a.map((v, i) => tron(v, b[i], u))
+  const TUA_NAM = ([X, Y]) => [X - 25, Y + 6, -20, -80, 25, 330], TUA_NOI = ([X, Y]) => [X - 72, Y + 12, 4, 76, 72, -160], TUA_UP = ([X, Y]) => [X - 34, Y + 2, -20, -38, 58, 165]
   /** Chỗ đáng lẽ có viên kẹo: đúng dáng viên kẹo, nét đứt đỏ. */
   const KEO_THIEU = `<g stroke="${M.son}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="11 10" fill="${GIAY}"><path d="M-28 0L-57-23Q-49-9-59 0Q-49 9-56 23ZM28 0L57-23Q49-9 59 0Q49 9 56 23Z"/><ellipse rx="37" ry="30"/></g>`
   const TAY = [806, 470], XOE = 1.42 // chỗ bàn tay và giây xoè tay
@@ -102,7 +100,7 @@
     cho: (t) => { const l = S((t - 0.85) * 21) * khoang(t, 0.85, 1.32, 0.08), v = co ? 0 : S((t - 2.6) * 17) * khoang(t, 3.3, 3.62, 0.08); return [TAY[0] + 4 * v, TAY[1] + 17 * l + 12 * v - 26 * xung(t, XOE - 0.05, XOE + 0.3) + (co ? 24 * rung(t, 3.72, 15, 6) + 10 * xung(t, 2.9, 3.1) : 0)] },
     rut: (t) => len(t, 4.3, 0.3),
     sua(the, ta, vai) {
-      const p = the.muc, z = this.gio(ta); tayToi(vai, the, 'muc', 'P', this.cho(ta), z, { k: 0.75, dai: 50 })
+      const p = the.muc, z = this.gio(ta); if (z > 0.015) p.tay.P = { c: [14, -38], k: 0.1, dai: 1, nghi: false }
       p.q += 0.05 * khoang(ta, 0.8, 1.38, 0.15) - 0.05 * xung(ta, XOE - 0.04, XOE + 0.35)
       // Giây 3.9: thọc vào túi. Có thì vỗ túi, kẹo ló ra. Không thì lộn trái cả hai túi.
       const s0 = khoang(ta, 3.75, co ? 4.9 : 6.35, 0.28), keo1 = this.rut(ta), m = vai.muc.m
@@ -110,13 +108,17 @@
       if (!co) { const l = S((ta - 5.05) * 10.5) * khoang(ta, 5.05, 6.55, 0.18), b = len(ta, 6.6, 0.5) * (1 - len(ta, 8.2, 0.4)), nv = khoang(ta, 6.6, 8.1, 0.3); p.gx += l * 0.95; p.rot += l * 2.6; p.q += 0.07 * b; for (const t of 'TP') p.tay[t] = phaTay(p.tay[t], THE_TAY.nhunvai(phia(t)), nv) }
     },
     dung(x) {
-      const m = x.vai.muc.m, dat = matDat(x, 800), tg = x.el(m.gThan, 'g'), ban = x.el(x.truoc, 'g'), sang = x.el(x.truoc, 'g'); m.g.insertBefore(tg, m.gMat)
+      const m = x.vai.muc.m, dat = matDat(x, 800), tg = x.el(m.gThan, 'g'), tua = DO_CANH.tayMem(x, 'muc'), ban = x.el(x.truoc, 'g'), sang = x.el(x.truoc, 'g'); m.g.insertBefore(tg, m.gMat)
       return (ta, the, { hien }) => {
         const h = kep(hien), z = this.gio(ta), k = kep((z - 0.35) / 0.65) * h; dat(h); tg.style.opacity = h; const r = this.rut(ta) * h
         viet(tg, [-1, 1].map((s) => tui(s, co ? 0 : nay((ta - 4.3 - (s > 0 ? 0.08 : 0)) / 0.4) * h, co ? nay((ta - 4.35 - (s > 0 ? 0.12 : 0)) / 0.35) * h : 0, ta)).join(''))
-        const [X, Y] = this.cho(ta), mo = nay((ta - XOE) / 0.24), tung = co ? xung(ta, 3.05, 3.72) : 0, keo = co ? nay((ta - XOE - 0.05) / 0.28) : 0, mu = !co && ta > 3.12, khep = co ? 0 : xung(ta, 2.92, 3.32), thieu = co ? 0 : sacThieu(ta) * mo
-        ban.style.display = k > 0.02 ? '' : 'none'; tx(ban, X, Y, 12 + (co ? 0 : 5 * S(ta * 17) * khoang(ta, 3.3, 3.62, 0.08)), k * 1.18)
-        viet(ban, namXoe(kep(mo, 0, 1.08) * (1 - khep), mu ? '' : thieu > 0.02 ? `<g opacity="${f(thieu * 100) / 100}" transform="translate(0 2) rotate(-20) scale(${f((1 - khep) * 112) / 100})">${KEO_THIEU}</g>` : keo > 0.02 ? `<g transform="translate(0 ${f(2 - 190 * tung)}) rotate(${f(-20 + 360 * len(ta, 3.05, 0.67))}) scale(${f(keo * 112) / 100})">${vien(M.hong)}</g>` : '', 247, mu ? 0 : 1))
+        const [X, Y] = this.cho(ta), mo = nay((ta - XOE) / 0.24), tung = co ? xung(ta, 3.05, 3.72) : 0, keo = co ? nay((ta - XOE - 0.05) / 0.28) : 0, mu = !co && ta > 3.12, khep = co ? 0 : xung(ta, 2.92, 3.32), thieu = co ? 0 : sacThieu(ta) * kep(mo * 2 - 1)
+        ban.style.display = k > 0.02 ? '' : 'none'
+        const T = [X, Y], duoi = kep(mo) * (1 - khep), Q1 = lat(TUA_NAM(T), (mu ? TUA_UP : TUA_NOI)(T), duoi), Q = lat([...m.raSan(the.muc, [41, -13]), 18, 100, 40, 0], Q1, z)
+        tx(ban, X + Q[0] - Q1[0], Y + Q[1] - Q1[1], 12, k * 1.18) // kẹo đi theo tua lúc giơ lên, hạ xuống
+        tua(the, [21, -38], Q.slice(0, 2), { g0: Q[2], g1: Q[3], r: Q[4], vong: Q[5], w: [24, 17], la: 5, k: z > 0.015 ? h : 0 })
+        const cuon = kep(1 - duoi * 2.5) * kep((z - 0.7) / 0.3)
+        viet(ban, (cuon > 0.02 ? `<g opacity="${f(cuon * 100) / 100}">${vach('M2 27C-24 28-32-6-8-20C12-28 26-4 12 8C2 14-8 4-2-3', GIAY, 4.5)}</g>` : '') + (mu ? '' : thieu > 0.02 ? `<g opacity="${f(thieu * 100) / 100}" transform="rotate(-20) scale(${f((1 - khep) * 112) / 100})">${KEO_THIEU}</g>` : keo > 0.02 ? `<g transform="translate(0 ${f(-190 * tung)}) rotate(${f(-20 + 360 * len(ta, 3.05, 0.67))}) scale(${f(keo * 112) / 100})">${vien(M.hong)}</g>` : ''))
         // Kẹo lấp lánh.
         let s = ''; if (co && ta > XOE && k > 0.5) { s += toe(X, Y, 120, 178, (ta - XOE - 0.03) / 0.5, VANG, 11, 9, -90); [[-104, -112, 30, 0], [112, -96, 36, 1.6], [122, 34, 24, 3.1], [-10, -176, 24, 4.4]].forEach(([a, b, c, o]) => { s += sao(X + a, Y + b - 40 * tung, c * kep((ta - XOE - 0.15) / 0.3) * (0.55 + 0.45 * S(ta * 4.4 + o)) * k, VANG) }) } viet(sang, s)
       }
@@ -272,8 +274,6 @@
   /** Bánh nguyên hoặc đã cắn một miếng (khoét hẳn, nhìn thấy phía sau). */
   const donutCan = (can) => { if (!can) return donut(0); const id = maId('dc'); return DC[1] ??= `<mask id="${id}"><path d="M-120-120H120V120H-120Z" fill="#fff"/>${[[56, -66, 26], [80, -40, 24], [32, -86, 22]].map(([x, y, r]) => cham(x, y, r, '#000')).join('')}</mask><g mask="url(#${id})">${donut(0)}</g>` }, DC = {}
   const NET_DUT = `<circle r="${R1 - 3}" fill="none" stroke="${M.son}" stroke-width="12" stroke-dasharray="24 16.400" stroke-linecap="round"/><circle r="22" fill="none" stroke="${M.son}" stroke-width="8" stroke-dasharray="13 14.600" stroke-linecap="round"/>`
-  /** Đầu tua giơ "ngón cái": một nắm tròn với một thuỳ tròn dựng lên, tâm nắm (0, 0). s: -1 là soi gương. */
-  const ngonCai = (s = 1) => { const n = 'M-10-8C-15-26-12-42-6-54', c = 'M-6 8L-44 62'; return `<g transform="scale(${s} 1)">${vach(n, GIAY, 42) + vach(c, GIAY, 38) + E(4, 4, 42, 36, GIAY) + vach(n, M.muc, 30) + vach(c, M.muc, 26) + E(4, 4, 36, 30, M.muc) + vach('M-9-20Q8-26 24-14', '#5b5348', 4.5)}</g>` }
   const XB3 = [196, 512, 828], YD = 884, ROI3 = [0.72, 0.98, 1.24], YB3 = YD - 70
   const BA_BAN = { lon: 4.1, dat: 800, vai: Object.fromEntries(XB3.map((x, i) => ['abc'[i], { ai: 'muctinh', x, the: { T: 'ep', P: 'ep' } }])) }
   /** Đĩa, bánh rơi xuống đĩa, số đếm trên đầu. co(i): đĩa i có bánh hay không. */
@@ -290,12 +290,11 @@
       ...BA_BAN, D: 8.6,
       dien: [...'abc'].flatMap((k, i) => [`0.55 ${k} nhin len`, `${ROI3[i] + 0.3} ${k} nhin xuong`, `${ROI3[i] + 0.42} ${k} mat tron 0.5`, `${ROI3[i] + 0.4} ${k} nhun`, `2.2 ${k} nhin ${['b', 'c', 'b'][i]}`, `3.1 ${k} nhin xuong`, `3.75 ${k} nhin ta`, `3.95 ${k} mat vui 1.9`, `4 ${k} nhay 2 18`, `6 ${k} nhin xuong`, `6.35 ${k} mat vui 1.6`]).concat('2.7 b nhin a'),
       cho: (t) => { const c = len(t, 3.15, 0.35), m = khoang(t, 6, 7.9, 0.3), het = len(t, 7.95, 0.3); return [tron(-82 * c, -6, m) * (1 - het), tron(-70 * c, -92, m) * (1 - het) - 26 * xung(t, 3.95, 4.5) * c, -8 * c, 1 - 0.12 * c] },
-      sua(the, ta, vai) { const c = this.cho(ta), k = khoang(ta, 2.95, 8, 0.25), g = khoang(ta, 3.75, 5.95, 0.25), m = khoang(ta, 6.05, 7.85, 0.3); XB3.forEach((X, i) => { const t = 'abc'[i], p = the[t]; p.nhinRot *= 0.6; tayToi(vai, the, t, 'T', [X + c[0] - 46, YB3 + c[1] + 36], k, { k: 0.8 }); tayToi(vai, the, t, 'P', [X + 114, 612 + p.dy * 3.4], g, { k: 0.8, dai: 48 }); tayToi(vai, the, t, 'P', [X + 58, YB3 + c[1] + 40], m, { k: 0.8 }); p.q += 0.035 * S((ta - 6.4) * 17) * khoang(ta, 6.4, 7.7, 0.15); p.gy *= 1 - 0.4 * m }) },
+      sua(the, ta, vai) { const c = this.cho(ta), k = khoang(ta, 2.95, 8, 0.25), g = khoang(ta, 3.75, 5.95, 0.25), m = khoang(ta, 6.05, 7.85, 0.3); XB3.forEach((X, i) => { const t = 'abc'[i], p = the[t]; p.nhinRot *= 0.6; tayToi(vai, the, t, 'T', [X + c[0] - 46, YB3 + c[1] + 36], k, { k: 0.8 }); tayToi(vai, the, t, 'P', [X + 122 + 9 * S((ta - 4) * 13) * g, 520 + p.dy * 3.4], g, { k: 0.8, dai: 48 }); tayToi(vai, the, t, 'P', [X + 58, YB3 + c[1] + 40], m, { k: 0.8 }); p.q += 0.035 * S((ta - 6.4) * 17) * khoang(ta, 6.4, 7.7, 0.15); p.gy *= 1 - 0.4 * m }) },
       dung(x) {
-        const b = banBa(x, () => 1), cai = XB3.map(() => { const g = x.el(x.truoc, 'g'); g.innerHTML = ngonCai(1); return g }), vun = x.el(x.truoc, 'g'); for (const g of b.banh) g.innerHTML = '<g></g>'
+        const b = banBa(x, () => 1), vun = x.el(x.truoc, 'g'); for (const g of b.banh) g.innerHTML = '<g></g>'
         return (ta, the, { hien }) => {
-          const h = kep(hien), can = ta > 6.42 ? 1 : 0; b.ve(ta, h, () => this.cho(ta)); for (const g of b.banh) viet(g, donutCan(can)); const z = Math.min(nay((ta - 3.92) / 0.28), 1 - muot((ta - 5.6) / 0.25))
-          XB3.forEach((X, i) => { const g = cai[i]; g.style.display = z > 0.02 ? '' : 'none'; if (z > 0.02) { const p = the['abc'[i]]; tx(g, X + 126, 592 + p.dy * 3.4 - 10 * xung(ta, 4.9, 5.2), -8 + 14 * xung(ta, 3.95, 4.25), z) } })
+          const h = kep(hien), can = ta > 6.42 ? 1 : 0; b.ve(ta, h, () => this.cho(ta)); for (const g of b.banh) viet(g, donutCan(can))
           let s = ''; const u = (ta - 6.42) / 0.5; if (u > 0 && u < 1) XB3.forEach((X) => { for (let i = 0; i < 5; i++) s += cham(f(X + 40 + (i * 22 - 30) * u), f(680 - 60 * u + 240 * u * u + i * 4), f(7 * (1 - u)), i % 2 ? '#7a4a2c' : '#dca45a') }); viet(vun, s)
         }
       },
@@ -459,5 +458,5 @@
     }
   }
   Object.assign(CANH, { 对: bangTinh(1), 错: bangTinh(0) })
-  Object.assign(DO_CANH, { vien, namXoe, donut, ngonCai })
+  Object.assign(DO_CANH, { vien, donut })
 }

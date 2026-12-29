@@ -17,7 +17,7 @@
 
   /** Cánh tay to của vai ten, liền khối với thân (vẽ dưới lớp thân, trên lớp viền). Gọi trong dung(): const t = tayMem(x, 'muc'); mỗi khung hình t(the, V, E, o).
       V: vai (toạ độ riêng của mực), E: chỗ đầu tay (toạ độ sân). o: g0, g1 hướng rời vai và hướng tới nơi (độ, 0 là phải, 90 là xuống);
-      r, vong: tới nơi rồi cuộn tiếp một cung bán kính r, quét vong độ (âm là ngược kim đồng hồ); w: nửa bề dày ở vai và ở đầu tay; la: đầu tay phồng thêm; xoe 0…1: ba thuỳ xoè; k: tay mọc tới đâu. truoc: 1 thì vẽ trước mặt. */
+      r, vong: tới nơi rồi cuộn tiếp một cung bán kính r, quét vong độ (âm là ngược kim đồng hồ); w: nửa bề dày ở vai và ở đầu tay; la: đầu tay phồng thêm; xoe 0…1: đầu tua bầu ra khi ấn, đẩy, vẫy (KHÔNG có ngón: tay mực luôn là một cái tua trơn); k: tay mọc tới đâu. truoc: 1 thì vẽ trước mặt. */
   const tayMem = (x, ten, truoc = 0) => {
     const m = x.vai[ten].m, g = x.el(null, 'g'); truoc ? m.gCam.after(g) : m.ink.before(g)
     return (the, V, En, { g0 = 0, g1 = 90, r = 90, vong = 0, w = [23, 15], la = 9, xoe = 0, k = 1, cong = 0.42, mau = 'var(--muc)' } = {}) => {
@@ -26,11 +26,10 @@
       if (Math.abs(vong) > 1) { const s = Math.sign(vong), a0 = g1 - s * 90, O = [En[0] - r * C(a0 * RAD), En[1] - r * S(a0 * RAD)], n = Math.ceil(Math.abs(vong) / 9); for (let i = 1; i <= n; i++) { const a = (a0 + (vong * i) / n) * RAD; P.push([O[0] + r * C(a), O[1] + r * S(a)]) } }
       const dai = [0]; for (let i = 1; i < P.length; i++) dai.push(dai[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const het = dai.at(-1) * Math.min(1, k)
       let n = P.length - 1; while (n > 2 && dai[n - 1] > het) n--; const u = kep((het - dai[n - 1]) / (dai[n] - dai[n - 1] || 1)); P[n] = lat(P[n - 1], P[n], u); dai[n] = het
-      const T = [], R = []; let tx, ty, W; for (let i = 0; i <= n; i++) { const a = P[Math.max(0, i - 1)], b = P[Math.min(n, i + 1)], h = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; tx = (b[0] - a[0]) / h; ty = (b[1] - a[1]) / h; W = (tron(w[0], w[1], dai[i] / (het || 1)) + la * Math.exp(-(((het - dai[i] - 16) / 30) ** 2)) * (1 - xoe)) * kep(k * 1.6); T.push([P[i][0] - ty * W, P[i][1] + tx * W]); R.unshift([P[i][0] + ty * W, P[i][1] - tx * W]) }
+      const T = [], R = []; let tx, ty, W; for (let i = 0; i <= n; i++) { const a = P[Math.max(0, i - 1)], b = P[Math.min(n, i + 1)], h = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; tx = (b[0] - a[0]) / h; ty = (b[1] - a[1]) / h; W = (tron(w[0], w[1], dai[i] / (het || 1)) + Math.max(la, w[1] * 0.42 * xoe) * Math.exp(-(((het - dai[i] - 14) / (30 + 8 * xoe)) ** 2))) * kep(k * 1.6); T.push([P[i][0] - ty * W, P[i][1] + tx * W]); R.unshift([P[i][0] + ty * W, P[i][1] - tx * W]) }
       const e = P[n], mu = Array.from({ length: 7 }, (_, i) => { const a = PI / 2 - ((i + 1) / 8) * PI; return [e[0] + (tx * C(a) - ty * S(a)) * W, e[1] + (ty * C(a) + tx * S(a)) * W] }), d = 'M' + [...T, ...mu, ...R].map(([a, b]) => `${f(a)} ${f(b)}`).join('L') + 'Z'
-      const g2 = Math.atan2(ty, tx), th = xoe > 0.03 ? [-56, 0, 56].map((q) => { const a = g2 + q * RAD, l = w[1] * (q ? 2.05 : 2.35) * xoe; return `M${f(e[0])} ${f(e[1])}L${f(e[0] + C(a) * l)} ${f(e[1] + S(a) * l)}` }).join('') : '', tw = w[1] * 1.75
       const [a, b, c, q, X, Y] = m.maTran(p), z = a * q - b * c; g.setAttribute('transform', `matrix(${[q / z, -b / z, -c / z, a / z, (c * Y - q * X) / z, (b * X - a * Y) / z].map((v) => v.toFixed(5)).join(' ')})`)
-      viet(g, mien(d, GIAY, `stroke="${GIAY}" stroke-width="15" stroke-linejoin="round"`) + (th && vach(th, GIAY, tw + 15)) + mien(d, mau) + (th && vach(th, mau, tw))); return d
+      viet(g, mien(d, GIAY, `stroke="${GIAY}" stroke-width="15" stroke-linejoin="round"`) + mien(d, mau)); return d
     }
   }
   /** Tay mực thường giấu đi, khi đã có tayMem thay. */

@@ -199,23 +199,78 @@ Object.assign(CANH, {
         const v = ta - 4.75; if (v > 0) h.q += 0.09 * Math.exp(-v * 3) * S(v * 14)
       },
       dung: ({ truoc, el }) => { const che = el(truoc, 'path', { d: 'M560 868H864V1010H560Z', fill: GIAY }), p = el(truoc, 'path', { d: 'M530 872C566 846 620 822 712 820S858 846 894 872C872 894 552 894 530 872Z', fill: datNau }), h = [0, 1, 2].map(() => el(truoc, 'ellipse', { rx: 9, ry: 13, fill: '#a8673a' })); return (ta, the, { hien }) => { che.style.opacity = ta > 2 && ta < 5.2 ? 1 : 0; p.setAttribute('transform', `translate(712 880) scale(${f(hien * 100) / 100}) translate(-712 -880)`); h.forEach((e, i) => { const u = (ta - 2.08 - i * 0.1) / 0.6; e.style.opacity = u > 0 && u < 1 ? 1 : 0; e.setAttribute('cx', f(490 + (630 + i * 80 - 490) * kep(u))); e.setAttribute('cy', f(560 + 280 * kep(u) - S(kep(u) * PI) * (150 + i * 30))) }) } } },
-    根: { lon: 3.25, dat: 850, D: 11, vai: { cayre: { x: 612, y: 850 + 46 * 3.25, them: ['redo 5.2 8'] }, muc: { x: 192, lon: 1.12, the: { P: 'cam' }, them: ['binhtuoi P 1.5 3.1'] } },
-      dien: ['1 muc nhin cayre', '1.3 cayre nhin muc', '2 cayre mat vui 1', '3.3 cayre nhin len', '3.6 muc nhin len', '3.9 cayre giatminh', '4.6 muc giatminh', '5.4 cayre nhin ta', '5.6 muc nhin cayre', '6.8 cayre nhin xuong', '7.2 muc nhin ta', '8 muc nhin len', '8 cayre nhin len', '8.1 muc mat tron 2', '8.1 cayre mat tron 2'],
-      // Chuyện chú Cuội: tưới cây đêm trăng, cây bật rễ bay lên, dừng lại cho thấy bộ rễ, rồi cả cây lẫn mực bị hút vào trăng.
-      sua(the, ta, vai) {
-        const TR = [842, 178], c = the.cayre, m = the.muc, keo = muot((ta - 4) / 1.1), rung = S(ta * 34) * kep((ta - 3.4) / 0.2) * (1 - muot((ta - 4.3) / 0.3)), lo = S((ta - 5) * 2.3) * muot((ta - 5) / 0.5) * (1 - muot((ta - 8) / 0.4))
-        c.dat = 0; c.rot += rung * 1.3 + lo * 2.6; c.dy -= 66 * keo + lo * 2
-        for (const [p, k, t0, quay] of [[c, 'cayre', 8.2, 200], [m, 'muc', 8.45, -260]]) { const u = kep((ta - t0) / 1.75), w = u * u * (2.2 - 1.2 * u), Q = vai[k].m, X = (TR[0] - Q.x) / Q.s, Z = (TR[1] - Q.y) / Q.s; if (u <= 0) continue; p.dx = tron(p.dx, X, w) - S(u * PI) * 14; p.dy = tron(p.dy, Z, w); p.hien = tron(1, 0.05, w); p.xoay = quay * w; p.dat = k === 'muc' ? 1 - kep(u * 4) : 0; if (k === 'muc') p.bong = kep(u * 4) }
+    根: { lon: 3.25, dat: 850, D: 11.2, vai: { cayre: { x: 612, y: 850 + 46 * 3.25, them: ['redo 4.3 8.6'] }, muc: { x: 192, lon: 1.12, the: { P: 'cam' }, them: ['binhtuoi P 1.5 3.1'] }, be1: { ai: 'muctinh', x: -130, y: 962, lon: 0.5, rieng: 1, them: ['aomau son'] }, be2: { ai: 'muctinh', x: -340, y: 962, lon: 0.5, rieng: 1, them: ['aomau nghe'] }, be3: { ai: 'muctinh', x: -550, y: 962, lon: 0.5, rieng: 1, them: ['aomau luc'] } },
+      dien: ['1 muc nhin cayre', '1.3 cayre nhin muc', '2 cayre mat vui 1', '3.3 cayre nhin len', '3.6 muc nhin len', '3.9 cayre giatminh', '4.1 muc giatminh', '5 muc mat hoang 0.9', '5 muc nhin phai', '5.4 cayre nhin xuong', '6 muc mat chat 0.8', '7 muc nhin xuong', '8.3 cayre nhin xuong', '8.5 muc nhin xuong', '9.6 muc mat long 0.6', '10.2 muc mat vui 1', '10.1 cayre mat vui 1.1'],
+      // Tưới cây đêm trăng, cây bật rễ, mực túm lấy rễ, bị kéo bay lên trước mặt trăng; bên dưới ba con đi rước đèn.
+      /** Gốc cây [X, Y, cỡ] lúc t. */
+      cay(t) {
+        const moc = [[3.85, 612, 999.5, 3.25], [4.5, 612, 686, 3.25], [5.35, 612, 690, 3.25], [5.95, 580, 475, 2.12], [8.2, 512, 396, 1.75]]
+        if (t <= moc[0][0]) return moc[0].slice(1); for (let i = 1; i < moc.length; i++) if (t < moc[i][0]) { const a = moc[i - 1], b = moc[i], w = (t - a[0]) / (b[0] - a[0]), u = i === 1 ? nay(w) : muot(w); return [1, 2, 3].map((j) => tron(a[j], b[j], u)) } return moc.at(-1).slice(1)
       },
-      dung: ({ sau, truoc, el }) => {
-        const troi = el(sau, 'path', { d: 'M0 0H1024V1024H0Z', fill: '#54708f' }), sao = [[120, 130, 7], [300, 70, 5], [470, 170, 6], [80, 330, 5], [650, 60, 5], [960, 400, 6]].map(([x, y, r]) => el(sau, 'circle', { cx: x, cy: y, r, fill: '#f8edd6' })), g = el(sau, 'g'); g.innerHTML = cham(0, 0, 112, '#f7e2a4') + cham(-34, -30, 20, '#e8cd85') + cham(38, 12, 27, '#e8cd85') + cham(-20, 46, 13, '#e8cd85')
-        const dat = el(truoc, 'path', { d: 'M0 860C160 836 330 852 512 848S860 838 1024 858V1024H0Z', fill: '#5d7a4c' }), ho = el(truoc, 'path', { d: 'M476 866C516 838 566 830 612 830S710 838 748 866C706 884 516 884 476 866Z', fill: datNau }), nuoc = Array.from({ length: 9 }, () => el(truoc, 'path', { d: 'M0-13C6-3 7 7 0 9C-7 7-6-3 0-13Z', fill: '#a9cfe6' })), cuc = Array.from({ length: 6 }, (_, i) => el(truoc, 'circle', { r: 7 + (i % 3) * 3, fill: datNau }))
+      sua(the, ta, vai) {
+        const { xung, khoang } = DO_CANH.tien, c = the.cayre, p = the.muc, cm = vai.cayre.m, m = vai.muc.m, [X, Y, k] = this.cay(ta), rung = S(ta * 34) * kep((ta - 3.4) / 0.2) * (1 - muot((ta - 3.95) / 0.3))
+        const du = S((ta - 5.9) * 2.6) * muot((ta - 5.9) / 0.6) * (1 - 0.6 * muot((ta - 8.2) / 1.5))
+        c.dat = 0; cm.x = X; cm.y = Y; c.hien = k / 3.25; c.rot += rung * 1.3 + du * 2
+        const nhay = kep((ta - 5.45) / 0.45), s1 = ta < 5.95 ? tron(m.s, 2.3, muot((ta - 5.45) / 0.5)) : tron(2.3, 1.7, muot((ta - 5.95) / 2.1))
+        if (ta > 5.45) {
+          // Treo dưới chùm rễ: chóp đầu cách đáy rễ một quãng ngắn, đu đưa như con lắc.
+          const tx = X + du * 34 * (k / 1.75), ty = Math.min(1000, Y + 40 * k + 124 * s1 + 8), u = muot(nhay)
+          const x0 = tron(192, tx, u), y0 = tron(850, ty, u * u) - 60 * S(nhay * PI)
+          const l2 = muot((ta - 5.9) / 0.5); m.x = tron(x0, tx, l2); m.y = tron(y0, ty, l2); p.hien = s1 / m.s; p.dat = 0; p.rot = -du * 7; p.bong = 1
+          const dap = S(ta * 9) * muot((ta - 6) / 0.4) * (1 - 0.65 * muot((ta - 8.4) / 0.8)); p.chan = (i, [a, b]) => [a + (i % 2 ? 1 : -1) * 6 * dap, b + 3 - Math.abs(dap) * (i % 2 ? 6 : 1)]
+          for (const t of ['T', 'P']) p.tay[t] = phaTay(p.tay[t], { c: [(t === 'T' ? -1 : 1) * 14, -38], k: 0.1, dai: 1 }, muot((ta - 5.5) / 0.15))
+          // Thả một tua ra vẫy lại, rụt rè.
+          const vay = khoang(ta, 9.55, 10.8, 0.22); if (vay > 0.01) p.tay.T = phaTay(p.tay.T, { c: [-52 + 7 * S(ta * 10), -62 - 7 * S(ta * 10)], k: 0.8, dai: 54 }, vay)
+        } else { m.x = 192; m.y = 850; p.q += 0.12 * xung(ta, 5.2, 5.45) + 0.02 * S(ta * 30) * khoang(ta, 4.3, 5.2, 0.15); if (ta > 4.5) { p.tay.T = phaTay(p.tay.T, { c: [-46, -96], k: 0.8, dai: 56 }, khoang(ta, 4.55, 5.3, 0.15)) } }
+        for (const [i, n] of ['be1', 'be2', 'be3'].entries()) {
+          const q = the[n], bm = vai[n].m, dich = [724, 500, 276][i]; q.hien = ta > 7.4 ? 1 : 0
+          const toi = 9.2 + i * 0.12, b = DO_CANH.dt.buoc(vai, the, n, ta, [[7.45, dich - 720], [toi, dich]], { dai: 16, nhin: 0.7 }); bm.y = 962
+          const nhin = muot((ta - toi) / 0.3); q.gx = tron(q.gx, (512 - dich) / 420, nhin); q.gy = tron(q.gy, -0.9, nhin); q.rot += (512 - dich) / 420 * 5 * nhin
+          q.tay.P = phaTay(q.tay.P, { c: [50, -58], k: 0.7, dai: 50 }, 1)
+          q.tay.T = phaTay(q.tay.T, { c: [-44 + 8 * S(ta * 11 + i), -100 - 6 * S(ta * 11 + i)], k: 0.8, dai: 56 }, muot((ta - toi - 0.2) / 0.25))
+          if (ta > toi + 0.2) q.mat = 'vui'
+        }
+      },
+      dung: (x) => {
+        const { xung } = DO_CANH.tien, { sau, truoc, el, vai } = x, cm = vai.cayre.m, mm = vai.muc.m, { cong, tuaVai, TUA, deLen } = DO_CANH.tuaNuoc, TR = [512, 232]
+        const troi = el(sau, 'path', { d: 'M0 0H1024V1024H0Z', fill: '#54708f' }), sao = [[120, 130, 7], [252, 70, 5], [140, 430, 6], [80, 330, 5], [800, 80, 5], [960, 400, 6], [900, 190, 6], [860, 520, 4]].map(([a, b, r]) => el(sau, 'circle', { cx: a, cy: b, r, fill: '#f8edd6' })), g = el(sau, 'g'); g.innerHTML = cham(0, 0, 232, '#f7e2a4', 'opacity=".16"') + cham(0, 0, 200, '#f7e2a4') + cham(-72, -70, 34, '#e8cd85') + cham(86, 24, 46, '#e8cd85') + cham(-40, 92, 24, '#e8cd85') + cham(60, -116, 17, '#e8cd85')
+        const re = el(null, 'g'); cm.g.before(re)
+        const RE = [[[-8, -44], [-46, -34], [-78, 6], 11], [[-6, -40], [-34, -8], [-48, 32], 10], [[-3, -36], [-22, 4], [-17, 46], 10], [[0, -36], [10, 2], [2, 40], 9], [[3, -38], [16, -2], [32, 43], 10], [[6, -40], [38, -12], [54, 24], 10], [[8, -44], [50, -40], [80, -6], 11]]
+        const duongRe = ([A, B, E, w]) => { const T = [], P = []; for (let i = 0; i <= 12; i++) { const u = i / 12, v = 1 - u, X = v * v * A[0] + 2 * u * v * B[0] + u * u * E[0], Y = v * v * A[1] + 2 * u * v * B[1] + u * u * E[1], dx = v * (B[0] - A[0]) + u * (E[0] - B[0]), dy = v * (B[1] - A[1]) + u * (E[1] - B[1]), l = Math.hypot(dx, dy) || 1, W = w * (1 - 0.82 * u) / 2 + 0.3; T.push([X - (dy / l) * W, Y + (dx / l) * W]); P.unshift([X + (dy / l) * W, Y - (dx / l) * W]) } return 'M' + [...T, ...P].map((q) => q.map(f).join(' ')).join('L') + 'Z' }
+        const nhanh = (a, b, c, d) => `M${a} ${b}q${c / 2 - 3} ${d / 2 + 3} ${c} ${d}`
+        const RE_D = RE.map(duongRe).join(''), RE_N = nhanh(-44, -26, -18, 2) + nhanh(-33, -2, -15, 8) + nhanh(-18, 12, 12, 13) + nhanh(8, 8, -8, 14) + nhanh(18, 8, 2, 17) + nhanh(38, -8, 20, 3) + nhanh(50, -32, 16, -2) + nhanh(-19, 22, -13, 12)
+        const dat = el(truoc, 'path', { d: 'M0 860C160 836 330 852 512 848S860 838 1024 858V1080H0Z', fill: '#5d7a4c' }), ho = el(truoc, 'path', { d: 'M476 866C516 838 566 830 612 830S710 838 748 866C706 884 516 884 476 866Z', fill: datNau }), nuoc = Array.from({ length: 9 }, () => el(truoc, 'path', { d: 'M0-13C6-3 7 7 0 9C-7 7-6-3 0-13Z', fill: '#a9cfe6' })), cuc = Array.from({ length: 14 }, (_, i) => el(truoc, 'circle', { r: 7 + (i % 3) * 4, fill: i % 2 ? datNau : '#6e4429' }))
+        const giu = el(truoc, 'g'), T1 = tuaVai(x, 'muc'), T2 = tuaVai(x, 'muc'), den = el(truoc, 'g'), BINH = DO_THEM.binhtuoi('mau', 'P', 1.5, 3.1)[0].ve, binh = el(truoc, 'g'), nhapRe = nhapDo(4.3, 8.6)
+        const longDen = (X, Y, r, mau, lac) => { const sao5 = Array.from({ length: 10 }, (_, i) => { const a = -PI / 2 + (i * PI) / 5, R = i % 2 ? r * 0.44 : r * 0.96; return `${f(R * C(a))} ${f(R * S(a))}` }).join('L'); return cham(f(X), f(Y), f(r * 2), '#ffd97a', 'opacity=".22"') + `<g transform="translate(${f(X)} ${f(Y)}) rotate(${f(lac)})"><circle r="${f(r * 1.08)}" fill="none" stroke="${GIAY}" stroke-width="12"/><circle r="${f(r * 1.08)}" fill="none" stroke="${mau[0]}" stroke-width="7"/><path d="M${sao5}Z" fill="${mau[1]}" stroke="${mau[0]}" stroke-width="5" stroke-linejoin="round"/>${cham(0, 0, r * 0.3, '#ffe9a0')}</g>` }
+        const viet = (e, s) => { if (e.cu !== s) { e.cu = s; e.innerHTML = s } }
+        // Mực và ba bé đứng trước mặt đất (mặt đất vẫn che gốc và rễ lúc cây còn cắm).
+        const truocDat = el(null, 'g'); giu.before(truocDat); truocDat.append(vai.be1.m.g, vai.be2.m.g, vai.be3.m.g, mm.g); truocDat.before(binh)
         return (ta, the, { hien }) => {
-          const h = kep(hien), hut = kep((ta - 8.2) / 0.4) * kep((10.5 - ta) / 0.3), no = 0.09 * S(kep((ta - 9.75) / 0.3) * PI) + 0.09 * S(kep((ta - 10.05) / 0.35) * PI)
-          troi.style.opacity = f(h * 100) / 100; sao.forEach((e, i) => { e.style.opacity = f(h * (0.55 + 0.45 * S(ta * 2 + i * 1.9)) * 100) / 100 }); g.setAttribute('transform', `translate(842 178) scale(${(h * (1 + no + 0.05 * hut * S(ta * 9))).toFixed(3)})`)
-          for (const e of [dat, ho]) e.setAttribute('transform', `translate(0 ${f(200 * (1 - h))})`)
+          const h = kep(hien), c = the.cayre, p = the.muc, tut = 92 * muot((ta - 5.9) / 2)
+          troi.style.opacity = f(h * 100) / 100; sao.forEach((e, i) => { e.style.opacity = f(h * (0.55 + 0.45 * S(ta * 2 + i * 1.9)) * 100) / 100 }); g.setAttribute('transform', `translate(${TR[0]} ${TR[1]}) scale(${(h * (1 + 0.04 * xung(ta, 8.2, 8.8))).toFixed(3)})`)
+          for (const e of [dat, ho]) e.setAttribute('transform', `translate(0 ${f(200 * (1 - h) + tut)})`)
           nuoc.forEach((e, i) => { const u = (((ta * 1.7 + i / 9) % 1) + 1) % 1, on = ta > 1.8 + u * 0.4 && ta < 3.15 + u * 0.4; e.style.opacity = on ? 1 : 0; e.setAttribute('transform', `translate(${f(456 + u * 26 + (i % 3) * 13)} ${f(700 + 150 * u * u)})`) })
-          cuc.forEach((e, i) => { const u = (ta - 4.15 - (i % 3) * 0.12) / 0.7, k = kep(u), s = i % 2 ? 1 : -1; e.style.opacity = u > 0 && u < 1 ? 1 : 0; e.setAttribute('cx', f(612 + s * (30 + k * (60 + i * 16)))); e.setAttribute('cy', f(840 - S(k * PI) * (90 + i * 12) + k * 20)) })
+          cuc.forEach((e, i) => { const u = (ta - 3.92 - (i % 5) * 0.13) / 0.75, k = kep(u), s = i % 2 ? 1 : -1; e.style.opacity = u > 0 && u < 1 ? 1 : 0; e.setAttribute('cx', f(612 + s * (40 + (i % 7) * 12 + k * (60 + i * 9)))); e.setAttribute('cy', f(i < 6 ? 842 - S(k * PI) * (90 + i * 16) + k * 20 : 720 + (i % 4) * 22 + 170 * k * k)) })
+          const mt = `matrix(${cm.maTran(c).map((v) => v.toFixed(3)).join(' ')})`, do1 = nhapRe(ta)
+          viet(re, h < 0.02 || ta < 3.6 ? '' : `<g transform="${mt}"><path d="${RE_D}" fill="#8a4f2e" stroke="${GIAY}" stroke-width="3.6" stroke-linejoin="round"/>${vach(RE_N, GIAY, 6)}${vach(RE_N, '#8a4f2e', 3)}<path d="${RE_D}" fill="#8a4f2e"/><g opacity="${f(do1 * 100) / 100}"><path d="${RE_D}" fill="${M.son}"/>${vach(RE_N, M.son, 3)}</g></g>`)
+          // Hai tua quấn chặt hai nhánh rễ.
+          const k1 = muot((ta - 5.55) / 0.3), vayT = muot((ta - 9.5) / 0.2) * (1 - muot((ta - 10.8) / 0.2)); let gi = ''
+          if (ta > 5.5 && h > 0.02) {
+            const goc = (lx, ly) => cm.raSan(c, [lx, ly]), H1 = goc(-36, -8), H2 = goc(42, -10), A1 = mm.raSan(p, [-24, -60]), A2 = mm.raSan(p, [24, -60]), r = 8 + 6 * cm.s * c.hien, w = [13 + 7 * p.hien, 4 + 3 * p.hien]
+            T1(the, vayT > 0.5 ? null : TUA.quan(A1, -150, H1, { r, tu: -60, chieu: 1, vong: 300, c: 0.5 }), { w, k: k1 }); T2(the, TUA.quan(A2, -30, H2, { r, tu: -120, chieu: -1, vong: 300, c: 0.5 }), { w, k: k1 })
+          } else { T1(the, null); T2(the, null) }
+          viet(giu, gi)
+          // Bình tưới bị vứt: rơi khỏi tua, lăn xuống đất.
+          const cam = mm.mon.find((o) => o.lop === 'cam'); cam.g.style.visibility = ta > 5.05 ? 'hidden' : ''
+          if (ta > 5.05 && h > 0.02) { const u = kep((ta - 5.05) / 0.5), [hx, hy] = [192 + 45 * 3.64, 850 - 46 * 3.64]; viet(binh, `<g transform="translate(${f(hx - 236 * u + 660 * muot((ta - 5.9) / 1.3))} ${f(tron(hy, 884 - 34 * 3.64 + tut, u * u) - 50 * S(u * PI))}) rotate(${f(-16 * u + 376 * muot((ta - 5.9) / 1.3))}) scale(${f(3.64 - 1 * muot((ta - 5.9) / 1.3))})">${BINH}</g>`) } else viet(binh, '')
+          let d = ''
+          for (const [i, n] of ['be1', 'be2', 'be3'].entries()) {
+            const q = the[n], bm = vai[n].m; if (ta <= 7.4 || h < 0.02) continue
+            const [ax, ay] = bm.raSan(q, [50, -58]), X = ax + 26 + 3 * S(ta * 5 + i), Y = ay - 92 + 3 * C(ta * 4 + i)
+            d += vach(`M${f(ax - 4)} ${f(ay + 16)}L${f(ax + 2)} ${f(ay - 6)}Q${f(ax + 10)} ${f(ay - 66)} ${f(X)} ${f(Y - 46)}`, GIAY, 14) + vach(`M${f(ax - 4)} ${f(ay + 16)}L${f(ax + 2)} ${f(ay - 6)}Q${f(ax + 10)} ${f(ay - 66)} ${f(X)} ${f(Y - 46)}`, '#c99a5e', 7)
+            d += longDen(X, Y, 36, [['#d63a2f', '#f6c445'], ['#2f8a5b', '#f2774f'], ['#e08a1e', '#e5493c']][i], 7 * S(ta * 4 + i * 2)) + cham(f(ax + 2), f(ay - 2), f(8.5), 'var(--muc)')
+          }
+          viet(den, `<g opacity="${f(h * 100) / 100}">${d}</g>`)
         }
       } },
   })

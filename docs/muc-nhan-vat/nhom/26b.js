@@ -40,8 +40,8 @@
       { lop: 'ao', thu: 1, goc: [0, -62], ve: mien('M-60-73Q0-69 60-73V-54Q14-49 0-55Q-14-49-60-54Z', '#4f7fae') }] },
   })
   Object.assign(DO_THEM, {
-    /** Nắm đấm: 'namtay P 2 7' tay phải nắm chặt từ giây 2 tới giây 7. */
-    namtay: (k, tay, a, b) => [{ lop: 'cam', thu: 0, tay, ve: `<g transform="scale(${phia(tay)} 1)">${mien(outline([[-8, -6], [0, -9.5], [8, -6], [9, 2], [3, 8], [-6, 7]]), 'var(--muc)', vienGiay(2))}${vach('M8-3.500H2.500M8.500 .5H3M7 4H2', 'var(--giay)', 1.5)}</g>`, dong: (t) => `scale(${so(nay((t - a) / 0.25) * muot((b - t) / 0.25))})` }],
+    /** Đầu tua cuộn chặt vì tức (không ngón): 'namtay P 2 7' tay phải cuộn từ giây 2 tới giây 7. */
+    namtay: (k, tay, a, b) => [{ lop: 'cam', thu: 0, tay, ve: `<g transform="scale(${phia(tay)} 1)">${mien(outline([[-8, -6], [0, -9.5], [8, -6], [9, 2], [3, 8], [-6, 7]]), 'var(--muc)', vienGiay(2))}${vach('M-1 7.500C6 6 7-3 0-5.500C-6-6.500-7 2-1.500 2.500C2 2.500 2.500-1 0-1.500', 'var(--giay)', 1.4)}</g>`, dong: (t) => `scale(${so(nay((t - a) / 0.25) * muot((b - t) / 0.25))})` }],
   })
 
   /* ================= 恨: kẻ trộm giật kẹo, lửa bốc trong mắt ================= */

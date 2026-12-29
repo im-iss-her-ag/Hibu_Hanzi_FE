@@ -142,7 +142,7 @@ Chia theo **nghĩa** của chữ. Mẹo nhớ không có trong tệp này, để
 - **队** duì · đội, hàng người · H2 → 1 hàng mực 6 con chia đứng xếp hàng ngang, đứng trước lá cờ đỏ sao vàng việt nam tung bay, 6 con đều giơ 1 chân lên gần đầu, chào kiểu bộ đội
 - **组** zǔ · tổ, nhóm · H2 → 6 con mực đứng xếp hàng, 3 con đầu thì màu đen như thường, nhưng 3 con sau thì màu đỏ
 - **班** bān · lớp học · H1 → 4 con mực 1 con mực mặc váy tay cầm quyển sách, đứng cạnh cái bảng đỏ, giáo viên ấy, 3 con mực còn lại mặc áo phông, thấp hơn con mực mặc váy, đứng cạnh nhau
-- **团** tuán · đoàn · H3 → 1 cái khung màu đỏ vuông, bên trong có 3 con mực đang bay thành 1 vòng tròn
+- **团** tuán · đoàn, đoàn kết · H3 → 5 con mực nhỏ bị cá mập đuổi, chạy tán loạn. Cả 5 bám sát vào nhau, ghép thành hình 1 con mực khổng lồ, cá mập sợ quá quay đầu bỏ chạy.
 - **鬼** guǐ · ma · H5 → 1 con ma thôi, như con mực nhưng bay bay xong ko có chân
 - **神** shén · thần · H3 → 1 con mực có ánh sáng vàng xung quanh, bay bay, kiểu thần thánh ấy
 
@@ -246,7 +246,7 @@ Toàn bộ đều là mực biến thành (Mực hóa thành vật luôn) nên t
 - **林** lín · rừng · H4 → tầm 2 3 4 cây táo moc lên canh nhau, kiểu rừng ấy, cây táo có mắt
 - **森** sēn · rừng rậm · H4 → rất nhiều cây táo bé bé mọc lên chi chít đè lên nhau theo chiều ngang luôn, kiểu rừng rậm là rất nhiều cây ấy
 - **叶** yè · lá · H4 → cái lá cây
-- **根** gēn · rễ · H3 → 1 con mực tưới nước lên cây vào buổi đêm có mặt trăng, xong là cái cây bị mặt trăng hút lên, xong cảnh dừng ở lúc cây vừa bay lên khỏi mặt đất, phần rễ nhấp nháy đỏ. xong cả mực và cây bay mất hút vào mặt trăng (kiểu chú cuội cung trăng ấy)
+- **根** gēn · rễ · H3 → Đêm trăng tròn, mực tưới nước cho cây. Cây rung lên rồi bật khỏi mặt đất, lộ ra cả chùm rễ dài nhấp nháy đỏ. Mực hốt hoảng nhảy lên túm chặt lấy rễ, bị kéo bay lên theo, chân đạp lơ lửng. Cây bay tới trước mặt trăng thì dừng lại, mực vẫn đu dưới chùm rễ. Bên dưới, 3 mực con cầm đèn ông sao đi rước đèn, ngẩng lên vẫy tay.
 - **本** běn · gốc cây (còn: quyển, đơn vị đếm sách) · H1 → Cây táo có mắt, 1 con mực chỉ vào gốc, phần gốc nhấp nháy đỏ.
 - **松** sōng · cây thông (còn: lỏng) · H4 → Cây thông có mắt
 - **竹** zhú · tre · H5 → Cây tre có mắt
@@ -1326,28 +1326,640 @@ mực sẽ hóa thân thành 1 bác sĩ với các danh từ cơ thể
 
 # Để sau (532 chữ)
 
-Chưa cần viết kịch bản cho phần này.
+# Đợt 6: Các chữ trừu tượng (334 chữ)
 
-## Vẽ được, nhưng phải nghĩ tình huống (336 chữ)
+- Danh sách bạn gửi không kèm cấp HSK nên các dòng này không ghi H1 đến H5.
+- Phần nghĩa trước dấu ngoặc là nghĩa bạn đưa. Trong ngoặc là nghĩa hoặc từ người học hay gặp hơn.
 
-Nên làm tiếp ngay sau năm đợt trên. Riêng hai chữ bạn đã tả: **很** nhiệt kế cao vút, mực toát mồ hôi, lấy tay vuốt mồ hôi; **次** ba con mực, một con 1 sao, một con 2 sao, một con 3 sao.
+## 40. Phó từ, mức độ (18 chữ)
 
-**第** thứ · **太** quá · **最** nhất · **同** giống, cùng · **难** khó · **备** chuẩn bị, sắp sẵn · **能** có thể · **要** muốn · **汉** người Hán · **别** đừng · **不** không · **再** lại, nữa · **在** ở · **准** chuẩn · **正** đúng, ngay · **还** còn, vẫn · **就** thì, liền · **住** ở, sống · **现** hiện, bây giờ · **样** kiểu, dáng · **些** một vài, một số · **系** hệ · **部** bộ phận · **办** làm, xử lý · **遍** lượt, lần · **参** tham gia · **层** tầng, lớp · **超** vượt · **称** gọi là · **成** thành, trở thành · **楚** rõ ràng · **当** làm · **度** độ · **段** đoạn, khúc · **法** phép, cách · **份** phần · **复** lặp lại · **改** sửa, thay đổi · **刚** vừa mới · **合** hợp, khép · **忽** bỗng nhiên · **划** chèo · **级** cấp, lớp · **绩** thành tích · **检** kiểm tra · **经** trải qua · **久** lâu · **科** khoa, môn · **克** gam · **留** để lại · **弄** làm, nghịch · **努** gắng sức · **求** cầu xin · **让** để, bảo · **省** tỉnh · **使** khiến, làm cho · **示** tỏ, chỉ ra · **受** chịu, nhận · **舒** dễ chịu · **顺** thuận, xuôi · **讨** thảo luận · **套** bộ · **通** thông, thông suốt · **完** xong, hết · **往** về phía · **位** vị · **务** việc · **物** vật · **向** hướng về · **像** giống · **许** cho phép · **言** lời nói · **业** nghề, nghiệp · **永** mãi mãi · **育** nuôi dạy · **原** gốc, ban đầu · **顾** chăm sóc · **论** bàn luận · **愿** muốn, mong · **运** vận chuyển · **占** chiếm · **主** chủ · **英** anh tài · **安** yên, an toàn · **调** điều động · **张** mở ra, giương · **保** giữ, bảo vệ · **标** dấu hiệu, nhãn · **材** vật liệu · **产** sinh ra · **持** cầm, giữ · **充** đầy đủ · **初** ban đầu, lúc đầu · **除** trừ bỏ · **础** nền móng · **传** truyền, chuyền · **创** sáng tạo, khởi đầu · **存** tồn tại · **达** đạt tới · **代** thay thế · **导** dẫn dắt, hướng dẫn · **订** đặt trước · **顿** bữa · **反** ngược lại · **范** khuôn mẫu, mẫu mực · **防** phòng ngừa, đề phòng · **丰** dồi dào, phong phú · **否** không · **福** phúc, hạnh phúc · **负** gánh vác, phụ trách · **格** ô kẻ · **功** công lao · **管** quản lý · **规** quy tắc · **害** hại, có hại · **互** lẫn nhau · **华** tinh hoa · **化** biến hoá, biến đổi · **积** tích lũy · **基** nền móng, cơ sở · **极** rất, cực kỳ · **技** kỹ năng, kỹ thuật · **继** tiếp tục · **价** giá cả · **简** đơn giản · **尽** hết, cạn · **精** tinh chất · **决** quyết định · **绝** cắt đứt · **历** trải qua · **联** liên kết · **烈** mạnh, dữ · **麻** cây gai · **媒** mai mối · **命** mạng sống · **派** phái, nhóm · **判** phán xử · **配** phối hợp · **批** phê bình · **品** vật phẩm · **评** bình luận · **区** khu vực · **容** chứa · **解** cởi, gỡ · **费** phí, chi phí · **伤** vết thương · **设** bày đặt · **社** xã hội · **失** mất · **始** bắt đầu · **世** đời, thế hệ · **速** nhanh · **台** bục, đài · **突** đột nhiên · **伟** to lớn, vĩ đại · **卫** bảo vệ, giữ gìn · **武** võ, quân sự · **误** sai, lầm · **希** mong · **显** rõ ràng · **消** tiêu tan, biến mất · **效** hiệu quả · **幸** may mắn · **续** tiếp nối · **宣** tuyên bố · **训** dạy bảo · **验** kiểm tra · **艺** nghệ thuật · **议** bàn bạc · **易** dễ · **预** trước · **约** hẹn · **杂** lẫn lộn, tạp nham · **责** trách nhiệm · **增** thêm, tăng · **展** mở rộng, phát triển · **整** cả, nguyên · **值** giá trị · **职** chức vụ · **止** dừng, ngăn · **终** cuối cùng · **专** chuyên môn · **总** tổng cộng · **族** dân tộc · **秘** bí mật · **络** mạng lưới · **逐** đuổi theo · **巴** dính, bám · **毕** xong, kết thúc · **操** nắm giữ, thao tác · **彻** thấu suốt, triệt để · **诚** thật thà, thành thật · **迟** muộn, trễ · **纯** thuần, tinh khiết · **促** thúc đẩy · **锻** rèn · **奋** hăng hái, phấn chấn · **符** phù hợp · **腐** thối, mục · **供** cung cấp · **构** cấu tạo, kết cấu · **固** vững chắc · **怀** lòng, ngực · **缓** chậm · **汇** hội tụ · **获** được, đạt · **激** kích động · **渐** dần dần · **劲** sức lực · **禁** cấm · **究** tìm tòi, nghiên cứu · **居** ở, cư trú · **距** khoảng cách · **均** đều, bằng nhau · **扩** mở rộng · **炼** luyện, rèn · **良** tốt, lành · **疗** chữa bệnh · **列** hàng, dãy · **虑** lo, suy nghĩ · **密** dày đặc · **免** miễn, tránh · **模** khuôn mẫu, mô phỏng · **默** im lặng · **宁** yên ổn · **迫** ép buộc · **企** nhón chân trông · **权** quyền · **赏** thưởng · **施** thi hành · **史** lịch sử · **释** giải thích · **授** trao, dạy · **述** kể, thuật lại · **俗** phong tục · **替** thay, thay thế · **统** hệ thống · **限** giới hạn, hạn chế · **销** bán · **秀** đẹp, xinh · **序** thứ tự · **迅** nhanh · **延** kéo dài · **研** mài, nghiền · **扬** giơ lên, tung lên · **译** dịch, phiên dịch · **遗** đánh rơi, bỏ sót · **益** lợi ích · **引** kéo · **映** chiếu, phản chiếu · **余** thừa, dư · **召** gọi, triệu tập · **阵** trận · **征** đi xa, chinh phạt · **政** chính trị · **址** nền, chỗ · **治** cai trị · **智** trí tuệ, khôn · **置** đặt, để · **综** tổng hợp · **阻** ngăn trở, cản · **碍** cản trở · **辈** lớp, thế hệ · **版** bản in · **博** rộng · **偿** đền bù · **辞** lời lẽ · **德** đạo đức · **毒** chất độc · **繁** nhiều · **仿** bắt chước · **辅** giúp đỡ, phụ trợ · **估** ước lượng, đánh giá · **冠** đứng đầu · **豪** hào kiệt · **惠** ân huệ · **辑** biên tập · **籍** sách vở · **艰** khó khăn · **戒** răn · **竞** tranh đua · **拒** chống cự · **控** khống chế · **朗** sáng sủa · **劳** lao động · **厉** nghiêm khắc · **励** khích lệ · **令** mệnh lệnh · **逻** tuần tra · **漫** tràn · **贸** buôn bán, mậu dịch · **貌** dung mạo · **敏** nhanh nhạy · **耐** nhẫn nại · **偶** tượng gỗ · **凭** dựa vào · **启** mở · **弃** vứt bỏ · **悄** lặng lẽ, khẽ · **扰** quấy rầy, làm phiền · **忍** nhịn, chịu đựng · **荣** vẻ vang · **润** ẩm ướt · **舍** bỏ, nỡ bỏ · **硕** to lớn · **私** riêng · **肃** nghiêm trang · **宿** ở trọ, nghỉ đêm · **损** tổn hại · **坦** bằng phẳng · **违** trái, làm trái · **污** bẩn · **析** chia tách · **详** tường tận, kỹ càng · **享** hưởng thụ · **协** phối hợp · **辛** cay · **欣** vui mừng · **雄** giống đực · **虚** trống rỗng · **押** thế chấp · **艳** tươi đẹp, rực rỡ · **谊** tình nghĩa, hữu nghị · **幽** sâu kín, u tịch · **域** vùng, khu vực · **豫** do dự · **仔** kỹ càng · **暂** tạm thời · **糟** bã rượu · **珍** quý báu · **诊** khám bệnh · **执** cầm, nắm · **尊** tôn kính · **遵** tuân theo
+**Ý chung:** Đây là các chữ khó vẽ nhất vì không chỉ vật nào cả. Mỗi chữ dùng 1 tình huống quen thuộc, và cái bất ngờ của tình huống chính là nghĩa.
 
-## Trợ từ, từ nối, từ bổ nghĩa (93 chữ)
+*Trùng nghĩa: 不–否–别, 太–极–最, 忽–突, 再–还.*
 
-Phải đi với từ khác mới ra nghĩa. Bạn đã đồng ý giữ cách diễn hiện tại cho trợ từ.
+- **不** bù · không → Bạn mời mực đĩa ớt, mực lắc đầu lia lịa, 2 tay bắt chéo thành hình chữ X.
+- **否** fǒu · không → Trước mặt có 2 nút: dấu tích xanh và dấu X đỏ. Mực ngẫm nghĩ rồi ấn nút X, dấu X to hiện kín khung.
+- **别** bié · đừng (còn: khác, chia tay) → Mực con sắp chạm tay vào ấm nước đang sôi, mực mẹ giơ bàn tay chặn lại, mực con rụt tay về.
+- **太** tài · quá → Mực xếp kem viên lên ốc quế: 3 viên, 6 viên, 10 viên, tháp kem cao quá đổ ụp lên đầu mực.
+- **最** zuì · nhất → 5 quả dưa xếp từ nhỏ tới to, vương miện bay qua từng quả rồi đội lên quả to nhất, quả đó nhấp nháy đỏ.
+- **极** jí · rất, cực kỳ → Kim đồng hồ đo chạy từ xanh sang vàng, sang đỏ, đập kịch vào vạch cuối cùng, mặt kính nứt ra.
+- **超** chāo · vượt → Xe nhỏ của mực chạy sau 1 xe to, lách ra làn bên, vọt lên trước, mực ngoái lại cười.
+- **再** zài · lại, nữa → Mực con trượt hết cầu trượt, giơ 1 ngón tay xin thêm, chạy vòng lên trượt lần nữa.
+- **还** hái · còn, vẫn (còn: huán, trả lại) → Đêm khuya, các cửa sổ trong khu nhà lần lượt tắt đèn, chỉ 1 ô còn sáng, mực vẫn ngồi học trong đó.
+- **就** jiù · thì, liền → Mực vỗ tay 1 cái, đèn liền bật. Vỗ 1 cái nữa, đèn liền tắt. Không trễ chút nào.
+- **刚** gāng · vừa mới → Mực chạy tới bến thì xe buýt vừa lăn bánh đi, khói xe còn chưa tan, mực với tay theo.
+- **忽** hū · bỗng nhiên → Trời đang nắng đẹp, mực đi dạo huýt sáo, bỗng 1 đám mây bay tới trút mưa đúng đầu mực.
+- **突** tū · đột nhiên → Đường phố vắng, nắp cống bật tung, 1 con chuột chũi đội nắp trồi lên, mực ngã ngửa.
+- **正** zhèng · đúng, ngay → Khung ảnh treo lệch trên tường, mực xoay lại cho thật ngay ngắn, dấu tích xanh hiện ra.
+- **悄** qiāo · lặng lẽ, khẽ → Mực bưng khay đi ngang con chó đang ngủ, nhón từng đầu chân, nín thở, không 1 tiếng động.
+- **渐** jiàn · dần dần → Cây nến cháy thấp xuống từng chút, từng chút một, ánh sáng quanh nó cũng nhỏ dần theo.
+- **暂** zàn · tạm thời → Mực bấm nút tạm dừng, cả khung đứng im, giọt nước lơ lửng giữa không trung. Bấm lại, mọi thứ chạy tiếp.
+- **在** zài · ở → Mái nhà đỏ nhấc lên như nắp hộp, lộ ra mực đang ngồi bên trong, ghim định vị đỏ cắm ngay trên đầu mực.
 
-**吧** nhé, đi, chứ · **从** từ · **的** của · **着** đang · **得** được · **都** đều, cả · **和** và · **几** mấy · **了** rồi, đã · **吗** không · **么** gì (什么, 怎么) · **呢** còn · **什** gì (什么) · **是** là · **非** không phải · **也** cũng · **怎** sao, thế nào · **必** ắt, nhất định · **便** tiện, thuận tiện · **才** mới · **但** nhưng · **该** nên, phải · **更** càng, hơn nữa · **共** cùng, chung · **或** hoặc · **可** có thể · **且** vả lại · **全** toàn bộ, đầy đủ · **然** như thế · **如** như · **虽** tuy · **所** nơi, chỗ · **挺** khá, rất · **为** vì, cho · **须** phải · **已** đã · **以** dùng, lấy · **因** nguyên nhân · **应** nên · **又** lại · **于** ở, tại · **越** càng · **啊** à, ạ, nhé · **而** mà, và · **由** do, bởi · **其** nó, đó · **只** chỉ · **每** mỗi, mọi · **把** cầm, đem · **被** bị · **并** và, đồng thời · **曾** đã từng · **朝** hướng về · **此** này, đây · **各** mỗi, các · **何** gì, nào · **及** kịp · **将** sẽ · **较** khá, tương đối · **仅** chỉ, chỉ mới · **另** khác, riêng · **某** nào đó, mỗ · **任** đảm nhiệm · **仍** vẫn, vẫn còn · **似** giống · **至** đến · **阿** tiếng đệm trước tên, xưng hô · **乎** trợ từ · **即** tức là · **既** đã · **竟** rốt cuộc, lại · **却** lại, nhưng · **尚** còn, vẫn · **甚** rất, quá · **未** chưa · **谓** gọi là, bảo · **无** không, không có · **呀** trợ từ cuối câu · **依** dựa vào · **与** và, với · **则** quy tắc · **之** của · **肯** bằng lòng · **唯** chỉ, duy nhất · **彼** kia · **尔** ngươi · **俱** đều, cả · **奈** làm sao · **稍** hơi, một chút · **尤** càng, đặc biệt · **犹** còn, vẫn · **特** đặc biệt · **常** thường, hay
+## 41. Thời gian, thứ tự, bắt đầu, kết thúc (30 chữ)
 
-## Đơn vị đếm, đo (18 chữ)
+**Ý chung:** Dùng nhiều đồ vật đo thời gian: thanh tiến trình, đồng hồ, bậc thang. Các cặp đầu và cuối dùng chung 1 cảnh.
 
-Có thể diễn bằng cách đếm đúng thứ mà chữ đó đếm.
+*Trùng nghĩa: 始–初, 终–毕–完, 继–续, 世–代–辈, 历–经, 速–迅. Nên làm theo cặp: 始–终, 迅–缓.*
 
-**个** cái, chiếc · **条** lượng từ cho vật dài · **块** miếng, cục · **件** chiếc, việc · **斤** cân · **辆** chiếc · **片** miếng, tấm · **支** chống đỡ · **寸** tấc · **厘** li · **毫** chút xíu · **吨** tấn · **幅** bề ngang · **颗** hạt · **款** khoản tiền · **匹** con · **丈** trượng · **封** lá
+- **第** dì · thứ → 3 con mực lên bục, huy chương số 1, số 2, số 3 lần lượt đeo vào cổ, tới con nào con đó nhấp nháy đỏ.
+- **序** xù · thứ tự → Các tấm thẻ 3, 1, 4, 2 đứng lộn xộn, tự chạy đổi chỗ cho nhau thành 1, 2, 3, 4.
+- **初** chū · ban đầu, lúc đầu → Tờ lịch tháng còn trống, ô đầu tiên nhấp nháy đỏ, trên trời trăng non mới hé 1 vệt cong mảnh.
+- **始** shǐ · bắt đầu → Nút ▶ to có mắt, mực bấm vào, cuộn phim quay, thanh tiến trình rời khỏi vạch số 0.
+- **终** zhōng · cuối cùng → Vẫn cuộn phim đó, thanh tiến trình chạy tới vạch cuối cùng, phim ngừng quay, màn sân khấu khép lại.
+- **原** yuán · gốc, ban đầu → Cái ghế gỗ tua ngược thời gian: thành tấm ván, thành khúc gỗ, rồi về lại cái cây ban đầu.
+- **现** xiàn · hiện, bây giờ → Khung trống, 1 làn khói "bụp" tan ra, mực hiện ra đứng đó, tay chỉ xuống chỗ mình đang đứng.
+- **久** jiǔ · lâu → Mực ngồi chờ cạnh 1 hạt mầm, mầm lớn thành cây to che kín đầu, râu mực dài chạm đất.
+- **永** yǒng · mãi mãi → Đường ray hình số 8 nằm ngang, mực đạp xe chạy mãi không có điểm cuối, trời đổi ngày rồi đêm liên tục.
+- **迟** chí · muộn, trễ → Cả lớp đã ngồi học, đồng hồ chỉ quá giờ, mực hớt hải đẩy cửa vào, tất cả quay lại nhìn.
+- **预** yù · trước → Tivi dự báo có mây mưa, trời vẫn đang nắng mà mực đã cầm sẵn ô. Mưa rơi xuống, mực bật ô ra ngay.
+- **继** jì · tiếp tục → Mực kẹp dấu trang vào sách đi ngủ, sáng dậy mở đúng trang đó đọc tiếp.
+- **续** xù · tiếp nối → Chạy tiếp sức: mực thứ nhất đưa gậy cho mực thứ hai, mực thứ hai chạy tiếp không ngừng, cây gậy nhấp nháy đỏ.
+- **延** yán · kéo dài → Mực đầu bếp cầm 2 đầu sợi mì kéo ra, dài gấp đôi, lại kéo, dài gấp đôi nữa, ra tới mép khung.
+- **止** zhǐ · dừng, ngăn → Quả bóng đang lăn xuống dốc, mực đưa chân ra chặn, bóng đứng im hẳn.
+- **毕** bì · xong, kết thúc → Mực mặc áo cử nhân, tung mũ lên trời, các bạn cùng tung theo, tấm bằng trong tay.
+- **完** wán · xong, hết → Bức tranh xếp hình thiếu đúng 1 mảnh, mực đặt mảnh cuối vào, cả bức tranh sáng lên.
+- **成** chéng · thành, trở thành → Con nòng nọc mọc chân sau, mọc chân trước, rụng đuôi, thành con ếch nhảy lên lá sen.
+- **史** shǐ · lịch sử → 1 cuộn phim dài trôi ngang: người ở hang, kim tự tháp, lâu đài, tàu hỏa, tên lửa. Mực ngồi xem như đọc sách.
+- **历** lì · trải qua → Mực đi 1 con đường dài, lần lượt qua mưa, qua tuyết, qua nắng gắt, tới cuối đường áo đã sờn, mắt vẫn sáng.
+- **经** jīng · trải qua → Tàu chạy qua từng ga nhỏ mà không dừng, qua ga nào biển ga đó sáng lên, mực nhìn ra cửa sổ.
+- **世** shì · đời, thế hệ → Cây gia phả mọc lên, khung ảnh cụ, ông, bố, mực con lần lượt treo vào từng cành từ trên xuống.
+- **辈** bèi · lớp, thế hệ → 3 bậc thang: ông bà ở bậc trên, bố mẹ ở bậc giữa, mực con ở bậc dưới, từng bậc lần lượt nhấp nháy đỏ.
+- **代** dài · thay thế → Trận bóng, trọng tài giơ bảng đổi người, 1 mực mệt lả đi ra, 1 mực khỏe khoắn chạy vào đúng vị trí đó.
+- **替** tì · thay, thay thế → Mực đặt con gấu bông đội tóc giả ngồi vào ghế họp thay mình, rồi rón rén chuồn đi.
+- **遍** biàn · lượt, lần → Mực viết 1 trang từ đầu tới cuối, số đếm nhảy 1. Viết lại từ đầu, nhảy 2. Lại từ đầu, nhảy 3.
+- **顿** dùn · bữa → 3 khung nhỏ sáng, trưa, tối (mặt trời mọc, đỉnh đầu, mặt trăng), mỗi khung hiện 1 khay cơm, từng khay nhấp nháy đỏ.
+- **速** sù · nhanh → Con rùa buộc tên lửa lên mai, phụt lửa vọt đi thành 1 vệt dài.
+- **迅** xùn · nhanh → Mực vừa bấm đặt hàng trên điện thoại, chuông cửa đã reo, mực giao hàng đứng đó thở phì phì.
+- **缓** huǎn · chậm → Con lười treo trên cành đưa tay ra hái 1 chiếc lá, đưa mãi, đưa mãi, mực đứng xem ngủ gật.
 
-## Khái niệm trừu tượng (85 chữ)
+## 42. Số lượng, phần, khu vực, tiền (33 chữ)
 
-Khó thấy bằng mắt, để cuối cùng.
+**Ý chung:** Đếm được thì cho đếm. Luôn dùng 1 đống đồ rồi tách, gộp hoặc thêm bớt để người xem thấy phần được nói tới.
 
-**期** kỳ, thời kỳ · **事** việc, chuyện · **差** kém · **先** trước · **惯** quen · **理** lý, lẽ · **利** lợi · **处** chỗ, nơi · **定** định, quyết định · **发** phát, gửi · **公** chung, công cộng · **故** cố ý · **计** tính · **际** giữa · **交** giao, nộp · **例** ví dụ · **普** phổ biến · **情** tình cảm · **确** chắc chắn, xác thực · **实** thật, thực · **适** hợp · **态** thái độ · **相** nhau, lẫn nhau · **宜** thích hợp · **意** ý · **般** loại, kiểu · **程** trình tự, quy trình · **概** đại khái · **纪** kỷ luật · **济** giúp đỡ · **境** biên giới · **据** dựa vào · **况** tình hình · **类** loại, loài · **营** kinh doanh · **察** xem xét, quan sát · **式** kiểu, cách · **势** sức mạnh · **属** thuộc về · **术** kỹ thuật, nghệ thuật · **束** bó · **形** hình dạng · **性** tính chất · **需** cần · **义** chính nghĩa · **优** tốt, ưu tú · **志** ý chí, chí hướng · **制** chế tạo · **状** hình dạng · **资** tiền của, vốn · **率** tỉ lệ · **择** chọn, lựa · **案** vụ án · **承** nhận, chịu · **措** sắp xếp, xử trí · **纷** rối, lộn xộn · **附** kèm theo · **阶** bậc thềm · **括** bao gồm · **料** liệu, đoán · **临** đến gần, sắp · **律** luật, phép tắc · **趋** hướng tới · **趣** thú vị · **申** trình bày · **殊** đặc biệt · **维** giữ gìn · **项** hạng mục, khoản · **型** khuôn đúc · **亚** thứ, kém hơn · **质** chất lượng · **致** gửi đến · **著** nổi tiếng · **倡** khởi xướng · **乏** thiếu · **泛** rộng khắp · **纲** dây lưới cái · **搞** làm · **恢** rộng lớn · **届** khóa, kỳ · **亏** thiếu hụt · **频** nhiều lần · **委** giao phó · **悉** biết rõ · **乙** can Ất
+*Trùng nghĩa: 份–部–段, 增–积, 丰–充–繁, 区–域, 扩–展, 价–值–费.*
+
+- **些** xiē · một vài, một số → 1 rổ kẹo đầy, mực bốc ra 1 nhúm vài viên, nhúm kẹo trong tay nhấp nháy đỏ.
+- **总** zǒng · tổng cộng → 3 con heo đất cùng đổ tiền ra 1 chỗ, thành 1 đống chung, dấu "=" và con số tổng hiện lên.
+- **均** jūn · đều, bằng nhau → 3 cốc nước cao thấp khác nhau nối bằng ống, nước tự chảy qua lại cho tới khi 3 cốc bằng nhau.
+- **余** yú · thừa, dư → Chia 7 viên kẹo cho 3 con mực, mỗi con được 2 viên, còn thừa 1 viên giữa bàn nhấp nháy đỏ.
+- **增** zēng · thêm, tăng → Chồng đồng xu thấp, từng đồng rơi thêm vào kêu "keng", chồng xu cao dần, mũi tên đỏ chỉ lên.
+- **积** jī · tích lũy → Mực lăn 1 nắm tuyết nhỏ, càng lăn càng dính thêm tuyết, thành quả cầu to hơn cả mực.
+- **繁** fán · nhiều → 2 con thỏ thành 4, thành 8, thành 16, thỏ kín cả khung, mực đứng giữa chỉ còn thấy mắt.
+- **丰** fēng · dồi dào, phong phú → Ngày mùa, xe bò chất đầy lúa, bí ngô, ngô, cà rốt tràn cả ra ngoài, mực nông dân cười tít mắt.
+- **充** chōng · đầy đủ → Cục pin đỏ có mắt mệt lả, cắm dây sạc, từng vạch xanh đầy lên tới 100%, pin bật dậy khỏe khoắn.
+- **尽** jìn · hết, cạn → Mực bóp tuýp kem đánh răng, cuộn từ đuôi lên, vặn, ép, ra đúng 1 giọt cuối cùng rồi hết sạch.
+- **份** fèn · phần → 4 hộp cơm giống nhau xếp trên bàn, mỗi con mực lấy đúng 1 hộp của mình.
+- **部** bù · bộ phận → Chiếc xe đạp tách ra lơ lửng thành bánh, yên, bàn đạp, tay lái, từng bộ phận lần lượt nhấp nháy đỏ rồi ráp lại.
+- **段** duàn · đoạn, khúc → Cây mía dài nằm ngang, dao chặt "cộp cộp" thành 4 khúc, từng khúc tách rời ra.
+- **层** céng · tầng, lớp → Bánh kem được đặt lên từng lớp: bánh, kem, dâu, bánh, kem, dâu. Từng lớp nhấp nháy đỏ.
+- **级** jí · cấp, lớp → Mực tập võ đổi đai: trắng, vàng, xanh, đen, mỗi lần đổi lại bước lên 1 bậc.
+- **度** dù · độ → Cây kim trên thước đo góc quay từ 0 tới 90 rồi 180, cung tròn đỏ mở rộng dần theo kim.
+- **克** kè · gam → Cân tiểu li điện tử, mực nín thở gắp từng hạt nhỏ đặt lên, số nhảy tới đúng "1 g".
+- **套** tào · bộ → Mũ, áo, quần, giày cùng 1 họa tiết bay tới, mặc vào người mực thành 1 bộ hoàn chỉnh.
+- **值** zhí · giá trị → Cái bình cũ bị lấm bụi, mực chuyên gia lau đi, soi kính lúp, con số tiền bên cạnh tăng vọt.
+- **价** jià · giá cả → Mực thu ngân quét từng món "bíp", nhãn giá có mắt trên mỗi món sáng lên hiện số tiền.
+- **费** fèi · phí, chi phí → Trạm thu phí trên đường, xe mực dừng lại, đồng xu bay vào khe, thanh chắn mới nâng lên.
+- **格** gé · ô kẻ → Sân có các ô vuông kẻ phấn, mực nhảy lò cò từ ô này sang ô kia, nhảy vào ô nào ô đó sáng lên.
+- **列** liè · hàng, dãy → Quân domino dựng nối nhau thành 1 dãy dài thẳng tắp, ánh sáng lướt dọc cả dãy.
+- **区** qū · khu vực → Bản đồ sở thú nhìn từ trên cao chia thành các khu màu khác nhau: khu khỉ, khu cá, khu chim, từng khu sáng lên.
+- **域** yù · vùng, khu vực → Con chó đi 1 vòng vẽ ranh giới nét đứt quanh vùng của nó, mực vừa thò chân vào thì nó gầm lên.
+- **限** xiàn · giới hạn, hạn chế → Thang máy chở 5 con mực vẫn bình thường, con thứ 6 bước vào thì đèn đỏ kêu "tít tít", đành bước ra.
+- **距** jù · khoảng cách → 2 con mực đứng yên ở 2 chỗ, thước dây kéo căng ở giữa, đoạn thước nhấp nháy đỏ và hiện số mét.
+- **占** zhàn · chiếm → Mực nằm dang hết tay chân kín cả ghế dài, bạn tới không còn chỗ ngồi.
+- **估** gū · ước lượng, đánh giá → Lọ thủy tinh đầy kẹo, mực nheo 1 mắt, giơ ngón tay ngắm nghía, rồi giơ bảng "≈ 100".
+- **博** bó · rộng (hay gặp: 博士 tiến sĩ) → Mực đội mũ tiến sĩ mở 1 quyển sách, kệ sách phía sau trải rộng mãi ra 2 bên không thấy điểm dừng.
+- **扩** kuò · mở rộng → Phòng chật kín, mực đẩy 4 bức tường ra xa, căn phòng rộng gấp đôi, 4 mũi tên đỏ chỉ ra ngoài.
+- **展** zhǎn · mở rộng, phát triển → Con công đang cụp đuôi, bỗng xòe rộng thành chiếc quạt rực rỡ kín khung.
+- **整** zhěng · cả, nguyên → Mấy con mực khác mỗi con cầm 1 miếng bánh, riêng mực ôm cả cái bánh nguyên vẹn chưa cắt.
+
+## 43. Mong muốn, ý chí, suy xét (26 chữ)
+
+**Ý chung:** Diễn bằng nét mặt và việc mực làm khi gặp khó. Nhiều chữ dùng bong bóng suy nghĩ, trong bong bóng chỉ có hình.
+
+*Trùng nghĩa: 要–愿–希–求, 努–奋–劲, 忍–耐, 究–研–析, 仔–详. Nên làm theo cặp: 决–豫.*
+
+- **要** yào · muốn → Mực con dán mặt vào tủ kính, chỉ tay vào con robot đồ chơi, giậm chân, chìa 2 tay ra đòi.
+- **愿** yuàn · muốn, mong → Trước bánh sinh nhật, mực chắp tay nhắm mắt ước, điều ước hiện ra trong bong bóng, rồi mực thổi nến.
+- **希** xī · mong → Trong hang tối, mực mệt mỏi ngẩng lên thấy 1 đốm sáng ở cuối đường, mắt sáng lên, đứng dậy đi tới.
+- **求** qiú · cầu xin → Mực quỳ xuống, chắp 2 tay, mắt long lanh ngước nhìn, năn nỉ bạn cho 1 miếng bánh.
+- **许** xǔ · cho phép → Mực con chỉ ra sân, ngước hỏi mẹ. Mực mẹ gật đầu, dấu tích xanh hiện ra, cánh cổng mở.
+- **让** ràng · để, bảo (hay gặp: nhường) → Trên xe buýt, bà cụ mực bước lên, mực đứng dậy, chìa tay mời bà ngồi vào ghế của mình.
+- **使** shǐ · khiến, làm cho (còn: dùng) → Mực rắc hạt tiêu trước mũi voi, voi hắt hơi, luồng hơi thổi bay cả ngôi nhà rơm phía sau. Mũi tên đỏ nối từng việc.
+- **令** lìng · mệnh lệnh → Mực tướng quân chỉ tay sang trái, cả hàng lính răm rắp quay sang trái cùng lúc.
+- **能** néng · có thể → 1 thanh kiếm cắm trong đá. 2 con mực kéo không ra, con thứ 3 nhấc nhẹ là rút được, dấu tích xanh hiện ra.
+- **努** nǔ · gắng sức → Mực leo dây, tuột xuống, nghiến răng leo lại, tuột nữa, leo tiếp, tay chạm được tới chuông.
+- **奋** fèn · hăng hái, phấn chấn → Mực buộc băng lên trán, vỗ ngực, nắm tay giơ lên, lửa bùng lên phía sau lưng.
+- **劲** jìn · sức lực → Nắp lọ quá chặt, mực gồng đỏ mặt, vặn hết sức, nắp bật ra "póc".
+- **忍** rěn · nhịn, chịu đựng → Mực lính gác đứng nghiêm, con muỗi đậu lên mũi đốt, mực chảy nước mắt mà vẫn không nhúc nhích.
+- **耐** nài · nhẫn nại → Mực ngồi câu cá, mặt trời lặn, trăng lên, tuyết rơi, vẫn ngồi yên, cuối cùng phao giật, câu được con cá to.
+- **决** jué · quyết định → Mực đứng ở ngã ba, nhìn trái, nhìn phải, rồi đập tay dứt khoát, bước hẳn sang đường bên phải.
+- **豫** yù · do dự (hay gặp: 犹豫) → Vẫn ngã ba đó, mực bước sang trái 1 bước, lùi lại, bước sang phải 1 bước, lại lùi, mồ hôi rơi.
+- **虑** lǜ · lo, suy nghĩ → Mực nằm trên giường mắt mở trừng, các bong bóng chồng chất trên đầu: hóa đơn, bài thi, mái nhà dột.
+- **敏** mǐn · nhanh nhạy → Quả bóng bay tới từ sau lưng, tai mực vểnh lên, không cần quay lại, đưa tay bắt gọn.
+- **智** zhì · trí tuệ, khôn → Nước nằm sâu dưới đáy bình cổ hẹp, mực nghĩ 1 chút, thả từng viên sỏi vào, nước dâng lên tới miệng, uống được.
+- **仔** zǐ · kỹ càng (hay gặp: 仔细) → Mực đeo kính, nín thở, dùng nhíp xếp từng hạt cườm bé xíu thành hình bông hoa, không lệch hạt nào.
+- **详** xiáng · tường tận, kỹ càng → Kính lúp đưa lên bản đồ, phóng to thấy thành phố, phóng nữa thấy ngôi nhà, phóng nữa thấy cả ổ khóa cửa.
+- **究** jiū · tìm tòi, nghiên cứu → Mực thám tử lần theo từng dấu chân, qua đường, qua sân, tới tận cùng thì thấy con mèo con nằm trong hộp.
+- **研** yán · mài, nghiền (hay gặp: nghiên cứu) → Mực nhà khoa học đeo kính bảo hộ, rót ống nghiệm xanh vào ống vàng, nước đổi màu, ghi chép vào sổ.
+- **析** xī · chia tách → 1 tia sáng trắng đi vào khối thủy tinh, tách ra thành từng dải màu riêng, mực chỉ vào từng màu.
+- **检** jiǎn · kiểm tra → Hành lý chạy qua máy soi ở sân bay, màn hình hiện từng món bên trong, mực nhân viên nhìn và gật đầu.
+- **验** yàn · kiểm tra → Mực soi tờ tiền dưới đèn tím, hình chìm hiện ra, đóng dấu tích xanh. Tờ sau không hiện gì, đóng dấu X.
+
+## 44. Làm, xử lý, vận hành (44 chữ)
+
+**Ý chung:** Tay mực đang thao tác là chính. Phải có kết quả nhìn thấy được ở cuối cảnh.
+
+*Trùng nghĩa: 办–弄, 操–控–管, 执–持, 联–络–系, 引–导, 锻–炼 (từ ghép 锻炼), 构–设, 综–统.*
+
+- **办** bàn · làm, xử lý → Bàn chất đầy giấy, mực đóng dấu từng tờ, xong tờ nào bay đi tờ đó, mặt bàn trống trơn.
+- **弄** nòng · làm, nghịch → Mực con tò mò vặn vặn cái đồng hồ báo thức, lò xo bật tung ra, mực con giấu vội sau lưng.
+- **务** wù · việc → Bảng nhiệm vụ dán đầy giấy, mực gỡ 1 tờ, làm xong quay lại gạch đi, gỡ tờ tiếp theo.
+- **备** bèi · chuẩn bị, sắp sẵn → Trước cơn bão, mực xếp sẵn lên kệ: đèn pin, nước, đồ ăn, áo mưa, đủ hết rồi ngồi chờ yên tâm.
+- **改** gǎi · sửa, thay đổi → Vẫn cái bảng "1 + 1 = 3" ở chữ 错, mực gạch số 3, viết số 2 vào, dấu X đổi thành dấu tích xanh.
+- **划** huá · chèo (hay gặp: 计划 kế hoạch) → Nhìn cận 2 mái chèo quạt nước đều đặn, xoáy nước lùi lại, chiếc thuyền mực ngồi lướt tới.
+- **设** shè · bày đặt → Bãi đất trống, mực dựng lều, kê bàn, đặt đèn, nhóm lửa, thành khu cắm trại đầy đủ.
+- **施** shī · thi hành → Tờ kế hoạch có hình 3 bước, mực làm tới bước nào hình bước đó sáng lên, làm hết thì kế hoạch thành thật.
+- **置** zhì · đặt, để → Mực đặt bức tượng nhỏ vào đúng cái hốc trên tường, vừa khít, cánh cửa bí mật mở ra.
+- **调** diào · điều động (còn: tiáo, chỉnh) → Mực chỉ huy dời 1 quân cờ trên bản đồ sang chỗ khác, ngoài sân con mực thật cũng xách đồ chạy sang chỗ đó.
+- **操** cāo · nắm giữ, thao tác → Mực ngồi trong máy xúc, 2 tay gạt 2 cần điều khiển, gầu xúc bên ngoài nâng lên hạ xuống đúng theo tay.
+- **控** kòng · khống chế → Mực cầm điều khiển từ xa, máy bay nhỏ bay lên, rẽ, lộn vòng, dừng, tất cả đúng theo ngón tay bấm.
+- **管** guǎn · quản lý → 5 mực con chạy lung tung, mực cô giáo thổi còi, nắm tay từng bạn đưa vào hàng, không sót bạn nào.
+- **治** zhì · cai trị → Dòng sông dữ tràn bờ, mực đắp đê 2 bên, nước chảy ngoan ngoãn giữa dòng, ruộng xanh trở lại.
+- **执** zhí · cầm, nắm → Gió bão thổi ngược, mực vẫn nắm chặt cây cờ, cả người bay ngang mà tay không buông.
+- **持** chí · cầm, giữ → Mực giơ thẳng tay cầm cốc nước, đồng hồ chạy, tay bắt đầu run, vẫn giữ nguyên không hạ xuống.
+- **运** yùn · vận chuyển → Đàn kiến khiêng cái bánh quy to, đi thành hàng, chở từ bàn ăn về tận tổ.
+- **传** chuán · truyền, chuyền → Nhà đang cháy, 5 con mực đứng thành hàng chuyền xô nước từ tay này sang tay kia tới đám cháy.
+- **供** gōng · cung cấp → Trạm xăng, vòi bơm cắm vào xe, xăng chảy sang, kim xăng của xe dâng từ cạn lên đầy.
+- **配** pèi · phối hợp → Mực thử khăn đỏ với áo xanh thì lắc đầu, đổi sang khăn vàng, áo và khăn cùng lấp lánh, gật đầu.
+- **合** hé · hợp, khép → 2 nửa trái tim bay lại, khép vào nhau khít hoàn toàn, vết nối biến mất.
+- **协** xié · phối hợp → 2 con mực buộc chung 1 chân thi chạy, lúc đầu ngã dúi, đếm nhịp 1, 2 thì chạy đều bon bon.
+- **辅** fǔ · giúp đỡ, phụ trợ → Mực con đạp xe có 2 bánh phụ nhỏ 2 bên, xe nghiêng bên nào thì bánh phụ bên đó đỡ lại, 2 bánh phụ nhấp nháy đỏ.
+- **联** lián · liên kết → Các mắt xích rời nằm rải rác, từng mắt móc vào nhau, thành 1 sợi xích dài chắc chắn.
+- **络** luò · mạng lưới → Các chấm sáng rải khắp thành phố, tia sáng nối từ chấm này sang chấm kia, thành 1 tấm lưới phủ kín.
+- **系** xì · hệ → Mặt trời có mắt ở giữa, các hành tinh quay quanh theo quỹ đạo, tất cả chuyển động cùng nhau thành 1 hệ.
+- **通** tōng · thông, thông suốt → Ống nước tắc phình lên, mực lấy cây thông ống đẩy mạnh, nước ào chảy suốt sang đầu bên kia.
+- **达** dá · đạt tới → Trên tường có vạch đỏ cắm cờ, mực xếp từng hộp chồng lên, tới hộp cuối vừa chạm vạch thì cờ phất.
+- **引** yǐn · kéo → Củ cà rốt treo lơ lửng trước mũi con lừa, lừa cứ bước theo, mực ngồi trên lưng cầm cần.
+- **导** dǎo · dẫn dắt, hướng dẫn → Mực hướng dẫn viên giơ cờ nhỏ đi đầu, đoàn du khách mực đi theo sau, rẽ đâu theo đó.
+- **促** cù · thúc đẩy → Bạn mực chạy uể oải, mực huấn luyện viên chạy phía sau đẩy lưng, thổi còi, bạn chạy nhanh hẳn lên.
+- **启** qǐ · mở → Cửa đá của hang từ từ nâng lên, ánh sáng vàng tràn ra ngoài, mực che mắt nhìn vào.
+- **创** chuàng · sáng tạo, khởi đầu → Mực nhặt lon, nắp chai, lò xo bỏ đi, ráp lại thành 1 con vật chưa ai từng thấy, nó mở mắt nhảy múa.
+- **产** chǎn · sinh ra → Gà mái ngồi ổ, "cục tác" 1 tiếng ra 1 quả trứng, lại 1 tiếng ra 1 quả nữa, rổ trứng đầy dần.
+- **育** yù · nuôi dạy → Mực mẹ dắt con tập đi, dạy con đọc sách, đứng nhìn con đeo cặp tới trường, con lớn dần qua từng cảnh.
+- **锻** duàn · rèn → Mực thợ rèn vung búa đập "keng keng" lên thanh sắt đỏ rực, thanh sắt dẹt dần thành lưỡi cày.
+- **炼** liàn · luyện, rèn → Mực đổ quặng đá xù xì vào lò lửa, đá chảy ra, dòng kim loại sáng rực rót xuống khuôn.
+- **构** gòu · cấu tạo, kết cấu → Ngôi nhà đỏ thành trong suốt, lộ ra bộ khung cột, kèo, xà bên trong, từng thanh khớp vào nhau.
+- **仿** fǎng · bắt chước → Mực gãi đầu, con khỉ gãi đầu. Mực giơ tay, khỉ giơ tay. Mực trượt ngã, khỉ cũng lăn ra.
+- **版** bǎn · bản in → Mực phết mực lên tấm gỗ khắc hình con cá, ép giấy lên, bóc ra được hình con cá in trên giấy.
+- **辑** jí · biên tập → Mực cắt các đoạn phim rời, bỏ đoạn hỏng, dán các đoạn tốt nối lại, chiếu lên thành phim liền mạch.
+- **订** dìng · đặt trước → Mực gọi điện cho quán ăn, ở quán 1 cái bàn trống được đặt tấm biển và bông hoa giữ chỗ, bàn đó nhấp nháy đỏ.
+- **综** zōng · tổng hợp → Nhiều sợi chỉ khác màu từ các hướng chạy lại, bện vào nhau thành 1 sợi dây to nhiều màu.
+- **统** tǒng · hệ thống → 5 con mực mỗi con mặc 1 kiểu, ánh sáng quét qua, tất cả thành cùng 1 bộ đồng phục.
+
+## 45. Lời nói, đánh giá, dạy dỗ (19 chữ)
+
+**Ý chung:** Bong bóng thoại chỉ chứa hình, dấu hoặc khối chữ. Chữ nào nói về đánh giá thì phải thấy điểm số hoặc dấu.
+
+*Trùng nghĩa: 论–讨–议 (từ ghép 讨论, 议论), 评–批–判, 宣–述–释, 训–授–戒, 励–赏.*
+
+- **言** yán · lời nói → Cái miệng to giữa khung mở ra, từng khối chữ nhảy ra nối nhau thành 1 hàng dài.
+- **论** lùn · bàn luận → Bàn tròn 4 con mực, mỗi con lần lượt đặt 1 bóng đèn khác màu vào giữa bàn, cả bàn cùng nhìn.
+- **讨** tǎo · thảo luận → Mấy con mực chụm đầu quanh tấm bản đồ kho báu, chỉ chỗ này chỗ kia, bong bóng bật qua bật lại.
+- **议** yì · bàn bạc → Mực chủ tọa giơ 1 tấm biển, các con mực khác giơ tay, số đếm nhảy 1, 2, 3, 4, quá nửa thì gật đầu.
+- **评** píng · bình luận → Mực múa xong, 3 giám khảo lần lượt giơ bảng điểm 8, 9, 10.
+- **批** pī · phê bình → Mực thầy giáo cầm bút đỏ khoanh từng chỗ sai trên bài, mực học trò cúi đầu nghe.
+- **判** pàn · phán xử → Mực quan tòa nhìn cái cân nghiêng qua nghiêng lại, dừng ở 1 bên, gõ búa "cộp".
+- **称** chēng · gọi là → Mực thám hiểm gặp con vật lạ, viết 1 tấm thẻ tên, đeo vào cổ nó, con vật gật đầu nhận tên.
+- **宣** xuān · tuyên bố → Kèn thổi vang, mực đứng trên ban công mở cuộn giấy dài chạm đất, dõng dạc đọc, đám đông ngước lên.
+- **述** shù · kể, thuật lại → Mực về kể lại chuyện gặp cá to, dang tay diễn từng động tác, bong bóng chiếu lại đúng cảnh đã xảy ra.
+- **释** shì · giải thích → Bạn nhìn cái hình rối, đầu đầy "?". Mực tách hình thành 3 bước vẽ ra từng bước, dấu "?" tan hết.
+- **译** yì · dịch, phiên dịch → Mực đứng giữa 2 bạn: "Hello" bay vào tai bên này, "你好" bay ra miệng sang bên kia.
+- **辞** cí · lời lẽ (hay gặp: 辞职 thôi việc) → Mực đặt lá đơn lên bàn sếp, cúi chào, ôm thùng đồ cá nhân đi ra khỏi văn phòng.
+- **训** xùn · dạy bảo → Mực dạy chó: giơ tay thì chó ngồi, xoay tay thì chó lăn, làm đúng được cục xương.
+- **授** shòu · trao, dạy → Mực hiệu trưởng trao cuộn bằng thắt nơ vào 2 tay mực sinh viên, chỉnh lại mũ cho bạn.
+- **戒** jiè · răn (còn: cai) → Mực cầm điếu thuốc, nhìn biển cảnh báo, bẻ đôi điếu thuốc ném vào thùng rác, hít thở nhẹ nhõm.
+- **励** lì · khích lệ → Mực chạy tới kiệt sức muốn bỏ, khán giả vỗ tay giơ biển trái tim, mực đứng thẳng dậy chạy tiếp.
+- **赏** shǎng · thưởng → Mực con dọn phòng sạch bong, mực mẹ dán 1 ngôi sao vàng to lên ngực, mực con ưỡn ngực khoe.
+- **默** mò · im lặng → Bạn hỏi dồn dập, mực chỉ ngồi yên, bong bóng của mực hiện mỗi "...", miệng không mở.
+
+## 46. Quan hệ, đối xử, an nguy (40 chữ)
+
+**Ý chung:** 2 con mực khác màu áo. Con bị tác động phải có phản ứng rõ để biết việc đó tốt hay xấu.
+
+*Trùng nghĩa: 卫–保–防, 安–宁, 舒–享, 阻–碍 (từ ghép 阻碍), 伤–害 (từ ghép 伤害), 诊–疗 (từ ghép 诊疗). Nên làm theo cặp: 遵–违.*
+
+- **互** hù · lẫn nhau → 2 con mực ngồi, con này gãi lưng cho con kia cùng lúc, 2 mũi tên đỏ vòng tròn qua lại.
+- **谊** yì · tình nghĩa, hữu nghị → 2 con mực đeo vòng tay cho nhau, 2 chiếc vòng cùng sáng lên, cả 2 cụng tay.
+- **媒** méi · mai mối (hay gặp: 媒体 truyền thông) → Mực bà mối cầm tay 1 con mực bên trái, tay 1 con mực bên phải, đặt 2 bàn tay vào nhau, trái tim hiện ra.
+- **约** yuē · hẹn → 2 con mực móc ngoéo ngón tay, cùng khoanh đỏ 1 ngày trên tờ lịch.
+- **遵** zūn · tuân theo → Đường vắng không bóng người, đèn đỏ bật, mực vẫn đứng ngay ngắn trước vạch chờ đèn xanh.
+- **违** wéi · trái, làm trái → Vẫn đèn đỏ đó, 1 con mực khác cứ thế chạy qua, dấu X đỏ hiện trên đầu, còi thổi inh ỏi.
+- **禁** jìn · cấm → Biển tròn đỏ gạch chéo có hình cây kem. Mực cầm kem bước tới, tấm biển hạ xuống chắn ngang.
+- **拒** jù · chống cự → Mực bán hàng dí món đồ vào cửa nhà, mực chìa tay đẩy trả lại, đóng cửa.
+- **阻** zǔ · ngăn trở, cản → 2 con mực sắp lao vào nhau, 1 con mực khác nhảy vào giữa, dang 2 tay đẩy cả 2 ra.
+- **碍** ài · cản trở → Mực đang xem tivi, bạn đứng chắn ngay trước màn hình, mực nghiêng trái nghiêng phải vẫn không thấy gì.
+- **扰** rǎo · quấy rầy, làm phiền → Mực đang ngủ, hàng xóm khoan tường ầm ầm, cả giường rung, mực trùm gối lên đầu.
+- **迫** pò · ép buộc → 2 bức tường từ 2 bên ép dần lại, mực giơ tay chống, lùi hết chỗ, toát mồ hôi.
+- **押** yā · thế chấp → Mực tháo đồng hồ đưa cho chủ tiệm, đồng hồ bị khóa vào tủ, mực cầm túi tiền đi ra còn ngoái lại.
+- **偿** cháng · đền bù → Cái cân lệch hẳn sang bên nợ, mực đặt từng đồng xu vào bên kia, tới khi 2 bên thăng bằng.
+- **惠** huì · ân huệ (hay gặp: 优惠 ưu đãi) → Nhãn giá 100 bị gạch chéo, bên cạnh hiện 50, mực mừng rỡ ôm món đồ.
+- **顾** gù · chăm sóc → Mực trông em bé: thay tã, pha sữa, bế ru, đắp chăn, xong việc này sang việc khác.
+- **卫** wèi · bảo vệ, giữ gìn → 2 mực vệ sĩ đeo kính đen đi 2 bên 1 mực ngôi sao, vật gì bay tới cũng giơ tay chặn hết.
+- **保** bǎo · giữ, bảo vệ → Mực bọc quả trứng trong lớp bông, đặt vào hộp. Hộp rơi xuống, mở ra trứng vẫn nguyên.
+- **防** fáng · phòng ngừa, đề phòng → Mực đội mũ bảo hiểm trước, vừa cài quai xong thì quả táo rơi "bộp" lên mũ, không sao cả.
+- **安** ān · yên, an toàn → Ngoài trời bão gió, dưới mái nhà đỏ mực con ngủ ngon lành, đèn vàng ấm.
+- **宁** níng · yên ổn → Hiên nhà buổi chiều, mực ngồi uống trà, mèo cuộn tròn ngủ bên cạnh, chỉ có chuông gió khẽ đưa.
+- **舒** shū · dễ chịu → Mực ngả xuống ghế mát xa, vai thả lỏng, cả người mềm ra chảy dài như kẹo dẻo.
+- **享** xiǎng · hưởng thụ → Mực ngâm bồn đầy cánh hoa, 2 lát dưa chuột đắp mắt, tay cầm nước quả, ngân nga.
+- **幸** xìng · may mắn → Mực cúi xuống nhặt đồng xu, đúng lúc chậu hoa rơi sượt qua đầu. Mực đứng lên ngơ ngác, bên chân có cỏ 4 lá.
+- **福** fú · phúc, hạnh phúc → Mực dán chữ 福 đỏ lên cửa, cửa mở ra cả nhà mực đang quây quần bên mâm cơm, cười rạng rỡ.
+- **伤** shāng · vết thương → Đầu gối mực có vết xước đỏ nhấp nháy, mực xuýt xoa thổi, quấn băng trắng quanh.
+- **害** hài · hại, có hại → Đàn sâu bò lên cây táo, ăn trụi từng chiếc lá, cây mặt mếu máo, xơ xác.
+- **毒** dú · chất độc → Cây nấm đỏ đốm trắng bốc khói tím, con ruồi đậu vào thì rơi xuống, cái nhãn đầu lâu bật lên, mực lùi xa.
+- **诊** zhěn · khám bệnh → Mực bác sĩ bảo mực há miệng soi đèn vào họng, nghe ngực, gõ đầu gối, ghi vào bệnh án.
+- **疗** liáo · chữa bệnh → Mực mặt xanh lét nằm giường, uống thuốc, tiêm, nghỉ ngơi, màu mặt trở lại, bật dậy khỏe mạnh.
+- **竞** jìng · tranh đua → 2 con mực thi trèo 2 cây cột, vừa trèo vừa liếc nhau, con này vọt lên thì con kia vọt theo.
+- **征** zhēng · đi xa, chinh phạt (hay gặp: 特征 đặc trưng) → Mực vua cưỡi ngựa dẫn đoàn quân đi xa, đường nét đứt vượt qua sa mạc, qua núi tuyết.
+- **阵** zhèn · trận (còn: cơn, trận (gió, mưa)) → Đoàn quân mực nhìn từ trên cao đang đứng rời rạc, trống đánh, xếp lại thành đội hình mũi nhọn.
+- **武** wǔ · võ, quân sự → Mực mặc võ phục đi 1 bài quyền, hét 1 tiếng, chém tay gãy đôi tấm ván.
+- **豪** háo · hào kiệt → Mực đại hiệp đứng trên đỉnh núi, áo choàng bay phần phật, cất tiếng cười vang, nâng bát rượu.
+- **冠** guàn · đứng đầu → Vòng nguyệt quế bay tới, đội lên đầu con mực đứng ở bậc cao nhất, tất cả ngước nhìn.
+- **英** yīng · anh tài (hay gặp: nước Anh, tiếng Anh) → Mực lao vào nhà cháy bế ra 1 chú mèo con, mọi người hoan hô, gắn ngôi sao lên ngực.
+- **尊** zūn · tôn kính → Cụ mực chống gậy đi tới, mọi con mực 2 bên đường ngả mũ cúi đầu, nhường lối.
+- **诚** chéng · thật thà, thành thật → Mực con lỡ làm vỡ bình, không giấu mà cầm mảnh vỡ tới giơ tay nhận lỗi, mực mẹ xoa đầu.
+- **德** dé · đạo đức → Không có ai nhìn, mực vẫn cúi nhặt rác trên đường bỏ vào thùng, 1 vầng sáng nhẹ hiện quanh người.
+
+## 47. Xã hội, nghề nghiệp, tổ chức (24 chữ)
+
+**Ý chung:** Dùng mũ, thẻ tên, bục, con dấu để thấy vai trò của mực trong 1 nhóm đông.
+
+*Trùng nghĩa: 政–权, 职–业–务 (từ ghép 职业, 业务), 科–专, 贸–销.*
+
+- **汉** hàn · người Hán → Mực mặc Hán phục, cầm bút lông viết chữ 汉 thật lớn lên giấy, đóng dấu đỏ ở góc.
+- **华** huá · tinh hoa → Nụ mẫu đơn từ từ bung nở nhiều lớp cánh vàng đỏ, ánh sáng lấp lánh tỏa ra, đèn lồng treo 2 bên.
+- **族** zú · dân tộc → 5 con mực mặc 5 bộ trang phục dân tộc khác nhau nắm tay múa thành 1 hàng.
+- **省** shěng · tỉnh (còn: tiết kiệm) → 1 mảnh đất lớn gồm nhiều mảnh nhỏ (mảnh nhỏ là 县) ghép khít lại, đường viền ngoài của cả mảnh lớn nhấp nháy đỏ.
+- **政** zhèng · chính trị → Tòa nhà lớn có hàng cột và lá cờ, các mực mặc vest bước lên bậc thềm vào trong, ký vào quyển sách to.
+- **权** quán · quyền → Mực giơ cao con dấu vàng, tất cả các con mực xung quanh lập tức đứng nghiêm nghe theo.
+- **职** zhí · chức vụ → Tấm biển tên trên bàn đổi từ nhân viên lên trưởng phòng, lên giám đốc, cái ghế mực ngồi to dần theo.
+- **责** zé · trách nhiệm → Mọi người đã về hết, mực trực nhật vẫn ở lại lau bảng, xếp ghế, tắt đèn, khóa cửa xong mới về.
+- **业** yè · nghề, nghiệp → Trên tường treo nhiều loại mũ, mực đội mũ đầu bếp thì xào nấu, đội mũ công nhân thì xây, đội mũ phi công thì lái.
+- **劳** láo · lao động → Cả xóm mực xắn tay cùng làm: con cuốc đất, con quét đường, con khuân gạch, lau mồ hôi rồi làm tiếp.
+- **科** kē · khoa, môn → 4 cánh cửa có 4 biểu tượng: ống nghiệm, nốt nhạc, quả địa cầu, cái cọ, từng cửa mở ra 1 lớp khác nhau.
+- **专** zhuān · chuyên môn → Tiệm nhỏ toàn đồng hồ, mực đeo kính lúp 1 mắt, chỉ sửa đồng hồ, ngày qua đêm lại vẫn chỉ đồng hồ.
+- **主** zhǔ · chủ → Mực cầm chùm chìa khóa mở cửa nhà, chó chạy ra mừng, mực ngồi vào chiếc ghế lớn giữa nhà.
+- **位** wèi · vị → Rạp phim nhiều ghế có số, mực cầm vé số 7 đi tìm, ghế số 7 nhấp nháy đỏ, ngồi xuống vừa khít.
+- **台** tái · bục, đài → 1 cái bục trồi lên từ sàn, mực bước lên đứng, đèn rọi vào, cái bục nhấp nháy đỏ.
+- **社** shè · xã hội → Thị trấn nhỏ nhìn từ trên cao: mực bán hàng, đưa thư, dạy học, quét đường, tất cả qua lại, giúp nhau.
+- **派** pài · phái, nhóm → 1 đám mực đứng lẫn lộn, tách ra thành 2 bên, bên áo xanh cờ xanh, bên áo đỏ cờ đỏ.
+- **贸** mào · buôn bán, mậu dịch → 2 con tàu cập cạnh nhau, tàu này chuyển chuối sang, tàu kia chuyển vải sang, 2 mũi tên ngược chiều.
+- **销** xiāo · bán → Mực đứng trước điện thoại giới thiệu món hàng, số lượng bán ra nhảy vùn vụt, thùng hàng bay đi liên tục.
+- **逻** luó · tuần tra (hay gặp: 逻辑 logic) → Đêm tối, mực cảnh sát cầm đèn pin đi tuần quanh khu phố theo 1 vòng nét đứt, soi từng góc.
+- **召** zhào · gọi, triệu tập → Mực đứng trên đồi thổi tù và, khắp nơi các con mực ngẩng đầu lên, bỏ việc chạy tới.
+- **当** dāng · làm → Lớp học bầu chọn, cô giáo gắn phù hiệu lớp trưởng lên áo mực, mực đứng ra trước lớp hô nghiêm.
+- **绩** jì · thành tích → Bức tường treo kín huy chương và bằng khen, mực treo thêm 1 cái nữa, lùi lại ngắm.
+- **功** gōng · công lao → Mực lính cứu hỏa mặt lấm lem bước ra khỏi đám cháy đã tắt, được cài huân chương lên ngực.
+
+## 48. Tính chất (39 chữ)
+
+**Ý chung:** Mỗi tính chất hiện ra qua 1 phép thử hoặc 1 sự thay đổi, không chỉ đứng yên. Cặp đối nhau dùng chung 1 trò.
+
+*Trùng nghĩa: 难–艰 (từ ghép 艰难), 显–楚, 伟–硕, 固–坚 (nhóm 25), 腐–烂 (nhóm 25), 污–脏 (nhóm 25), 厉–严 (nhóm 27), 坦–平 (nhóm 22). Nên làm theo cặp: 易–难.*
+
+- **易** yì · dễ → Mực được đưa bộ xếp hình chỉ có 2 mảnh, ghép "cạch" 1 cái xong ngay, phủi tay.
+- **难** nán · khó → Mực được đưa bộ xếp hình 1000 mảnh trắng tinh giống hệt nhau, vò đầu, ghép mảnh nào cũng không vừa.
+- **艰** jiān · khó khăn → Mực kéo xe nặng lên dốc bùn lầy giữa mưa gió, trượt lùi 1 bước lại cố lên 2 bước.
+- **辛** xīn · cay (hay gặp: 辛苦 vất vả) → Mực cày ruộng dưới nắng gắt, mồ hôi rơi thành vũng, tay chai sần, vẫn cày tiếp.
+- **简** jiǎn · đơn giản → Bức vẽ con mèo chằng chịt trăm nét, mực xóa bớt, xóa bớt, còn đúng 3 nét mà vẫn ra con mèo.
+- **精** jīng · tinh chất → Cả xe hoa hồng đổ vào bình chưng cất, cuối cùng nhỏ ra đúng 1 giọt vàng óng, thơm ngào ngạt.
+- **纯** chún · thuần, tinh khiết → Nước đục đi qua từng lớp lọc sỏi, cát, than, giọt cuối ra trong vắt, soi thấy cả mắt mực.
+- **良** liáng · tốt, lành → Mực kiểm hàng xem từng quả táo trên băng chuyền, quả tốt được đóng dấu bông hoa đỏ.
+- **秀** xiù · đẹp, xinh (hay gặp: 优秀 xuất sắc) → Cô giáo trả bài, bài của mực được điểm 10 đỏ chót và 1 bông hoa, cả lớp quay lại trầm trồ.
+- **艳** yàn · tươi đẹp, rực rỡ → Vườn hoa màu xám, cọ sơn quét qua, từng bông bừng lên đỏ, cam, tím chói mắt, mực phải đeo kính râm.
+- **珍** zhēn · quý báu → Viên ngọc đặt trong tủ kính, mực đeo găng trắng, nín thở nâng lên lau nhẹ, đặt lại thật khẽ.
+- **伟** wěi · to lớn, vĩ đại → Bức tượng khổng lồ cao vút tới mây, mực bé tí dưới chân ngửa cổ nhìn, mũ rơi ra sau.
+- **硕** shuò · to lớn → Củ cải trắng khổng lồ, 4 con mực nối đuôi nhau kéo mới nhổ lên được, to hơn cả ngôi nhà.
+- **朗** lǎng · sáng sủa → Phòng âm u, mực kéo rèm, mở tung cửa sổ, nắng tràn vào, cả căn phòng và mặt mực cùng sáng lên.
+- **荣** róng · vẻ vang → Mực đeo huy chương bước trên thảm đỏ, 2 bên vỗ tay, hoa tung xuống, mực ngẩng cao đầu.
+- **雄** xióng · giống đực → Sư tử đực rũ cái bờm dày, bước lên tảng đá, gầm vang, bờm bay trong gió.
+- **固** gù · vững chắc → Lâu đài cát và lâu đài đá đứng cạnh nhau, sóng đánh vào, lâu đài cát tan mất, lâu đài đá vẫn đứng nguyên.
+- **密** mì · dày đặc → Rừng tre mọc sát sạt, mực nghiêng người, hóp bụng lách từng chút qua khe giữa các thân tre.
+- **秘** mì · bí mật → Mực nhìn trước ngó sau, giấu quyển sổ có khóa xuống dưới tấm ván sàn, đậy lại, đứng huýt sáo.
+- **显** xiǎn · rõ ràng → Tờ giấy trắng tinh, mực hơ trên ngọn nến, hình vẽ bản đồ từ từ hiện lên rõ mồn một.
+- **楚** chǔ · rõ ràng (hay gặp: 清楚 rõ ràng) → Mọi thứ nhòe nhoẹt, mực đeo kính vào, cảnh vật lập tức sắc nét từng chiếc lá.
+- **彻** chè · thấu suốt, triệt để → Mũi khoan xuyên qua lần lượt 5 bức tường không dừng, ánh sáng chiếu suốt từ đầu này sang đầu kia.
+- **虚** xū · trống rỗng → Hộp quà to mở ra là hộp nhỏ hơn, mở tiếp hộp nhỏ hơn nữa, hộp cuối cùng trống rỗng, mực ngơ ngác.
+- **幽** yōu · sâu kín, u tịch → Lối mòn nhỏ hun hút trong rừng trúc phủ sương, 1 chiếc đèn đá lập lòe, mực đi khẽ vào sâu dần.
+- **肃** sù · nghiêm trang → Lễ chào cờ, cả hàng mực đứng thẳng, bỏ mũ, mặt nghiêm, không ai nhúc nhích.
+- **厉** lì · nghiêm khắc → Mực huấn luyện viên trừng mắt, giơ thêm 10 ngón tay, mực tập chống đẩy sợ quá đẩy nhanh gấp đôi.
+- **烈** liè · mạnh, dữ → Con ngựa hoang lồng lộn, chồm 2 chân trước, hất mực văng lên trời.
+- **腐** fǔ · thối, mục → Khúc gỗ chắc chắn chuyển đen dần, nấm mọc lên, mực chạm vào thì mủn ra thành vụn.
+- **污** wū · bẩn → Dòng sông trong xanh, ống cống xả nước đen vào, màu đen loang ra, cá bịt mũi bơi đi.
+- **糟** zāo · bã rượu (hay gặp: 糟糕 tồi tệ) → Mực làm đổ sữa, giẫm vào sữa trượt ngã, bánh úp vào mặt, mực ngồi đờ ra giữa đống hỗn độn.
+- **杂** zá · lẫn lộn, tạp nham → Mực mở ngăn kéo, bên trong lẫn lộn tất, kéo, bút, quả chuối, pin, cái thìa, lục mãi không ra thứ cần.
+- **麻** má · cây gai (hay gặp: tê, 麻烦 phiền) → Mực ngồi xếp bằng lâu, đứng dậy thì chân tê rần, hạt sáng li ti chạy khắp chân, đi xiêu vẹo.
+- **坦** tǎn · bằng phẳng → Đồng bằng phẳng lì tới tận chân trời, mực đẩy nhẹ quả bóng, bóng lăn mãi, lăn mãi không vấp gì.
+- **润** rùn · ẩm ướt → Môi mực khô nứt nẻ, thoa son dưỡng 1 lượt, môi căng mọng bóng lên, chụt 1 cái.
+- **私** sī · riêng → Mực đang nhắn tin, bạn ghé đầu nhìn trộm, mực ôm điện thoại vào ngực, kéo rèm che quanh mình.
+- **欣** xīn · vui mừng → Mực mở phong thư, thấy giấy báo trúng tuyển, nhảy cẫng lên, ôm lá thư xoay vòng.
+- **同** tóng · giống, cùng → 2 con mực gặp nhau trên phố, mặc áo y hệt, cầm túi y hệt, cùng giật mình chỉ vào nhau.
+- **像** xiàng · giống → Mực bố ngáp, gãi bụng, mực con bên cạnh cũng ngáp, gãi bụng y chang, 2 khuôn mặt giống như đúc.
+- **准** zhǔn · chuẩn → Mực cưa tấm ván, đặt vào khe hở trên sàn, vừa khít từng ly, không thừa không thiếu, dấu tích xanh hiện ra.
+
+## 49. Đồ vật, nền tảng, khuôn mẫu (23 chữ)
+
+**Ý chung:** Vật là nhân vật chính, có mắt. Phần được nói tới nhấp nháy đỏ.
+
+*Trùng nghĩa: 物–品, 基–础 (từ ghép 基础), 范–模 (từ ghép 模范), 规–法, 艺–技, 标–符–示, 貌–样.*
+
+- **物** wù · vật → Cái cốc, chiếc giày, cái ô, quyển sách nằm yên trên bàn, lần lượt mở mắt đứng dậy chào nhau.
+- **品** pǐn · vật phẩm → 3 món hàng trong 3 cái hộp vuông: 1 hộp đặt trên, 2 hộp đặt dưới, xếp đúng dáng chữ 品, đèn rọi vào.
+- **材** cái · vật liệu → Gỗ, gạch, sắt, xi măng có mắt xếp thành từng đống ở công trường, chờ được dùng, từng đống nhấp nháy đỏ.
+- **基** jī · nền móng, cơ sở → Mực đổ nền bê tông vuông vức xuống đất, phần nền nhấp nháy đỏ, ngôi nhà hạ xuống đứng vững bên trên.
+- **础** chǔ · nền móng → Cây cột gỗ đứng trực tiếp trên đất thì lún nghiêng, mực kê tảng đá tròn dưới chân cột, cột thẳng lại, tảng đá nhấp nháy đỏ.
+- **址** zhǐ · nền, chỗ (hay gặp: 地址 địa chỉ) → Dòng cuối trên phong bì sáng lên, ghim đỏ rơi xuống bản đồ, phóng gần tới đúng cửa nhà số 12.
+- **标** biāo · dấu hiệu, nhãn → Các lọ giống hệt nhau, mực dán nhãn hình lên từng lọ: muối, đường, ớt, giờ thì phân biệt được ngay.
+- **符** fú · phù hợp → 3 chìa khóa và 1 ổ khóa, chìa 1 không vừa, chìa 2 không vừa, chìa 3 khớp từng răng, khóa bật mở.
+- **示** shì · tỏ, chỉ ra → Mực cầm que chỉ vào sơ đồ, chỉ tới đâu điểm đó sáng lên cho cả nhóm nhìn theo.
+- **范** fàn · khuôn mẫu, mẫu mực → Mực cô giáo làm mẫu 1 động tác múa thật chuẩn, cả hàng học trò nhìn rồi làm theo giống hệt.
+- **模** mó · khuôn mẫu, mô phỏng → Mực ấn bột vào khuôn gỗ, gõ "cộp" ra 1 bánh trung thu hình hoa, ấn tiếp, ra cái nữa giống y hệt.
+- **法** fǎ · phép, cách → Quả bóng mắc trên cây, mực thử ném giày không được, thử lấy gậy không tới, lấy thang leo lên thì được.
+- **规** guī · quy tắc → Bảng nội quy bể bơi có các hình: không chạy, không nhảy, không ăn. Mực đang chạy đọc xong thì đi chậm lại.
+- **艺** yì · nghệ thuật → Cọ vẽ, nốt nhạc, giày múa, tượng đất bay vòng quanh mực, mỗi thứ chạm vào thì mực biểu diễn 1 đoạn.
+- **技** jì · kỹ năng, kỹ thuật → Mực đi xe 1 bánh, vừa đi vừa tung hứng 5 quả bóng, không rơi quả nào.
+- **籍** jí · sách vở → Thư viện cổ, mực mở cuộn thẻ tre, bên cạnh là chồng sách chỉ khâu gáy, bụi vàng bay lên.
+- **命** mìng · mạng sống → Như trong trò chơi, trên đầu mực có 3 trái tim, vấp ngã mất 1 trái, mực ôm chặt 2 trái còn lại.
+- **怀** huái · lòng, ngực → Mèo con run vì lạnh, mực mở áo khoác, mèo chui vào lòng, thò mỗi cái đầu ra trước ngực.
+- **偶** ǒu · tượng gỗ (hay gặp: 偶然 tình cờ, 偶像 thần tượng) → Con rối gỗ nằm trong hộp, dây kéo lên thì bật dậy, khớp gỗ kêu lách cách, mở mắt cúi chào.
+- **貌** mào · dung mạo → Mực soi gương bầu dục, trong gương từng nét hiện dần: mắt, mũi, miệng, thành khuôn mặt hoàn chỉnh.
+- **样** yàng · kiểu, dáng → Mực đứng trong tủ kính, áo đổi lần lượt 4 kiểu dáng khác nhau: dài, ngắn, phồng, bó.
+- **张** zhāng · mở ra, giương (hay gặp: đơn vị đếm (giấy, bàn)) → Cánh buồm đang cuộn gọn, mực kéo dây, buồm giương rộng ra căng gió, thuyền lướt đi.
+- **俗** sú · phong tục → Ngày Tết, mực cúi chào ông bà, nhận bao lì xì đỏ, trước cửa có câu đối, bánh chưng, cành đào.
+
+## 50. Di chuyển, được mất, biến hóa (38 chữ)
+
+**Ý chung:** Phải có điểm đầu và điểm cuối. Chữ nào là mất đi thì chỗ trống còn lại hiện nét đứt.
+
+*Trùng nghĩa: 往–向, 弃–舍, 失–遗, 住–居–宿, 消–除.*
+
+- **往** wǎng · về phía → Ngã đường có biển chỉ hình ngọn núi, mực nhìn biển rồi bước đi về phía ngọn núi, mũi tên đỏ chạy trước mặt.
+- **向** xiàng · hướng về → Có tiếng động bên phải, cả hàng mực đang nhìn lung tung cùng quay mặt về bên phải, mũi tên đỏ chỉ theo.
+- **顺** shùn · thuận, xuôi → Thuyền xuôi dòng nước, gió đẩy sau lưng, mực buông tay chèo nằm gối đầu, thuyền vẫn trôi băng băng.
+- **逐** zhú · đuổi theo (hay gặp: 逐渐 dần dần) → Đàn ngỗng vào phá vườn rau, chú chó chạy sau lùa chúng, dồn từng con ra khỏi cổng.
+- **消** xiāo · tiêu tan, biến mất → Mực viết hình trái tim lên cát, sóng tràn vào rồi rút ra, bãi cát phẳng lì không còn gì.
+- **除** chú · trừ bỏ → Luống rau lẫn đầy cỏ dại, mực nhổ từng cây cỏ ném đi, chỉ còn lại rau xanh thẳng hàng.
+- **失** shī · mất → Sợi dây tuột khỏi tay, quả bóng bay lên cao dần rồi mất hút, mực ngước nhìn, bàn tay trống không.
+- **弃** qì · vứt bỏ → Mực đặt món đồ chơi gãy cạnh thùng rác, quay lưng bước đi không ngoái lại, món đồ nhìn theo.
+- **舍** shě · bỏ, nỡ bỏ → Mực đưa con gấu cũ cho em bé, tay nắm tai gấu mãi chưa buông, hít 1 hơi rồi mới thả ra.
+- **遗** yí · đánh rơi, bỏ sót (hay gặp: 遗憾 tiếc nuối) → Cả nhà mực lên xe đi, xe chạy rồi mới thấy mực con còn đứng ở trạm nghỉ, xe phanh gấp quay lại.
+- **损** sǔn · tổn hại → Chiếc xe mới bóng loáng bị quệt vào tường, để lại 1 vết xước dài nhấp nháy đỏ, mực ôm đầu.
+- **获** huò · được, đạt → Mực đào theo dấu X trên bản đồ, xẻng chạm "cộp", lôi lên rương kho báu, giơ cao.
+- **受** shòu · chịu, nhận → Từng quả bóng tuyết ném tới tấp vào người, mực đứng yên hứng hết, thành người tuyết chỉ còn mắt.
+- **留** liú · để lại → Mực ra khỏi nhà, để lại trên bàn nửa cái bánh và mảnh giấy vẽ trái tim cho bạn về ăn, phần đó nhấp nháy đỏ.
+- **存** cún · tồn tại (hay gặp: cất, gửi (tiền)) → Chú sóc nhặt hạt dẻ cất vào hốc cây, tuyết rơi, mùa đông mở ra hạt vẫn còn nguyên.
+- **住** zhù · ở, sống → Sáng mực từ nhà đỏ đi ra, tối lại về đúng ngôi nhà đó, trên hòm thư có hình con mực.
+- **居** jū · ở, cư trú → Con cua ẩn sĩ tìm được vỏ ốc mới, chui vào thử, treo rèm, đặt chậu hoa, dọn vào sống luôn.
+- **宿** sù · ở trọ, nghỉ đêm → Đêm khuya, mực lữ khách gõ cửa quán trọ, nhận chìa khóa, ngủ 1 đêm, sáng trả chìa khóa đi tiếp.
+- **解** jiě · cởi, gỡ → Dây giày thắt thành cục nút rối, mực kiên nhẫn luồn từng vòng, nút bung ra, sợi dây thẳng lại.
+- **绝** jué · cắt đứt → Cầu treo nối 2 vách núi, dây đứt, cầu rơi xuống vực, 2 con mực 2 bên không còn đường nào sang nhau.
+- **化** huà · biến hoá, biến đổi → Người tuyết đứng dưới nắng, mũi cà rốt rơi, người chảy dần thành vũng nước.
+- **汇** huì · hội tụ → 3 con suối nhỏ từ 3 hướng chảy xuống, nhập vào nhau thành 1 dòng sông lớn.
+- **漫** màn · tràn → Mực quên khóa vòi, nước tràn khỏi bồn tắm, lan khắp sàn, vịt vàng trôi ra tận phòng khách.
+- **扬** yáng · giơ lên, tung lên → Mực nông dân xúc thóc tung lên cao, gió thổi vỏ trấu bay đi, hạt vàng rơi xuống.
+- **映** yìng · chiếu, phản chiếu → Mực cúi nhìn mặt hồ, dưới nước có con mực y hệt nhìn lên, 1 chiếc lá rơi làm bóng lay động.
+- **激** jī · kích động → Mực thả viên kẹo vào chai nước ngọt, bọt sôi lên, phun thành cột cao vút, mực bị hất văng.
+- **免** miǎn · miễn, tránh → Quầy bán vé, người lớn trả tiền, tới lượt mực con thì nhân viên xua tay không lấy, vé hiện số 0, cho vào luôn.
+- **误** wù · sai, lầm → Mực chạy tới ôm chầm bạn từ phía sau, người đó quay lại hóa ra là người lạ, mực đỏ mặt xin lỗi.
+- **负** fù · gánh vác, phụ trách → Bạn bị đau chân, mực cúi xuống cõng bạn trên lưng, bước nặng nhọc nhưng vững vàng.
+- **企** qǐ · nhón chân trông (hay gặp: 企业 doanh nghiệp) → Bức tường cao hơn đầu, mực nhón hết đầu chân, rướn cổ, vừa đủ lộ đôi mắt nhìn sang bên kia.
+- **巴** bā · dính, bám (hay gặp: 嘴巴 miệng, 巴士 xe buýt) → Mực giẫm phải kẹo cao su, nhấc chân lên thì kẹo kéo dài theo, dính chặt không dứt ra được.
+- **凭** píng · dựa vào → Mực tựa 2 tay lên lan can ban công, ngả người ngắm thành phố lúc hoàng hôn.
+- **容** róng · chứa → Chiếc xe bé tí dừng lại, cửa mở, 1 con mực ra, 2 con, 5 con, 10 con, ra mãi không hết.
+- **参** cān · tham gia → 2 bạn đang quay dây dài cho cả nhóm nhảy, mực đứng ngoài nhún nhún canh nhịp rồi chạy vào nhảy cùng.
+- **复** fù · lặp lại → Đồng hồ cúc cu, chim gỗ bật ra kêu rồi thụt vào, lại bật ra kêu rồi thụt vào, y hệt lần trước.
+- **效** xiào · hiệu quả → Chiếc áo có vết bẩn, mực nhỏ 1 giọt nước giặt, vết bẩn biến mất ngay, dấu tích xanh hiện ra.
+- **益** yì · lợi ích → Mực uống cốc nước rau xanh, người từ xanh xao thành hồng hào, tay nổi cơ bắp, dấu "+" xanh bay lên quanh người.
+- **反** fǎn · ngược lại → Mọi con mực đi sang phải, riêng 1 con đi ngược sang trái, con đó nhấp nháy đỏ, mũi tên ngược chiều.
+
+# Đợt 7: Trợ từ, đơn vị đếm, khái niệm trừu tượng (196 chữ)
+
+- Phần nghĩa trước dấu ngoặc là nghĩa bạn đưa. Trong ngoặc là nghĩa hoặc từ người học hay gặp hơn.
+- Danh sách bạn gửi không kèm cấp HSK nên các dòng này không ghi H1 đến H5.
+
+## 51. Trợ từ, từ nối, từ bổ nghĩa (93 chữ)
+
+**Ý chung:** Các chữ này chỉ có nghĩa khi đi với chữ khác, nên diễn cả tình huống dùng nó. Phần mang nghĩa thì nhấp nháy đỏ. Chữ nào trong app bạn đã có cách diễn cho trợ từ thì cứ giữ bản đó.
+
+*Trùng nghĩa: 的–之, 和–与–并, 都–俱–全, 只–仅–唯, 已–了–既–曾, 仍–尚–犹, 但–却–而, 应–该–须–必, 更–越–尤, 什–么–何, 如–似, 因–由, 依–据 (nhóm 53). Nên làm theo cặp: 是–非, 从–至, 此–彼, 已–未.*
+
+- **吧** ba · nhé, đi, chứ → Mực ôm quả bóng, nghiêng đầu ngoắc bạn ra sân, vẻ mặt rủ rê, bạn gật đầu chạy theo.
+- **从** cóng · từ → 1 con đường nét đứt nối nhà đỏ với lá cờ. Điểm đầu là nhà đỏ nhấp nháy đỏ, mực từ đó bước đi.
+- **的** de · của → 1 sợi dây sáng nối mực với cái mũ. Bạn cầm mũ đi, dây căng ra kéo mũ bay về đúng đầu mực.
+- **着** zhe · đang → Mực đang ăn mì dở, sợi mì còn treo giữa bát và miệng, vòng tròn nhỏ quay mãi trên đầu, chưa xong.
+- **得** dé · được (còn: de, đứng sau động từ) → Mực chơi máy gắp thú, gắp trượt, gắp trượt, lần này con gấu rơi đúng ô, ôm được gấu nhảy lên.
+- **都** dōu · đều, cả → Người bán giơ cây kem hỏi, 5 con mực, cả 5 cùng giơ tay, không thiếu con nào.
+- **和** hé · và → Mực đứng 1 bên, mèo đứng 1 bên, 2 bên bước lại nắm tay nhau, dấu "+" sáng ở giữa.
+- **几** jǐ · mấy → Lọ kẹo mờ, mực áp mắt đếm, giơ 3 ngón, rồi 4, rồi 5 ngón, dấu "?" hiện trên đầu.
+- **了** le · rồi, đã → Đĩa bánh đầy, chớp mắt chỉ còn vụn, mực lau miệng, dấu tích xanh đóng "cộp" lên đĩa.
+- **吗** ma · không → Mực chìa cốc trà mời, bong bóng có dấu "?" kèm 2 ô để trống: dấu tích và dấu X, chờ bạn chọn.
+- **么** me · gì (什么, 怎么) (hay gặp: 什么, 怎么) → Khối chữ 么 ôm dấu chấm tròn chạy tới, đặt dưới nửa dấu hỏi của 什, thành dấu "?" hoàn chỉnh, hộp kín bật mở.
+- **呢** ne · còn → Mực chỉ vào bát mì của mình, rồi hất đầu sang bạn, dấu "?" nhảy từ mực sang đậu trên đầu bạn.
+- **什** shén · gì (什么) (hay gặp: 什么) → Cái hộp kín lắc lư, khối chữ 什 ôm nửa trên của dấu "?" chạy quanh hộp tìm nửa còn thiếu.
+- **是** shì · là → 1 cái bóng đen in trên tường, mực bước vào khớp khít từng nét, dấu "=" xanh sáng lên.
+- **非** fēi · không phải → Vẫn cái bóng hình mực đó, con cá bước vào thì lệch hẳn, dấu "≠" đỏ hiện ra.
+- **也** yě · cũng → Bạn gọi 1 bát mì, mực nhìn bát mì rồi chỉ vào đó, người phục vụ mang ra thêm 1 bát y hệt.
+- **怎** zěn · sao, thế nào (hay gặp: 怎么) → Mực đứng trước cái máy có cả trăm nút, xoay ngược xoay xuôi tờ hướng dẫn, không biết bấm vào đâu.
+- **必** bì · ắt, nhất định → Mực thả quả táo, táo rơi xuống. Thả lần 2, rơi xuống. Thả lần 3, vẫn rơi xuống, mực gật đầu chắc nịch.
+- **便** biàn · tiện, thuận tiện → Bạn hì hục leo cầu thang bộ, mực đứng yên trên thang cuốn uống nước mà vẫn lên tới nơi trước.
+- **才** cái · mới → Đồng hồ báo thức reo 6 giờ, 7 giờ, 8 giờ, mực vẫn ngủ, tới tận trưa mới chịu ngồi dậy.
+- **但** dàn · nhưng → Mực định cắn cây kem ngon lành, bỗng khựng lại ôm má vì đau răng, cây kem chảy mất.
+- **该** gāi · nên, phải → Mực định bốc bánh, nhìn lại bàn tay lấm bẩn, bánh xà phòng sáng lên, mực đi rửa tay trước.
+- **更** gèng · càng, hơn nữa → Mực ăn quả ớt thứ nhất, phun lửa nhỏ. Quả thứ hai lửa to hơn. Quả thứ ba lửa to hơn nữa, cháy cả lông mày.
+- **共** gòng · cùng, chung → Trời mưa, 2 con mực đi chung dưới đúng 1 cái ô, nép sát vào nhau.
+- **或** huò · hoặc → Mực đứng giữa đĩa bánh và cốc kem, 2 món thay nhau nhấp nháy, chỉ được lấy 1.
+- **可** kě · có thể → Mực nhúng thử đầu ngón tay vào bồn nước, giơ tay làm dấu OK, rồi nhảy vào tắm.
+- **且** qiě · vả lại (hay gặp: 而且 hơn nữa) → Bạn trầm trồ vì chiếc xe đẹp, mực bấm thêm 1 nút, xe mọc cánh bay lên, bạn há hốc miệng.
+- **全** quán · toàn bộ, đầy đủ → Bảng có 9 bóng đèn đang tắt, đèn lần lượt sáng 1, 2, 3 tới đủ cả 9, không sót bóng nào.
+- **然** rán · như thế → Mực xem ảo thuật không hiểu, bạn lật tấm vải lộ con thỏ trốn bên dưới, mực gật gù "à, ra thế".
+- **如** rú · như → Trăng tròn treo trên trời, cái bánh nướng bay lên đặt cạnh, 2 hình tròn y như nhau, mực chảy nước miếng.
+- **虽** suī · tuy (hay gặp: 虽然) → Mưa bão mịt mù nhấp nháy đỏ, vậy mà mực vẫn mặc áo mưa, đeo cặp bước tới trường.
+- **所** suǒ · nơi, chỗ → Bản đồ khu phố có các biểu tượng: trạm y tế, đồn công an, nhà vệ sinh, từng chỗ lần lượt sáng lên.
+- **挺** tǐng · khá, rất (còn: ưỡn thẳng) → Mực nếm món ăn, nhướng mày gật gù, 5 ngôi sao trên đầu sáng lên 4 ngôi.
+- **为** wèi · vì, cho → Mực thức đêm đan khăn, sáng ra quàng lên cổ mực con, mũi tên trái tim đi từ mực sang con.
+- **须** xū · phải (hay gặp: 必须) → Cánh cửa có 3 ổ khóa. Mở 1 ổ chưa được, 2 ổ chưa được, phải đủ cả 3 chìa thì cửa mới mở.
+- **已** yǐ · đã (hay gặp: 已经) → Mực xắn tay áo định rửa bát, mở bồn ra thì bát đã sạch bong xếp gọn từ bao giờ.
+- **以** yǐ · dùng, lấy → Mực khát nước mà không có cốc, liền lấy cái mũ múc nước suối lên uống.
+- **因** yīn · nguyên nhân → Sàn nhà ngập nước, mực lần ngược theo dòng nước tới cái vòi đang hở, cái vòi nhấp nháy đỏ.
+- **应** yīng · nên (hay gặp: 应该) → Cụ già làm rơi túi cam, mực định đi tiếp, tiểu thiên thần trên vai lắc đầu, mực quay lại nhặt giúp.
+- **又** yòu · lại → Mực vấp phải hòn đá ngã sấp. Hôm sau đi qua, lại vấp đúng hòn đá đó, lại ngã sấp.
+- **于** yú · ở, tại → Trên sàn vẽ sẵn 2 dấu chân, mực bước tới đặt chân vào đúng 2 dấu đó, chỗ đứng nhấp nháy đỏ.
+- **越** yuè · càng (hay gặp: 越来越) → Mực ăn 1 cái bánh, bụng to thêm 1 chút. Ăn thêm cái nữa, bụng to thêm chút nữa, cứ thế tới tròn vo.
+- **啊** a · à, ạ, nhé → Mực leo tới đỉnh núi, biển mây mở ra trước mắt, mực dang tay há miệng thốt lên "A!".
+- **而** ér · mà, và → Con mực bé xíu bước tới, vậy mà 1 tay nhấc bổng cả con voi lên đầu.
+- **由** yóu · do, bởi → Vết chân bùn chạy khắp nhà, mực lần theo từng vết tới chỗ con chó đang nằm, 4 chân đầy bùn.
+- **其** qí · nó, đó → Mực kể chuyện, trong bong bóng có con mèo, 1 mũi tên đi từ bong bóng trỏ thẳng vào con mèo thật ngồi kế bên.
+- **只** zhǐ · chỉ → Mực mở tủ lạnh to đùng, bên trong trống trơn, chỉ có đúng 1 quả trứng nằm giữa.
+- **每** měi · mỗi, mọi → 7 ô lịch, mực nhảy sang ô nào cũng tưới cho chậu cây 1 lần, không bỏ ô nào.
+- **把** bǎ · cầm, đem → Bàn tay mực chụp lấy cái bánh, bàn tay nhấp nháy đỏ, rồi đem cả cái bánh bỏ vào miệng.
+- **被** bèi · bị → Mực đang cầm xúc xích đi dạo thì bị con chó nhảy lên giật mất, mực đứng ngẩn ra, mực nhấp nháy đỏ.
+- **并** bìng · và, đồng thời → Mực tay trái xào rau, tay phải là quần áo, chân đưa nôi em bé, tất cả cùng 1 lúc.
+- **曾** céng · đã từng (hay gặp: 曾经) → Cụ mực chống gậy đi ngang sân bóng, hình bóng mờ của cụ thời trẻ chạy ra sút bóng rồi tan đi.
+- **朝** cháo · hướng về → Ngôi nhà có mắt xoay người, xoay cho tới khi cửa chính nhìn thẳng ra biển thì dừng, mũi tên đỏ chỉ ra biển.
+- **此** cǐ · này, đây → Mực thám hiểm cắm lá cờ xuống ngay chỗ mình đứng, chỉ xuống chân, chỗ đó nhấp nháy đỏ.
+- **各** gè · mỗi, các → 4 con mực ngồi cùng bàn, mỗi con ăn 1 món khác nhau: mì, cơm, bánh bao, sủi cảo.
+- **何** hé · gì, nào → 1 vật lạ phủ khăn kín, mực đi quanh nhìn hình dáng dưới khăn, nghiêng đầu, dấu "?" xoay trên đầu.
+- **及** jí · kịp (hay gặp: 来得及 kịp) → Cái cốc rơi khỏi bàn, mực lao người tới, bàn tay đỡ kịp ngay sát mặt đất.
+- **将** jiāng · sẽ → Tên lửa trên bệ, số đếm ngược 3, 2, 1 đang chạy, khói bắt đầu phụt, mực bịt tai chờ.
+- **较** jiào · khá, tương đối → 2 quả dưa đặt lên cân 2 đĩa, đĩa bên phải trĩu xuống hơn 1 chút, quả bên phải nhấp nháy đỏ.
+- **仅** jǐn · chỉ, chỉ mới → Mực đang gọi điện thì pin báo đỏ chỉ còn 1%, mực cuống cuồng nói thật nhanh.
+- **另** lìng · khác, riêng → Đĩa đầy kẹo đỏ, mực nhặt riêng 1 viên kẹo xanh ra, đặt sang 1 cái đĩa khác.
+- **某** mǒu · nào đó, mỗ → 1 dáng người đen kịt chỉ có dấu "?" ở chỗ khuôn mặt đi ngang qua, mực nhìn theo không biết là ai.
+- **任** rèn · đảm nhiệm → Thuyền trưởng già tháo mũ đội lên đầu mực, giao bánh lái, mực nắm lấy, đứng thẳng nhìn ra biển.
+- **仍** réng · vẫn, vẫn còn → Bão quét qua, cây đổ, hàng rào bay, chỉ 1 bông hoa nhỏ vẫn đứng nguyên chỗ cũ.
+- **似** shì · giống → Mực nhìn thấy cá sấu trôi trên sông thì hoảng hốt, lại gần hóa ra chỉ là khúc gỗ xù xì.
+- **至** zhì · đến → Vẫn con đường nét đứt ở chữ 从, mực đi tới cuối, điểm cuối là lá cờ nhấp nháy đỏ.
+- **阿** ā · tiếng đệm trước tên, xưng hô → Bà mực gọi cháu, khối chữ 阿 nhảy ra đứng trước tấm thẻ tên hình mực con, mực con chạy ào vào lòng bà.
+- **乎** hū · trợ từ (hay gặp: 几乎 suýt, gần như) → Quả bóng rổ lăn vòng trên miệng rổ, chao qua chao lại, suýt vào rồi rơi ra ngoài, mực ôm đầu.
+- **即** jí · tức là (hay gặp: 立即 ngay lập tức) → Mực đổ nước sôi vào cốc mì, "ting" 1 cái là chín, cầm đũa ăn ngay.
+- **既** jì · đã → Mực đập quả trứng vào bát, cố nhặt vỏ ráp lại nhưng trứng đã vỡ rồi, không quay lại được nữa.
+- **竟** jìng · rốt cuộc, lại → Cuộc đua giữa thỏ và ốc sên, dây băng đứt, người về nhất là ốc sên, cả khán đài rớt hàm.
+- **却** què · lại, nhưng → Mưa rơi, cả phố giương ô chạy, riêng mực lại trải khăn nằm phơi mình thư thái.
+- **尚** shàng · còn, vẫn → Mực về nhà, sờ vào tách trà để từ trước, hơi nóng vẫn còn bốc lên, mực mỉm cười uống tiếp.
+- **甚** shèn · rất, quá → Trời nóng tới mức mực đập quả trứng xuống mặt đường, trứng chín xèo xèo.
+- **未** wèi · chưa → Mực dán mắt nhìn bánh trong lò, bột còn trắng, kim đồng hồ chưa tới vạch, mực rụt tay lại chờ.
+- **谓** wèi · gọi là, bảo (hay gặp: 所谓 cái gọi là) → Mực chỉ quả táo, con vẹt gọi "táo". Chỉ quả chuối, vẹt gọi "chuối". Chỉ mực, vẹt gọi "mực".
+- **无** wú · không, không có → Mực cầm cục tẩy xóa cái cây, xóa ngôi nhà, xóa cả mặt đất, khung hình trống trơn không còn gì.
+- **呀** ya · trợ từ cuối câu → Mực mở hộp thấy chú mèo con ngước mắt nhìn, mực đưa tay lên má, reo khẽ 1 tiếng.
+- **依** yī · dựa vào → Con gấu túi con ôm chặt lưng mẹ, mẹ đi đâu con đu theo đó, không rời.
+- **与** yǔ · và, với → Lọ muối và lọ tiêu có mắt đứng 2 đầu bàn, trượt lại gần nhau, khoác tay nhau thành 1 đôi.
+- **则** zé · quy tắc → Trò oẳn tù tì: búa đập kéo, kéo cắt giấy, giấy bọc búa, 3 mũi tên nối thành vòng tròn luật chơi.
+- **之** zhī · của → Mực đạo sĩ thời xưa làm rơi thanh kiếm, sợi dây sáng nối kiếm với chủ, kiếm bay về đúng tay ông.
+- **肯** kěn · bằng lòng → Mực năn nỉ mèo vào bồn tắm, mèo lắc đầu, lắc đầu. Mực đưa con cá ra, mèo gật đầu bước vào.
+- **唯** wéi · chỉ, duy nhất → Cả đàn cừu trắng tràn qua khung, chỉ có duy nhất 1 con cừu đen, con đó nhấp nháy đỏ.
+- **彼** bǐ · kia → Lá cờ cắm ở bờ bên kia sông nhấp nháy đỏ, mực đứng bên này chỉ sang (cùng cảnh với 此).
+- **尔** ěr · ngươi (hay gặp: 偶尔 thỉnh thoảng) → Mực kiếm khách thời xưa xếp quạt lại, chĩa đầu quạt thẳng vào con mực đứng đối diện.
+- **俱** jù · đều, cả → 4 con mèo ngồi thành hàng, 1 cái ngáp truyền đi, cả 4 con cùng ngáp to.
+- **奈** nài · làm sao (hay gặp: 无奈 đành chịu) → Mực định làm việc thì mèo nằm ngủ ngay trên bàn phím, mực xòe 2 tay, nhún vai chịu thua.
+- **稍** shāo · hơi, một chút → Mực đẩy cái ghế nhích đúng 1 chút xíu sang trái, đo bằng 2 đầu ngón tay, gật đầu vừa ý.
+- **尤** yóu · càng, đặc biệt (hay gặp: 尤其 nhất là) → Mực nhìn mấy cây kem, cây nào cũng hiện trái tim nhỏ, riêng kem dâu hiện trái tim to gấp 5.
+- **犹** yóu · còn, vẫn (hay gặp: 犹豫 do dự) → Mực gõ chuông rồi đã dừng tay từ lâu, vòng sóng âm vẫn còn ngân, lan mãi ra xa.
+- **特** tè · đặc biệt (hay gặp: 特别) → 1 hàng chim cánh cụt đen trắng giống hệt nhau, con ở giữa mặc áo hoa, đeo kính râm, nhấp nháy đỏ.
+- **常** cháng · thường, hay → Hôm nào mực cũng ghé quán đó, tới ngày thứ 5 chưa kịp gọi thì chủ quán đã bưng sẵn món quen ra.
+
+## 52. Đơn vị đếm, đo (18 chữ)
+
+**Ý chung:** Lượng từ: mực giơ ngón tay đếm 1, 2, 3 đúng loại đồ mà chữ đó đếm, đồ có mắt nhảy ra từng cái. Đơn vị đo: có vật quen thuộc làm mốc so sánh.
+
+*Trùng nghĩa: 块–片, 寸–丈–厘–毫, 斤–吨.*
+
+- **个** gè · cái, chiếc → 1 con mực, 1 quả táo, 1 cái chuông lần lượt nhảy ra, mực đếm 1, 2, 3 (chữ đếm được nhiều loại nhất).
+- **条** tiáo · lượng từ cho vật dài → 3 thứ dài nhảy ra: con rắn, cái khăn, con cá, mỗi thứ duỗi dài hết cỡ, mực đếm 1, 2, 3.
+- **块** kuài · miếng, cục (còn: đồng (tiền)) → 3 cục vuông nhảy ra: miếng đậu phụ, bánh xà phòng, viên sô cô la, mực đếm 1, 2, 3.
+- **件** jiàn · chiếc, việc → 3 cái áo trên móc lần lượt trượt ra theo sào treo, mực đếm 1, 2, 3.
+- **斤** jīn · cân (1 cân Trung Quốc = nửa kg) → Mực đặt bó rau lên cân đồng hồ, kim quay tới vạch 0,5 kg thì dừng, vạch đó nhấp nháy đỏ.
+- **辆** liàng · chiếc → Ô tô, xe buýt, xe đạp lần lượt chạy vào khung, đỗ thành hàng, mực đếm 1, 2, 3.
+- **片** piàn · miếng, tấm → 3 thứ mỏng dẹt nhẹ nhàng rơi xuống: chiếc lá, lát bánh mì, viên thuốc dẹt, mực đếm 1, 2, 3.
+- **支** zhī · chống đỡ (hay gặp: đếm bút; 支持 ủng hộ) → 3 cây bút có mắt bật ra khỏi hộp bút, đứng thẳng thành hàng, mực đếm 1, 2, 3.
+- **寸** cùn · tấc (khoảng 3,3 cm) → Mực áp ngón tay cái lên mép bàn, đoạn dài khoảng 1 đốt ngón tay nhấp nháy đỏ.
+- **厘** lí · li (hay gặp: 厘米 cm) → Cây thước phóng to, con kiến bò từ vạch số 0 tới vạch số 1, đoạn đó nhấp nháy đỏ.
+- **毫** háo · chút xíu (hay gặp: 毫米 mm) → Vẫn cây thước đó phóng to thêm nữa, khe hẹp giữa 2 vạch nhỏ nhất nhấp nháy đỏ, chỉ lọt vừa sợi lông.
+- **吨** dūn · tấn → Cả chiếc ô tô có mắt được cẩu đặt lên cái cân khổng lồ, kim quay tới 1000 kg, cân kêu "ken két".
+- **幅** fú · bề ngang (đếm tranh) → 3 bức tranh có mắt lần lượt được treo lên tường, mực lùi lại đếm 1, 2, 3.
+- **颗** kē · hạt → 3 thứ tròn nhỏ lăn ra: viên ngọc trai, hạt đậu, ngôi sao bé, mực đếm 1, 2, 3.
+- **款** kuǎn · khoản tiền (còn: kiểu, mẫu) → Mực xếp tiền thành 1 cọc, quấn dây giấy lại, đặt lên quầy ngân hàng, cọc tiền nhấp nháy đỏ.
+- **匹** pǐ · con (đếm ngựa) → 3 con ngựa lần lượt phi vào khung, dừng thành hàng, hí vang, mực đếm 1, 2, 3.
+- **丈** zhàng · trượng (khoảng 3,3 m) → Mực dựng cây sào đo bên tường, phải 2 con mực đứng chồng lên vai nhau mới tới ngọn sào.
+- **封** fēng · lá (đếm thư; còn: niêm phong) → 3 lá thư có mắt lần lượt rơi vào hòm, lá nào cũng dán kín bằng dấu sáp đỏ, mực đếm 1, 2, 3.
+
+## 53. Khái niệm trừu tượng (85 chữ)
+
+**Ý chung:** Nhóm khó nhất, nên mỗi chữ là 1 câu chuyện ngắn có mở đầu, có kết quả. Dấu tích xanh, dấu X đỏ và mũi tên dùng giống các nhóm trước.
+
+*Trùng nghĩa: 形–状–型, 适–宜, 特 (nhóm 51)–殊, 普–泛, 律–纪, 选 (nhóm 30)–择, 确–实, 式–样 (nhóm 49), 亚–乙, 缺 (nhóm 23)–乏. Nên làm theo cặp: 利–亏, 公–私 (nhóm 48).*
+
+- **期** qī · kỳ, thời kỳ → Trên tờ lịch, mực kéo 1 vệt đỏ từ ngày 5 tới ngày 12, cả đoạn đó nhấp nháy đỏ.
+- **事** shì · việc, chuyện → Đám đông xúm lại chỉ trỏ, mực chen vào xem có chuyện gì, thì ra 1 đàn vịt con đang qua đường.
+- **差** chà · kém → Mực con đứng vào thước đo ở cổng tàu lượn, đầu còn cách vạch đúng 1 ngón tay, không được vào.
+- **先** xiān · trước → Mực xỏ giày rồi mới nhớ tới tất, tháo ra làm lại: tất đánh số 1 đi trước, giày đánh số 2 đi sau.
+- **惯** guàn · quen (hay gặp: 习惯 thói quen) → Đúng 6 giờ, đồng hồ hỏng không reo mà mực vẫn tự bật dậy, nhắm mắt mà tay lấy trúng bàn chải.
+- **理** lǐ · lý, lẽ → Quả táo rơi trúng đầu mực, mực xoa đầu suy nghĩ, vẽ mũi tên chỉ xuống lên bảng, gật gù hiểu ra lý lẽ.
+- **利** lì · lợi → Mực mua dưa hết 5 đồng, bán được 10 đồng, 5 đồng dôi ra nhảy vào túi nhấp nháy đỏ.
+- **处** chù · chỗ, nơi → Bãi biển chật kín người, mực ôm khăn đi tìm, thấy 1 khoảng trống vừa đúng cái khăn, trải ra nằm.
+- **定** dìng · định, quyết định → Kim vòng quay chạy qua nhiều ngày trên lịch, mực cắm ghim đỏ "phập" vào 1 ngày, không đổi nữa.
+- **发** fā · phát, gửi → Mực gõ tin nhắn hình trái tim, bấm nút, máy bay giấy vọt ra khỏi điện thoại bay đi.
+- **公** gōng · chung, công cộng → Ghế đá và vòi nước giữa công viên: cụ già tới dùng, em bé tới dùng, con chó cũng tới dùng.
+- **故** gù · cố ý (hay gặp: 故意 cố tình) → Con mèo nhìn thẳng vào mắt mực, thản nhiên lấy chân gạt cái cốc từng chút tới mép bàn cho rơi.
+- **计** jì · tính (hay gặp: 计划 kế hoạch) → Mực đổ tiền ra đếm, chia vào 3 phong bì có hình: cái bát, ngôi nhà, máy bay.
+- **际** jì · giữa (hay gặp: 国际 quốc tế) → 2 lá cờ khác nhau ở 2 bên, máy bay bay qua bay lại ở giữa, khoảng giữa nhấp nháy đỏ.
+- **交** jiāo · giao, nộp → Mực viết xong bài, đứng dậy đưa tận tay cô giáo, cô đặt lên chồng bài của cả lớp.
+- **例** lì · ví dụ → Cô giáo vẽ hình tròn, học trò chưa hiểu. Cô lần lượt đưa ra cái đĩa, bánh xe, đồng hồ, cả lớp "à".
+- **普** pǔ · phổ biến → Mực đội cái mũ mới ra đường khoe, nhìn quanh thì ai cũng đang đội đúng cái mũ đó.
+- **情** qíng · tình cảm → Mực con lên đường đi xa, mực mẹ nhét thêm đồ ăn vào balo, nhét mãi, trái tim đầy tràn cả balo.
+- **确** què · chắc chắn, xác thực → Mực khóa cửa, kéo thử 1 lần, 2 lần, 3 lần, mỗi lần hiện 1 dấu tích xanh, yên tâm đi.
+- **实** shí · thật, thực → Trên biển quảng cáo cái bánh to đùng, mở hộp ra bánh thật bé tí, cái bánh thật nhấp nháy đỏ.
+- **适** shì · hợp → Mực ngồi thử ghế to thì lọt thỏm, ghế nhỏ thì kẹt, ghế vừa thì ngả lưng thoải mái, dấu tích xanh.
+- **态** tài · thái độ → Trời mưa, 1 con mực cau có trùm áo, 1 con mực hớn hở nhảy vào vũng nước, cùng 1 cơn mưa mà 2 vẻ mặt.
+- **相** xiāng · nhau, lẫn nhau → 2 con mực cầm máy ảnh quay vào nhau, cùng bấm "tách", mỗi con có tấm ảnh của con kia.
+- **宜** yí · thích hợp (hay gặp: 便宜 rẻ) → Tuyết rơi, mực mặc đồ bơi thì run. Đổi sang áo bông, cảnh và áo hợp nhau, dấu tích xanh.
+- **意** yì · ý → Mực nháy mắt, hất nhẹ đầu về phía cái bánh, bạn hiểu ngay, 2 đứa cùng rón rén đi tới.
+- **般** bān · loại, kiểu (hay gặp: 一般 bình thường) → Mực nếm món ăn, không khen cũng không chê, tay lắc lắc nửa vời, 5 ngôi sao sáng lên 3.
+- **程** chéng · trình tự, quy trình → 4 ô nối nhau bằng mũi tên: nhào bột, nặn, nướng, ra bánh. Mực đi lần lượt từng ô, không bỏ ô nào.
+- **概** gài · đại khái → Quyển sách dày cộp ép lại "bẹp" còn đúng 1 tờ giấy có 3 hình chính, mực xem 1 cái là hiểu.
+- **纪** jì · kỷ luật (còn: 年纪 tuổi tác) → Hàng mực đi đều tăm tắp, 1 cây kẹo rơi ngay trước mặt mà không con nào ngó xuống.
+- **济** jì · giúp đỡ (hay gặp: 经济 kinh tế) → Đêm đông, mực đẩy xe cháo nóng phát từng bát và chăn cho những con mực co ro bên đường.
+- **境** jìng · biên giới → Trạm biên giới có thanh chắn, mực đưa hộ chiếu, được đóng dấu "cộp", thanh chắn nâng lên cho sang.
+- **据** jù · dựa vào → Mực thám tử so dấu tay trên lọ kẹo với tay từng con mực, khớp với 1 con, chỉ vào con đó.
+- **况** kuàng · tình hình (hay gặp: 情况 tình hình) → Mực ngồi trước nhiều màn hình, mỗi màn hình 1 góc phố: chỗ thông, chỗ tắc, chỗ mưa, ghi lại từng nơi.
+- **类** lèi · loại, loài → 3 thùng rác 3 màu, mực thả chai, giấy, vỏ chuối, thứ nào vào đúng thùng thứ đó.
+- **营** yíng · kinh doanh → Mực mở cửa quán, bày hàng, nấu, bán, đếm tiền, tối lật biển đóng cửa, hôm sau lại mở.
+- **察** chá · xem xét, quan sát → Cốc sữa bị uống trộm, mực cúi nhìn thật kỹ, thấy vệt sữa mờ trên ria con mèo.
+- **式** shì · kiểu, cách → Mực ngồi ở tiệm tóc, mái tóc đổi lần lượt: xoăn, búi cao, tết 2 bên, mỗi kiểu 1 dáng.
+- **势** shì · sức mạnh → Đàn trâu rừng chạy tới ầm ầm, bụi mù, đất rung, mọi thứ phía trước dạt hết sang 2 bên.
+- **属** shǔ · thuộc về (còn: cầm tinh con giáp) → Chú chó lạc có vòng cổ gắn hình con mực, chạy qua nhiều người, tới đúng mực có hình đó thì nhảy vào lòng.
+- **术** shù · kỹ thuật, nghệ thuật (hay gặp: 手术 phẫu thuật) → Con gấu bông rách bụng, mực đeo khẩu trang, khéo léo khâu từng mũi, gấu mở mắt lành lặn.
+- **束** shù · bó → Nhiều bông hoa rời, mực gom lại trong tay, buộc ruy băng ngang giữa thành 1 bó.
+- **形** xíng · hình dạng → Cục đất nặn có mắt biến lần lượt thành hình tròn, hình vuông, hình ngôi sao, viền ngoài nhấp nháy đỏ.
+- **性** xìng · tính chất → Mực thả miếng gỗ và viên sắt xuống nước, gỗ nổi, sắt chìm. Thả lại lần nữa vẫn y như vậy.
+- **需** xū · cần → Chậu cây ủ rũ, trên đầu hiện hình giọt nước và mặt trời, mực đem tới đủ 2 thứ, cây tươi lên.
+- **义** yì · chính nghĩa → Tên cướp ở chữ 抢 đang chạy, mực bước ra chặn lại, lấy túi trả tận tay cho chủ.
+- **优** yōu · tốt, ưu tú → Hội thi chó đẹp, ban giám khảo đi qua từng con, gắn nơ xanh cho con dáng đứng chuẩn nhất.
+- **志** zhì · ý chí, chí hướng → Mực con ngắm tên lửa bay lên, vẽ mình mặc áo phi hành gia, dán lên tường, ngày nào cũng nhìn rồi học.
+- **制** zhì · chế tạo → Mực thổi vào ống dài, giọt thủy tinh nóng đỏ phồng lên, xoay, kéo, thành cái bình trong suốt.
+- **状** zhuàng · hình dạng → Nước rót vào bình tròn thì thành hình tròn, rót vào bình hình sao thì thành hình ngôi sao.
+- **资** zī · tiền của, vốn → Mực đặt túi tiền xuống bãi đất, từ túi tiền mọc lên 1 cửa hàng nhỏ, khách bắt đầu vào.
+- **率** lǜ · tỉ lệ → Mực ném 10 quả bóng vào rổ, vào 7 quả, 10 chấm tròn hiện ra có 7 chấm sáng, bên cạnh là "70%".
+- **择** zé · chọn, lựa (hay gặp: 选择) → Thực đơn dài thượt, ngón tay mực dò từ trên xuống dưới, quay lại, khoanh tròn đúng 1 món.
+- **案** àn · vụ án → Dây vàng chăng quanh bàn, giữa bàn chỉ còn vụn bánh và nét phấn vẽ hình cái bánh đã mất, mực thám tử bước vào.
+- **承** chéng · nhận, chịu → Cây cầu có mắt gồng mình cong lưng, xe tải nặng chạy qua, cầu run nhẹ nhưng vẫn đỡ được.
+- **措** cuò · sắp xếp, xử trí (hay gặp: 措施 biện pháp) → Mái nhà dột, mực lập tức đặt xô hứng, căng bạt che, leo lên vá, nước hết nhỏ.
+- **纷** fēn · rối, lộn xộn → Mực bật quạt quá mạnh, cả chồng giấy bay tứ tung kín khung, mực nhảy lên chụp loạn xạ.
+- **附** fù · kèm theo → Mực viết xong lá thư, lấy ghim kẹp thêm 1 tấm ảnh nhỏ vào góc, tấm ảnh nhấp nháy đỏ, cho cả vào phong bì.
+- **阶** jiē · bậc thềm → Trước cửa nhà có mấy bậc thềm đá, mực con trèo hì hục lên từng bậc 1, bậc nào đang đứng thì nhấp nháy đỏ.
+- **括** kuò · bao gồm (hay gặp: 包括 bao gồm) → 2 dấu ngoặc tròn có mắt chạy tới từ 2 bên, ôm gọn quả táo, quả lê, quả chuối vào giữa.
+- **料** liào · liệu, đoán (hay gặp: 材料, 饮料) → Trên bàn bếp, bột, trứng, đường, sữa có mắt xếp hàng trong từng bát nhỏ, sẵn sàng thành cái bánh.
+- **临** lín · đến gần, sắp → Từ xa đoàn tàu bật đèn tiến vào ga, to dần, gần dần, mực xách vali đứng dậy.
+- **律** lǜ · luật, phép tắc (hay gặp: 法律 pháp luật) → Mực vua đỗ xe sai chỗ, mực cảnh sát vẫn viết giấy phạt như mọi người, vua đành cúi đầu nhận.
+- **趋** qū · hướng tới → Đêm tối, đèn bật lên, đàn thiêu thân đang bay tứ phía đều đổi hướng bay dần về phía ngọn đèn.
+- **趣** qù · thú vị → Mực ngáp dài mở quyển sách, con rồng giấy bật dậy khỏi trang, mực tỉnh hẳn, mắt sáng, lật tiếp.
+- **申** shēn · trình bày (hay gặp: 申请 xin, đăng ký) → Mực đứng trước 3 giám khảo, lật từng tấm bảng hình để trình bày, giám khảo gật gù đóng dấu.
+- **殊** shū · đặc biệt (hay gặp: 特殊) → Cánh đồng toàn hoa đỏ, 1 bông 7 màu phát sáng nở lên ở giữa, ong bướm đều bay tới.
+- **维** wéi · giữ gìn (hay gặp: 维修 bảo dưỡng) → Ngày nào mực cũng lau xe, tra dầu, siết ốc, nhiều năm trôi qua chiếc xe vẫn chạy êm như mới.
+- **项** xiàng · hạng mục, khoản → Tấm bảng thi có 3 hình: bơi, đạp xe, chạy bộ, mực làm xong từng mục thì mục đó được tích xanh.
+- **型** xíng · khuôn đúc → Mực rót nến lỏng vào khuôn hình con mực, chờ nguội, tách 2 nửa khuôn, ra cây nến hình con mực.
+- **亚** yà · thứ, kém hơn (hay gặp: 亚洲 châu Á) → 2 con mực bơi sát nhau, 1 con chạm đích trước đúng 1 gang tay, con về sau nhận huy chương bạc, nhấp nháy đỏ.
+- **质** zhì · chất lượng (hay gặp: 质量) → 2 cái ghế nhìn giống nhau. Mực ngồi cái thứ nhất thì gãy sụp, nhảy lên cái thứ hai vẫn vững chãi.
+- **致** zhì · gửi đến → Mực buộc lá thư vào bóng bay, bóng bay qua núi, qua sông, hạ xuống đúng tay bạn ở xa.
+- **著** zhù · nổi tiếng (hay gặp: 著名) → Mực vừa ra đường đã bị vây kín xin chữ ký, trên tòa nhà phía sau là ảnh mực to đùng.
+- **倡** chàng · khởi xướng (hay gặp: 提倡) → Bãi biển đầy rác, 1 con mực cúi nhặt đầu tiên, con thứ 2 làm theo, rồi cả bãi biển cùng nhặt.
+- **乏** fá · thiếu (hay gặp: 缺乏 thiếu) → Kim xăng tụt về vạch cuối, xe khựng lại giữa đường, mực lắc bình dự trữ cũng rỗng.
+- **泛** fàn · rộng khắp → 1 giọt màu xanh rơi vào chậu nước, loang dần, loang dần tới khắp mọi góc chậu.
+- **纲** gāng · dây lưới cái → Tấm lưới trải rộng trên biển, mực chỉ kéo đúng 1 sợi dây cái, cả tấm lưới gom lại theo.
+- **搞** gǎo · làm → Mực chạy ngược chạy xuôi trong bếp, bột bay, nồi nhảy, mặt lem nhem, cuối cùng cũng bưng ra được 1 món.
+- **恢** huī · rộng lớn (hay gặp: 恢复 hồi phục) → Con thằn lằn bị đứt đuôi, đuôi mới từ từ mọc ra dài như cũ, vẫy vẫy vui mừng.
+- **届** jiè · khóa, kỳ → Trên tường treo ảnh tốt nghiệp khóa 1, khóa 2, khóa 3, mực và các bạn đứng vào chụp ảnh khóa 4.
+- **亏** kuī · thiếu hụt → Mực mua dưa hết 10 đồng, ế quá phải bán có 5 đồng, 5 đồng mất đi hiện nét đứt nhấp nháy đỏ (ngược lại với 利).
+- **频** pín · nhiều lần → Điện thoại kêu "ting", mực vừa đặt xuống lại "ting", lại "ting", tin nhắn chồng lên không kịp xem.
+- **委** wěi · giao phó → Mực sắp đi xa, trao chậu cây và bình tưới vào tay bạn, bạn gật đầu nhận trông giúp.
+- **悉** xī · biết rõ (hay gặp: 熟悉 quen thuộc) → Mất điện tối om, mực nhắm mắt đi khắp nhà, né cái bàn, né cái ghế, lấy trúng ngay cây nến.
+- **乙** yǐ · can Ất → Vẫn bục thi ở chữ 甲: rùa hạng nhất, thỏ hạng nhì, lần này con thỏ ở bục số 2 nhấp nháy đỏ.
