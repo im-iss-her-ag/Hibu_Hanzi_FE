@@ -1,8 +1,8 @@
-{"hash":"3d2e7d3e0a2f5531","files":["nhom/3","nhom/4","nhom/5","nhom/6","nhom/7","nhom/8","nhom/9","nhom/10","nhom/11","nhom/12","nhom/13","nhom/13b","nhom/14","nhom/14b","nhom/15","nhom/16","nhom/16b","nhom/16c","nhom/17","nhom/17b","nhom/18","nhom/18b","nhom/18c","nhom/chung","nhom/19","nhom/19b","nhom/20","nhom/20b","nhom/21","nhom/22","nhom/22b","nhom/netmat","nhom/23","nhom/24","nhom/24b","nhom/25","nhom/25b","nhom/25c","nhom/26","nhom/26b","nhom/27","nhom/27b","nhom/dongtu","nhom/dt-nha","nhom/dt-duong","nhom/dt-xe","nhom/dt-nhay","nhom/dt-nuoc","nhom/dt-ngu","nhom/dt-tao","nhom/dt-nang","nhom/dt-danh","nhom/dt-giay","nhom/dt-bep","nhom/dt-ao","nhom/dt-xay","nhom/dt-vuon","nhom/dt-mieng","nhom/dt-noi","nhom/dt-nhin","nhom/dt-oc","nhom/dt-truong","nhom/dt-thi","nhom/dt-mua","nhom/dt-dong","nhom/dt-cai","nhom/dt-le","nhom/tt-40","nhom/tt-41","nhom/tt-41b","nhom/tt-42","nhom/tt-42b","nhom/tt-42c","nhom/tt-43","nhom/tt-43b","nhom/tt-43c","nhom/tt-44","nhom/tt-44b","nhom/tt-44c","nhom/tt-44d","nhom/tt-44e","nhom/tt-45","nhom/tt-45b","nhom/tt-46","nhom/tt-46b","nhom/tt-46c","nhom/tt-46d","nhom/tt-46e","nhom/tt-47","nhom/tt-47b","nhom/tt-48","nhom/tt-48b","nhom/tt-48c","nhom/tt-48d","nhom/tt-49","nhom/tt-49b","nhom/tt-50","nhom/tt-50b","nhom/tt-50c","nhom/tt-50d","nhom/tt-51","nhom/tt-51b","nhom/tt-51c","nhom/tt-51d","nhom/tt-51e","nhom/tt-51f","nhom/tt-51g","nhom/tt-51h","nhom/tt-51i","nhom/tt-52","nhom/tt-52b","nhom/tt-53","nhom/tt-53b","nhom/tt-53c","nhom/tt-53d","nhom/tt-53e","nhom/tt-53f","nhom/tt-53g","nhom/tt-53h","nhom/tt-53i"],"sets":[
+{"hash":"836eea7589ae9e05","files":["nhom/3","nhom/4","nhom/5","nhom/6","nhom/7","nhom/8","nhom/9","nhom/10","nhom/11","nhom/12","nhom/13","nhom/13b","nhom/14","nhom/14b","nhom/15","nhom/16","nhom/16b","nhom/16c","nhom/17","nhom/17b","nhom/18","nhom/18b","nhom/18c","nhom/chung","nhom/19","nhom/19b","nhom/20","nhom/20b","nhom/21","nhom/22","nhom/22b","nhom/netmat","nhom/23","nhom/24","nhom/24b","nhom/25","nhom/25b","nhom/25c","nhom/26","nhom/26b","nhom/27","nhom/27b","nhom/dongtu","nhom/dt-nha","nhom/dt-duong","nhom/dt-xe","nhom/dt-nhay","nhom/dt-nuoc","nhom/dt-ngu","nhom/dt-tao","nhom/dt-nang","nhom/dt-danh","nhom/dt-giay","nhom/dt-bep","nhom/dt-ao","nhom/dt-xay","nhom/dt-vuon","nhom/dt-mieng","nhom/dt-noi","nhom/dt-nhin","nhom/dt-oc","nhom/dt-truong","nhom/dt-thi","nhom/dt-mua","nhom/dt-dong","nhom/dt-cai","nhom/dt-le","nhom/tt-40","nhom/tt-41","nhom/tt-41b","nhom/tt-42","nhom/tt-42b","nhom/tt-42c","nhom/tt-43","nhom/tt-43b","nhom/tt-43c","nhom/tt-44","nhom/tt-44b","nhom/tt-44c","nhom/tt-44d","nhom/tt-44e","nhom/tt-45","nhom/tt-45b","nhom/tt-46","nhom/tt-46b","nhom/tt-46c","nhom/tt-46d","nhom/tt-46e","nhom/tt-47","nhom/tt-47b","nhom/tt-48","nhom/tt-48b","nhom/tt-48c","nhom/tt-48d","nhom/tt-49","nhom/tt-49b","nhom/tt-50","nhom/tt-50b","nhom/tt-50c","nhom/tt-50d","nhom/tt-51","nhom/tt-51b","nhom/tt-51c","nhom/tt-51d","nhom/tt-51e","nhom/tt-51f","nhom/tt-51g","nhom/tt-51h","nhom/tt-51i","nhom/tt-52","nhom/tt-52b","nhom/tt-53","nhom/tt-53b","nhom/tt-53c","nhom/tt-53d","nhom/tt-53e","nhom/tt-53f","nhom/tt-53g","nhom/tt-53h","nhom/tt-53i","nhom/bo-sung"],"sets":[
 ["","","爸父妈母娘爷奶婆哥兄姐弟妹叔姑姨夫妻妇儿子孙孩亲家我你您他她它们谁己自"],
 ["0","","咱人男女童郎朋友伙伴客宾邻敌众群组班鬼神"],
 ["0 1","","民队师"],
-["0 2 6 9 14 21 23 31 32 42 47 119","","团"],
+["0 2 6 9 14 21 23 31 32 42 47 120","","团"],
 ["1","","医警兵军农工员傅士者官王"],
 ["1 6","","商"],
 ["2","","狗猫鸡鸭猪牛羊马兔鼠猴虎熊象蛇龙鱼鸟虫贝毛羽尾角甲"],
@@ -18,7 +18,7 @@
 ["6","","碗筷杯瓶盘锅盆刀叉盖厨柴"],
 ["6 7","","床桌椅座席灯钟表铃镜扇门窗户帘幕墙壁梯柜架箱盒袋包篮锁伞巾垃圾"],
 ["6 8","","机器具键针线网胶棒尺剪轮环牌板球琴枪"],
-["0 6 8 23 42 119","","索矛盾"],
+["0 6 8 23 42 120","","索矛盾"],
 ["1 6 8","","鼓"],
 ["6 9","","衣服衫衬裤裙袜帽领饰"],
 ["3 6 9","","鞋"],
@@ -297,6 +297,7 @@
 ["0 2 4 6 9 14 19 21 23 31 32 36 42 67","","太"],
 ["0 4 6 23 36 42 67","","最渐"],
 ["0 4 6 23 31 36 42 67","","极"],
+["0 6 9 14 21 23 31 32 42 120","","很次"],
 ["0 4 6 9 13 14 21 23 31 32 36 42 45 67","","超"],
 ["0 2 4 6 14 19 23 31 36 42 67","","再"],
 ["0 4 6 9 10 14 21 23 31 32 36 42 67","文","还"],

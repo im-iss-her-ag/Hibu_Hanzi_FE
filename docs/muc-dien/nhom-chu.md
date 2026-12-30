@@ -1331,7 +1331,7 @@ mực sẽ hóa thân thành 1 bác sĩ với các danh từ cơ thể
 - Danh sách bạn gửi không kèm cấp HSK nên các dòng này không ghi H1 đến H5.
 - Phần nghĩa trước dấu ngoặc là nghĩa bạn đưa. Trong ngoặc là nghĩa hoặc từ người học hay gặp hơn.
 
-## 40. Phó từ, mức độ (18 chữ)
+## 40. Phó từ, mức độ (19 chữ)
 
 **Ý chung:** Đây là các chữ khó vẽ nhất vì không chỉ vật nào cả. Mỗi chữ dùng 1 tình huống quen thuộc, và cái bất ngờ của tình huống chính là nghĩa.
 
@@ -1343,6 +1343,7 @@ mực sẽ hóa thân thành 1 bác sĩ với các danh từ cơ thể
 - **太** tài · quá → Mực xếp kem viên lên ốc quế: 3 viên, 6 viên, 10 viên, tháp kem cao quá đổ ụp lên đầu mực.
 - **最** zuì · nhất → 5 quả dưa xếp từ nhỏ tới to, vương miện bay qua từng quả rồi đội lên quả to nhất, quả đó nhấp nháy đỏ.
 - **极** jí · rất, cực kỳ → Kim đồng hồ đo chạy từ xanh sang vàng, sang đỏ, đập kịch vào vạch cuối cùng, mặt kính nứt ra.
+- **很** hěn · rất → Mực thổi bóng bay: bóng bằng quả cam, rồi bằng đầu mực, rồi rất to, to hơn cả người mực. Mực buộc lại, lùi ra ngước nhìn, tròn mắt. Bóng không nổ: "rất" chứ chưa tới "quá" (太).
 - **超** chāo · vượt → Xe nhỏ của mực chạy sau 1 xe to, lách ra làn bên, vọt lên trước, mực ngoái lại cười.
 - **再** zài · lại, nữa → Mực con trượt hết cầu trượt, giơ 1 ngón tay xin thêm, chạy vòng lên trượt lần nữa.
 - **还** hái · còn, vẫn (còn: huán, trả lại) → Đêm khuya, các cửa sổ trong khu nhà lần lượt tắt đèn, chỉ 1 ô còn sáng, mực vẫn ngồi học trong đó.
@@ -1847,7 +1848,7 @@ mực sẽ hóa thân thành 1 bác sĩ với các danh từ cơ thể
 - **特** tè · đặc biệt (hay gặp: 特别) → 1 hàng chim cánh cụt đen trắng giống hệt nhau, con ở giữa mặc áo hoa, đeo kính râm, nhấp nháy đỏ.
 - **常** cháng · thường, hay → Hôm nào mực cũng ghé quán đó, tới ngày thứ 5 chưa kịp gọi thì chủ quán đã bưng sẵn món quen ra.
 
-## 52. Đơn vị đếm, đo (18 chữ)
+## 52. Đơn vị đếm, đo (19 chữ)
 
 **Ý chung:** Lượng từ: mực giơ ngón tay đếm 1, 2, 3 đúng loại đồ mà chữ đó đếm, đồ có mắt nhảy ra từng cái. Đơn vị đo: có vật quen thuộc làm mốc so sánh.
 
@@ -1871,6 +1872,7 @@ mực sẽ hóa thân thành 1 bác sĩ với các danh từ cơ thể
 - **匹** pǐ · con (đếm ngựa) → 3 con ngựa lần lượt phi vào khung, dừng thành hàng, hí vang, mực đếm 1, 2, 3.
 - **丈** zhàng · trượng (khoảng 3,3 m) → Mực dựng cây sào đo bên tường, phải 2 con mực đứng chồng lên vai nhau mới tới ngọn sào.
 - **封** fēng · lá (đếm thư; còn: niêm phong) → 3 lá thư có mắt lần lượt rơi vào hòm, lá nào cũng dán kín bằng dấu sáp đỏ, mực đếm 1, 2, 3.
+- **次** cì · lần (còn: thứ bậc) → Mực lấy đà nhảy qua vũng nước. Lần 1 rơi ùm, lần 2 rơi ùm, lần 3 sang được bờ bên kia. Mỗi lần một số 1, 2, 3 nảy lên.
 
 ## 53. Khái niệm trừu tượng (85 chữ)
 

@@ -42,7 +42,7 @@ Ngắn, tối đa 60 ký tự, tiếng Việt thường. Không nhắc "đậm, 
 
 ## 4. Nhẹ
 
-- Lần tải đầu tăng tối đa **2 KB gzip**. Hình và chuyển động là một gói tải sau, tối đa **7 KB gzip**. Không thêm thư viện.
+- Lần tải đầu tăng tối đa **2 KB gzip**. Hình và chuyển động là một gói tải sau, tối đa **11 KB gzip** (đã gồm phần chơi ở mục 9). Không thêm thư viện.
 - Đứng yên thì **không có `requestAnimationFrame` nào chạy**: thở và chớp mắt bằng CSS (`transform`, `opacity`). Chỉ khi có hành động (nhún, reo, gật, vẫy, cựa tua) mới chạy khung hình, xong thì dừng. Cựa tua: 10 đến 18 giây một lần, dưới 1,2 giây.
 - Ngoài màn hình, tab ẩn, hay `prefers-reduced-motion`: đứng yên hẳn, vẫn đổi mắt theo tâm trạng.
 - Gói chưa tới thì giữ đúng chỗ trống, trang không xê dịch khi mực hiện ra. Không tải được thì thôi, không báo lỗi.
@@ -117,6 +117,19 @@ Làm:
 - Trước khi nộp: `npx tsc --noEmit`, `npm test`, `npm run build` đều đạt, tự chụp ảnh và **tự nhìn** ảnh. Lệnh chậm thì chia nhỏ, chạy song song, mỗi lệnh khoảng một phút.
 - Nộp bằng báo cáo ngắn: làm gì, đo được gì, chỗ nào chưa chắc, đường dẫn ảnh. Chưa thử thì ghi chưa thử.
 
-## 9. Để sau
+## 9. Chơi với mực (30/12/2026)
 
-Kéo thả, ném mực, sân riêng của mực, đồ theo lễ Tết, lời theo mùa. Chỉ làm khi chủ dự án yêu cầu.
+Có ở **Hôm nay** và **trang Học**. Code: `toss.ts` (vật lý, hàm thuần, có bài thử), `Yard.tsx` (lớp chơi phủ trên trang, dưới menu và hộp thoại).
+
+- **Nhấc lên:** giữ rồi kéo. Nó treo dưới ngón tay, cầm chóp đầu thì đung đưa, cầm tua thì dốc ngược.
+- **Ném:** bay, nảy vào mép màn hình. Ném mạnh vào tường hay trần thì giác hút dính lại, tụt dần rồi rơi. Chụp lại giữa không trung được.
+- **Rơi xuống đáy:** mắt `> <`, lảo đảo một giây rồi tự nhảy về chỗ. Lâu nhất là 7 giây, không bao giờ nằm lại che trang.
+- **Đặt gần chỗ ngồi:** ngồi xuống luôn, không rơi.
+- **Ném mạnh 5 lần liền:** lần 4 doạ, lần 5 phun mực. Vết mực tự tan trong khoảng một giây và không chặn chạm.
+- **Chạm nhanh 3 lần:** "Nhột, nhột!".
+- Giảm chuyển động: vẫn nhấc được, thả ra thì về chỗ ngay. Về tới chỗ là không còn khung hình nào chạy.
+- Lời nằm ở `TOSS` trong `lines.ts`. Hôm nay có thêm câu gợi ý "Nhấc mình lên ném thử đi. Mình dai lắm."
+
+## 10. Để sau
+
+Sân riêng của mực của mực, đồ theo lễ Tết, lời theo mùa. Chỉ làm khi chủ dự án yêu cầu.

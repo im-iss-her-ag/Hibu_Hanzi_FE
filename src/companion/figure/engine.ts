@@ -1,6 +1,6 @@
 // The squid drawn into one <g>. Frames run only while an action plays; at rest there are none
 // (breathing and blinking are CSS, see figure.css).
-import type { Act, Mood, Outfit, Pose } from '../types'
+import type { Act, Drive, Mood, Outfit, Pose } from '../types'
 import { arm, BODY, EYE, HAT, LEGS, LONG, SCARF, SCARF_END, type Limb } from './shape'
 
 const NS = 'http://www.w3.org/2000/svg'
@@ -8,10 +8,12 @@ const NS = 'http://www.w3.org/2000/svg'
 const PHASE = 11.9
 /** Sitting, the whole body drops by this much, to put its bottom on the edge. */
 export const SIT = 15
+/** Drawing units from the top of his head to y = 0. */
+export const tallness = (pose: Pose) => (pose === 'sit' ? 124 - SIT : 124)
 /** How fast the root, the bend and the tip of a tentacle reach their pose: the tip comes last. */
 const FOLLOW = [22, 30, 17]
 /** Seconds each action holds its pose; the spring may settle a little after. */
-const LASTS: Record<Act, number> = { hop: 0.6, cheer: 1.15, nod: 0.62, oops: 1.2, wave: 1.35, stir: 1 }
+const LASTS: Record<Act, number> = { hop: 0.6, cheer: 1.15, nod: 0.62, oops: 1.2, wave: 1.35, stir: 1, land: 0.3 }
 
 export interface State {
   pose: Pose
@@ -22,6 +24,13 @@ export interface State {
 }
 
 let count = 0
+/** The tip goes all the way, the bend a third of it. */
+const sweep = (p: Limb, x: number, y: number) => {
+  p[1][0] += x / 3
+  p[1][1] += y / 3
+  p[2][0] += x
+  p[2][1] += y
+}
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 function el<K extends keyof SVGElementTagNameMap>(parent: Element, tag: K, at: Record<string, string> = {}): SVGElementTagNameMap[K] {
@@ -53,6 +62,7 @@ export class Squid {
   private q = 0
   private vq = 0
   private frame = 0
+  private driven: Drive | null = null
   private last = 0
   private visible = true
   private actEye: Mood | null = null
@@ -109,7 +119,7 @@ export class Squid {
       this.hat.innerHTML = hat?.over ?? ''
     }
     // Small squids get bigger eyes, or the two dots vanish (38px: about 3px across).
-    const px = next.size / (next.pose === 'sit' ? 124 - SIT : 124)
+    const px = next.size / tallness(next.pose)
     const grow = Math.min(1.7, Math.max(1, 1.45 / (2.8 * px)))
     this.eyes.forEach((e, i) => e.setAttribute('transform', `translate(${i ? 11.4 : -10.6} ${i ? -62.7 : -62}) scale(${grow.toFixed(2)})`))
     this.showEyes()
@@ -132,10 +142,25 @@ export class Squid {
     this.at = 0
     this.launched = 0
     if (what === 'hop' || what === 'cheer') this.vq = Math.min(this.vq + 3.4, 4)
+    if (what === 'land') this.vq = 5
     if (!this.frame) {
       this.last = performance.now()
       this.frame = requestAnimationFrame(this.run)
     }
+  }
+
+  /** One frame of being carried or thrown: the caller moves him, this bends him. */
+  drive(now: Drive, dt: number) {
+    cancelAnimationFrame(this.frame)
+    this.frame = 0
+    this.what = null
+    this.jy = this.vy = 0
+    this.driven = now
+    this.q = now.q
+    this.actEye = now.eye
+    this.follow(this.target(), dt)
+    this.showEyes()
+    this.draw()
   }
 
   private onHide = () => {
@@ -145,7 +170,7 @@ export class Squid {
   private scheduleStir() {
     clearTimeout(this.stirTimer)
     this.stirTimer = window.setTimeout(() => {
-      if (!this.what && this.visible && !document.hidden && !calm()) this.act('stir')
+      if (!this.what && !this.driven && this.visible && !document.hidden && !calm()) this.act('stir')
       this.scheduleStir()
     }, 10000 + Math.random() * 8000)
   }
@@ -193,8 +218,19 @@ export class Squid {
     this.vq += (-190 * (this.q - aim) - 13 * this.vq) * dt
     this.q = Math.max(-0.3, Math.min(0.42, this.q + this.vq * dt))
 
-    // Tentacles ease toward their pose, so an action can cut into another without a jump.
-    const goal = this.target()
+    const off = this.follow(this.target(), dt)
+
+    this.actEye = !what ? null : what === 'oops' ? (at < 0.65 ? 'oops' : 'happy') : what === 'nod' || what === 'stir' ? null : 'happy'
+    this.showEyes()
+
+    const still = what && at > LASTS[what] && !this.jy && !this.vy && Math.abs(this.q) < 0.004 && Math.abs(this.vq) < 0.05 && off < 0.2
+    if (still || at > 3) return this.rest()
+    this.draw()
+    this.frame = requestAnimationFrame(this.run)
+  }
+
+  /** Tentacles ease toward their pose, so an action can cut into another without a jump. Returns how far off they are. */
+  private follow(goal: Limb[], dt: number): number {
     const ease = FOLLOW.map((rate) => 1 - Math.exp(-rate * dt))
     let off = 0
     this.limbs.forEach((limb, i) =>
@@ -206,20 +242,14 @@ export class Squid {
         }
       }),
     )
-
-    this.actEye = !what ? null : what === 'oops' ? (at < 0.65 ? 'oops' : 'happy') : what === 'nod' || what === 'stir' ? null : 'happy'
-    this.showEyes()
-
-    const still = what && at > LASTS[what] && !this.jy && !this.vy && Math.abs(this.q) < 0.004 && Math.abs(this.vq) < 0.05 && off < 0.2
-    if (still || at > 3) return this.rest()
-    this.draw()
-    this.frame = requestAnimationFrame(this.run)
+    return off
   }
 
   /** Where the seven tentacles want to be now. */
   private target(): Limb[] {
-    const { what, at } = this
-    const { pose } = this.state
+    const { what, at, driven } = this
+    const pose = driven?.legs ?? this.state.pose
+    const [tx, ty] = driven?.tip ?? [0, 0]
     const air = Math.min(1, -this.jy / 26)
     const on = what && at < LASTS[what]
     const stir = what === 'stir' && on ? Math.sin((at / LASTS.stir) * Math.PI) : 0
@@ -231,6 +261,7 @@ export class Squid {
       // In the air the short ones hang straight.
       p[2][0] += (x * 1.15 - p[2][0]) * air + Math.sin(at * 14 + i * 1.3) * 4.5 * stir
       p[2][1] += 9 * air - Math.max(0, Math.sin(at * 14 + i * 1.3)) * 4 * stir
+      sweep(p, tx, ty)
       limbs.push(p)
     }
     for (const s of [-1, 1]) {
@@ -246,6 +277,7 @@ export class Squid {
           p[2][0] += Math.sin(at * 11) * 7 * stir
           p[2][1] -= 24 * stir
         }
+        sweep(p, tx * 1.5, ty * 1.5)
       }
       limbs.push(p)
     }
@@ -256,7 +288,7 @@ export class Squid {
     const eye = this.actEye ?? this.state.mood
     if (eye !== this.shownEye) {
       this.shownEye = eye
-      this.eyes.forEach((e) => (e.innerHTML = EYE[eye]))
+      this.eyes.forEach((e, i) => (e.innerHTML = eye === 'squint' && i ? `<g transform="scale(-1 1)">${EYE[eye]}</g>` : EYE[eye]))
       this.svg.dataset.eye = eye
     }
     // 3 units at most; "calm" looks down.
@@ -279,7 +311,7 @@ export class Squid {
     const sit = this.state.pose === 'sit' ? SIT : 0
     this.root.setAttribute('transform', `translate(${shake.toFixed(1)} ${jy.toFixed(1)}) rotate(${tilt.toFixed(1)}) scale(${(1 + q * 0.75).toFixed(3)} ${(1 - q).toFixed(3)}) translate(0 ${sit})`)
     // The loose end of the scarf flaps with the jump.
-    const flap = Math.max(-16, Math.min(22, -this.vy * 0.06 + q * 40))
+    const flap = Math.max(-16, Math.min(22, (this.driven ? this.driven.tip[1] * 0.8 : -this.vy * 0.06) + q * 40))
     this.scarfEnd.setAttribute('transform', `rotate(${flap.toFixed(1)} 28 -44)`)
     this.face.setAttribute('transform', `translate(0 ${(what === 'nod' || what === 'oops' ? Math.max(0, q) * 22 : 0).toFixed(1)})`)
   }

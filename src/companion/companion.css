@@ -4,9 +4,17 @@
 .mk[data-off] { visibility: hidden; }
 .mk-session, .mk-finale, .mk-welcome { pointer-events: none; }
 .mk-float { position: fixed; width: var(--mk); height: var(--mk); }
-.mk-btn { flex: none; display: block; width: var(--mk); height: var(--mk); padding: 0; border: 0; border-radius: var(--radius-md); background: none; cursor: pointer; }
+.mk-btn { flex: none; display: block; width: var(--mk); height: var(--mk); padding: 0; border: 0; border-radius: var(--radius-md); background: none; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .mk-bubble { margin: 0; padding: var(--space-2) var(--space-3); border: 1px solid var(--rule); border-radius: var(--radius-lg); background: var(--sheet); box-shadow: var(--e2); color: var(--ink); font-size: var(--text-md); line-height: 1.4; text-align: left; }
 
 /* In a dialog: on the line under the title, just before the close button. */
 .pm-header-actions:has(> .mk-session) { align-self: stretch; }
 .pm-header-actions > .mk-session { display: flex; align-items: flex-end; align-self: stretch; height: auto; }
+
+/* Picked up: he plays in a layer over the page (Yard.tsx), under menus and dialogs. Only he takes the pointer. */
+.mk-btn[data-away], .mk-bubble[data-away] { opacity: 0; }
+.mk-yard { position: fixed; inset: 0; z-index: 55; overflow: hidden; pointer-events: none; contain: strict; }
+.mk-toy { position: absolute; left: 0; top: 0; pointer-events: auto; cursor: grabbing; touch-action: none; will-change: transform; }
+.mk-shout { position: absolute; left: 0; top: 0; width: max-content; max-width: 220px; }
+.mk-shout[hidden] { display: none; }
+.mk-drop { position: absolute; border-radius: 50%; background: var(--ink); }

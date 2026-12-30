@@ -3,14 +3,16 @@ import { useEffect, useRef, useState, type RefObject } from 'react'
 import { Figure } from './figure/Figure'
 import type { FigureHandle } from './types'
 import type { BodyProps } from './Companion'
-import { isNight, studyLines, todayLines } from './lines'
+import { isNight, studyLines, todayLines, TOSS } from './lines'
+import { useYard } from './Yard'
 
 const SAY_MS = 4000
 const LABEL = 'Mực, bấm để nghe'
+const STANDS = { pose: 'stand' } as const
 
 type Seen<At> = Extract<BodyProps, { at: At }> & { figure: RefObject<FigureHandle | null> }
 
-function Today({ facts, size, figure }: Seen<'today'>) {
+function Today({ facts, size, shown, figure }: Seen<'today'>) {
   const lines = todayLines(facts)
   const key = lines.join('\n')
   // How far the taps have gone through this list; a new list starts over, unannounced.
@@ -23,6 +25,9 @@ function Today({ facts, size, figure }: Seen<'today'>) {
   }
   const night = isNight(new Date(facts.now).getHours())
   const full = facts.learned > 0 && facts.left === 0
+  const wear = { pose: 'sit', outfit: night ? 'night' : full ? 'crown' : 'scarf', mood: night ? 'sleepy' : full ? 'happy' : 'idle' } as const
+  const { away, press, tapped, yard } = useYard(size, wear, shown, figure)
+  const [tickled, setTickled] = useState(false)
   return (
     <>
       <button
@@ -31,23 +36,31 @@ function Today({ facts, size, figure }: Seen<'today'>) {
         aria-label={LABEL}
         // The bubble becomes a live region before the press lands, so the new line is read out.
         onFocus={() => setArmed(true)}
-        onPointerDown={() => setArmed(true)}
-        onClick={() => {
+        data-away={away || undefined}
+        onPointerDown={(e) => {
           setArmed(true)
-          setTap({ key, n: n + 1 })
-          figure.current?.act('hop')
+          press.onPointerDown(e)
+        }}
+        onClick={() => {
+          const how = tapped()
+          if (!how) return
+          setArmed(true)
+          setTickled(how === 'tickle')
+          if (how === true) setTap({ key, n: n + 1 })
+          figure.current?.act(how === true ? 'hop' : 'cheer')
         }}
       >
-        <Figure ref={figure} size={size} pose="sit" outfit={night ? 'night' : full ? 'crown' : 'scarf'} mood={night ? 'sleepy' : full ? 'happy' : 'idle'} />
+        <Figure ref={figure} size={size} {...wear} />
       </button>
-      <p className="mk-bubble" role={armed ? 'status' : undefined}>
-        {lines[n % lines.length]}
+      <p className="mk-bubble" role={armed ? 'status' : undefined} data-away={away || undefined}>
+        {tickled ? TOSS.tickle : lines[n % lines.length]}
       </p>
+      {yard}
     </>
   )
 }
 
-function Study({ hanzi, facts, size, phone, watching, figure }: Seen<'study'>) {
+function Study({ hanzi, facts, size, phone, watching, shown, figure }: Seen<'study'>) {
   const [said, setSaid] = useState<{ hanzi: string; line: string; n: number } | null>(null)
   const open = said?.hanzi === hanzi
   const [armed, setArmed] = useState(false)
@@ -57,23 +70,38 @@ function Study({ hanzi, facts, size, phone, watching, figure }: Seen<'study'>) {
     return () => window.clearTimeout(t)
   }, [said?.n, said?.hanzi])
 
+  const { away, press, tapped, yard } = useYard(size, STANDS, shown, figure)
   const tap = () => {
+    const how = tapped()
+    if (!how) return
     const lines = studyLines(facts())
     const n = open ? said.n + 1 : 0
     setArmed(true)
-    setSaid({ hanzi, line: lines[n % lines.length], n })
-    figure.current?.act('hop')
+    setSaid({ hanzi, line: how === true ? lines[n % lines.length] : TOSS.tickle, n })
+    figure.current?.act(how === true ? 'hop' : 'cheer')
   }
   return (
     // Fixed where it stands, so the bar cannot cut off a jump or the bubble.
     <span className="mk-float">
-      <button type="button" className="mk-btn" aria-label={LABEL} onFocus={() => setArmed(true)} onPointerDown={() => setArmed(true)} onClick={tap}>
+      <button
+        type="button"
+        className="mk-btn"
+        aria-label={LABEL}
+        data-away={away || undefined}
+        onFocus={() => setArmed(true)}
+        onPointerDown={(e) => {
+          setArmed(true)
+          press.onPointerDown(e)
+        }}
+        onClick={tap}
+      >
         {/* He stands at the left end on a phone, at the right end elsewhere: up and toward the character. */}
         <Figure ref={figure} size={size} look={watching ? { x: phone ? 0.6 : -0.6, y: -1 } : undefined} />
       </button>
       <span className="mk-bubble" role={armed ? 'status' : undefined}>
-        {open ? said.line : ''}
+        {open && !away ? said.line : ''}
       </span>
+      {yard}
     </span>
   )
 }

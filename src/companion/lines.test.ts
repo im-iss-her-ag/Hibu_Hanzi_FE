@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { daysAway, MAX_LINE, studyLines, todayLines, type TodayFacts } from './lines'
+import { daysAway, MAX_LINE, studyLines, todayLines, TOSS, type TodayFacts } from './lines'
 import { dayKey } from '../learn/srs'
 
 /** Local time on 29/12/2026 (or a day after it). */
@@ -23,6 +23,7 @@ test('no line is longer than 60 characters, whatever the numbers', () => {
       ]) all.push(...todayLines({ ...facts(hour, more), now }))
     }
   all.push(...studyLines({ scene: true, near: { count: 999, exact: false }, strokes: 36, known: true }), ...studyLines({ scene: false, near: { count: 0, exact: false }, strokes: 1, known: false }))
+  all.push(...Object.values(TOSS).flat())
   for (const line of all) assert.ok([...line].length <= MAX_LINE, line)
   assert.ok(!all.some((l) => /\{|NaN|undefined|null/.test(l)))
 })
@@ -44,7 +45,7 @@ test('priority: absence, then the chain, then the night, then cards, then new ch
   assert.match(lines[1], /[Cc]huỗi 7 ngày/)
   assert.match(lines[2], /Giờ này|Khuya/)
   assert.match(lines[3], /^41 thẻ/)
-  assert.equal(lines.length, 7)
+  assert.equal(lines.length, 8)
 })
 
 test('each situation says its own numbers', () => {

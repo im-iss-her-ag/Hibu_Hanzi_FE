@@ -17,7 +17,7 @@ export type CompanionProps =
   | { at: 'finale'; mark: MarkKind; landed: boolean }
   | { at: 'welcome'; beat: number }
 
-export type BodyProps = CompanionProps & { size: number; phone: boolean; watching: boolean }
+export type BodyProps = CompanionProps & { size: number; phone: boolean; watching: boolean; shown: boolean }
 
 /** A phone, upright or on its side. */
 const PHONE = '(max-width: 767px), (max-height: 500px) and (pointer: coarse)'
@@ -99,7 +99,7 @@ function Place(props: CompanionProps) {
   const size = SIZE[at][phone ? 0 : 1]
   return (
     <div className={`mk mk-${at}`} style={{ '--mk': `${size}px` } as CSSProperties} data-off={!shown || undefined} aria-hidden={at === 'today' || at === 'study' ? undefined : true}>
-      {Loaded && <Loaded {...props} size={size} phone={phone} watching={watching} />}
+      {Loaded && <Loaded {...props} size={size} phone={phone} watching={watching} shown={shown} />}
     </div>
   )
 }

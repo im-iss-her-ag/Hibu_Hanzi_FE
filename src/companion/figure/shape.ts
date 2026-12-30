@@ -70,12 +70,14 @@ export function arm([a, b, c]: Limb, w0: number, w1: number): string {
 export const LEGS = {
   stand: (x: number, k: number, t: number, i: number): Limb => [[x, -30], [x * 1.06, -14], [x * 1.3 + Math.sin(t * 1.3 + i) * 0.8, -4.4 - Math.abs(k) * 0.8]],
   sit: (x: number, k: number, t: number, i: number): Limb => [[x, -26], [x * 1.12, -10], [x * 1.16 + Math.sin(t * 1.5 + i * 1.1) * 2.4, 6 - Math.abs(k) * 2 + (i % 2) * 3]],
+  loose: (x: number, k: number, t: number, i: number): Limb => [[x, -28], [x * 1.06, -13], [x * 1.12 + Math.sin(t * 1.5 + i * 1.1) * 2, -3 - Math.abs(k) + (i % 2) * 2]],
 }
 
 /** The two long tentacles, s = -1 left, 1 right. */
 export const LONG = {
   stand: (s: number, t: number): Limb => [[s * 21, -35], [s * 38, -32], [s * 41 + Math.sin(t * 1.4 + s) * 1.6, -15]],
   sit: (s: number, t: number): Limb => [[s * 21, -32], [s * 40, -26], [s * 43 + Math.sin(t * 1.4 + s) * 1.6, -5]],
+  loose: (s: number, t: number): Limb => [[s * 21, -34], [s * 34, -19], [s * 35 + Math.sin(t * 1.4 + s) * 1.6, -5]],
   up: (s: number, t: number): Limb => [[s * 23, -40], [s * 56, -44], [s * 47 + Math.sin(t * 16 + s) * 4, -84 + Math.cos(t * 16 + s) * 2]],
   wave: (s: number, t: number): Limb => [[s * 23, -42], [s * 55, -42], [s * (49 + Math.sin(t * 13) * 11), -84 + Math.abs(Math.sin(t * 13)) * 4]],
   hug: (s: number): Limb => [[s * 21, -34], [s * 37, -24], [s * 32, -8]],
@@ -88,6 +90,8 @@ export const EYE = {
   happy: '<path d="M-4.4 1.8Q0-4.4 4.4 1.8"/>',
   sleepy: '<path d="M-4.4 0Q0 3.4 4.4 0"/>',
   oops: '<circle r="4.3"/>',
+  // The left one; the right one is turned over.
+  squint: '<path d="M-3.6-3.8 3.4 0-3.6 3.8"/>',
 }
 
 const SON = '#c93a2e', CHAM = '#2f5784', NGHE = '#d99a2b'

@@ -1,4 +1,4 @@
-// So 1498 chữ giữa bản đóng gói cho app (src/scenes, build thật bằng vite.config.ts) và bộ vẽ gốc: SVG phải giống hệt ở chín thời điểm, không lỗi.
+// So 1500 chữ giữa bản đóng gói cho app (src/scenes, build thật bằng vite.config.ts) và bộ vẽ gốc: SVG phải giống hệt ở chín thời điểm, không lỗi.
 //   node docs/muc-nhan-vat/cong-cu/so-app.cjs [số trang chạy song song, mặc định 4] [chỉ thử các chữ này]
 // Mỗi chữ chỉ nạp đúng tệp trong src/scenes/map.json, và dựng bằng buildStage() của app (chia việc nhỏ), nên kiểm luôn bản đồ.
 const fs = require('fs'), os = require('os'), path = require('path'), http = require('http')

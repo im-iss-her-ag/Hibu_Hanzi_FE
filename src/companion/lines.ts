@@ -74,10 +74,21 @@ export function todayLines(f: TodayFacts): string[] {
     else say('Chiều rồi. Học một chữ cho tỉnh nhé.', 'Mình đọc sách, bạn đọc chữ Hán. Công bằng nhé.')
   }
 
-  const always = ['Chữ nào có nút Diễn thì bấm thử, vui lắm.', 'Âm Hán Việt nghe quen là nhớ nhanh.', 'Gần mực thì đen, gần chữ thì sáng.']
+  const always = ['Chữ nào có nút Diễn thì bấm thử, vui lắm.', 'Âm Hán Việt nghe quen là nhớ nhanh.', 'Gần mực thì đen, gần chữ thì sáng.', 'Nhấc mình lên ném thử đi. Mình dai lắm.']
   for (let i = 0; i < always.length; i++) out.push(always[(day + i) % always.length])
   return out
 }
+
+/** Carried, thrown, tickled. */
+export const TOSS = {
+  held: ['Ơ, nhấc mình đi đâu đấy?', 'Nhẹ tay thôi, mình trơn lắm.', 'Cao quá, cao quá!'],
+  upsideDown: 'Dốc ngược rồi, bạn ơi!',
+  stuck: 'Giác hút đấy. Dính chưa?',
+  landed: ['Choáng quá. Mình về chỗ đây.', 'Bay được đấy. Nữa không?', 'Đếm lại tua đã. Còn đủ.'],
+  warning: 'Ném nữa là mình phun mực đấy.',
+  ink: 'Đã bảo rồi mà!',
+  tickle: 'Nhột, nhột!',
+} as const
 
 export interface StudyFacts {
   /** the character has a Diễn scene */
