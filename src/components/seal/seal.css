@@ -32,6 +32,5 @@ html.dark { --seal-print: #dc5549; }
 .finale-cap { font-size: var(--text-md); color: var(--ink-3); }
 .finale-cap [lang='zh'] { font-family: var(--font-han); font-size: var(--text-lg); color: var(--ink); }
 .finale-cap b { font-family: var(--font-display); color: var(--ink); }
-/* Mực stands left of the print. */
-.finale-stage:has(> .mk-finale) { position: relative; }
-.finale-stage > .mk-finale { position: absolute; bottom: 0; right: calc(50% + 46px + var(--space-2)); }
+/* Mực stands right of the print; the two are centred as a pair. His box is wider than he is, hence no gap. */
+.finale-stage:has(> .mk-finale) { grid-auto-flow: column; justify-content: center; align-items: end; }

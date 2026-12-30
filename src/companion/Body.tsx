@@ -1,19 +1,14 @@
 // The part of the companion that arrives later: his drawing, what he says and how he takes an answer.
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { Figure } from './figure/Figure'
-import type { FigureHandle, FigureProps } from './types'
+import type { FigureHandle } from './types'
 import type { BodyProps } from './Companion'
 import { isNight, studyLines, todayLines } from './lines'
 
 const SAY_MS = 4000
 const LABEL = 'Mực, bấm để nghe'
 
-type Of<At> = Extract<BodyProps, { at: At }>
-type Seen<At> = Of<At> & { figure: RefObject<FigureHandle | null> }
-
-function Mực({ figure, ...props }: FigureProps & { figure: RefObject<FigureHandle | null> }) {
-  return <Figure ref={figure} {...props} />
-}
+type Seen<At> = Extract<BodyProps, { at: At }> & { figure: RefObject<FigureHandle | null> }
 
 function Today({ facts, size, figure }: Seen<'today'>) {
   const lines = todayLines(facts)
@@ -43,7 +38,7 @@ function Today({ facts, size, figure }: Seen<'today'>) {
           figure.current?.act('hop')
         }}
       >
-        <Mực figure={figure} size={size} pose="sit" outfit={night ? 'night' : full ? 'crown' : 'scarf'} mood={night ? 'sleepy' : full ? 'happy' : 'idle'} />
+        <Figure ref={figure} size={size} pose="sit" outfit={night ? 'night' : full ? 'crown' : 'scarf'} mood={night ? 'sleepy' : full ? 'happy' : 'idle'} />
       </button>
       <p className="mk-bubble" role={armed ? 'status' : undefined}>
         {lines[n % lines.length]}
@@ -74,7 +69,7 @@ function Study({ hanzi, facts, size, phone, watching, figure }: Seen<'study'>) {
     <span className="mk-float">
       <button type="button" className="mk-btn" aria-label={LABEL} onFocus={() => setArmed(true)} onPointerDown={() => setArmed(true)} onClick={tap}>
         {/* He stands at the left end on a phone, at the right end elsewhere: up and toward the character. */}
-        <Mực figure={figure} size={size} look={watching ? { x: phone ? 0.6 : -0.6, y: -1 } : undefined} />
+        <Figure ref={figure} size={size} look={watching ? { x: phone ? 0.6 : -0.6, y: -1 } : undefined} />
       </button>
       <span className="mk-bubble" role={armed ? 'status' : undefined}>
         {open ? said.line : ''}
@@ -90,14 +85,14 @@ function Session({ beat, right, run, size, figure }: Seen<'session'>) {
     if (beat > last.current) figure.current?.act(!right ? 'oops' : run >= 3 ? 'cheer' : 'hop')
     last.current = beat
   }, [beat])
-  return <Mực figure={figure} size={size} />
+  return <Figure ref={figure} size={size} />
 }
 
 function Finale({ mark, landed, size, figure }: Seen<'finale'>) {
   useEffect(() => {
     if (landed) figure.current?.act(mark === 'push' ? 'nod' : mark === 'done' ? 'hop' : 'cheer')
   }, [landed])
-  return <Mực figure={figure} size={size} outfit={mark === 'full' ? 'crown' : 'scarf'} mood={landed && mark !== 'push' ? 'happy' : 'idle'} />
+  return <Figure ref={figure} size={size} outfit={mark === 'full' ? 'crown' : 'scarf'} mood={landed && mark !== 'push' ? 'happy' : 'idle'} />
 }
 
 function Welcome({ beat, size, figure }: Seen<'welcome'>) {
@@ -109,7 +104,7 @@ function Welcome({ beat, size, figure }: Seen<'welcome'>) {
   }, [beat])
   return (
     <span className="mk-float">
-      <Mực figure={figure} size={size} pose="sit" />
+      <Figure ref={figure} size={size} pose="sit" />
     </span>
   )
 }

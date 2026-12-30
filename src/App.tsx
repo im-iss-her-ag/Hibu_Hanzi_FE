@@ -1368,7 +1368,7 @@ export function App() {
               hanzi: activeChar.hanzi,
               facts: () => ({
                 scene: hasScene(activeChar.hanzi),
-                near: homophoneCount(allCharacters, activeChar).count,
+                near: homophoneCount(allCharacters, activeChar),
                 strokes: detailQuery.data?.character?.strokeCount ?? null,
                 known: isKnown(activeChar.hanzi),
               }),

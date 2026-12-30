@@ -22,7 +22,7 @@ test('no line is longer than 60 characters, whatever the numbers', () => {
         {},
       ]) all.push(...todayLines({ ...facts(hour, more), now }))
     }
-  all.push(...studyLines({ scene: true, near: 999, strokes: 36, known: true }), ...studyLines({ scene: false, near: 0, strokes: 1, known: false }))
+  all.push(...studyLines({ scene: true, near: { count: 999, exact: false }, strokes: 36, known: true }), ...studyLines({ scene: false, near: { count: 0, exact: false }, strokes: 1, known: false }))
   for (const line of all) assert.ok([...line].length <= MAX_LINE, line)
   assert.ok(!all.some((l) => /\{|NaN|undefined|null/.test(l)))
 })
@@ -65,8 +65,10 @@ test('the line changes with the day, not with the render', () => {
 })
 
 test('study lines are only those true for the character', () => {
-  assert.deepEqual(studyLines({ scene: false, near: 0, strokes: null, known: false }), ['Đọc to lên một lần là nhớ lâu hơn đấy.'])
-  assert.equal(studyLines({ scene: true, near: 3, strokes: 12, known: true }).length, 5)
-  assert.match(studyLines({ scene: false, near: 0, strokes: 4, known: false })[0], /^Có 4 nét/)
-  assert.equal(studyLines({ scene: false, near: 0, strokes: 5, known: false }).length, 1)
+  assert.deepEqual(studyLines({ scene: false, near: { count: 0, exact: false }, strokes: null, known: false }), ['Đọc to lên một lần là nhớ lâu hơn đấy.'])
+  assert.equal(studyLines({ scene: true, near: { count: 3, exact: false }, strokes: 12, known: true }).length, 5)
+  assert.match(studyLines({ scene: false, near: { count: 0, exact: false }, strokes: 4, known: false })[0], /^Có 4 nét/)
+  assert.match(studyLines({ scene: false, near: { count: 3, exact: false }, strokes: null, known: false })[0], /3 chữ gần âm/)
+  assert.match(studyLines({ scene: false, near: { count: 3, exact: true }, strokes: null, known: false })[0], /3 chữ đồng âm/)
+  assert.equal(studyLines({ scene: false, near: { count: 0, exact: false }, strokes: 5, known: false }).length, 1)
 })

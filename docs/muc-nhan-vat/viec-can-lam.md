@@ -141,6 +141,7 @@ Mở thêm phần mới: chạy `python3 cong-cu/sinh-chu.py <số phần cuối
 - [x] 196 chữ cuối đã có kịch bản (29/12): phần 51, 52, 53
 - [x] Đưa các cảnh vào app, bước 1 (29/12): nút **Diễn** trong ô chữ lớn, 210 chữ phần 1 đến 10, bấm mới chạy, bố cục cũ giữ nguyên. Đã kiểm, đã commit (9548551). Sửa hình trong `nhom/` xong thì chạy `node cong-cu/ban-do.cjs` rồi `node cong-cu/so-app.cjs`
 - [x] Gỡ mực cũ khỏi app (29/12): Mực đồng hành, Sổ Họ Mực, dẫn đường, Xứ Mực. App chỉ còn mực ở nút Diễn. Code cũ xem lại ở commit 9548551
+- [x] Mực đồng hành mới (29/12): một con kiểu Khối màu, khăn son, 5 chỗ trong app, tắt được ở menu ⋯. Xem [muc-dong-hanh.md](../muc-dong-hanh.md)
 - [ ] Mở thêm phần đã chốt: tăng `OPEN_SECTIONS` trong `src/scenes/open.ts`
 - [ ] Thử nút Diễn trên điện thoại thật, Safari và bản máy tính (Electron)
 

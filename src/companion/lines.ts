@@ -82,8 +82,8 @@ export function todayLines(f: TodayFacts): string[] {
 export interface StudyFacts {
   /** the character has a Diễn scene */
   scene: boolean
-  /** how many characters the Đồng âm / Gần âm button offers */
-  near: number
+  /** how many characters the Đồng âm / Gần âm button offers, and which of the two it is */
+  near: { count: number; exact: boolean }
   strokes: number | null
   known: boolean
 }
@@ -92,7 +92,7 @@ export interface StudyFacts {
 export function studyLines(f: StudyFacts): string[] {
   const out: string[] = []
   if (f.scene) out.push('Bấm Diễn đi, mình thích cảnh chữ này.')
-  if (f.near > 0) out.push(`Chữ này có ${f.near} chữ gần âm. Đừng nhầm nhé.`)
+  if (f.near.count > 0) out.push(`Chữ này có ${f.near.count} chữ ${f.near.exact ? 'đồng âm' : 'gần âm'}. Đừng nhầm nhé.`)
   if (f.strokes && f.strokes >= 12) out.push(`${f.strokes} nét. Viết chậm thôi, mình đợi.`)
   if (f.strokes && f.strokes < 5) out.push(`Có ${f.strokes} nét thôi. Viết thử luôn đi.`)
   if (f.known) out.push('Chữ này bạn thuộc rồi. Khoe chút đi.')

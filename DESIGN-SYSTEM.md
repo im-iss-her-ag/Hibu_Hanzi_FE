@@ -115,7 +115,8 @@ Hiệu ứng gọi bằng code nằm ở `src/motion/fx.ts`: `inkBurst` (tia m�
 - Âm thanh ở `src/motion/sfx.ts`: tổng hợp, không tải file, không phát trước lần chạm đầu, tắt được trong menu ⋯ (`src/motion/prefs.ts`).
 
 ## 5b. Mực và dấu son
-- **Mực trong app chỉ là một thứ:** cảnh diễn nghĩa của từng chữ, mở bằng nút **Diễn** trong ô chữ lớn (`SceneStage.tsx`, `src/scenes`, bản vẽ ở `docs/muc-nhan-vat`). Mực đồng hành, Sổ Họ Mực và Xứ Mực đã gỡ ngày 29/12/2026, sẽ làm lại sau; bản thiết kế cũ còn trong `docs/`.
+- **Trong app chỉ có hai chỗ có mực.** Một: cảnh diễn nghĩa của từng chữ, mở bằng nút **Diễn** trong ô chữ lớn (`SceneStage.tsx`, `src/scenes`, bản vẽ ở `docs/muc-nhan-vat`). Hai: **mực đồng hành** (`src/companion`), một con duy nhất, kiểu "Khối màu", nhận ra bằng khăn son. Các bản cũ (Sổ Họ Mực, Xứ Mực) đã gỡ ngày 29/12/2026; bản thiết kế cũ còn trong `docs/`.
+- **Luật của mực đồng hành** ([docs/muc-dong-hanh.md](docs/muc-dong-hanh.md)): mỗi lúc chỉ một con trên màn hình; tua trơn, không miệng, không tay; không đẩy bố cục, không đè chữ hay nút, không tự bật bóng nói; đứng yên thì không chạy vòng vẽ nào; tắt được trong menu ⋯, tắt rồi thì màn hình y như không có nó.
 - **Dấu son** (`src/components/seal`) chỉ đóng khi xong một việc, qua `<Finale kind>`. Lời phê ở `marks.ts`, luôn kèm âm Hán Việt.
 
 ## 6. Bề mặt trình duyệt

@@ -1,5 +1,7 @@
 # Mực đồng hành: một con, dáng cơ bản
 
+**Trạng thái (29/12/2026):** đã làm và đã kiểm trên Chrome, các cỡ 360, 390, 768, 844 ngang, 1440, sáng và tối. Lần mở đầu tăng 1,5 KB (gzip). Chưa thử trên máy thật, Safari, Firefox.
+
 Viết 29/12/2026. Chủ dự án chốt: chỉ **một** con mực đồng hành, vẽ theo kiểu "Khối màu" của [muc-huong.html](muc-huong.html). Đã có nút Diễn kể nghĩa từng chữ, nên con này không cần kể gì thêm: nó ngồi cạnh, phản ứng, thỉnh thoảng nói một câu. Bản cũ (`src/mascot`, 34 nghìn dòng) quá lớn và đã gỡ. Bản mới phải nhỏ.
 
 ## 1. Nó là ai
@@ -26,7 +28,7 @@ Luôn chỉ thấy **một** con. Hộp thoại mở ra thì con ở trang dư�
 | `today` | Ngồi lên **mép trên thẻ tiến độ** của Hôm nay, bên trái, tua thả qua mép thẻ. Câu nói nằm bên phải nó | 72 / 92 | Nói câu của hôm nay. Chạm thì nhún và nói câu tiếp theo |
 | `study` | Trong thanh dưới của trang Học (`StudyNav`), chỗ đang trống: điện thoại ở đầu trái, máy tính ở cuối phải. Đứng trên đáy thanh | 44 / 60 | Chạm thì nhún và nói một câu ngắn về chữ đang mở, bóng nói tự tắt sau 4 giây. Nút Diễn đang chạy thì nó nhìn lên ô chữ |
 | `session` | Đứng trên đường kẻ dưới tiêu đề hộp thoại Học chữ mới, Ôn tập, Đoán nghĩa, và bài kiểm tra Flashcard; ngay trước nút đóng | 38 / 44 | Đúng: nhún. Đúng từ 3 câu liền: giơ hai tua reo. Sai: co lại rồi gật an ủi. Không nói |
-| `finale` | Bên trái dấu son ở màn kết thúc | 84 / 96 | Dấu chạm giấy thì nhảy lên. Điểm thấp thì gật, không reo |
+| `finale` | Bên phải dấu son, hai cái căn giữa như một cặp, ở màn kết thúc | 84 / 96 | Dấu chạm giấy thì nhảy lên. Điểm thấp thì gật, không reo |
 | `welcome` | Ngồi lên mép trên thẻ chữ ở màn chào, bên phải | 64 / 84 | Vẫy khi hiện ra. Lật cả hai chữ thì reo |
 
 - Không có ở: Kho chữ, tìm kiếm, sổ tay, bảng pinyin, danh sách chặng Flashcard, thẻ lật Flashcard, trang lỗi, widget.
@@ -101,7 +103,7 @@ Làm:
 
 **Lời ở trang Học** (xoay vòng khi chạm, chỉ dùng câu đúng với chữ đang mở):
 - Có cảnh Diễn: "Bấm Diễn đi, mình thích cảnh chữ này."
-- Có đồng âm: "Chữ này có {n} chữ gần âm. Đừng nhầm nhé."
+- Có đồng âm hoặc gần âm (đúng chữ trên nút): "Chữ này có {n} chữ đồng âm. Đừng nhầm nhé."
 - Từ 12 nét: "{n} nét. Viết chậm thôi, mình đợi." Dưới 5 nét: "Có {n} nét thôi. Viết thử luôn đi."
 - Đã thuộc: "Chữ này bạn thuộc rồi. Khoe chút đi."
 - Dự phòng: "Đọc to lên một lần là nhớ lâu hơn đấy."
