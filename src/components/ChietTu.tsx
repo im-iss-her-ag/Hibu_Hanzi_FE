@@ -63,7 +63,7 @@ export function ChietTu({ character, detail, characters, calligraphy, onSelectHa
 
   return (
     <section className="ct" aria-labelledby="anat-h-parts">
-      <h2 id="anat-h-parts" className="ct-head">Chiết tự</h2>
+      <h2 id="anat-h-parts" className="ct-head">Mực giải thích</h2>
       {!decomposed && <p className="anat-note">Chữ độc thể, không tách nhỏ hơn. Thuộc bộ:</p>}
       {/* Keyed by character: the equation assembles once each time a new character opens. */}
       <div key={hanzi} className={`anat-eq${shown.length >= 3 ? ' many' : ''}`} role="group" aria-label={`Các thành phần của ${hanzi}`}>

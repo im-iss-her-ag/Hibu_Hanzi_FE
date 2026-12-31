@@ -53,6 +53,8 @@ import { getRecentTrigger } from './hooks/usePressFeedback'
 import { morphGlyph } from './motion/fx'
 import { useAppBadge } from './hooks/useAppBadge'
 import './motion/play.css'
+import { preloadScene } from './scenes'
+import { busy } from './utils/busy'
 
 // Flashcard mode (and its CSS) is a separate chunk: classic mode never downloads it.
 const FlashcardApp = lazy(() => import('./flashcard/FlashcardApp'))
@@ -66,8 +68,8 @@ const BackupModal = preloadable(() => import('./components/BackupModal').then((m
 const HanVietQuiz = preloadable(() => import('./components/HanVietQuiz').then((m) => m.HanVietQuiz))
 const PinyinChartModal = preloadable(() => import('./components/PinyinChartModal').then((m) => m.PinyinChartModal))
 const PronunciationModal = preloadable(() => import('./components/PronunciationModal').then((m) => m.PronunciationModal))
-const ToneTrainer = preloadable(() => import('./components/ToneTrainer').then((m) => m.ToneTrainer))
-const PREFETCH = [SearchModal, ReviewSession, StatsView, FavoritesModal, BackupModal, HanVietQuiz, PinyinChartModal, PronunciationModal, ToneTrainer]
+const SurfDialog = preloadable(() => import('./tour/surf/SurfDialog').then((m) => m.SurfDialog))
+const PREFETCH = [SearchModal, ReviewSession, StatsView, FavoritesModal, BackupModal, HanVietQuiz, PinyinChartModal, PronunciationModal, SurfDialog]
 
 /** Last non-null value: an exiting dialog keeps rendering the data it closed with. */
 function useLast<T>(v: T | null): T | null {
@@ -160,7 +162,17 @@ export function App() {
   })
   useEffect(() => {
     const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 2000))
-    idle(() => PREFETCH.forEach((view) => view.preload()), { timeout: 8000 })
+    // A character page fetching its scene goes first: on a slow line these would be in its way.
+    const warm = () => {
+      if (busy.scenes) timer = window.setTimeout(warm, 1000)
+      else
+        idle(() => {
+          PREFETCH.forEach((view) => view.preload())
+          void preloadScene()
+        }, { timeout: 8000 })
+    }
+    let timer = window.setTimeout(warm, 1200)
+    return () => window.clearTimeout(timer)
   }, [])
 
   // Dictionary bundle: the cached copy at once, updated from the server in the background.
@@ -286,7 +298,7 @@ export function App() {
   )
   const [showBackup, setShowBackup] = useState<boolean>(false)
   /** Tone trainer: explicit target (word / pinyin chart) or null fields = follow the active character. */
-  const [toneTrainer, setToneTrainer] = useState<{ mode: 'char' | 'free'; hanzi?: string; pinyin?: string; hanViet?: string | null } | null>(null)
+  const [toneTrainer, setToneTrainer] = useState<{ mode: 'char' | 'free'; hanzi?: string; pinyin?: string } | null>(null)
   const showReviewRef = useRef(showReview)
   showReviewRef.current = showReview
   // ?mode=review deep-links straight into a review session.
@@ -1309,6 +1321,7 @@ export function App() {
                   onToggleFavorite={handleToggleFavorite}
                   onNext={handleNext}
                   onPrev={handlePrev}
+                  nextHanzi={navPool.length ? navPool[(navIndex + 1) % navPool.length]?.hanzi : undefined}
                   onRandom={pickNextRandom}
                   previousEntry={previousEntry}
                   recentTrail={recentTrail}
@@ -1324,7 +1337,7 @@ export function App() {
                   onOpenToneTrainer={() =>
                     setToneTrainer(
                       wordInfo && wordInfo.word.length > 1
-                        ? { mode: 'char', hanzi: wordInfo.word, pinyin: wordInfo.pinyin, hanViet: wordInfo.hanViet }
+                        ? { mode: 'char', hanzi: wordInfo.word, pinyin: wordInfo.pinyin }
                         : { mode: 'char' },
                     )
                   }
@@ -1480,7 +1493,7 @@ export function App() {
           meaningVi={pronounceExampleLast.meaningVi}
           onClose={() => setPronounceTarget(null)}
           onPractice={() => {
-            setToneTrainer({ mode: 'char', hanzi: pronounceExampleLast.hanzi, pinyin: pronounceExampleLast.pinyin, hanViet: pronounceExampleLast.hanViet })
+            setToneTrainer({ mode: 'char', hanzi: pronounceExampleLast.hanzi, pinyin: pronounceExampleLast.pinyin })
             setPronounceTarget(null)
           }}
         />}
@@ -1492,13 +1505,10 @@ export function App() {
         const primary = activeChar ? (activeChar.readings?.find((r) => r.isPrimary) ?? activeChar.readings?.[0]) : undefined
         const explicit = tt.pinyin !== undefined
         return (
-          <ToneTrainer
+          <SurfDialog
             key={explicit ? `x:${tt.hanzi}:${tt.pinyin}` : 'active'}
-            hanzi={explicit ? (tt.hanzi ?? '') : (activeChar?.hanzi ?? '')}
-            pinyin={explicit ? (tt.pinyin ?? '') : (primary?.pinyin ?? '')}
-            hanViet={explicit ? tt.hanViet : primary?.hanViet}
-            initialMode={tt.mode}
-            onNextChar={explicit ? undefined : handleNext}
+            hanzi={explicit ? tt.hanzi : activeChar?.hanzi}
+            pinyin={tt.mode === 'free' ? undefined : explicit ? tt.pinyin : primary?.pinyin}
             onClose={() => setToneTrainer(null)}
           />
         )

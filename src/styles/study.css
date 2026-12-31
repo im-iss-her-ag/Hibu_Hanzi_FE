@@ -172,9 +172,11 @@
 .st-segmented { --ind-inset-y: 4px; isolation: isolate; }
 .st-segmented::before { background: var(--surface-1); box-shadow: var(--e1); border-radius: var(--radius-pill); }
 .st-segmented.ind-ready button.active { background: transparent; box-shadow: none; }
-/* Characters with a squid scene get a fourth segment (Diễn) in the same track. */
+/* Characters with a squid scene get a fourth segment (Tượng hình) in the same track. */
 .st-seg-lead { display: contents; }
-.st-segmented[data-scene] { grid-template-columns: repeat(4, 1fr); }
+/* "Tượng hình" is the longest name: its column takes what the short ones can spare, and no name wraps. */
+.st-segmented[data-scene] { grid-template-columns: minmax(0, 1fr) minmax(max-content, 1.6fr) minmax(0, 1fr) minmax(0, 1fr); }
+.st-segmented[data-scene] button { white-space: nowrap; padding-inline: 6px; }
 
 /* The scene covers the practice square exactly. It only answers a tap: scrolling and swiping reach the page. */
 .st-scene { position: absolute; inset: 0; border-radius: calc(var(--radius-md) - 1px); cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }

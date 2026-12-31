@@ -272,6 +272,18 @@ export function sameKeys(a: object, b: object): boolean {
   return true
 }
 
+/**
+ * New characters introduced on `day`. newIntroduced counts every new card, so the word cards (wrong
+ * answers in Flashcard, words added by hand) first reviewed that day are taken off, as the revlog
+ * shows them.
+ */
+export function newCharsOn(d: LearnData, day: string): number {
+  const words = new Set<string>()
+  for (const r of d.revlog) if (isWordKey(r.h) && dayKey(r.t) === day) words.add(r.h)
+  if (words.size) for (const r of d.revlog) if (dayKey(r.t) < day) words.delete(r.h)
+  return Math.max(0, (d.newIntroduced[day] ?? 0) - words.size)
+}
+
 export function dayKey(t = Date.now()): string {
   const d = new Date(t)
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`

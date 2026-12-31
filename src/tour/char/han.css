@@ -1,0 +1,6 @@
+/* Colours meant for cream and white: every place that uses HanText is one of those, day or night. */
+.tr-show-glyph { font-family: var(--tr-han); font-weight: 700; font-size: 1.2em; line-height: 1; }
+.tr-show-glyph[data-c='0'] { color: #c2321f; }
+.tr-show-glyph[data-c='1'] { color: #1d63b0; }
+.tr-show-glyph[data-c='2'] { color: #16743f; }
+.tr-show-glyph[data-c='3'] { color: #8a3bb5; }

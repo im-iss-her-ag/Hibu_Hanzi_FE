@@ -1,0 +1,46 @@
+/*
+ * One scene on its own: used by the show and by the land's Peek, so nothing here counts on a parent.
+ * The box it is put in gives the size; colours come from tour.css.
+ */
+.tr-show-scene {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  /* The character the scene flows back into: black ink by night too, it stands on a light ground. */
+  --ink: #1d1a16;
+  transform: translateY(clamp(0%, (0.86 - var(--ground)) * 100%, 8%));
+  animation: tr-show-in 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+}
+.tr-show-scene-host {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+/* A whole sky (the floor of other scenes is taken away in Scene.tsx): it hangs there as a painted flat. */
+.tr-show-scene[data-sky] { transform: none; }
+.tr-show-scene[data-sky] .tr-show-scene-host {
+  border-radius: 9%;
+  box-shadow: 0 0 0 5px var(--tr-cream), 0 10px 0 5px rgba(40, 10, 0, 0.25);
+  scale: 0.95;
+}
+.tr-show-scene .muc-scene svg.san.mau { --giay: var(--tr-disc); --ke: var(--tr-disc-shade); --bong: var(--tr-disc-shade); border-radius: 0; }
+.tr-show-scene .muc-scene .san .dat { fill: rgba(60, 20, 10, 0.22); }
+.tr-show-scene[data-hushed] .san .thoai,
+.tr-show-scene[data-hushed] .san text { display: none; }
+@keyframes tr-show-in { from { opacity: 0; scale: 0.86; } }
+
+.tr-show-scene-wait { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.tr-show-scene-wait i { width: 16px; height: 16px; border-radius: 50%; background: #1d1a16; animation: tr-show-wait 0.7s 0.2s ease-in-out infinite alternate both; }
+.tr-show-scene-wait i:nth-child(2) { animation-delay: 0.35s; }
+.tr-show-scene-wait i:nth-child(3) { animation-delay: 0.5s; }
+@keyframes tr-show-wait { to { transform: translateY(-18px); } }
+
+.tr-show-scene-failed { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #1d1a16; font-weight: 700; }
+.tr-show-scene-failed p { margin: 0; }
+.tr-show-scene-failed b { font: 400 36cqw / 1.1 var(--tr-han); }
+.tr-show-scene-failed button { min-height: 46px; padding: 0 20px; border: 0; border-radius: 14px; font: inherit; color: inherit; background: rgba(60, 30, 10, 0.1); cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tr-show-scene,
+  .tr-show-scene-wait i { animation: none; }
+}

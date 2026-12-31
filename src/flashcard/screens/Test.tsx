@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useModalDialog } from '../../utils/useModalA11y'
+import { useOverlayLayer } from '../../hooks/useOverlayHistory'
 import { inkBurst } from '../../motion/fx'
 import { sfx } from '../../motion/sfx'
 import { prefersReducedMotion } from '../../hooks/useSwipe'
@@ -149,6 +150,7 @@ export function Test({ words, examples, pool, onFinish, onExit }: Props) {
     return () => window.removeEventListener('keydown', onKey)
   }, [resolved, confirming, next])
 
+  useOverlayLayer('flash-exit', confirming, () => setConfirming(false)) // Back closes the question first
   const exit = () => (answered >= 1 ? setConfirming(true) : onExit())
 
   const common = { paused: confirming, onResolve }

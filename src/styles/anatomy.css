@@ -1,4 +1,4 @@
-/* anatomy.css — Chiết tự / Nguồn gốc / Mẹo nhớ / Từ ghép, inside the sheet. See DESIGN-SYSTEM.md. */
+/* anatomy.css — Mực giải thích (chiết tự, nguồn gốc) / Mẹo của Mực / Từ ghép, inside the sheet. See DESIGN-SYSTEM.md. */
 .anat {
   container-type: inline-size;
   container-name: anat;
@@ -10,7 +10,7 @@
 @media (max-width: 1199px) { .anat { gap: var(--space-5); } }
 
 .anat-sec { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
-/* THE section heading, used by every block in the sheet (Chiết tự, Chữ thuộc bộ, Nguồn gốc, Mẹo nhớ, Từ ghép,
+/* THE section heading, used by every block in the sheet (Mực giải thích, Chữ thuộc bộ, Mực kể chuyện chữ, Mẹo của Mực, Từ ghép,
    Cách đọc khác): .label text + hairline to the right, left-aligned at every width. Optional count / action
    sit before / after the rule. */
 .sec-head { display: flex; align-items: center; gap: var(--space-3); min-width: 0; text-align: left; }
@@ -33,7 +33,7 @@
 }
 .anat-note { margin: calc(var(--space-2) * -1) 0 0; font-size: var(--text-sm); color: var(--ink-3); }
 
-/* ---- Chiết tự: 女 + 子 = 好, in the hero's info column (ChietTu.tsx) ----
+/* ---- Mực giải thích: 女 + 子 = 好, in the hero's info column (ChietTu.tsx) ----
    One flex row that wraps as an equation: every "operator + tile" pair moves together. */
 .ct { container: ct / inline-size; width: 100%; min-width: 0; display: flex; flex-direction: column; gap: var(--space-2); }
 .ct-head { margin: 0; font-family: var(--font-display); font-size: var(--text-xl); font-weight: 600; line-height: 1.25; color: var(--ink); }
@@ -154,9 +154,9 @@ button.anat-part:hover .anat-glyph { color: var(--seal); }
 .anat-han { font-family: var(--font-han); }
 .anat-more { align-self: flex-start; }
 
-/* ---- Mẹo nhớ / Nguồn gốc ----
-   Mẹo nhớ is the line people remember, so it is set like a passage in a good book: display serif, reading
-   size, a short measure, on the bare sheet. Nguồn gốc stays plain reading text. */
+/* ---- Mẹo của Mực / Mực kể chuyện chữ ----
+   The tip is the line people remember, so it is set like a passage in a good book: display serif, reading
+   size, a short measure, on the bare sheet. The origin stays plain reading text. */
 .anat-cols { display: grid; grid-template-columns: 1fr; gap: var(--space-6); }
 .anat-col { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; max-width: 62ch; }
 .anat-text { margin: 0; font-size: var(--text-lg); line-height: 1.7; color: var(--ink-2); white-space: pre-line; overflow-wrap: break-word; text-wrap: pretty; }
@@ -168,7 +168,7 @@ button.anat-part:hover .anat-glyph { color: var(--seal); }
   .anat-col.is-mnemonic .anat-text { font-size: 18px; }
 }
 @container anat (min-width: 760px) {
-  .anat-cols { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
+  .anat-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-7); align-items: start; }
   .anat-cols > .anat-col:only-child { grid-column: 1 / -1; }
 }
 
@@ -232,7 +232,7 @@ button.anat-wc:hover { color: var(--seal); }
 .anat-skel .skel-line, .anat-skel .skel-block { animation: anat-pulse 1.4s ease-in-out infinite; }
 @keyframes anat-pulse { 50% { opacity: .5; } }
 
-/* ---- Neutral skeleton for the Chiết tự block ---- */
+/* ---- Neutral skeleton for the Mực giải thích block ---- */
 .anat-skel-bars { display: flex; flex-direction: column; gap: var(--space-2); }
 
 /* ---- Chữ thuộc bộ: seamless mini grid ---- */

@@ -9,6 +9,7 @@ import {
   introduceCard,
   isWordKey,
   LEECH_LAPSES,
+  newCharsOn,
   subscribeLearnData,
   type LearnData,
 } from './srs'
@@ -322,7 +323,7 @@ export type NextStep = 'learn' | 'review' | 'done'
 
 export interface TodayPlan {
   goal: DailyGoal
-  /** new cards introduced today (guided step + first grades of manually added cards) */
+  /** new characters introduced today (guided step + first grades of manually added characters) */
   newDone: number
   /** characters the guided learn step will introduce next, in order */
   newQueue: string[]
@@ -385,7 +386,7 @@ export function newCandidates(learn: LearnData, d: DailyData, characters: Bundle
 }
 
 export function buildTodayPlan(learn: LearnData, d: DailyData, characters: BundleCharacter[], now = Date.now()): TodayPlan {
-  const newDone = learn.newIntroduced[dayKey(now)] ?? 0
+  const newDone = newCharsOn(learn, dayKey(now))
   const room = Math.max(0, d.goal - newDone)
   const newQueue = newCandidates(learn, d, characters, room)
   const inNew = new Set(newQueue)

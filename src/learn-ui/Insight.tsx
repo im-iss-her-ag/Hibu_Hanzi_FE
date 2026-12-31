@@ -15,7 +15,7 @@ export function PartsEquation({ parts, result }: { parts: PartInfo[]; result: Te
   if (parts.length === 0) return null
   const terms = [...parts.map(toTerm), result]
   return (
-    <ul className="ins-eq" aria-label="Chiết tự" data-testid="parts-equation">
+    <ul className="ins-eq" aria-label="Mực giải thích" data-testid="parts-equation">
       {terms.map((t, i) => (
         <li key={i} className={`ins-term${i === terms.length - 1 ? ' ins-result' : ''}`}>
           {i > 0 && (
@@ -58,7 +58,7 @@ export function Mnemonic({ text, loading, className = '' }: { text: string | nul
   if (!text && !loading) return null
   return (
     <p className={`ins-tip ${className}`} data-testid="mnemonic" aria-busy={text ? undefined : true}>
-      <b>Mẹo nhớ</b>
+      <b>Mẹo của Mực</b>
       {text ? (
         text
       ) : (

@@ -1,0 +1,53 @@
+.tr-cast {
+  display: inline-block;
+  position: relative;
+}
+.tr-cast-art {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-origin: 50% var(--tr-cast-foot, 100%);
+  animation: tr-cast-breathe var(--tr-cast-pace, 3.4s) ease-in-out var(--tr-cast-delay, 0s) infinite;
+}
+.tr-cast-art img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.tr-cast-art .tr-cast-blink {
+  opacity: 0;
+  animation: tr-cast-blink 4.7s step-end var(--tr-cast-delay, 0s) infinite;
+}
+.tr-cast-art.tr-cast-asleep {
+  animation-duration: 5.6s;
+}
+
+@keyframes tr-cast-breathe {
+  50% {
+    transform: scale(1.025, 0.97);
+  }
+}
+@keyframes tr-cast-blink {
+  0% {
+    opacity: 0;
+  }
+  95% {
+    opacity: 1;
+  }
+  98% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tr-cast-art,
+  .tr-cast-art .tr-cast-blink {
+    animation: none;
+  }
+}

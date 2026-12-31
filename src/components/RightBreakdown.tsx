@@ -165,22 +165,22 @@ export function RightBreakdown({
 
       {(origin || mnemonics.length > 0) && (
         <div className="anat-cols">
+          {origin && (
+            <section className="anat-col is-origin" aria-labelledby="anat-h-origin">
+              <div className="sec-head">
+                <h2 id="anat-h-origin" className="label">Mực kể chuyện chữ</h2>
+              </div>
+              <p className="anat-text"><Prose text={origin} /></p>
+            </section>
+          )}
           {mnemonics.length > 0 && (
             <section className="anat-col is-mnemonic" aria-labelledby="anat-h-mnemonic">
               <div className="sec-head">
-                <h2 id="anat-h-mnemonic" className="label">Mẹo nhớ</h2>
+                <h2 id="anat-h-mnemonic" className="label">Mẹo của Mực</h2>
               </div>
               {mnemonics.map((t, i) => (
                 <p key={i} className="anat-text"><Prose text={t} /></p>
               ))}
-            </section>
-          )}
-          {origin && (
-            <section className="anat-col is-origin" aria-labelledby="anat-h-origin">
-              <div className="sec-head">
-                <h2 id="anat-h-origin" className="label">Nguồn gốc</h2>
-              </div>
-              <p className="anat-text"><Prose text={origin} /></p>
             </section>
           )}
         </div>

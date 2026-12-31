@@ -1,0 +1,1351 @@
+/*
+ * The land of chapter 1.1. Everything here starts with tr-land-.
+ * The host may set --tr-land-dock (bar of four tabs, phones) and --tr-land-rail (same bar at the left, desktop).
+ */
+.tr-land {
+  --tr-land-dock: calc(72px + env(safe-area-inset-bottom, 0px));
+  --tr-land-rail: 0px;
+  --tr-land-card: 98px;
+  --tr-land-safe-top: env(safe-area-inset-top, 0px);
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overflow: clip; /* hidden can still be scrolled, by focus for one */
+  isolation: isolate;
+  font-family: var(--tr-text);
+  color: var(--tr-ink);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(to bottom, var(--tr-land-sky1) 0, var(--tr-land-sky2) 22%, var(--tr-land-sky3) 36%, var(--tr-land-meadow4) 37%);
+}
+
+/* ===== Four hours ===== */
+.tr-land,
+.tr-land[data-hour='sang'] {
+  --tr-land-sky1: #78cbee;
+  --tr-land-sky2: #b9e7ee;
+  --tr-land-sky3: #ffe7bd;
+  --tr-land-range2: #b4c2ee;
+  --tr-land-range1: #8ea9dd;
+  --tr-land-hill: #5fb389;
+  --tr-land-tree-far: #479a75;
+  --tr-land-bridge: #e9c9a4;
+  --tr-land-meadow: #82c65a;
+  --tr-land-meadow2: #92d057;
+  --tr-land-meadow3: #a2d85a;
+  --tr-land-meadow4: #8fc94c;
+  --tr-land-tuft: #6cb03f;
+  --tr-land-road: #fbe2a4;
+  --tr-land-road-edge: #e0b56c;
+  --tr-land-soil: #b98450;
+  --tr-land-bank: #e8cf92;
+  --tr-land-stone: #cfc6bd;
+  --tr-land-stone2: #aba29d;
+  --tr-land-fence: #fff0cf;
+  --tr-land-fence-shade: #d9a76a;
+  --tr-land-leaf: #3f9457;
+  --tr-land-leaf-light: #5fb368;
+  --tr-land-trunk: #8a5232;
+  --tr-land-berry: #ff8a5c;
+  --tr-land-bush: #4ea653;
+  --tr-land-bush-light: #7cc662;
+  --tr-land-bloom: #fffaf0;
+  --tr-land-bloom2: #ff9fbd;
+  --tr-land-front1: #2c7a4a;
+  --tr-land-front2: #48994d;
+  --tr-land-vein: #8fcb6c;
+  --tr-land-shadow: rgb(38 70 20 / 0.2);
+  --tr-land-cloud: #fffdf6;
+  --tr-land-sun: #ffd24a;
+  --tr-land-sun-glow: rgb(255 226 130 / 0.55);
+  --tr-land-head-ink: #123846;
+  --tr-land-head-glow: rgb(255 255 255 / 0.55);
+}
+.tr-land[data-hour='trua'] {
+  --tr-land-sky1: #3fb0ee;
+  --tr-land-sky2: #8fd6f4;
+  --tr-land-sky3: #d6f3ee;
+  --tr-land-range2: #9fcbee;
+  --tr-land-range1: #6fa9da;
+  --tr-land-hill: #3ea877;
+  --tr-land-tree-far: #2c8a62;
+  --tr-land-bridge: #f1d9b4;
+  --tr-land-meadow: #6dbb47;
+  --tr-land-meadow2: #80c844;
+  --tr-land-meadow3: #93d148;
+  --tr-land-meadow4: #7ec03c;
+  --tr-land-tuft: #58a130;
+  --tr-land-sun: #ffdd3c;
+  --tr-land-head-ink: #06283c;
+}
+.tr-land[data-hour='chieu'] {
+  --tr-land-sky1: #c9538c;
+  --tr-land-sky2: #f2805c;
+  --tr-land-sky3: #ffd07a;
+  --tr-land-range2: #c06a8e;
+  --tr-land-range1: #94507c;
+  --tr-land-hill: #a9664a;
+  --tr-land-tree-far: #7f4a46;
+  --tr-land-bridge: #f4b57c;
+  --tr-land-meadow: #b39a3c;
+  --tr-land-meadow2: #c6a93e;
+  --tr-land-meadow3: #d6b744;
+  --tr-land-meadow4: #c09f38;
+  --tr-land-tuft: #94802c;
+  --tr-land-road: #ffd79a;
+  --tr-land-road-edge: #d9925a;
+  --tr-land-soil: #9a5c3a;
+  --tr-land-bank: #e8b06a;
+  --tr-land-leaf: #7a5a3e;
+  --tr-land-leaf-light: #a7743f;
+  --tr-land-bush: #8a7a34;
+  --tr-land-bush-light: #b79a3e;
+  --tr-land-front1: #5a3a4c;
+  --tr-land-front2: #7e5044;
+  --tr-land-vein: #c08a52;
+  --tr-land-shadow: rgb(80 30 20 / 0.22);
+  --tr-land-cloud: #ffe2c0;
+  --tr-land-sun: #ffb23a;
+  --tr-land-sun-glow: rgb(255 170 80 / 0.55);
+  --tr-land-head-ink: #fff8e6;
+  --tr-land-head-glow: rgb(90 20 50 / 0.45);
+}
+.tr-land[data-hour='dem'] {
+  --tr-land-sky1: #171a52;
+  --tr-land-sky2: #2b3189;
+  --tr-land-sky3: #5c55ad;
+  --tr-land-range2: #4a46a0;
+  --tr-land-range1: #353a86;
+  --tr-land-hill: #20677e;
+  --tr-land-tree-far: #17536c;
+  --tr-land-bridge: #8d8ac8;
+  --tr-land-meadow: #2a8c87;
+  --tr-land-meadow2: #31998a;
+  --tr-land-meadow3: #3aa68c;
+  --tr-land-meadow4: #2f9283;
+  --tr-land-tuft: #227470;
+  --tr-land-road: #dcd3b4;
+  --tr-land-road-edge: #9b97a8;
+  --tr-land-soil: #5f4a6c;
+  --tr-land-bank: #9aa6b4;
+  --tr-land-stone: #b9bdd6;
+  --tr-land-stone2: #9297b8;
+  --tr-land-fence: #e4dcf6;
+  --tr-land-fence-shade: #8f7fb4;
+  --tr-land-leaf: #1f6a72;
+  --tr-land-leaf-light: #2c8482;
+  --tr-land-trunk: #5a3a58;
+  --tr-land-berry: #ffd36a;
+  --tr-land-bush: #207a6c;
+  --tr-land-bush-light: #2f9a7c;
+  --tr-land-bloom: #e9f2ff;
+  --tr-land-bloom2: #ff9ed0;
+  --tr-land-front1: #13485c;
+  --tr-land-front2: #1b6168;
+  --tr-land-vein: #43a596;
+  --tr-land-shadow: rgb(10 8 50 / 0.28);
+  --tr-land-cloud: #5a5fb0;
+  --tr-land-sun: #fff0b0;
+  --tr-land-sun-glow: rgb(255 240 170 / 0.3);
+  --tr-land-head-ink: #fff6e2;
+  --tr-land-head-glow: rgb(10 10 50 / 0.6);
+}
+
+.tr-land-world,
+.tr-land-field {
+  position: absolute;
+}
+.tr-land-world {
+  inset: 0;
+  z-index: 0;
+}
+.tr-land-field {
+  left: var(--tr-land-rail);
+  right: 0;
+  top: calc(var(--tr-land-safe-top) + 62px);
+  bottom: calc(var(--tr-land-dock) + var(--tr-land-card) + 18px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ===== Still layers ===== */
+.tr-land-layer {
+  position: absolute;
+  left: -40px;
+  top: 0;
+  display: block;
+  pointer-events: none;
+}
+.tr-land-range2 {
+  animation: tr-land-drift 38s ease-in-out infinite alternate;
+}
+.tr-land-range1 {
+  animation: tr-land-drift 27s ease-in-out -9s infinite alternate-reverse;
+}
+.tr-land-ground {
+  overflow: visible;
+}
+@keyframes tr-land-drift {
+  from {
+    transform: translateX(-14px);
+  }
+  to {
+    transform: translateX(14px);
+  }
+}
+.tr-land-front {
+  z-index: 3000;
+  overflow: visible;
+}
+.tr-land-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: tr-land-sway 6s ease-in-out infinite alternate;
+}
+.tr-land-sway-b {
+  animation-delay: -3s;
+}
+@keyframes tr-land-sway {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2.4deg);
+  }
+}
+
+/* ===== Sky ===== */
+.tr-land-sun {
+  position: absolute;
+  translate: -50% -50%;
+  transition: translate 0.6s;
+}
+.tr-land-sun span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+.tr-land-disc {
+  background: var(--tr-land-sun);
+}
+.tr-land-halo {
+  scale: 1.7;
+  background: radial-gradient(circle, var(--tr-land-sun-glow) 45%, transparent 71%);
+  animation: tr-land-pulse 5s ease-in-out infinite;
+}
+.tr-land-rays {
+  opacity: 0;
+  scale: 3;
+  background: repeating-conic-gradient(var(--tr-land-sun-glow) 0 9deg, transparent 9deg 30deg);
+  mask: radial-gradient(circle, transparent 22%, #000 30%, transparent 70%);
+  animation: tr-land-turn 60s linear infinite;
+}
+.tr-land[data-bright] .tr-land-rays {
+  opacity: 1;
+}
+.tr-land[data-hour='chieu'] .tr-land-sun {
+  translate: -50% -6%;
+}
+/* At night the sun is away: the moon, once learned, takes its light. */
+.tr-land[data-hour='dem'] .tr-land-sun {
+  display: none;
+}
+@keyframes tr-land-pulse {
+  50% {
+    transform: scale(1.1);
+    opacity: 0.7;
+  }
+}
+@keyframes tr-land-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.tr-land-stars {
+  position: absolute;
+  inset: 0 0 auto;
+  display: none;
+}
+.tr-land[data-hour='dem'] .tr-land-stars {
+  display: block;
+}
+.tr-land-stars i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff7d8;
+  animation: tr-land-wink calc(2.4s + var(--tr-land-beat) * 2.6s) ease-in-out calc(var(--tr-land-beat) * -5s) infinite;
+}
+.tr-land-stars i:not(:nth-of-type(3n)) {
+  animation: none;
+  opacity: 0.75;
+}
+.tr-land-stars i:nth-of-type(5n) {
+  width: 5px;
+  height: 5px;
+}
+.tr-land-stars b {
+  position: absolute;
+  left: 64%;
+  top: 84px;
+  width: 70px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, #fff7d8);
+  opacity: 0;
+  animation: tr-land-shoot 9s ease-in 2s infinite;
+}
+@keyframes tr-land-shoot {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(152deg);
+  }
+  3% {
+    opacity: 1;
+  }
+  10%,
+  100% {
+    opacity: 0;
+    transform: translate(-190px, 101px) rotate(152deg);
+  }
+}
+@keyframes tr-land-wink {
+  50% {
+    opacity: 0.2;
+    transform: scale(0.6);
+  }
+}
+.tr-land-clouds svg {
+  position: absolute;
+  left: 0;
+  fill: var(--tr-land-cloud);
+  opacity: 0.92;
+  animation: tr-land-cross linear infinite;
+}
+.tr-land[data-hour='dem'] .tr-land-clouds svg {
+  opacity: 0.5;
+}
+@keyframes tr-land-cross {
+  from {
+    transform: translateX(-160px);
+  }
+  to {
+    transform: translateX(100vw);
+  }
+}
+/* Before 明 is learned the day is a little hazy. */
+.tr-land-mist {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 46%;
+  z-index: 1;
+  background: linear-gradient(rgb(226 232 240 / 0.34), rgb(226 232 240 / 0.3) 62%, transparent);
+  pointer-events: none;
+  transition: opacity 1.6s;
+}
+.tr-land[data-hour='dem'] .tr-land-mist {
+  background: linear-gradient(rgb(12 14 52 / 0.3), rgb(12 14 52 / 0.2) 62%, transparent);
+}
+.tr-land[data-bright] .tr-land-mist {
+  opacity: 0;
+}
+
+/* ===== The train (火车) ===== */
+.tr-land-train {
+  position: absolute;
+  left: 0;
+  height: var(--tr-land-train);
+  width: calc(var(--tr-land-train) * 5.3);
+  translate: 0 -100%;
+  animation: tr-land-run 26s linear -7s infinite;
+}
+.tr-land-train svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+@keyframes tr-land-run {
+  from {
+    transform: translateX(-240px);
+  }
+  70%,
+  to {
+    transform: translateX(calc(100vw + 40px));
+  }
+}
+
+/* ===== Things ===== */
+.tr-land-thing {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.tr-land-pic {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  display: block;
+  transform-origin: 50% 100%;
+}
+.tr-land-thing:active .tr-land-pic {
+  scale: 1.08 0.92;
+}
+.tr-land-thing:focus-visible,
+.tr-land-stop:focus-visible,
+.tr-land-squid:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+.tr-land-later,
+.tr-land-far {
+  cursor: help;
+}
+/* A shape of light where the next things will stand. */
+.tr-land-next .tr-land-pic img {
+  filter: brightness(0) invert(1);
+}
+.tr-land-next .tr-land-pic {
+  opacity: 0.6;
+  animation: tr-land-wait 2.6s ease-in-out calc(var(--tr-land-beat) * -2.6s) infinite;
+}
+.tr-land-next .tr-cast-art {
+  animation: none;
+}
+.tr-land-next .tr-cast-blink {
+  display: none;
+}
+@keyframes tr-land-wait {
+  50% {
+    opacity: 0.86;
+  }
+}
+.tr-land-far .tr-land-pic {
+  opacity: 0.22;
+}
+.tr-land-far .tr-land-pic img {
+  filter: brightness(0) invert(1);
+}
+.tr-land-far .tr-cast-art,
+.tr-land-far .tr-cast-blink {
+  animation: none;
+}
+.tr-land-twinkle {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--tr-land-h) * 0.45);
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  background: #fff6b8;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: tr-land-twinkle 2.2s ease-in-out calc(var(--tr-land-beat) * -2.2s) infinite;
+  pointer-events: none;
+}
+@keyframes tr-land-twinkle {
+  0%,
+  100% {
+    transform: scale(0.2) rotate(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.15) rotate(90deg);
+    opacity: 1;
+  }
+}
+.tr-land-sprout {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  display: block;
+}
+.tr-land-sprout svg {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 90%;
+  animation: tr-land-nod 4s ease-in-out calc(var(--tr-land-beat) * -4s) infinite;
+}
+@keyframes tr-land-nod {
+  50% {
+    transform: rotate(7deg);
+  }
+}
+.tr-land-sleep .tr-land-pic {
+  rotate: -5deg;
+}
+.tr-land-zzz {
+  position: absolute;
+  left: 62%;
+  bottom: calc(var(--tr-land-h) * 0.82);
+  font: 400 20px/1 var(--tr-font);
+  color: #fff;
+  text-shadow: 0 1px 0 #35305e, 0 0 6px rgb(30 20 80 / 0.55);
+  pointer-events: none;
+}
+.tr-land-zzz i {
+  position: absolute;
+  font-style: normal;
+  opacity: 0;
+  animation: tr-land-zz 3.6s ease-in-out infinite;
+}
+.tr-land-zzz i:nth-child(2) {
+  animation-delay: 1.2s;
+  font-size: 24px;
+}
+.tr-land-zzz i:nth-child(3) {
+  animation-delay: 2.4s;
+  font-size: 29px;
+}
+@keyframes tr-land-zz {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(20px, -34px) rotate(14deg);
+  }
+}
+/* The moon is pale by day and great at night. */
+.tr-land-skything[data-c='月'].tr-land-live,
+.tr-land-skything[data-c='月'].tr-land-sleep {
+  border-radius: 50%;
+}
+.tr-land:not([data-hour='dem']) .tr-land-skything[data-c='月'] .tr-land-pic {
+  opacity: 0.9;
+}
+.tr-land[data-hour='dem'] .tr-land-skything[data-c='月'] .tr-land-pic {
+  scale: 1.3;
+}
+.tr-land[data-hour='dem'] .tr-land-skything[data-c='月'].tr-land-live::before {
+  content: '';
+  position: absolute;
+  inset: -55%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 242 180 / 0.42) 28%, transparent 68%);
+  animation: tr-land-pulse 5s ease-in-out infinite;
+}
+.tr-land-skything[data-c='天'].tr-land-live .tr-land-pic {
+  animation: tr-land-float 14s ease-in-out infinite alternate;
+}
+@keyframes tr-land-float {
+  from {
+    transform: translateX(-10px);
+  }
+  to {
+    transform: translateX(14px) translateY(-4px);
+  }
+}
+
+.tr-land-skything[data-c='天'].tr-land-live .tr-land-pic::before,
+.tr-land-skything[data-c='天'].tr-land-sleep .tr-land-pic::before {
+  content: '';
+  position: absolute;
+  inset: -12% 0 4%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.22) 62%, transparent);
+}
+.tr-land[data-hour='dem'] .tr-land-skything[data-c='天'] .tr-land-pic::before {
+  background: radial-gradient(closest-side, rgb(190 200 255 / 0.42), rgb(170 180 255 / 0.16) 62%, transparent);
+}
+
+/* A new thing coming to life. */
+.tr-land-rise .tr-land-pic {
+  animation: tr-land-rise 0.8s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+@keyframes tr-land-rise {
+  0% {
+    transform: scale(0.1, 0.1);
+    opacity: 0;
+  }
+  42% {
+    transform: scale(1.22, 1.14) translateY(-14px);
+    opacity: 1;
+  }
+  64% {
+    transform: scale(1.12, 0.86);
+  }
+  82% {
+    transform: scale(0.96, 1.06);
+  }
+  100% {
+    transform: none;
+  }
+}
+.tr-land-burst {
+  position: absolute;
+  z-index: 2900;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.tr-land-burst b {
+  position: absolute;
+  left: calc(var(--tr-land-r) * -1);
+  top: calc(var(--tr-land-r) * -0.6);
+  width: calc(var(--tr-land-r) * 2);
+  height: calc(var(--tr-land-r) * 1.2);
+  border-radius: 50%;
+  border: 4px solid #fff3b0;
+  animation: tr-land-ring 0.8s ease-out both;
+}
+.tr-land-burst i {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffd84d;
+  animation: tr-land-spark 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.tr-land-burst i:nth-child(3n) {
+  background: #ff8fb3;
+}
+.tr-land-burst i:nth-child(3n + 1) {
+  background: #fff;
+}
+.tr-land-burst em {
+  position: absolute;
+  left: -19px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--tr-cream);
+  box-shadow: 0 3px 0 var(--tr-gold-deep);
+  font: 700 22px/1 var(--tr-han);
+  font-style: normal;
+  color: var(--tr-ink);
+  animation: tr-land-name 2s ease-out both;
+}
+@keyframes tr-land-ring {
+  from {
+    transform: scale(0.1);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+@keyframes tr-land-spark {
+  from {
+    transform: rotate(var(--tr-land-a)) translateX(4px) scale(1.2);
+    opacity: 1;
+  }
+  to {
+    transform: rotate(var(--tr-land-a)) translateX(var(--tr-land-r)) scale(0.2);
+    opacity: 0;
+  }
+}
+@keyframes tr-land-name {
+  0% {
+    transform: translateY(20px) scale(0.3);
+    opacity: 0;
+  }
+  18% {
+    transform: translateY(-4px) scale(1.12);
+    opacity: 1;
+  }
+  28%,
+  78% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-16px);
+    opacity: 0;
+  }
+}
+
+/* ===== Warm light and smoke ===== */
+.tr-land-glow {
+  position: absolute;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 190 90 / 0.7), rgb(255 170 80 / 0.25) 55%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+.tr-land[data-hour='dem'] .tr-land-glow {
+  opacity: 1;
+  animation: tr-land-flicker 2.3s ease-in-out infinite;
+}
+.tr-land[data-hour='chieu'] .tr-land-glow {
+  opacity: 0.55;
+}
+.tr-land[data-hour='dem'] .tr-land-glow-house {
+  animation-duration: 6s;
+}
+@keyframes tr-land-flicker {
+  40% {
+    transform: scale(1.07);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(0.96);
+  }
+}
+.tr-land-puffs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.tr-land-puffs i {
+  position: absolute;
+  left: calc(var(--tr-land-puff) / -2);
+  top: calc(var(--tr-land-puff) / -2);
+  width: var(--tr-land-puff);
+  height: var(--tr-land-puff);
+  border-radius: 50%;
+  background: #fffaf0;
+  box-shadow:
+    calc(var(--tr-land-puff) * 0.55) calc(var(--tr-land-puff) * 0.12) 0 calc(var(--tr-land-puff) * -0.12) #fffaf0,
+    calc(var(--tr-land-puff) * -0.5) calc(var(--tr-land-puff) * 0.18) 0 calc(var(--tr-land-puff) * -0.18) #fffaf0;
+  opacity: 0;
+  animation: tr-land-puff 4.5s ease-out infinite;
+}
+.tr-land-puffs i:nth-child(2) {
+  animation-delay: 1.5s;
+}
+.tr-land-puffs i:nth-child(3) {
+  animation-delay: 3s;
+}
+@keyframes tr-land-puff {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.45);
+  }
+  18% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--tr-land-puff) * 1.3), calc(var(--tr-land-puff) * -2.4)) scale(1.35);
+  }
+}
+
+/* ===== Stops of the road ===== */
+.tr-land-stop {
+  position: absolute;
+  width: 54px;
+  height: 52px;
+  margin: -26px 0 0 -27px;
+  padding: 0;
+  border: 0;
+  background: none;
+  scale: var(--tr-land-k);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.tr-land-stop i {
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  top: 14px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--tr-gold);
+  box-shadow: 0 5px 0 var(--tr-gold-deep);
+}
+.tr-land-stop b {
+  position: absolute;
+  inset: 12px 0 auto;
+  display: grid;
+  place-items: center;
+  height: 26px;
+  font: 400 15px/1 var(--tr-font);
+  color: #5a3406;
+}
+.tr-land-stop svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #5a3406;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tr-land-stop-ahead i {
+  background: #fff6de;
+  box-shadow: 0 4px 0 rgb(80 60 30 / 0.32);
+}
+.tr-land-stop-ahead b {
+  color: #6d5a3a;
+}
+.tr-land-stop-now b {
+  display: none;
+}
+.tr-land-stop-now i {
+  left: -5px;
+  right: -5px;
+  top: 10px;
+  height: 34px;
+  background: #fff3c8;
+  box-shadow: 0 6px 0 #d8553f;
+}
+.tr-land-stop-now::after {
+  content: '';
+  position: absolute;
+  left: -11px;
+  right: -11px;
+  top: 6px;
+  height: 42px;
+  border-radius: 50%;
+  border: 3px solid #fffbe6;
+  animation: tr-land-call 1.9s ease-out infinite;
+}
+@keyframes tr-land-call {
+  from {
+    transform: scale(0.72);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.34);
+    opacity: 0;
+  }
+}
+
+/* ===== Mực ===== */
+.tr-land-squid {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.tr-land-squid-bob {
+  display: block;
+  position: relative;
+  transform-origin: 50% 100%;
+}
+.tr-land-squid .mf {
+  --mf-ink: #1d1a16;
+  --mf-eye: #fff8ea;
+  /* A rim of light keeps the black body clear of dark ground. */
+  filter: drop-shadow(0 0 1.5px #fff3d6) drop-shadow(0 0 1px #fff3d6);
+  animation: none;
+}
+.tr-land-squid-bob {
+  animation: tr-land-breathe 3.5s ease-in-out infinite;
+}
+.tr-land-walking .tr-land-squid-bob {
+  animation: tr-land-step 0.34s ease-in-out infinite;
+}
+.tr-land-squid-shadow {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: -3px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tr-land-shadow);
+}
+@keyframes tr-land-breathe {
+  50% {
+    transform: scale(1.02, 0.975);
+  }
+}
+@keyframes tr-land-step {
+  0% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-9px) scale(0.96, 1.05);
+  }
+  100% {
+    transform: rotate(6deg);
+  }
+}
+
+/* ===== Petals by day, fireflies by night, butterflies ===== */
+.tr-land-air {
+  position: absolute;
+  inset: 0;
+  z-index: 2950;
+  overflow: hidden;
+  pointer-events: none;
+}
+.tr-land-air i {
+  position: absolute;
+  top: -20px;
+  width: 8px;
+  height: 12px;
+  border-radius: 100% 0 100% 0;
+  background: #ffd166;
+  animation: tr-land-fall calc(13s + var(--tr-land-beat) * 9s) linear calc(var(--tr-land-beat) * -20s) infinite;
+}
+.tr-land-air i:nth-child(3n) {
+  background: #ff9fbd;
+}
+.tr-land-air i:nth-child(3n + 1) {
+  background: #fffaf0;
+}
+.tr-land-air i:nth-child(n + 10) {
+  display: none;
+}
+.tr-land[data-hour='chieu'] .tr-land-air i {
+  background: #ff8a4c;
+}
+.tr-land[data-hour='dem'] .tr-land-air i {
+  display: block;
+  top: calc(38% + var(--tr-land-beat) * 44%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff6a8;
+  box-shadow: 0 0 0 4px rgb(255 234 120 / 0.22), 0 0 12px 3px rgb(255 234 120 / 0.55);
+  animation: tr-land-firefly calc(4.5s + var(--tr-land-beat) * 5s) ease-in-out calc(var(--tr-land-beat) * -9s) infinite;
+}
+/* Ten fireflies are enough; each one costs a little on every frame. */
+.tr-land[data-hour='dem'] .tr-land-air i:nth-child(n + 11) {
+  display: none;
+}
+@keyframes tr-land-fall {
+  from {
+    transform: translate(0, 0) rotate(0);
+  }
+  to {
+    transform: translate(12vw, 104vh) rotate(560deg);
+  }
+}
+@keyframes tr-land-firefly {
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: translate(0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(26px, -30px);
+  }
+}
+.tr-land-butterfly {
+  position: absolute;
+  z-index: 2800;
+  pointer-events: none;
+  animation: tr-land-flit 13s ease-in-out infinite;
+}
+.tr-land-butterfly svg {
+  display: block;
+  width: 100%;
+  fill: #ff9a3c;
+  animation: tr-land-flap 0.34s ease-in-out infinite alternate;
+}
+.tr-land-butterfly-1 {
+  animation-delay: -6s;
+}
+.tr-land-butterfly-1 svg {
+  fill: #b48cff;
+}
+.tr-land[data-hour='dem'] .tr-land-butterfly {
+  display: none;
+}
+@keyframes tr-land-flit {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-8deg);
+  }
+  25% {
+    transform: translate(34px, -28px) rotate(12deg);
+  }
+  50% {
+    transform: translate(62px, 6px) rotate(-4deg);
+  }
+  75% {
+    transform: translate(24px, -12px) rotate(10deg);
+  }
+}
+@keyframes tr-land-flap {
+  to {
+    transform: scaleX(0.35);
+  }
+}
+/* Behind everything that stands: only the sky and the ground are under it. */
+.tr-land-garland {
+  z-index: 2;
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.tr-land-flag {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: tr-land-flag 2.6s ease-in-out infinite alternate;
+}
+.tr-land-flag:nth-child(odd) {
+  animation-delay: -1.3s;
+}
+@keyframes tr-land-flag {
+  from {
+    transform: skewX(-9deg);
+  }
+  to {
+    transform: skewX(9deg);
+  }
+}
+
+/* ===== Words over the land ===== */
+.tr-land-head {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--tr-land-rail) + 14px);
+  right: 14px;
+  top: calc(var(--tr-land-safe-top) + 10px);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  pointer-events: none;
+}
+.tr-land-head > * {
+  pointer-events: auto;
+}
+.tr-land-title {
+  color: var(--tr-land-head-ink);
+  text-shadow: 0 1px 8px var(--tr-land-head-glow);
+}
+.tr-land-title h1 {
+  margin: 0;
+  font: 400 21px/1.25 var(--tr-font);
+}
+.tr-land-title p {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.tr-land-pips {
+  display: flex;
+  gap: 3px;
+}
+.tr-land-pips i {
+  width: 14px;
+  height: 7px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: 0 0 0 1px rgb(60 40 20 / 0.18);
+}
+.tr-land-pips .tr-land-full {
+  background: var(--tr-gold);
+}
+.tr-land-pips .tr-land-here {
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--tr-gold-deep);
+}
+.tr-land-streak {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 0 12px 0 8px;
+  border-radius: 999px;
+  background: var(--tr-cream);
+  box-shadow: 0 3px 0 rgb(90 50 20 / 0.28);
+}
+.tr-land-streak svg {
+  width: 24px;
+  height: 24px;
+  fill: #ef6c28;
+  transform-origin: 50% 90%;
+  animation: tr-land-nod 2.4s ease-in-out infinite;
+}
+.tr-land-streak .tr-land-cold {
+  fill: #b9ab90;
+  animation: none;
+}
+.tr-land-streak b {
+  font: 400 18px/1 var(--tr-font);
+}
+.tr-land-streak small {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6d5a3a;
+}
+
+.tr-land-card {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--tr-land-rail) + 10px);
+  right: 10px;
+  bottom: calc(var(--tr-land-dock) + 10px);
+  max-width: 520px;
+  min-height: var(--tr-land-card);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px 10px 14px;
+  border-radius: 22px;
+  background: var(--tr-cream);
+  box-shadow: 0 6px 0 var(--tr-cream-2), 0 14px 30px rgb(30 20 40 / 0.26);
+}
+.tr-land-lesson {
+  flex: 1;
+  min-width: 0;
+}
+.tr-land-lesson p {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 4px;
+}
+.tr-land-lesson small {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--tr-red);
+}
+.tr-land-lesson strong {
+  font: 400 16px/1.3 var(--tr-font);
+  overflow-wrap: anywhere;
+}
+.tr-land-chars {
+  display: flex;
+  gap: 4px;
+}
+.tr-land-chars span {
+  flex: 0 1 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--tr-cream-2);
+  font: 700 18px/1 var(--tr-han);
+}
+.tr-land-chars .tr-land-known {
+  background: var(--tr-red);
+  color: #fff6e2;
+}
+.tr-land-go {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100px;
+  min-height: 64px;
+  padding: 6px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--tr-gold);
+  box-shadow: 0 5px 0 var(--tr-gold-deep);
+  color: #3a1f06;
+  font: 400 16px/1.2 var(--tr-font);
+  cursor: pointer;
+  touch-action: manipulation;
+  animation: tr-land-beckon 3.2s ease-in-out infinite;
+}
+.tr-land-go svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+.tr-land-go:active {
+  translate: 0 4px;
+  box-shadow: 0 1px 0 var(--tr-gold-deep);
+}
+.tr-land-go:focus-visible {
+  outline: 3px solid var(--tr-red);
+  outline-offset: 3px;
+}
+@keyframes tr-land-beckon {
+  0%,
+  72%,
+  100% {
+    transform: none;
+  }
+  78% {
+    transform: scale(1.08, 0.94);
+  }
+  84% {
+    transform: scale(0.95, 1.07) translateY(-3px);
+  }
+  90% {
+    transform: scale(1.03, 0.98);
+  }
+}
+.tr-land-toast {
+  position: absolute;
+  z-index: 3;
+  translate: -50% -100%;
+  width: max-content;
+  max-width: 220px;
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--tr-cream);
+  box-shadow: 0 4px 0 rgb(60 40 20 / 0.25);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: center;
+  pointer-events: none;
+  animation: tr-land-pop 0.28s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes tr-land-pop {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* Short phones: a flatter card, the land needs the room. */
+@media (max-height: 700px) and (max-aspect-ratio: 21/20) {
+  .tr-land {
+    --tr-land-card: 82px;
+  }
+  .tr-land-card {
+    padding-top: 7px;
+    padding-bottom: 7px;
+    bottom: calc(var(--tr-land-dock) + 8px);
+  }
+  .tr-land-lesson p {
+    margin-bottom: 3px;
+  }
+  .tr-land-lesson strong {
+    font-size: 15px;
+    line-height: 1.2;
+  }
+  .tr-land-chars span {
+    height: 26px;
+    font-size: 16px;
+  }
+  .tr-land-field {
+    bottom: calc(var(--tr-land-dock) + var(--tr-land-card) + 12px);
+  }
+}
+
+/* ===== Wide screens ===== */
+@media (min-aspect-ratio: 21/20) {
+  .tr-land-field {
+    bottom: calc(var(--tr-land-dock) + 8px);
+  }
+  .tr-land-card {
+    max-width: clamp(350px, 34vw, 470px);
+  }
+}
+@media (min-width: 900px) and (min-aspect-ratio: 21/20) {
+  .tr-land {
+    --tr-land-dock: 0px;
+    --tr-land-rail: 92px;
+    --tr-land-card: 92px;
+  }
+  .tr-land-head {
+    left: calc(var(--tr-land-rail) + 28px);
+    right: 28px;
+    top: 18px;
+  }
+  .tr-land-title h1 {
+    font-size: 30px;
+  }
+  .tr-land-title p {
+    font-size: 14px;
+  }
+  .tr-land-card {
+    bottom: 18px;
+    padding: 12px 18px;
+  }
+  .tr-land-lesson strong {
+    font-size: 19px;
+  }
+  .tr-land-go {
+    width: 124px;
+    min-height: 72px;
+    font-size: 18px;
+  }
+}
+/* A small laptop or tablet on its side: the card leaves the near row free. */
+@media (min-width: 900px) and (max-width: 1279px) and (min-aspect-ratio: 21/20) {
+  .tr-land {
+    --tr-land-card: 84px;
+  }
+  .tr-land-card {
+    padding: 8px 14px;
+  }
+  .tr-land-lesson strong {
+    font-size: 15px;
+  }
+  .tr-land-go {
+    width: 92px;
+    min-height: 64px;
+    font-size: 16px;
+  }
+}
+@media (min-width: 600px) and (max-aspect-ratio: 21/20) {
+  .tr-land-title h1 {
+    font-size: 28px;
+  }
+  .tr-land-lesson strong {
+    font-size: 19px;
+  }
+}
+
+/* A phone on its side: too low for a card under the land, so it stands at the right. */
+@media (max-height: 500px) and (min-aspect-ratio: 21/20) {
+  .tr-land {
+    --tr-land-dock: calc(56px + env(safe-area-inset-bottom, 0px));
+  }
+  .tr-land-title h1 {
+    font-size: 17px;
+  }
+  .tr-land .tr-land-field {
+    top: 44px;
+    right: 190px;
+    bottom: calc(var(--tr-land-dock) + 4px);
+  }
+  .tr-land .tr-land-card {
+    left: auto;
+    right: 10px;
+    bottom: calc(var(--tr-land-dock) + 8px);
+    width: 176px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px;
+  }
+  .tr-land .tr-land-chars span {
+    height: 28px;
+  }
+  .tr-land .tr-land-go {
+    width: auto;
+    min-height: 48px;
+    flex-direction: row;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tr-land *,
+  .tr-land *::before,
+  .tr-land *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .tr-land-air,
+  .tr-land-butterfly,
+  .tr-land-puffs,
+  .tr-land-train {
+    display: none;
+  }
+  .tr-land-twinkle {
+    display: none;
+  }
+}

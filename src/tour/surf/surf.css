@@ -1,0 +1,328 @@
+/*
+ * "Mực lướt thanh": one sea. The stage is sky, water and the waves of the tones; the panel under it is the
+ * deep water, where Mực talks. Colours and faces come from tour.css. Only transform and opacity animate.
+ */
+.tr-surf {
+  --sky-top: #7fd0ee;
+  --sky-low: #e4f7e8;
+  --sun: #ffd04d;
+  --sun-ring: rgba(255, 214, 92, 0.34);
+  --cloud: #ffffff;
+  --far: #9adfd6;
+  --mid: #52bfc4;
+  --deck: #157590;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--deck);
+  color: var(--tr-ink);
+  font: 400 15px/1.45 var(--tr-text);
+  text-align: center;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+.dark .tr-surf {
+  --sky-top: #10153c;
+  --sky-low: #34407f;
+  --sun: #fbedcb;
+  --sun-ring: rgba(251, 237, 203, 0.12);
+  --cloud: #414f8a;
+  --far: #2f4288;
+  --mid: #233170;
+  --deck: #141c48;
+}
+.tr-surf *,
+.tr-surf *::before,
+.tr-surf *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.tr-surf ol { list-style: none; }
+.tr-surf button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+.tr-surf button:disabled { cursor: default; opacity: 0.55; }
+.tr-surf button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px var(--tr-ink); }
+.tr-surf[data-off] * { animation-play-state: paused !important; }
+
+/* ---------- tone colours: the app's, brightened for water ---------- */
+.tr-surf-w1 { --c: color-mix(in srgb, var(--tr-t1) 30%, #43aaff); --d: color-mix(in srgb, var(--tr-t1) 60%, #2f86f0); --e: #2669cd; --f: #1d54a8; }
+.tr-surf-w2 { --c: color-mix(in srgb, var(--tr-t2) 25%, #3fd673); --d: color-mix(in srgb, var(--tr-t2) 55%, #23b45c); --e: #1b9149; --f: #14753b; }
+.tr-surf-w3 { --c: color-mix(in srgb, var(--tr-t3) 12%, #ffaf24); --d: color-mix(in srgb, var(--tr-t3) 25%, #f7861b); --e: #ec6d1c; --f: #d24f27; }
+.tr-surf-w4 { --c: color-mix(in srgb, var(--tr-t4) 30%, #b673fa); --d: color-mix(in srgb, var(--tr-t4) 65%, #9350e6); --e: #7c40d0; --f: #6531ab; }
+.tr-surf-w5 { --c: color-mix(in srgb, var(--tr-t5) 22%, #b4c6d8); --d: color-mix(in srgb, var(--tr-t5) 40%, #8da6c2); --e: #7d93ae; --f: #657e9b; }
+.tr-surf-t1 { color: var(--tr-t1); }
+.tr-surf-t2 { color: var(--tr-t2); }
+.tr-surf-t3 { color: var(--tr-t3); }
+.tr-surf-t4 { color: var(--tr-t4); }
+.tr-surf-t5 { color: var(--tr-t5); }
+
+/* ---------- stage and scenery ---------- */
+.tr-surf-stage { position: relative; flex: 1; min-height: 0; overflow: hidden; isolation: isolate; background: linear-gradient(var(--sky-top), var(--sky-low) 72%); }
+.tr-surf-world { position: absolute; inset: 0; pointer-events: none; }
+.tr-surf-world > * { position: absolute; display: block; }
+.tr-surf-sun { right: 9%; top: 9%; width: clamp(44px, 9%, 84px); aspect-ratio: 1; }
+.tr-surf-sun i { display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 12px var(--sun-ring), 0 0 0 28px var(--sun-ring); }
+.dark .tr-surf-sun i { background: radial-gradient(circle at 34% 36%, #e6d5ac 0 9%, transparent 10%), radial-gradient(circle at 64% 66%, #e6d5ac 0 13%, transparent 14%), radial-gradient(circle at 68% 28%, #e6d5ac 0 6%, transparent 7%), var(--sun); }
+.tr-surf-stars { inset: 0; display: none !important; }
+.dark .tr-surf-stars { display: block !important; }
+.tr-surf-stars i { position: absolute; border-radius: 50%; background: #fff6cf; animation: tr-surf-twinkle 2.8s ease-in-out infinite; }
+@keyframes tr-surf-twinkle { 50% { opacity: 0.2; transform: scale(0.6); } }
+.tr-surf-cloud { left: 0; width: 112px; fill: var(--cloud); animation: tr-surf-drift 54s linear infinite; }
+.tr-surf-cloud.c1 { top: 14%; animation-delay: -16s; }
+.tr-surf-cloud.c2 { top: 34%; width: 74px; animation-duration: 76s; animation-delay: -58s; opacity: 0.85; }
+@keyframes tr-surf-drift { from { transform: translateX(-130px); } to { transform: translateX(calc(var(--w, 400px) + 20px)); } }
+.tr-surf-gull { left: 0; width: 26px; height: 13px; fill: #2f5784; animation: tr-surf-fly 23s linear infinite; }
+.tr-surf-gull.g1 { top: 26%; animation-delay: -7s; }
+.tr-surf-gull.g2 { top: 30%; width: 18px; height: 9px; animation-delay: -9s; animation-duration: 27s; }
+.dark .tr-surf-gull { display: none; }
+@keyframes tr-surf-fly {
+  from { transform: translate(-40px, 8px); }
+  25% { transform: translate(calc(var(--w, 400px) * 0.25), -12px); }
+  50% { transform: translate(calc(var(--w, 400px) * 0.5), 4px); }
+  75% { transform: translate(calc(var(--w, 400px) * 0.75), -14px); }
+  to { transform: translate(calc(var(--w, 400px) + 40px), 0); }
+}
+
+/* A strip of sea: scallops 14px high on deep colour. */
+.tr-surf-sea,
+.tr-surf-front { position: absolute; left: 0; bottom: 0; width: calc(100% + 240px); animation: tr-surf-roll 13s linear infinite; pointer-events: none; }
+.tr-surf-sea.far { height: 36%; fill: var(--far); animation-duration: 19s; }
+.tr-surf-sea.mid { height: 21%; fill: var(--mid); animation-direction: reverse; animation-duration: 15s; }
+.tr-surf-front { height: calc(var(--sea, 20px) + 6px); fill: var(--deck); animation-duration: 9s; }
+@keyframes tr-surf-roll { from { transform: translateX(-240px); } to { transform: translateX(0); } }
+
+.tr-surf-boat { left: 0; bottom: calc(34% + 4px); width: clamp(32px, 7%, 58px); animation: tr-surf-sail 68s linear infinite; animation-delay: -61s; }
+@keyframes tr-surf-sail { from { transform: translateX(calc(var(--w, 400px) + 20px)); } to { transform: translateX(-70px); } }
+.tr-surf-boat svg { display: block; width: 100%; transform-origin: 50% 95%; animation: tr-surf-rock 3.4s ease-in-out infinite alternate; }
+@keyframes tr-surf-rock { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+.tr-surf-fish { right: 9%; bottom: calc(19% - 6px); width: 34px; opacity: 0; animation: tr-surf-jump 7s linear infinite; }
+.tr-surf-fish svg { display: block; width: 100%; }
+@keyframes tr-surf-jump {
+  0%, 74% { opacity: 0; transform: translate(10px, 12px) rotate(50deg); }
+  75% { opacity: 1; transform: translate(10px, 8px) rotate(50deg); }
+  82% { opacity: 1; transform: translate(-10px, -34px) rotate(0); }
+  89% { opacity: 1; transform: translate(-30px, 8px) rotate(-55deg); }
+  90%, 100% { opacity: 0; transform: translate(-32px, 14px) rotate(-55deg); }
+}
+.tr-surf-jelly { display: none !important; width: 30px; animation: tr-surf-float 4.2s ease-in-out infinite alternate; }
+.dark .tr-surf-jelly { display: block !important; }
+.tr-surf-jelly i { position: absolute; left: -70%; top: -45%; width: 240%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 150, 220, 0.45), transparent); }
+.tr-surf-jelly svg { position: relative; display: block; width: 100%; fill: #ff9fd6; }
+.tr-surf-jelly .tr-surf-jelly-legs { fill: none; stroke: #ff9fd6; stroke-width: 3; stroke-linecap: round; }
+.tr-surf-jelly circle { fill: #3a1844; }
+.tr-surf-jelly.j1 { left: 4%; bottom: 17%; }
+.tr-surf-jelly.j2 { right: 5%; bottom: 40%; width: 22px; animation-delay: -2.3s; }
+.tr-surf-jelly.j2 svg,
+.tr-surf-jelly.j2 .tr-surf-jelly-legs { fill: #8ff0ff; stroke: #8ff0ff; }
+.tr-surf-jelly.j2 .tr-surf-jelly-legs { fill: none; }
+.tr-surf-jelly.j2 i { background: radial-gradient(closest-side, rgba(120, 235, 255, 0.4), transparent); }
+@keyframes tr-surf-float { to { transform: translateY(-16px); } }
+
+/* ---------- the waves of the tones ---------- */
+.tr-surf-waves,
+.tr-surf-over { position: absolute; left: 0; top: 0; display: block; overflow: hidden; pointer-events: none; }
+.tr-surf-water { fill: var(--c); }
+.tr-surf-water-deep { fill: var(--d); }
+/* The foot of a wave sinks into the sea it rises from. */
+.tr-surf-deep1 { fill: var(--e); }
+.tr-surf-deep2 { fill: var(--f); }
+.dark .tr-surf-deep2 { fill: color-mix(in srgb, var(--f) 70%, var(--deck)); }
+/* Each scale covers the one behind it, so it carries the wave's own deep colour. */
+.tr-surf-scale { fill: none; stroke: rgba(255, 255, 255, 0.2); stroke-width: 2.4; }
+.tr-surf-ring { fill: none; stroke: rgba(255, 255, 255, 0.13); stroke-width: 2.4; }
+.tr-surf-gloss,
+.tr-surf-rim,
+.tr-surf-crest,
+.tr-surf-dots { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tr-surf-gloss { stroke: rgba(255, 255, 255, 0.5); stroke-width: 4; stroke-dasharray: 22 16; }
+.tr-surf-rim { stroke: color-mix(in srgb, var(--d) 72%, #14245c); stroke-width: 19; }
+.tr-surf-crest { stroke: var(--tr-cream); stroke-width: 11; }
+.tr-surf-dots { stroke: var(--tr-cream); stroke-width: 15; stroke-dasharray: 0.1 38; }
+
+.tr-surf-curls path { fill: var(--tr-cream); stroke: color-mix(in srgb, var(--d) 72%, #14245c); stroke-width: 4; stroke-linejoin: round; }
+
+.tr-surf-cards li { position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; border-radius: 16px; background: var(--tr-cream); box-shadow: 0 5px 0 rgba(8, 24, 60, 0.3); line-height: 1.15; }
+.tr-surf-cards li { transition: translate 0.25s cubic-bezier(0.2, 2, 0.4, 1); }
+.tr-surf-cards li[data-on] { translate: 0 -6px; background: var(--tr-gold); }
+.tr-surf-cards b { font: 700 28px/1.12 var(--tr-han); }
+.tr-surf-cards .tr-surf-py { font-weight: 700; font-size: 17px; line-height: 1.2; }
+.tr-surf-cards b:first-child ~ small { line-height: 1.1; }
+.tr-surf-cards small { font-size: 11px; line-height: 1.15; color: #6d5a4a; white-space: nowrap; }
+.tr-surf-cards li[data-on] .tr-surf-py { color: #3a1f06; }
+.tr-surf-cards li[data-narrow] { border-radius: 12px; }
+.tr-surf-cards li[data-narrow] b { font-size: 22px; }
+.tr-surf-cards li[data-narrow] .tr-surf-py { font-size: 14px; }
+.tr-surf-cards li[data-narrow] small { font-size: 9.5px; }
+.tr-surf-cards li > .tr-surf-py:only-child { font-size: 30px; }
+
+/* A low stage: hanzi and reading side by side. */
+.tr-surf .tr-surf-cards li[data-row] { flex-direction: row; gap: 7px; border-radius: 12px; }
+.tr-surf .tr-surf-cards li[data-row] b { font-size: 22px; }
+.tr-surf .tr-surf-cards li[data-row] .tr-surf-py { font-size: 15px; }
+.tr-surf .tr-surf-cards li[data-row] small { display: none; }
+
+/* What each wave carries. */
+.tr-surf-gem { position: absolute; z-index: 1; display: block; pointer-events: none; transition: transform 0.25s cubic-bezier(0.2, 2, 0.4, 1); }
+.tr-surf-gem::before { content: ''; position: absolute; inset: -55%; border-radius: 50%; background: repeating-conic-gradient(rgba(255, 255, 255, 0.9) 0 8deg, transparent 8deg 45deg); -webkit-mask: radial-gradient(closest-side, #000 45%, transparent); mask: radial-gradient(closest-side, #000 45%, transparent); opacity: 0; }
+.tr-surf-gem svg { position: relative; display: block; width: 100%; height: 100%; animation: tr-surf-glint 1.6s ease-in-out infinite; }
+.tr-surf-gem[data-lit] { transform: scale(1.4); }
+.tr-surf-gem[data-lit]::before { opacity: 1; animation: tr-surf-turn 4s linear infinite; }
+@keyframes tr-surf-glint { 50% { transform: scale(1.1) rotate(5deg); } }
+@keyframes tr-surf-turn { to { transform: rotate(360deg); } }
+.tr-surf-spray i { position: absolute; z-index: 1; width: 8px; height: 8px; border-radius: 50%; background: var(--tr-cream); opacity: 0; animation: tr-surf-spray 1.2s ease-out infinite; }
+.tr-surf-spray i:nth-child(2) { width: 6px; height: 6px; animation-delay: -0.4s; }
+.tr-surf-spray i:nth-child(3) { width: 5px; height: 5px; animation-delay: -0.8s; }
+@keyframes tr-surf-spray { from { opacity: 1; transform: translate(0, 0); } to { opacity: 0; transform: translate(14px, -30px) scale(0.5); } }
+.tr-surf-drop { position: absolute; z-index: 1; width: 7px; height: 12px; border-radius: 50% 50% 50% 50% / 66% 66% 34% 34%; background: #fff3d6; opacity: 0; animation: tr-surf-drop 1s ease-in infinite; }
+@keyframes tr-surf-drop { 0% { opacity: 0; transform: translateY(-4px); } 25% { opacity: 0.95; } 100% { opacity: 0; transform: translateY(34px); } }
+
+/* ---------- the learner's line ---------- */
+.tr-surf-over { z-index: 2; will-change: transform; }
+.tr-surf-waves { will-change: transform; }
+.tr-surf-over path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.tr-surf-mine-rim { stroke: #221a18; stroke-width: 11; }
+.tr-surf-mine { stroke: #ffc53d; stroke-width: 6; }
+.tr-surf-over .tr-surf-miss path { fill: #ff4f3d; stroke: #fff3d6; stroke-width: 2.5; animation: tr-surf-nudge 0.9s ease-in-out infinite alternate; }
+@keyframes tr-surf-nudge { to { transform: translateY(5px); } }
+
+.tr-surf-fx { position: absolute; z-index: 3; inset: 0; overflow: hidden; pointer-events: none; }
+.tr-surf-fx i { position: absolute; border-radius: 50%; opacity: 0; }
+
+/* ---------- the squid ---------- */
+.tr-surf-rider { position: absolute; z-index: 3; left: 0; top: 0; transform-origin: 50% 100%; will-change: transform; pointer-events: none; }
+.tr-surf-hop,
+.tr-surf-bob,
+.tr-surf-squid,
+.tr-surf-squid > *,
+.tr-surf-rimmed > * { position: absolute; inset: 0; }
+.tr-surf-hop { transform-origin: 50% 55%; }
+.tr-surf-bob { animation: tr-surf-bob 1.7s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.tr-surf[data-phase='voiced'] .tr-surf-bob,
+.tr-surf[data-phase='demo'] .tr-surf-bob { animation: none; }
+@keyframes tr-surf-bob { from { transform: translateY(1px) rotate(-3deg); } to { transform: translateY(-5px) rotate(3deg); } }
+.tr-surf-board { position: absolute; left: -12%; top: 92%; width: 124%; height: auto; overflow: visible; }
+/* Always black ink with a cream rim, by day and by night. */
+.tr-surf .tr-surf-squid .mf { --mf-ink: #1d1a16; --mf-eye: #fffdf6; }
+.tr-surf .tr-surf-rimmed .mf { --mf-ink: #fff3d6; }
+.tr-surf-rimmed .mf-ink path { stroke: #fff3d6; stroke-width: 10; stroke-linejoin: round; }
+.tr-surf-rimmed .mf-face,
+.tr-surf-rimmed g[clip-path] { display: none; }
+.tr-surf-huh { position: absolute; z-index: 4; display: grid; place-items: center; width: 40px; height: 40px; margin-left: -46px; border-radius: 50% 50% 50% 6px; background: var(--tr-cream); box-shadow: 0 4px 0 rgba(8, 24, 60, 0.3); font: 400 24px/1 var(--tr-font); animation: tr-surf-bob 0.8s ease-in-out infinite alternate; }
+
+/* ---------- chip on the sky ---------- */
+.tr-surf .tr-surf-chip { position: absolute; z-index: 4; left: 50%; top: max(8px, env(safe-area-inset-top)); display: flex; align-items: center; gap: 10px; min-height: 30px; padding: 3px 14px; transform: translateX(-50%); border-radius: 999px; background: var(--tr-cream); box-shadow: 0 3px 0 rgba(8, 24, 60, 0.22); font-weight: 700; font-size: 13px; white-space: nowrap; }
+.tr-surf-chip:empty { display: none; }
+.tr-surf-level { display: flex; align-items: center; gap: 3px; height: 16px; }
+.tr-surf-level i { width: 4px; height: 16px; border-radius: 2px; background: var(--tr-green); transform: scaleY(calc(0.25 + var(--level, 0) * var(--k, 0.75))); transition: transform 0.08s linear; }
+.tr-surf-level i:nth-child(1) { --k: 0.55; }
+.tr-surf-level i:nth-child(3) { --k: 0.68; }
+.tr-surf-level i:nth-child(4) { --k: 0.45; }
+.tr-surf-key { display: inline-flex; align-items: center; gap: 6px; }
+.tr-surf-key::before { content: ''; width: 22px; height: 8px; border-radius: 4px; border: 2px solid #221a18; }
+.tr-surf-key.model::before { background: #fff; }
+.tr-surf-key.mine::before { background: #ffc53d; }
+
+/* While the voice is being measured the waves wait in the background. */
+.tr-surf[data-phase='warmup'] .tr-surf-waves,
+.tr-surf[data-phase='warmup'] .tr-surf-cards,
+.tr-surf[data-phase='warmup'] .tr-surf-gem,
+.tr-surf[data-phase='warmup'] .tr-surf-spray,
+.tr-surf[data-phase='warmup'] .tr-surf-drop { opacity: 0.25; animation: none; }
+
+/* ---------- the panel: what Mực says ---------- */
+.tr-surf .tr-surf-panel { position: relative; z-index: 5; flex: none; display: flex; flex-direction: column; align-items: center; gap: 12px; min-height: 204px; max-height: 62%; padding: 8px 14px max(8px, env(safe-area-inset-bottom)); background: var(--deck); }
+.tr-surf .tr-surf-say { position: relative; flex: 0 1 auto; min-height: 76px; width: 100%; max-width: 460px; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 9px 16px; border-radius: 18px; background: var(--tr-cream); box-shadow: 0 5px 0 rgba(8, 20, 50, 0.3); }
+.tr-surf .tr-surf-say::before { content: ''; position: absolute; left: 50%; bottom: calc(100% - 1px); margin-left: -10px; border: 10px solid transparent; border-top: 0; border-bottom-color: var(--tr-cream); }
+.tr-surf-say b { font: 400 20px/1.4 var(--tr-font); color: var(--tr-red); }
+.tr-surf-say p { min-height: 0; overflow-y: auto; font-weight: 700; font-size: 14px; line-height: 1.38; text-wrap: balance; }
+.tr-surf .tr-surf-say p[data-hint] { align-self: center; padding: 1px 10px; border-radius: 10px; background: #ffdf9e; color: #6e2c00; }
+.tr-surf[data-verdict] .tr-surf-say b { font-size: 24px; animation: tr-surf-stamp 0.45s cubic-bezier(0.2, 1.8, 0.4, 1) backwards; }
+.tr-surf[data-verdict='good'] .tr-surf-say { box-shadow: inset 0 0 0 4px #2fae62, 0 5px 0 rgba(8, 20, 50, 0.3); }
+.tr-surf[data-verdict='good'] .tr-surf-say b { color: var(--tr-green); }
+.tr-surf[data-verdict='near'] .tr-surf-say { box-shadow: inset 0 0 0 4px #ffb22e, 0 5px 0 rgba(8, 20, 50, 0.3); }
+.tr-surf[data-verdict='near'] .tr-surf-say b { color: #8a4f00; }
+.tr-surf[data-verdict='again'] .tr-surf-say { box-shadow: inset 0 0 0 4px #ff6b5e, 0 5px 0 rgba(8, 20, 50, 0.3); }
+@keyframes tr-surf-stamp { from { opacity: 0; transform: scale(1.9) rotate(-8deg); } }
+.tr-surf .tr-surf-say-word { display: inline-block; padding: 0 12px; border-radius: 10px; background: #221a18; color: var(--tr-cream); font: 700 22px/1.5 var(--tr-text); vertical-align: middle; }
+.tr-surf .tr-surf-steps { display: inline-flex; gap: 5px; margin-left: 10px; vertical-align: middle; }
+.tr-surf-steps i { width: 10px; height: 10px; border-radius: 50%; background: #d9c297; }
+.tr-surf-steps i[data-on] { background: var(--tr-red); }
+
+.tr-surf .tr-surf-actions { flex: none; display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; max-width: 460px; min-height: 58px; padding-bottom: 4px; }
+.tr-surf .tr-surf-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; min-width: 52px; padding: 0 16px; border-radius: 16px; background: var(--tr-cream); color: var(--tr-ink); box-shadow: 0 5px 0 rgba(8, 20, 50, 0.4); font-weight: 700; font-size: 16px; white-space: nowrap; transition: transform 0.12s; }
+.tr-surf .tr-surf-btn:active:not(:disabled) { transform: translateY(3px); }
+.tr-surf .tr-surf-round { width: 52px; padding: 0; }
+.tr-surf .tr-surf-wide { flex: 0 1 300px; }
+.tr-surf-btn svg,
+.tr-surf-main svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.tr-surf .tr-ticket.tr-surf-main { flex: 0 1 220px; min-width: 0; min-height: 52px; padding: 0 16px; background: var(--tr-gold); color: #3a1f06; font: 400 18px/1.2 var(--tr-font); white-space: nowrap; }
+.tr-surf .tr-surf-more { flex: none; display: flex; justify-content: center; gap: 24px; min-height: 44px; margin-top: -8px; }
+.tr-surf .tr-surf-more button { min-height: 44px; min-width: 64px; padding: 0 8px; color: #fff3d6; font-weight: 700; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.tr-surf .tr-surf-more button:focus-visible { border-radius: 10px; }
+
+@media (max-height: 700px) {
+  .tr-surf .tr-surf-panel { gap: 8px; min-height: 176px; padding-top: 6px; padding-bottom: max(4px, env(safe-area-inset-bottom)); }
+  .tr-surf .tr-surf-say { min-height: 68px; padding: 6px 12px; }
+  .tr-surf-say b { font-size: 17px; }
+  .tr-surf[data-verdict] .tr-surf-say b { font-size: 20px; }
+  .tr-surf-say p { font-size: 13px; line-height: 1.32; }
+  .tr-surf-say-word { font-size: 18px; }
+  .tr-surf-actions { min-height: 52px; }
+  .tr-surf .tr-surf-btn,
+  .tr-surf .tr-ticket.tr-surf-main { min-height: 46px; }
+  .tr-surf .tr-surf-round { min-width: 46px; width: 46px; }
+  .tr-surf .tr-surf-more { margin-top: -4px; }
+}
+
+/* Little height: a lower panel, the same in every phase so the waves do not move under the squid. */
+.tr-surf[data-tight] { min-height: 340px; }
+.tr-surf[data-tight] .tr-surf-panel { gap: 8px; min-height: 138px; max-height: 70%; padding-top: 4px; padding-bottom: 6px; }
+.tr-surf[data-tight][data-way] .tr-surf-panel { min-height: 172px; }
+.tr-surf[data-tight] .tr-surf-say { min-height: 66px; padding: 5px 12px; }
+.tr-surf[data-tight] .tr-surf-say b { font-size: 16px; }
+.tr-surf[data-tight] .tr-surf-say p { font-size: 12.5px; line-height: 1.3; }
+.tr-surf[data-tight] .tr-surf-actions { min-height: 50px; }
+.tr-surf[data-tight] .tr-surf-btn,
+.tr-surf[data-tight] .tr-ticket.tr-surf-main { min-height: 46px; }
+.tr-surf[data-tight] .tr-surf-more:empty { display: none; }
+.tr-surf[data-tight] .tr-surf-more { gap: 16px; margin-top: -8px; margin-bottom: -6px; }
+.tr-surf[data-tight] .tr-surf-chip { top: 4px; min-height: 24px; padding: 1px 12px; font-size: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tr-surf *,
+  .tr-surf *::before,
+  .tr-surf *::after { animation: none !important; transition: none !important; }
+  .tr-surf-fish,
+  .tr-surf-spray,
+  .tr-surf-drop,
+  .tr-surf-fx,
+  .tr-surf-gull,
+  .tr-surf-cloud.c2 { display: none !important; }
+  .tr-surf-cloud.c1 { transform: translateX(8vw); }
+  .tr-surf-boat { transform: translateX(8px); }
+  .tr-surf-sea,
+  .tr-surf-front { transform: translateX(-240px); }
+}
+
+/* ---------- dialog ---------- */
+.tr-surf-veil { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 16px; background: rgba(12, 18, 46, 0.68); }
+.tr-surf-dialog { display: flex; flex-direction: column; width: min(100%, 620px); height: min(100dvh - 32px, 800px); overflow: hidden; border-radius: 26px; background: #fff3d6; color: #221a18; outline: none; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); animation: tr-surf-rise 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) backwards; }
+.dark .tr-surf-dialog { background: #fbedcb; }
+@keyframes tr-surf-rise { from { opacity: 0; transform: translateY(40px) scale(0.96); } }
+.tr-surf-dialog > header { flex: none; display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px; padding: max(8px, env(safe-area-inset-top)) 12px 8px; }
+.tr-surf-dialog h2 { grid-column: 2; margin: 0; text-align: center; font: 400 20px/1.4 var(--tr-font); color: #a8322b; }
+.tr-surf-dialog button { cursor: pointer; border: 0; }
+.tr-surf-close { grid-column: 3; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; background: #221a18; color: #fff3d6; }
+.tr-surf-close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; }
+.tr-surf-dialog button:focus-visible { outline: 3px solid #a8322b; outline-offset: 2px; }
+.tr-surf-tones { flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 0 12px 10px; }
+.tr-surf-tones button { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; padding: 2px 4px; border-radius: 14px; background: #fffdf4; box-shadow: 0 4px 0 #dcc28c; font-family: inherit; }
+.tr-surf-tones button b { font: 700 20px/1.3 var(--tr-text); }
+.tr-surf-tones button small { font: 700 11px/1.2 var(--tr-text); color: #4a3a2c; }
+.tr-surf-tones button[aria-pressed='true'] { background: #ffc53d; box-shadow: 0 4px 0 #c07c10; color: #221a18; }
+.tr-surf-room { flex: 1; min-height: 0; }
+@media (max-width: 640px), (max-height: 640px) {
+  .tr-surf-veil { padding: 0; }
+  .tr-surf-dialog { width: 100%; height: 100dvh; border-radius: 0; }
+}

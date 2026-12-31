@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hướng 1: Thế giới mọc ra từ chữ</title>
+<link rel="stylesheet" href="../../src/assets/fonts/han.css">
+<link rel="stylesheet" href="../muc-nhan-vat/kieu.css">
+<link rel="stylesheet" href="huong-1/giao-dien.css">
+</head>
+<body>
+<div id="app">
+  <main id="the-gioi">
+    <div id="may-quay"></div>
+    <div class="dem-phu" aria-hidden="true"></div>
+    <div id="hat" aria-hidden="true"></div>
+    <div id="hud"></div>
+  </main>
+  <section id="dien" class="lop-phu" aria-label="Diễn chữ" hidden>
+    <div class="trang-tri" aria-hidden="true"></div>
+    <i class="vang" aria-hidden="true"></i>
+    <header class="dau"></header>
+    <div class="san-khau mau"></div>
+    <div class="loi-dien"></div>
+    <footer class="chan"></footer>
+  </section>
+  <section id="do" class="lop-phu" aria-label="Câu đố" hidden></section>
+  <div id="ket" class="lop-phu" hidden></div>
+  <section id="ban-do" class="lop-phu" aria-label="Bản đồ các vùng đất" hidden></section>
+  <i id="man" aria-hidden="true"></i>
+</div>
+<!-- Máy diễn có sẵn (không chép lại). Chỉ nạp các nhóm cảnh đến nhóm 18 cho đủ 15 chữ của vùng này; chu-con.js thay cho chu.js 3 MB. -->
+<script src="../muc-nhan-vat/khung.js"></script>
+<script src="../muc-nhan-vat/nhan-vat.js"></script>
+<script src="../muc-nhan-vat/do-canh.js"></script>
+<script src="huong-1/chu-con.js"></script>
+<script src="../muc-nhan-vat/canh.js"></script>
+<script>for (const n of '3 4 5 6 7 8 9 10 11 12 13 13b 14 14b 15 16 16b 16c 17 17b 18 18b 18c'.split(' ')) document.write(`<script src="../muc-nhan-vat/nhom/${n}.js"><\/script>`)</script>
+<script src="huong-1/hinh.js"></script>
+<script src="huong-1/nen.js"></script>
+<script src="huong-1/the-gioi.js"></script>
+<script src="huong-1/bai-hoc.js"></script>
+</body>
+</html>

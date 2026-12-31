@@ -8,8 +8,8 @@ Người Việt học chữ Hán bằng **vở tập viết ô mễ tự, mực 
 
 - **Giấy dó** làm nền (ấm, không trắng chói), **mực** cho chữ, **son đỏ** chỉ dùng cho dấu ấn: thương hiệu, âm Hán Việt của chữ đang học, hành động chính, thứ đang được chọn. Ngoại lệ: trong bài kiểm tra, đỏ đã có nghĩa là *sai*, nên ô đang chọn dùng viền mực.
 - **Ô mễ tự** là motif chủ đạo: khung chữ lớn, và lặp lại tinh tế ở ô thành phần, ô trong danh sách.
-- **Chiết tự là ngôi sao.** Phép cộng 女 + 子 = 好 nằm ngay cạnh (hoặc ngay dưới) chữ, không phải một panel phụ.
-- **Mẹo nhớ là câu người ta nhớ nhất**, được dàn như một đoạn văn trong sách: serif, cỡ đọc, dòng ngắn, không đóng hộp.
+- **Mực giải thích (chiết tự) là ngôi sao.** Phép cộng 女 + 子 = 好 nằm ngay cạnh (hoặc ngay dưới) chữ, không phải một panel phụ.
+- **Mẹo của Mực là câu người ta nhớ nhất**, được dàn như một đoạn văn trong sách: serif, cỡ đọc, dòng ngắn, không đóng hộp.
 - **Pinyin tô màu theo thanh điệu** (xanh dương/lục/hổ phách/tím/xám). Đây là trợ giúp học thật, không phải trang trí.
 - **Hán Việt là điểm khác biệt của sản phẩm**, nên ở màn học nó là dòng nổi nhất sau chữ Hán: đứng **trên** pinyin, serif (Noto Serif) đậm, in hoa, màu son. Ở danh sách, tìm kiếm, từ ghép thì Hán Việt dùng serif in hoa màu mực.
 
@@ -48,11 +48,11 @@ Ba mốc: **Desktop ≥ 1200**, **Tablet 768–1199**, **Mobile < 768** (điện
 │ Kho chữ           │  ┌ Sheet (max 980) ─────────────────────────────────┐   │
 │ HSK 1..6  Bộ thủ  │  │ HSK 1 · 17/300 · 6 nét      Lưu · Đã thuộc · Ôn tập │   │
 │ [lọc trong cấp…]  │  │ ┌──────────┐  HẢO   Hán Việt   [Đồng âm]         │   │
-│ lưới ô chữ        │  │ │    好    │  hǎo  🔊  Chậm  Nói thử             │   │
+│ lưới ô chữ        │  │ │    好    │  hǎo  🔊  Chậm  Lướt thanh          │   │
 │                   │  │ │  (ô mễ)  │  tốt, hay                           │   │
-│                   │  │ └──────────┘  Chiết tự   [女] + [子] = [好]        │   │
+│                   │  │ └──────────┘  Mực giải thích [女] + [子] = [好]    │   │
 │                   │  │ [Chữ|Nét|Viết] Cách đọc khác: hào HIẾU …          │   │
-│                   │  │ Mẹo nhớ (1.2fr)            Nguồn gốc (1fr)        │   │
+│                   │  │ Mẹo của Mực (1.2fr)     Mực kể chuyện chữ (1fr)   │   │
 │                   │  │ Cách dùng · Từ ghép                               │   │
 │                   │  └───────────────────────────────────────────────────┘   │
 │                   │        ‹ Trước   ⤮ Ngẫu nhiên (Space)   Tiếp ›           │
@@ -115,7 +115,7 @@ Hiệu ứng gọi bằng code nằm ở `src/motion/fx.ts`: `inkBurst` (tia m�
 - Âm thanh ở `src/motion/sfx.ts`: tổng hợp, không tải file, không phát trước lần chạm đầu, tắt được trong menu ⋯ (`src/motion/prefs.ts`).
 
 ## 5b. Mực và dấu son
-- **Trong app chỉ có hai chỗ có mực.** Một: cảnh diễn nghĩa của từng chữ, mở bằng nút **Diễn** trong ô chữ lớn (`SceneStage.tsx`, `src/scenes`, bản vẽ ở `docs/muc-nhan-vat`). Hai: **mực đồng hành** (`src/companion`), một con duy nhất, kiểu "Khối màu", nhận ra bằng khăn son. Các bản cũ (Sổ Họ Mực, Xứ Mực) đã gỡ ngày 29/12/2026; bản thiết kế cũ còn trong `docs/`.
+- **Trong app chỉ có hai chỗ có mực.** Một: cảnh diễn nghĩa của từng chữ, mở bằng nút **Tượng hình** trong ô chữ lớn (`SceneStage.tsx`, `src/scenes`, bản vẽ ở `docs/muc-nhan-vat`). Hai: **mực đồng hành** (`src/companion`), một con duy nhất, kiểu "Khối màu", nhận ra bằng khăn son. Các bản cũ (Sổ Họ Mực, Xứ Mực) đã gỡ ngày 29/12/2026; bản thiết kế cũ còn trong `docs/`.
 - **Luật của mực đồng hành** ([docs/muc-dong-hanh.md](docs/muc-dong-hanh.md)): mỗi lúc chỉ một con trên màn hình; tua trơn, không miệng, không tay; không đẩy bố cục, không đè chữ hay nút, không tự bật bóng nói; đứng yên thì không chạy vòng vẽ nào; tắt được trong menu ⋯, tắt rồi thì màn hình y như không có nó.
 - **Dấu son** (`src/components/seal`) chỉ đóng khi xong một việc, qua `<Finale kind>`. Lời phê ở `marks.ts`, luôn kèm âm Hán Việt.
 
@@ -123,7 +123,7 @@ Hiệu ứng gọi bằng code nằm ở `src/motion/fx.ts`: `inkBurst` (tia m�
 Selection màu son nhạt, caret và checkbox màu son, thanh cuộn mảnh `--rule-strong`, số đếm dùng `tabular-nums`.
 
 ## 7. Ngôn từ
-- Tiếng Việt ngắn, viết hoa chữ đầu câu: "Kho chữ", "Ngẫu nhiên", "Cách đọc khác", "Chiết tự", "Nguồn gốc", "Mẹo nhớ", "Từ ghép".
+- Tiếng Việt ngắn, viết hoa chữ đầu câu: "Kho chữ", "Ngẫu nhiên", "Cách đọc khác", "Từ ghép". Mọi việc về một chữ do Mực dẫn, theo đúng thứ tự và tên: "Tượng hình", "Mực giải thích" (mục kể nguồn gốc bên dưới là "Mực kể chuyện chữ"), "Mẹo của Mực", "Mực lướt thanh"; trên nút hẹp: "Tượng hình", "Giải thích", "Mẹo nhớ", "Lướt thanh".
 - Tooltip ghi phím: "Ngẫu nhiên (Space)".
 - Trạng thái rỗng có câu hướng dẫn và một hành động.
 

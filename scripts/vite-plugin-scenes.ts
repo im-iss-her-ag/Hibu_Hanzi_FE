@@ -104,7 +104,6 @@ function filesModule() {
   const map = sceneMap()
   const loaders = map.files.map((f) => `() => import('virtual:scene-tep/${f.replace('nhom/', '')}')`)
   return [
-    `export const core = () => import('virtual:scene-core')`,
     `export const net = () => import('virtual:scene-net')`,
     `export const files = [\n${loaders.join(',\n')}\n]`,
     `export const sets = ${JSON.stringify(map.sets)}`,

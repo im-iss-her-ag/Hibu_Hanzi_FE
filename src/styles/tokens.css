@@ -33,8 +33,8 @@
   --tone-5: #665f50;  /* neutral        — grey   */
 
   /* Semantic labels (small marks only, never big fills) */
-  --etymology: #2a64a8;   /* "Nguồn gốc" — real origin */
-  --mnemonic: #855607;    /* "Mẹo nhớ"  — folk mnemonic */
+  --etymology: #2a64a8;   /* "Mực kể chuyện chữ": real origin */
+  --mnemonic: #855607;    /* "Mẹo của Mực": folk mnemonic */
 
   /* Type */
   --font-ui: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;

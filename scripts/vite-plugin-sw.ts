@@ -11,8 +11,8 @@ const PRECACHE_FONTS = /^assets\/((sc400|sc700)-(core|h1a|h1b|h1p)|pinyin-|be-vi
 const PUBLIC_FILES = [
   'favicon.svg', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/apple-touch-icon.png', 'data/stroke-types.json',
 ]
-// Online-only chunks, matched by name.
-const SKIP_CHUNKS = /^(AdminApp|widget)$/
+// Online-only chunks, matched by name. TourApp (/?ban=moi) is a preview: take it out of here when it becomes the app.
+const SKIP_CHUNKS = /^(AdminApp|widget|TourApp)$/
 // Squid scenes (vite-plugin-scenes.ts): a few MB that only whoever watches one needs.
 const SCENE_FILES = /^assets\/scene-/
 

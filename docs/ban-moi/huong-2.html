@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rạp Mực · Hướng 2: phim hoạt hình dài tập</title>
+<link rel="stylesheet" href="../muc-nhan-vat/kieu.css">
+<link rel="stylesheet" href="huong-2/rap.css">
+</head>
+<body data-phan="0">
+
+<!-- ========== 1. Rạp (màn chính) ========== -->
+<section id="rap" class="man dang">
+  <div class="sk" id="sk-rap">
+    <div class="canh"></div>
+    <div class="dan"></div>
+    <div class="bien-hieu">
+      <div class="hieu">Rạp Mực</div>
+      <div class="ve-toi" title="Số tối đi xem liên tiếp"><b>12</b><span>tối<br>liền</span></div>
+    </div>
+    <div class="ap-phich" id="ap-phich">
+      <p id="ap-tap"></p>
+      <h1 id="ap-ten"></h1>
+      <p id="ap-loi"></p>
+    </div>
+    <div class="mo-man"><button id="mo-man" class="ve"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12H29V27Q29 29 27 29H5Q3 29 3 27Z" fill="currentColor"/><g class="tay-gat"><path d="M2.500 7.500L28 2.500L29 8L3.500 13Z" fill="currentColor"/></g></svg><span>Mở màn</span></button></div>
+    <div class="khan thap" aria-hidden="true"></div>
+  </div>
+
+  <div class="chuong-trinh">
+    <div class="ct-dau"><h2>Chương trình</h2><button class="nut-kho" data-kho>Kho phim</button></div>
+
+    <section class="phan-chon" aria-label="Chọn phần phim"><div id="ds-phan"></div></section>
+
+    <section class="lai">
+      <header><h3 id="lai-ten">Sắp phai màu</h3><button id="chieu-lai" class="ve nho">Chiếu lại</button></header>
+      <div class="cuon-phim" id="khung-lai"></div>
+    </section>
+
+    <section class="tap-ds">
+      <header><h3>Các tập phần này</h3></header>
+      <ol id="ds-tap"></ol>
+    </section>
+  </div>
+
+  <nav class="duoi" aria-label="Đi tới">
+    <button class="chon" data-ve-rap><svg viewBox="0 0 24 24"><path d="M3 4H21V7Q18 10 15 7Q12 10 9 7Q6 10 3 7ZM4 10Q7 16 4 20H8Q10 14 8 10ZM20 10Q17 16 20 20H16Q14 14 16 10Z"/></svg>Rạp</button>
+    <button data-lai><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-7.500 5.200l2.600 1A5.300 5.300 0 1 0 12 6.800V10L6 5.500L12 1Z"/></svg>Chiếu lại<i id="so-lai">4</i></button>
+    <button data-kho><svg viewBox="0 0 24 24"><path d="M3 4H10V11H3ZM14 4H21V11H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></svg>Kho phim</button>
+  </nav>
+</section>
+
+<!-- ========== 2 + 3. Màn ảnh: đang chiếu và nhắc vở ========== -->
+<section id="chieu" class="man" data-che="dien">
+  <div class="diem" id="diem-chieu"></div>
+  <div class="treo-man" id="treo-man" aria-hidden="true"></div>
+  <header class="thanh">
+    <button class="tron" id="dong" aria-label="Về rạp"><svg viewBox="0 0 24 24"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
+    <ol id="cuon" aria-label="Các cảnh trong tập"></ol>
+    <button class="tron" id="loa" aria-label="Tắt tiếng" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9H8L13 5V19L8 15H4Z"/><path class="song-am" d="M16 9Q18.500 12 16 15M18.500 6.500Q23 12 18.500 17.500"/></svg></button>
+  </header>
+
+  <div class="o-man">
+    <div class="san-go-chieu"></div>
+    <div id="man-anh"></div>
+    <button id="cham-man" aria-label="Tạm dừng hoặc chạy tiếp"></button>
+    <div class="dung-hinh" aria-hidden="true"><b></b><span>Đứng hình!</span></div>
+    <div class="bang-dap" id="bang-dap" role="status"></div>
+    <div class="tap-ke" aria-hidden="true"><svg viewBox="0 0 120 100"><g class="gat"><path d="M10 26L104 8L108 24L14 42Z" fill="#1d1a16"/><path d="M26 23L44 19.500L38 37L20 40.500ZM60 16.500L78 13L72 30.500L54 34Z" fill="#fff8e8"/></g><path d="M12 40H108V90Q108 96 102 96H18Q12 96 12 90Z" fill="#1d1a16"/><path d="M22 62H98M22 78H70" stroke="#fff8e8" stroke-width="3" stroke-linecap="round"/></svg><b id="ke-so"></b></div>
+  </div>
+
+  <aside class="phu-de" id="phu-de">
+    <div class="pd-chu"><div class="pd-hinh" id="pd-hinh"></div></div>
+    <div class="pd-loi">
+      <div class="pd-hv" id="pd-hv"></div>
+      <button class="pd-py" id="pd-py"></button>
+      <div class="pd-n" id="pd-n"></div>
+    </div>
+    <div class="pd-tu" id="pd-tu"></div>
+  </aside>
+
+  <aside class="ds-canh" id="ds-canh"></aside>
+
+  <footer class="dk">
+    <button class="phu" id="xem-lai">Xem lại</button>
+    <button class="phu" id="tam-dung">Tạm dừng</button>
+    <button class="ve" id="tiep"><span>Cảnh tiếp</span></button>
+  </footer>
+
+  <div class="nhac" id="nhac">
+    <div class="hop-nhac">
+      <svg id="nguoi-nhac" class="san mau" viewBox="0 0 160 120" aria-hidden="true"></svg>
+      <svg class="mai-hop" viewBox="0 0 160 70" aria-hidden="true"><path d="M2 70C2 40 18 22 30 18V70ZM158 70C158 40 142 22 130 18V70Z" fill="#8a5232"/><path d="M0 62H160V70H0Z" fill="#6d3f26"/></svg>
+      <div class="loi-nhac"><b id="nhac-loi">Mình quên vở rồi!</b><span id="nhac-hoi">Cảnh này là chữ nào?</span></div>
+    </div>
+    <div class="the-vo" id="the-vo"></div>
+    <div class="nhac-duoi"><button class="phu" id="goi-y">Gợi ý: nghe âm</button><button class="ve nho" id="nhac-tiep" hidden><span>Chiếu tiếp</span></button></div>
+  </div>
+
+  <div class="khan reo-duoc" id="khan-chieu" aria-hidden="true"></div>
+  <div class="tieu-de" id="tieu-de" aria-live="polite"></div>
+  <div class="quet" id="quet" aria-hidden="true"><b></b></div>
+</section>
+
+<!-- ========== 4. Hạ màn ========== -->
+<section id="ha" class="man">
+  <div class="sk" id="sk-ha">
+    <div class="canh"></div>
+    <div class="den-roi" aria-hidden="true"></div>
+    <div class="dan"></div>
+    <div class="bien-ten" id="bien-ten"></div>
+    <div class="ha-dau"><h2>Hạ màn!</h2><p id="ha-loi"></p></div>
+    <div class="hoa-roi" id="hoa-roi" aria-hidden="true"></div>
+  </div>
+  <div class="ket">
+    <div class="ket-so"><div><b id="ket-vai">6</b><span>vai mới đã thuộc mặt</span></div><div><b id="ket-nhac">3/3</b><span>lần nhắc đúng vở</span></div><div><b>Mai</b><span>chiếu lại lần đầu</span></div></div>
+    <div class="ket-nut"><button class="phu" id="ve-rap">Về rạp</button><button class="ve" id="tap-sau"><span>Xem lại tập này</span></button></div>
+  </div>
+</section>
+
+<!-- Kho phim -->
+<section id="kho" class="man">
+  <header class="kho-dau"><button class="tron" id="dong-kho" aria-label="Về rạp"><svg viewBox="0 0 24 24"><path d="M14 5L7 12L14 19"/></svg></button><h2>Kho phim</h2><p>1500 vai, 11 phần phim</p></header>
+  <div id="kho-ds"></div>
+</section>
+
+<div id="man-che" aria-hidden="true"><div class="tam trai"></div><div class="tam phai"></div></div>
+
+<script>window.GOC = '../muc-nhan-vat/'</script>
+<script src="../muc-nhan-vat/nap.js"></script>
+<script src="huong-2/du-lieu.js"></script>
+<script src="huong-2/canh-nen.js"></script>
+<script src="huong-2/rap.js"></script>
+</body>
+</html>

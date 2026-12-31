@@ -30,7 +30,25 @@ const route = resolvePath(window.location.pathname, window.location.protocol)
 // The address of a page that is gone (Xứ Mực): old links and installed icons land on the lessons.
 if (/^\/muc\/?$/.test(window.location.pathname)) window.history.replaceState(null, '', '/')
 const lessons = () => import('./lessons')
-const App = lazy(() => lessons().then((m) => ({ default: m.App })))
+/**
+ * A phone going from Wi-Fi to 4G drops what is being fetched, and a browser keeps a failed module for the life of the
+ * page. Nothing is on screen yet, so load the page again, once; after that the error page speaks.
+ */
+function orReload(error: unknown): Promise<never> {
+  try {
+    const last = Number(sessionStorage.getItem('hibu_reload_at'))
+    if (!navigator.onLine || Date.now() - last < 30_000) throw error
+    sessionStorage.setItem('hibu_reload_at', String(Date.now()))
+  } catch {
+    throw error
+  }
+  setTimeout(() => window.location.reload(), 400)
+  return new Promise(() => {})
+}
+const App = lazy(() => lessons().then((m) => ({ default: m.App })).catch(orReload))
+// The new app, still being made (docs/ban-moi/ke-hoach.md): only for whoever asks for it by this address.
+const tour = route === 'app' && new URLSearchParams(window.location.search).get('ban') === 'moi'
+const TourApp = lazy(() => import('./tour/TourApp').catch(orReload))
 
 // Before the first paint, for every route (App keeps it in sync afterwards): no light flash for dark-mode readers.
 try {
@@ -44,7 +62,7 @@ function Root() {
   if (route === 'app') {
     return (
       <>
-        <Suspense fallback={null}><App /></Suspense>
+        <Suspense fallback={null}>{tour ? <TourApp /> : <App />}</Suspense>
         <UpdateToast />
       </>
     )
@@ -61,7 +79,7 @@ function Root() {
 
 // On a lesson's address the first paint of index.html stays until the lessons are here, as before. A failed load
 // renders all the same: the lazy App throws and CrashBoundary says so.
-const first = route === 'app' ? lessons() : Promise.resolve()
+const first = route === 'app' && !tour ? lessons() : Promise.resolve()
 const render = () =>
   createRoot(document.getElementById('root')!).render(
     <StrictMode>

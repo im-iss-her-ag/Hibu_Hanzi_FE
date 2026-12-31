@@ -99,3 +99,19 @@ test('mergeDaily: activity is max per day, newer settings win, idempotent', () =
   assert.deepEqual(mergeDaily(b, a), m)
   assert.deepEqual(mergeDaily(m, m), m)
 })
+
+test('reviewing word cards is not learning new characters', () => {
+  const now = new Date(2026, 2, 15, 9).getTime()
+  const today = dayKey(now)
+  const l = learn()
+  // 2 characters and 3 words reviewed for the first time today (newIntroduced counts all 5),
+  // plus a word first reviewed yesterday and seen again today.
+  l.newIntroduced = { [today]: 5 }
+  l.revlog = [
+    { h: '朋友', t: now - 86_400_000, g: 2, i: 1 },
+    ...['的', '了', '学生', '谢谢', '再见', '朋友'].map((h) => ({ h, t: now, g: 2 as const, i: 1 })),
+  ]
+  const plan = buildTodayPlan(l, daily({ goal: 10 }), chars, now)
+  assert.equal(plan.newDone, 2)
+  assert.equal(plan.newQueue.length, 8)
+})

@@ -9,6 +9,7 @@
 import { PINYIN_AUDIO_KEYS, PINYIN_AUDIO_VERSION, PINYIN_AUDIO_WARM } from './pinyinAudioManifest'
 import { parsePinyin, VALID_SYLLABLES } from './pinyinData'
 import { getRecentTrigger } from '../hooks/usePressFeedback'
+import { busy } from './busy'
 
 const LOCAL_PINYIN_BASE = `${import.meta.env.BASE_URL}audio/pinyin/`
 const LOCAL_KEYS = new Set(PINYIN_AUDIO_KEYS.split(' ').filter(Boolean))
@@ -440,7 +441,7 @@ function warmHttpCache() {
   let failures = 0 // consecutive; the folder is missing or the network is gone, so stop
   const next = (): void => {
     if (i >= keys.length || failures >= 3 || navigator.onLine === false) return
-    if (foreground > 0 || prefetchActive > 0) { setTimeout(next, 400); return }
+    if (foreground > 0 || prefetchActive > 0 || busy.scenes > 0) { setTimeout(next, 400); return }
     const url = localUrl(keys[i++])
     fetch(url, { priority: 'low' } as RequestInit)
       .then((r) => {

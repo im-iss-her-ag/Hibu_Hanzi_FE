@@ -15,6 +15,18 @@ const PINYIN_TONE_STRIP_MAP: Record<string, string> = {
  * Strip Pinyin tone marks and Vietnamese diacritics so "hao" matches "hǎo" and "nhan" matches "nhân".
  */
 export function normalizeFolded(text: string): string {
+  let out = folded.get(text)
+  if (out === undefined) {
+    if (folded.size >= 60_000) folded.clear()
+    folded.set(text, (out = fold(text)))
+  }
+  return out
+}
+
+/** A search folds the same few thousand readings and meanings on every keystroke. */
+const folded = new Map<string, string>()
+
+function fold(text: string): string {
   return text
     .trim()
     .toLowerCase()

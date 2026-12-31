@@ -55,6 +55,8 @@ interface StudioCenterProps {
   /** Navigation lives in StudyNav now; kept optional for API compatibility. */
   onNext?: () => void
   onPrev?: () => void
+  /** What onNext would show: its scene files are fetched ahead. */
+  nextHanzi?: string
   onRandom?: () => void
   previousEntry: HistoryEntry | null
   recentTrail: HistoryEntry[]
@@ -73,7 +75,7 @@ interface StudioCenterProps {
   /** Controlled "Đồng âm" panel (the app gives it a history entry so Back closes it). */
   homophoneOpen?: boolean
   onHomophoneOpenChange?: (open: boolean) => void
-  /** Opens the tone trainer ("Nói thử") for the current character / word. */
+  /** Opens the tone trainer ("Mực lướt thanh") for the current character / word. */
   onOpenToneTrainer?: () => void
   /** Opens a component from the chiết tự equation (defaults to onSelectHomophone, the same navigation). */
   onSelectPart?: (hanzi: string) => void
@@ -92,6 +94,7 @@ export function StudioCenter({
   onToggleFavorite,
   onNext,
   onPrev,
+  nextHanzi,
   previousEntry,
   recentTrail,
   onGoBack,
@@ -305,7 +308,7 @@ export function StudioCenter({
       </div>
 
       <div className="st-hero" {...swipe.bind}>
-        <HanziWriterCanvas hanzi={character.hanzi} displayMode={displayMode} defaultMode="display" onBusyChange={setWriterBusy} dragStyle={dragStyle} />
+        <HanziWriterCanvas hanzi={character.hanzi} displayMode={displayMode} defaultMode="display" onBusyChange={setWriterBusy} dragStyle={dragStyle} nextHanzi={nextHanzi} />
 
         <div className="st-info" key={character.hanzi}>
           {/* Hán Việt leads: it is what sets this app apart, so it is the first thing read after the glyph. */}
@@ -355,9 +358,9 @@ export function StudioCenter({
                 <span aria-hidden="true">Chậm</span>
               </button>
               {onOpenToneTrainer && (
-                <button type="button" className="st-sq st-sq-wide" disabled={!canSpeak} onClick={onOpenToneTrainer} title={canSpeak ? 'Nói thử: luyện thanh điệu (V)' : 'Chưa có phiên âm'} aria-label="Nói thử thanh điệu">
+                <button type="button" className="st-sq st-sq-wide" disabled={!canSpeak} onClick={onOpenToneTrainer} title={canSpeak ? 'Mực lướt thanh: luyện thanh điệu (V)' : 'Chưa có phiên âm'} aria-label="Mực lướt thanh">
                   <Mic size={18} />
-                  <span aria-hidden="true">Nói thử</span>
+                  <span aria-hidden="true">Lướt thanh</span>
                 </button>
               )}
             </span>

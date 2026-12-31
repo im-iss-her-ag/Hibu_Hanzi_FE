@@ -51,9 +51,10 @@ Dự án được tối ưu 100% để chạy tĩnh (Static SPA) trên **Cloudfl
   - Xem animation thứ tự từng nét viết chuẩn trên ô kẻ mễ tự/điền tự.
   - Tùy chỉnh tốc độ (0.75x, 1x, 1.5x) và làm nổi bật bộ thủ.
   - **Chế độ tập viết (Quiz/Practice canvas)**: Tự tay vẽ nét chữ với phản hồi thị giác tức thì.
+- **Mực dẫn từng chữ**, luôn theo thứ tự: **Tượng hình** (Mực diễn nghĩa của chữ) → **Mực giải thích** (tách chữ, kể nguồn gốc) → **Mẹo của Mực** (câu nhớ nhanh) → **Mực lướt thanh** (luyện thanh bằng giọng).
 - **Chiết tự & Bộ thủ chuyên sâu**:
   - Bộ thủ chủ quản kèm tên gọi tiếng Việt và ý nghĩa.
-  - Chiết tự mẹo nhớ dân gian và nguồn gốc hình thành chữ Hán.
+  - Mẹo của Mực (mẹo nhớ theo lối chiết tự) và phần Mực giải thích kể nguồn gốc hình thành chữ Hán.
   - Phân tích từng thành phần cấu tạo (bấm vào thành phần để tra cứu tiếp).
   - Danh sách từ ghép thông dụng (bấm vào chữ trong từ ghép để xem chi tiết chữ đó).
 - **Phát âm & Khẩu hình chuẩn (Pronunciation & Mouth Articulation)**:

@@ -5,6 +5,7 @@ import { PHASE_SIZE } from './engine/types'
 import { buildPhases, levelWords, phaseKey } from './engine/phases'
 import { pickRandomSet } from './engine/pick'
 import { applyOutcome, phasePassed, wrongWords } from './engine/store'
+import { useOverlayLayer } from '../hooks/useOverlayHistory'
 import { commitFlash, getFlash, useFlash } from './engine/live'
 import { Home } from './screens/Home'
 import { CardDeck } from './screens/CardDeck'
@@ -90,6 +91,8 @@ export function FlashcardApp({ words, waiting }: { words: Word[]; waiting: boole
   }
 
   const home = () => setScreen({ name: 'home', back: true })
+  // Back / Android Back leaves the session for the path instead of leaving the app.
+  useOverlayLayer('flash-session', screen.name !== 'home', home)
   const setLevel = (level: FlashLevel) => commitFlash({ ...getFlash(), level })
 
   // Every screen shares one scroller: a session opened from far down the path must start at the top.

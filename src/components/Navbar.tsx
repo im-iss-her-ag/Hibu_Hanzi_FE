@@ -55,7 +55,7 @@ const SHORTCUTS: { keys: string[]; desc: string }[] = [
   { keys: ['R'], desc: 'Ôn tập' },
   { keys: ['F', 'Ctrl+K'], desc: 'Tìm kiếm' },
   { keys: ['P'], desc: 'Bảng Pinyin' },
-  { keys: ['V'], desc: 'Nói thử thanh điệu' },
+  { keys: ['V'], desc: 'Mực lướt thanh' },
   { keys: ['Esc'], desc: 'Đóng cửa sổ' },
 ]
 
@@ -305,7 +305,7 @@ export function Navbar({
                 </button>
                 <button
                   type="button"
-                  title="Thành phần: tô màu bộ thủ trong chữ, chiết tự dùng nét bút lông"
+                  title="Thành phần: tô màu bộ thủ trong chữ, phần Mực giải thích dùng nét bút lông"
                   className={displayMode === 'components' ? 'active' : ''}
                   aria-pressed={displayMode === 'components'}
                   onClick={() => displayMode !== 'components' && onToggleDisplayMode()}
@@ -315,7 +315,7 @@ export function Navbar({
               </div>
               <p className="sh-menu-hint">
                 {displayMode === 'components'
-                  ? 'Thành phần: tô màu bộ thủ trong chữ, chiết tự dùng nét bút lông.'
+                  ? 'Thành phần: tô màu bộ thủ trong chữ, phần Mực giải thích dùng nét bút lông.'
                   : 'Hiện đại: chữ in rõ nét. Chọn "Thành phần" để tô màu bộ thủ.'}
               </p>
             </div>
@@ -329,7 +329,7 @@ export function Navbar({
                 {onOpenToneTrainer && (
                   <button type="button" className="sh-menu-item" data-menu-close onClick={onOpenToneTrainer}>
                     <span className="sh-glyph" lang="zh" aria-hidden="true">聲</span>
-                    <span>Luyện thanh điệu (nói thử)</span>
+                    <span>Mực lướt thanh</span>
                   </button>
                 )}
               </div>

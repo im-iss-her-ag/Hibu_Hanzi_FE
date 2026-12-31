@@ -1,0 +1,379 @@
+# Giáo trình: phần xếp bằng tay. Sửa ở đây rồi chạy: node chia-bai.mjs
+# == số cấp | tên cấp ; @ tên chương ; mỗi dòng còn lại: tên bài: 5 chữ
+== 1 | Tổ mực nhỏ
+@ Mái nhà đầu tiên
+Cả nhà một lòng: 大家人口一
+> 大家，一家人。 | Mọi người ơi, người một nhà.
+> 一大家人。 | Cả một đại gia đình.
+Con yêu bố mẹ: 爸妈我爱你
+> 爸爸妈妈，我爱你！ | Bố mẹ ơi, con yêu bố mẹ!
+> 我爱我家。 | Tôi yêu nhà tôi.
+Ngước nhìn trời: 明天月看见
+> 明天见！ | Mai gặp nhé!
+> 妈妈看天。 | Mẹ ngắm trời.
+Bé ngoan: 女子好他儿
+> 爸爸，你好！ | Con chào bố!
+> 他爱他儿子。 | Ông ấy yêu con trai mình.
+Tàu qua núi lửa: 中国火山车
+> 我爱中国。 | Tôi yêu Trung Quốc.
+> 他爱看火车。 | Cậu ấy thích ngắm tàu hoả.
+Trà thơm quả ngọt: 水果花茶喝
+> 爸爸爱喝茶。 | Bố thích uống trà.
+> 你喝水。 | Bạn uống nước đi.
+@ Cắp sách tới trường
+Em là học sinh: 学生是个老
+> 我是学生。 | Tôi là học sinh.
+> 他是一个好学生。 | Cậu ấy là một học sinh ngoan.
+Thầy và trò: 师同们书再
+> 老师，再见！ | Em chào thầy ạ!
+> 同学们好！ | Chào các bạn!
+Nét chữ đầu tiên: 汉字写读的
+> 我爱写汉字。 | Tôi thích viết chữ Hán.
+> 他爱读书。 | Cậu ấy thích đọc sách.
+Chào buổi sáng: 您早日很呢
+> 老师，您早！ | Chào thầy buổi sáng!
+> 我很好，你呢？ | Tôi khoẻ, còn bạn?
+Bạn tên là gì: 朋友叫什么
+Rất vui làm quen: 名认识高兴
+@ Bữa cơm nhà mình
+Đói bụng rồi: 饿吃饭了米
+Đi chợ mua đồ: 菜肉牛买不
+Sữa của ông bà: 鸡蛋奶爷和
+Mời uống trà: 渴杯热请坐
+Nửa cái bánh: 包面半要吗
+Anh này chị kia: 这那些哥姐
+@ Đếm cùng mực
+Em mấy tuổi: 二三几岁孩
+Em trai em gái: 四五小弟妹
+Năm nay lên tám: 六七年今星
+Đếm tiền lẻ: 八九元钱块
+Đắt quá trời: 十百贵多太
+Cửa hàng nhỏ: 商店毛两零
+@ Ở đâu thế?
+Trong nhà ngoài ngõ: 上在哪房住
+Gầm giường có gì: 下床桌有玩
+Mở cửa ra xem: 门开前边着
+Đóng cửa đi ra: 关外出去没
+Rửa tay sạch: 左手洗衣服
+Phía mặt trời mọc: 东方地工本
+@ Ra phố
+Ra sân bay: 汽飞机场票
+Về phương Nam: 南京来到从
+Sang đường: 路走西马过
+Biết đường đi: 行道知怎样
+Vào viện thăm: 楼里院医病
+Mệt thì nghỉ: 累休息忙别
+@ Lớp học vui
+Đi học đúng giờ: 校习课班第
+Chuẩn bị đi thi: 考试准备错
+Hỏi gì đáp nấy: 问回说对比
+Nghe và nhớ: 听记答真难
+Cô giáo dạy văn: 教语会话能
+Thư viện: 图馆文作做
+@ Ngày của em
+Mấy giờ rồi: 时间候点现
+Ngủ một giấc: 晚午都睡觉
+Chạy cho kịp: 起快跑就动
+Hẹn tuần sau: 期等假先跟
+Trời trở gió: 风雨冷常穿
+Tối xem phim: 电影视脑网
+@ Bạn bè đến chơi
+Ra sân chơi bóng: 打球喜欢正
+Hát cho vui: 唱歌笑最吧
+Khách đến nhà: 客进谢送气
+Giúp một tay: 帮拿找她用
+Kể bạn nghe: 告诉事想也
+Đây là ai thế: 介绍男谁非
+@ Lên đường
+Cây trắng đằng xa: 树白远重旁
+Dọn cho sạch: 坏干净号右
+Khoẻ từ từ thôi: 身体慢少后
+Chờ ở trạm: 站差系放北
+Còn gì nữa nhỉ: 给得页还新
+Đếm lại lần nữa: 分条次忘昨
+
+== 2 | Đầm mực
+# Từ cấp 2 mỗi bài chỉ ghi chữ diễn được rõ; máy chia thêm chữ trừu tượng cho đủ 5.
+@ Bạn bốn chân
+Chó và mèo: 狗猫喂
+Cá bơi chim hót: 鱼鸟游声
+Công viên đầy cỏ: 园草爬
+Nó đâu rồi: 它闻角
+Gọi to nói nhỏ: 喊响低
+Đừng sợ nhé: 怕随吹
+@ Bốn mùa
+Nắng xuân: 春阳云
+Trời hè quang: 夏晴凉
+Lá vàng mùa thu: 秋黄静
+Tuyết mùa đông: 冬雪温
+Ra biển xanh: 海船蓝色
+Bên sông hồ: 河湖清
+@ Muôn màu
+Đèn xanh đèn đỏ: 红绿灯
+Màu gì thế: 青颜
+Đêm đen đốm sáng: 黑夜亮
+Sớm mai trời râm: 晨阴空
+Chụp chung một tấm: 照平
+Phố rộng thênh thang: 街广
+@ Bếp thơm
+Sủi cảo đầy bát: 饺碗筷
+Rót chén rượu: 酒瓶倒
+Chảo mỡ thơm lừng: 油熟味
+No căng bụng: 饱够满
+Cơm ở nhà ăn: 餐食堂
+Uống thuốc nào: 药疼养
+@ Người khoẻ đẹp
+Đôi mắt đẹp: 眼睛漂
+Tóc dài thướt tha: 头脸长
+Chân ngắn chạy nhanh: 脚腿短
+Sức khoẻ là vàng: 健康
+Tắm cho sạch: 澡脏换
+Xếp hàng tập thể dục: 排队组练
+@ Góc học tập
+Giấy bút vẽ vời: 纸笔画印
+Tra từ điển: 词典查
+Làm đề văn: 题目篇
+Tính nhẩm: 算数加
+Nghĩ cho ra: 懂思讲
+Nhìn lên bảng: 板观选
+@ Đồ quanh nhà
+Ghế tựa tường: 椅靠墙
+Phòng và sân: 室座庭
+Đồng hồ tích tắc: 钟表刻
+Cuối tuần đi chơi: 周末节乐
+Xách giỏ đi chợ: 市卖篮
+Đếm hàng vạn: 千万
+@ Phố phường
+Thư và đài báo: 信报收音
+Thẻ ghi tên: 卡姓取
+Ngân hàng phố: 银铁租
+Khuân đồ: 装推拉
+Đi du lịch: 旅离
+Đón khách quý: 迎接礼
+@ Giúp nhau
+Che chở bạn nhỏ: 助护带
+Đạp xe thong thả: 骑单轻
+Đi thẳng vào: 直入近
+Va đánh rầm: 碰掉急
+Khóc nhè: 哭感
+Nói với chính mình: 自己心背
+@ Chuyện đời
+Nước chảy mãi: 流活
+Ông vua kể chuyện: 司王者
+Buộc dây giày: 结举鞋
+Há miệng xin giúp: 嘴力借咱
+Dừng lại đếm câu: 停亿句
+Cân đo đổi chác: 量提变
+== 3 | Biển mực
+@ Người quanh ta
+Cha mẹ hiền: 父母善
+Cô gái xinh: 姑娘美
+Đám đông reo hò: 众群念
+Bác nông dân: 农村土
+Chú cảnh sát: 警员抓
+Thần đèn hiện ra: 神烟
+@ Trang trại vui
+Lợn con béo ú: 猪胖
+Dê trên núi đá: 羊石
+Voi con đi bộ: 象步
+Rồng múa: 龙舞
+Gieo hạt xuống đất: 播种根
+Vườn táo mận: 苹李
+@ Quầy giải khát
+Chuối chín ngọt lịm: 蕉甜
+Kẹo và canh ngọt: 糖汤香
+Bia sủi bọt: 啤汁冒
+Cà phê đắng: 咖啡苦
+Thái rau rót nước: 切注刀
+Ngủ gật ấm áp: 暖困
+@ Tủ quần áo
+Áo sơ mi mới: 衬衫
+Quần và váy: 裤裙
+Vá áo rách: 补破旧布
+Nhẫn và vàng bạc: 环金币
+Treo lên giá: 挂架箱
+Sắc màu rực rỡ: 丽彩
+@ Xưởng đồ nghề
+Đồ nghề đầy hòm: 器具修
+Xây nhà to: 建造屋
+Nhà máy phả khói: 厂城
+Cầu bắc qua quê: 桥乡
+Kéo chỉ treo biển: 线牌领
+Đồ cổ chắc bền: 古坚
+@ Sân vận động
+Đuổi bắt: 追赶
+Nhảy ùm xuống nước: 跳泳深浪
+Trận đấu hay: 赛赢
+Người thân cổ vũ: 夫亲强
+Đau chân chảy máu: 足血痛
+Vỗ tay reo cười: 拍支哈
+@ Sân khấu
+Lên đài biểu diễn: 演戏剧
+Ghi hình cảnh đẹp: 录景望
+Ánh sáng sân khấu: 光立升胜
+Xoay một vòng: 转退敢
+Con dấu bưu điện: 章邮
+Ngón tay chỉ: 指皮
+@ Chuyện buồn vui
+Đến thăm bạn ốm: 访救
+Đám cưới rộn ràng: 婚祝证
+Cãi nhau chí choé: 吵争怪
+Lạc đường sợ quá: 恐危险迷
+Bừa bộn quá: 乱齐烦
+Của lạ nhà giàu: 奇富紧
+@ Bến bờ xa
+Cát vàng đáy biển: 沙底内
+Tụ họp bên nhau: 集团民
+Khuân vác giúp nhau: 握搬付
+Ấn nút: 按压
+Lá rụng dây đứt: 落断
+Quanh ta liền một dải: 围连界
+@ Cuối biển
+Tay khéo hái quả: 巧采
+Trò chuyện thiếu gì: 谈缺
+Đôi đũa gỗ: 木双
+Thua keo này: 死输
+Mở tiệc rồi tan: 散庆
+Ngẩng đầu chờ đợi: 首待
+== 4 | Rừng mực
+@ Đại gia đình
+Bà bế cháu: 婆孙抱
+Chú và anh bảnh trai: 叔兄帅
+Dì tám chuyện: 姨妇聊
+Vợ đỡ đần: 妻伴递
+Lũ trẻ dạo phố: 童伙逛
+Em bé ngậm ti: 幼弱含
+@ Một ngày ở nhà
+Đóng cửa sổ: 窗户闭
+Lau gương leo thang: 镜梯擦
+Nằm chiếu mơ màng: 席躺梦
+Dậy đánh răng: 醒巾刷
+Nêm thêm tí muối: 盘盖盐
+Quét rác đi nào: 垃圾扫
+@ Rừng rậm
+Rừng sâu tối om: 森棵暗
+Lá rung xào xạc: 叶林摇
+Sâu co đuôi: 虫尾缩
+Giàn dưa luống đậu: 瓜豆植
+Gánh đất vun cây: 培挑担
+Sấm chớp giật mình: 雷闪惊
+@ Sông và núi
+Suối trong veo: 泉源透
+Triều lên nhặt sò: 潮江贝
+Rét thì đi tất: 冰寒袜
+Nắng thì đội mũ: 暑晒帽
+Bốn mùa bay khắp: 季陆航
+Trèo tới đỉnh: 登顶巨
+@ Chợ phiên
+Xách túi mua sắm: 购货袋
+Đo rồi mới bán: 售尺测
+Đan mũ đan áo: 针编戴
+Canh giữ kho báu: 财宝守
+Trúng thưởng rồi: 奖赞矿
+Bày tượng ngọc: 玉塑摆
+@ Thân thể kỳ diệu
+Hít vào thở ra: 耳吸呼
+Chua mặn ê răng: 牙酸咸
+Ngực nở eo thon: 胸腰宽
+Béo gầy tại xương: 骨肥细
+Nước mắt ướt gối: 泪湿卷
+Ăn cay dưới gốc thông: 辣肚松
+@ Khéo tay
+Tô đậm tô nhạt: 淡浓描
+Gấp dán chép bài: 折贴抄
+Lật trang đọc thơ: 翻阅诗
+Điền số làm trừ: 填码减
+Bốc thăm khoanh tròn: 抽圈圆
+Gói bọc thật dày: 厚微裹
+@ Đường xa
+Chở hàng về nhà: 载途归
+Vẫy tay từ xa: 招挥轮
+Lần mò tìm kiếm: 寻疑摸
+Né cú ném: 避冲投
+Chuyển về huyện: 移局县
+Hạ cánh thật êm: 府降稳
+@ Hiệp sĩ rừng
+Chàng trai dũng cảm: 郎勇士
+Quan nghiêm lính đứng: 兵官严
+Đánh trận giả: 敌斗战
+Chặn kẻ xấu: 刺堵恶
+Hai người gặp nhau: 遇聚俩
+Thua keo làm lại: 败穷笨
+@ Bìa rừng
+Lửa cháy rực: 燃烧沉
+Ồn quá vách ơi: 辩闹隔
+Một mình cũng vui: 矮倍独
+Thư mỏng gửi đi: 薄浅寄
+Cởi áo uốn mình: 粗弯脱
+Che ô đi chợ: 鲜粮伞
+== 5 | Đại dương mực
+@ Vườn thú
+Vịt dưới ao: 鸭池羽灰
+Hang thỏ ổ chuột: 兔鼠洞
+Khỉ chọc hổ: 猴虎逃
+Gấu ngủ đông: 熊冻眠卧
+Rắn trườn quanh co: 蛇绕滑曲
+Mai cứng như tường: 甲硬沟壁
+@ Vườn quả
+Đào phai từng đoá: 朵桃
+Hái lê nhặt hồng: 梨柿摘拾
+Giàn nho tím: 葡萄紫
+Bỏ hạt đi nào: 核剩扔丢
+Nhổ măng giòn tan: 蔬脆拔竹
+Bánh ngon nếm thử: 饼糕尝
+@ Gian bếp
+Kho củi kho than: 厨柴煤库
+Nồi niêu chậu chảo: 锅盆糊
+Cắm nĩa cắn miếng: 叉插咬
+Uống quá chén: 饮吐醉
+Khét lẹt rồi: 烤烂臭
+Loảng xoảng đổ vỡ: 碎摔滚
+@ Phòng khách
+Buông rèm phẩy quạt: 帘扇厅
+Tủ sách khoá kỹ: 柜锁册
+Khách gõ chuông: 铃敲宾
+Sang chơi hàng xóm: 邻拜陪
+Mở tiệc mừng: 贺邀
+Hộp quà mừng thọ: 寿龄献盒
+@ Xưởng nghệ sĩ
+Đêm nhạc kéo màn: 琴弹键央幕
+Trống rung bần bật: 鼓棒击振
+Cắt cắt dán dán: 剪胶裁
+Nhuộm len hoá trang: 织染绒扮
+Đeo ngọc khoác áo: 饰珠披
+Chuỗi hạt thuỷ tinh: 玻璃索
+@ Người mực
+Hắt xì sổ mũi: 鼻胡咳喷
+Vai mỏi bóp bóp: 肩掌摩抬
+Bụng dạ êm ru: 胃肠软
+Gầy mà xấu trai: 肌肤瘦丑
+Gan to xông vào: 胆闯吓伸
+Nghỉ cho ráo mồ hôi: 汗歇闲
+@ Sóng lòng
+Nhớ thương ai đó: 恋忆怜
+Buồn có người đỡ: 愁悲慰扶
+Hờn cả thế giới: 恨怨脾
+Chán rồi hối hận: 厌悔
+Ma kìa trốn mau: 慌鬼躲触
+Khuyên đừng tiếc nữa: 劝询骂惜
+@ Phiêu lưu
+Chú bộ đội: 军枪革钢
+Giáo đâm khiên đỡ: 矛盾挡杀
+Sư phụ chăm chỉ: 傅勤拥
+Vừa lái vừa bắn: 驾驶射
+Trời rung đất chuyển: 撞灾震
+Bắt tên trộm: 偷抢
+@ Phố đời
+Nợ là bị phạt: 贷欠罚
+Kiếm tiền tặng quà: 挣赠签
+Bị lừa phải đền: 骗傻呆赔
+Điên ơi là điên: 疯狂
+Thông minh đoán trúng: 聪猜搜
+Ngắm và chụp: 瞧览摄
+@ Bờ đại dương
+Đi xe ra hoang mạc: 漠岸郊斜乘
+Nước dâng tràn về: 涨漏返
+Té nước tung toé: 洒泼
+Chen nhau từ sáng sớm: 挤夹旦
+Tháo ra xây lại: 拆堆筑托
+Đếm giây hoàng hôn: 夕秒敬拼

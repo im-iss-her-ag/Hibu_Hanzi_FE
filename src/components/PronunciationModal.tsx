@@ -168,7 +168,7 @@ export function PronunciationModal({
           {activeTab === 'tone' && <ToneContourDiagram activeTone={selectedTone} toneVariants={toneVariants} onSelectTone={(t) => setSelectedTone(t)} />}
           {activeTab === 'tone' && onPractice && (
             <button type="button" className="pm-btn" style={{ marginTop: 'var(--space-3)' }} onClick={onPractice}>
-              <Mic size={14} aria-hidden="true" /> Nói thử thanh điệu
+              <Mic size={14} aria-hidden="true" /> Mực lướt thanh
             </button>
           )}
         </div>

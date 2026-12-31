@@ -1,4 +1,4 @@
-// Diễn: the squid scene of one character, inside the practice square of HanziWriterCanvas, and its two controls.
+// Tượng hình: the squid scene of one character, inside the practice square of HanziWriterCanvas, and its two controls.
 import { useEffect, useRef, useState } from 'react'
 import { Pause, Play, RotateCcw } from 'lucide-react'
 import { mountScene, type ScenePlayer } from '../scenes'
@@ -115,7 +115,7 @@ export function SceneControls({ scene }: { scene: Scene }) {
   }
   // At the end the first button takes the place of the replay button (same element, so keyboard focus stays on it).
   const ended = phase === 'ended'
-  const label = ended ? 'Diễn lại' : phase === 'paused' ? 'Chạy tiếp' : 'Tạm dừng'
+  const label = ended ? 'Xem lại' : phase === 'paused' ? 'Chạy tiếp' : 'Tạm dừng'
   return (
     <>
       <button type="button" className={`st-ctl ${ended ? 'is-r' : 'is-l'}`} onClick={scene.toggle} title={label} aria-label={label}>
@@ -128,7 +128,7 @@ export function SceneControls({ scene }: { scene: Scene }) {
         )}
       </button>
       {!ended && (
-        <button type="button" className="st-ctl is-r" onClick={scene.restart} title="Diễn lại" aria-label="Diễn lại">
+        <button type="button" className="st-ctl is-r" onClick={scene.restart} title="Xem lại" aria-label="Xem lại">
           <RotateCcw size={14} />
         </button>
       )}

@@ -114,6 +114,15 @@ export function rangeFromCalibration(utterances: PitchFrame[][]): SpeakerRange |
   return { lowHz: toHz(lo), highHz: toHz(hi), source: 'calibrated' }
 }
 
+/** Stores a range measured elsewhere (the shorter warm-up of Mực lướt thanh). */
+export function saveRange(range: SpeakerRange, history: number[] = []): SpeakerRange {
+  const st = load()
+  st.range = { ...range }
+  st.history = history.slice(-MAX_HISTORY)
+  save()
+  return getRange()
+}
+
 /** Adaptive update after every utterance; only moves once enough data exists. */
 export function observeUtterance(frames: PitchFrame[]): SpeakerRange {
   const st = load()

@@ -8,7 +8,7 @@ import { useStrokeData } from '../hooks/useStrokeData'
 import { haptic } from '../utils/haptic'
 import { inkBurst } from '../motion/fx'
 import { sfx } from '../motion/sfx'
-import { hasScene } from '../scenes'
+import { hasScene, preloadScene, prepareScene } from '../scenes'
 import { useSceneRunning } from '../companion/Companion'
 import { SceneControls, SceneStage, useScene } from './SceneStage'
 import './writing.css'
@@ -26,6 +26,8 @@ interface HanziWriterCanvasProps {
   onBusyChange?: (busy: boolean) => void
   /** Transform/opacity applied to a wrapper around the glyph only (swipe drag feedback); grid and controls stay put. */
   dragStyle?: React.CSSProperties
+  /** The character likely to be shown after this one: its scene files are fetched ahead. */
+  nextHanzi?: string
 }
 
 /** Re-renders when the <html class="dark"> flag flips so canvas colours follow the theme. */
@@ -53,6 +55,7 @@ export function HanziWriterCanvas({
   onCompleteQuiz,
   onBusyChange,
   dragStyle,
+  nextHanzi,
 }: HanziWriterCanvasProps) {
   const boxRef = useRef<HTMLDivElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
@@ -117,6 +120,30 @@ export function HanziWriterCanvas({
   const scene = useScene(mode === 'scene', hanzi, stroke)
   useSceneRunning(scene.phase === 'playing')
   const noData = status === 'missing'
+
+  // Tượng hình answers at once: while the page rests, the scene is fetched and built off screen (not while writing).
+  // The short wait means flipping through characters asks for nothing.
+  const sceneAhead = canScene && mode !== 'quiz'
+  const sceneStrokes = charData?.strokes
+  // The next character's files come only once this one is ready: on a slow line they would be in its way.
+  const nextRef = useRef(nextHanzi)
+  useEffect(() => {
+    nextRef.current = nextHanzi
+  }, [nextHanzi])
+  useEffect(() => {
+    if (!sceneAhead) return
+    const abort = new AbortController()
+    const timer = window.setTimeout(() => {
+      if (!sceneStrokes) return void preloadScene(hanzi)
+      void prepareScene(hanzi, { strokes: sceneStrokes, signal: abort.signal }).then(() => {
+        if (nextRef.current && !abort.signal.aborted) void preloadScene(nextRef.current)
+      })
+    }, 100)
+    return () => {
+      window.clearTimeout(timer)
+      abort.abort()
+    }
+  }, [hanzi, sceneAhead, sceneStrokes])
   useEffect(() => {
     if (noData) setMode('display')
   }, [noData])
@@ -286,11 +313,11 @@ export function HanziWriterCanvas({
   const toggleSpeed = () => setSpeed(speed === 1 ? 1.5 : speed === 1.5 ? 0.6 : 1)
 
   const totalStrokes = charData?.strokes.length ?? 0
-  // Sliding thumb under the Chữ/(Diễn)/Nét/Viết switch, and a 150ms opacity crossfade of the stage on mode change
+  // Sliding thumb under the Chữ/(Tượng hình)/Nét/Viết switch, and a 150ms opacity crossfade of the stage on mode change
   // (two identical keyframes alternate so every change restarts the animation; none on first paint).
   const segRef = useRef<HTMLDivElement>(null)
   useSlidingIndicator(segRef, canScene ? `${mode}+` : mode)
-  // Keyed on what is under a scene, so the glyph does not blink when Diễn is pressed.
+  // Keyed on what is under a scene, so the glyph does not blink when Tượng hình is pressed.
   const modeSeen = useRef({ mode: writerMode, n: 0 })
   if (modeSeen.current.mode !== writerMode) modeSeen.current = { mode: writerMode, n: modeSeen.current.n + 1 }
   const fadeClass = modeSeen.current.n === 0 ? '' : ` st-mode-fade-${modeSeen.current.n % 2}`
@@ -339,7 +366,7 @@ export function HanziWriterCanvas({
           </button>
           {canScene && (
             <button type="button" className={mode === 'scene' ? 'active' : ''} aria-pressed={mode === 'scene'} aria-disabled={noData || undefined} disabled={noData} onClick={() => setMode('scene')} title="Xem mực diễn nghĩa">
-              Diễn
+              Tượng hình
             </button>
           )}
         </div>

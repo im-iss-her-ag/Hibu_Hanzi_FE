@@ -48,7 +48,7 @@ function useOnTop(layer: number): boolean {
   return useSyncExternalStore(subscribe, () => top() === id)
 }
 
-/** A Diễn scene is running: the squid beside the character watches it. */
+/** A Tượng hình scene is running: the squid beside the character watches it. */
 let scenes = 0
 export function useSceneRunning(on: boolean): void {
   useEffect(() => {

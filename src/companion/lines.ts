@@ -74,7 +74,7 @@ export function todayLines(f: TodayFacts): string[] {
     else say('Chiều rồi. Học một chữ cho tỉnh nhé.', 'Mình đọc sách, bạn đọc chữ Hán. Công bằng nhé.')
   }
 
-  const always = ['Chữ nào có nút Diễn thì bấm thử, vui lắm.', 'Âm Hán Việt nghe quen là nhớ nhanh.', 'Gần mực thì đen, gần chữ thì sáng.', 'Nhấc mình lên ném thử đi. Mình dai lắm.']
+  const always = ['Chữ nào có nút Tượng hình thì bấm thử, vui lắm.', 'Âm Hán Việt nghe quen là nhớ nhanh.', 'Gần mực thì đen, gần chữ thì sáng.', 'Nhấc mình lên ném thử đi. Mình dai lắm.']
   for (let i = 0; i < always.length; i++) out.push(always[(day + i) % always.length])
   return out
 }
@@ -91,7 +91,7 @@ export const TOSS = {
 } as const
 
 export interface StudyFacts {
-  /** the character has a Diễn scene */
+  /** the character has a Tượng hình scene */
   scene: boolean
   /** how many characters the Đồng âm / Gần âm button offers, and which of the two it is */
   near: { count: number; exact: boolean }
@@ -102,7 +102,7 @@ export interface StudyFacts {
 /** Only what is true for the open character. */
 export function studyLines(f: StudyFacts): string[] {
   const out: string[] = []
-  if (f.scene) out.push('Bấm Diễn đi, mình thích cảnh chữ này.')
+  if (f.scene) out.push('Bấm Tượng hình đi, mình thích diễn chữ này.')
   if (f.near.count > 0) out.push(`Chữ này có ${f.near.count} chữ ${f.near.exact ? 'đồng âm' : 'gần âm'}. Đừng nhầm nhé.`)
   if (f.strokes && f.strokes >= 12) out.push(`${f.strokes} nét. Viết chậm thôi, mình đợi.`)
   if (f.strokes && f.strokes < 5) out.push(`Có ${f.strokes} nét thôi. Viết thử luôn đi.`)

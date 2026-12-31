@@ -22,3 +22,6 @@ export async function chunk<T>(load: () => Promise<T>): Promise<T> {
   })
   return known.module as Promise<T>
 }
+
+/** The drawing engine: index.ts asks for it alongside the player, which would only ask once it has arrived. */
+export const loadEngine = () => import('virtual:scene-core')
